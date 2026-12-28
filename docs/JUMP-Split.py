@@ -87,7 +87,7 @@ if __name__=='__main__':
         import tkinter as tk
         from tkinter import filedialog,messagebox
         root=tk.Tk();root.withdraw()
-        path=filedialog.askopenfilename(title='J.U.M.P – välj din video eller ljudfil')
+        path=filedialog.askopenfilename(filetypes=[('Video och ljud','*.mp3 *.wav *.mp4 *.mov *.webm *.flac *.m4a *.ogg *.avi *.mkv *.aac *.opus *.wma *.m4v')],title='J.U.M.P – välj din video eller ljudfil')
         if not path:sys.exit()
         split=messagebox.askyesnocancel('J.U.M.P','Separera instrument? Ja ger sex spår och mix. Nej ger enbart MP3. Första gången installeras ljudpaket lokalt (kan kräva flera GB).')
         if split is None:sys.exit()

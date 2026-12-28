@@ -81,12 +81,52 @@ body.perform{overflow:hidden}
 @media(max-width:640px){.transport,.strip{gap:7px}.transport button,.strip button{font-size:14px;padding:9px}#position{font-size:16px;margin-left:auto}#scrub{flex-basis:100%}#tabs small{margin:0}.strip input{width:84px}#bus input{width:105px}#bus .meter{flex-basis:55px;min-width:45px}#room h2{font-size:21px}}
 @media print{#tabs,#room{display:none!important}}
 </style>
-<form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 2.0 · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
+<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.0 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
 <div id=studio hidden><header><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><button id=logout>Logga ut</button><select id=list></select><button id=add>＋ Ny låt</button></header><small id=status></small><button id=sync>Spara nu</button> <div id=library><button id=remove>Ta bort låt</button><select id=trash aria-label="Papperskorg"></select><button id=restore>Återställ</button></div>
+<style>
+#studio :is(#vault,#tempo,#editor,#fx){border:1px solid #3b4149;border-radius:12px;padding:14px;margin:12px 0;background:#191c23}
+#studio summary{cursor:pointer;color:#c3f77e;font-weight:600}
+#studio .rack{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#studio .rack label,#studio .knobs label{font-size:14px;background:#232832;padding:7px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rack input[type=number]{width:89px}.rack input[type=checkbox]{accent-color:#bbf471}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.knobs output{margin-left:auto;color:#ade1e8}.knobs input{width:100%}
+#storeList{max-height:270px;overflow:auto}#storeList div{border-top:1px solid #393d47;padding:8px;overflow-wrap:anywhere}
+#storeList button{margin-right:10px}#vault audio{max-width:100%}#studio .rack button:hover{outline:1px solid #bbf471}
+#studio .strip.selected{background:#2b3338}#studio .strip canvas{touch-action:pan-y}
+.perform #vault{display:none!important}#fileInfo,#fileNote{overflow-wrap:anywhere}#studio #vault{background:#171a21f5}
+@media print{#vault{display:none}}
+</style>
+<details id=vault><summary>Ljudfiler · flytta, kopiera och byt</summary>
+<p id=fileInfo></p>
+<div class=rack><button id=previewFile>Lyssna på mix</button><button id=renameFile>Byt namn</button><label>Välj ersättningsfil<input type=file id=replacement accept="audio/*,video/*" hidden></label><button id=replaceFile disabled>Byt ljud</button></div>
+<audio id=audition controls hidden></audio>
+<div class=rack><select id=targetSong aria-label="Mållåt"></select><input id=newTitle placeholder="Ny låttitel"><button id=transfer>Flytta ljud</button><button id=copyFile>Kopiera ljud</button><button id=unlink>Koppla loss</button><button id=revertFile disabled>Ångra</button></div>
+<small>Mix och separerade spår följs åt. Egna tagningar och låttext ligger kvar. Koppla loss behåller filerna i lagringen.</small>
+<div class=rack><button id=inventory>Visa lagring</button><small id=space></small></div><div id=storeList></div><p id=fileNote role=status></p></details>
+<details id=members><summary id=profileName>Bandet</summary>
+<p id=bandMsg role=status></p>
+<div id=bandBody hidden><div class=rack><button id=publish class=hot>Dela aktuell låt</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label><button id=refreshBand>Uppdatera</button></div>
+<small>Delningen är en ögonblicksbild av titel, ackord, text, YouTube-länk och tempo. Ljud delas i original, även bortklippta delar. Kopior som andra sparat finns kvar om du slutar dela.</small>
+<details><summary>Byt mitt lösenord</summary><form id="changePwd" class="rack"><input aria-label="Nytt lösenord" type=password required minlength=12 autocomplete=new-password placeholder="Minst 12 tecken"><input aria-label="Upprepa lösenord" type=password required autocomplete=new-password placeholder="Upprepa lösenord"><button>Spara lösenord</button></form></details>
+<h3 style="margin-top:20px">Bandets delade låtar</h3><div id=sharedRows></div>
+<details id=adminBox hidden><summary>Hantera profiler</summary><p>Nya konton skapas i Supabase → Authentication → Users → Add user → Create new user. Matcha användar-ID, ange namn och aktivera profilen här. Admin kan hantera andra profiler men kan inte öppna deras privata bibliotek.</p><div id=profiles></div></details></div></details>
 <nav id=tabs><button id=rehearse aria-pressed=true>Reprummet</button><button id=desk aria-pressed=false>Studio</button><small id=platform></small></nav>
 <section id=room hidden>
-<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 2.0</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
+<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.0 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
 <div class=transport><button id=rewind title="Till början">↤</button><button class=hot id=go>▶ Spela</button><button id=rec disabled>● Spela in</button><output id=position>0:00</output><input type=range id=scrub min=0 max=1 step=.01 value=0 aria-label="Spelposition"></div>
+<div id=tempo class=rack>
+<label>BPM <input type=number min=30 max=300 value=120 id=bpm></label><label><input id=clicker type=checkbox>Klick 4/4</label>
+<label>Inräkning<select id=countIn><option value=0>Av</option><option value=1>1 takt</option><option value=2>2 takter</option></select></label>
+<label><input id=repeat type=checkbox>Loop</label><button id=setA>A</button><input id=loopA aria-label="Loopstart i sekunder" type=number min=0 step=.01 value=0><button id=setB>B</button><input id=loopB aria-label="Loopslut i sekunder" type=number min=0 step=.01 value=8>
+<small>Markera A och B i sekunder. Loop gäller uppspelning.</small></div>
+<details id=editor open><summary>Klippredigering</summary>
+<div class=rack><select id=editTrack aria-label="Redigera spår"></select><select id=clip aria-label="Klipp"></select><button id=nameTrack>Spårnamn</button><button id=cut>Klipp vid markör</button><button id=cloneClip>Kopiera efter</button><button id=deleteClip>Ta bort klipp</button></div>
+<div class=rack><label>Placera vid (s)<input id=where type=number min=0 step=.001></label><label>Från i fil (s)<input id=trimIn type=number min=0 step=.001></label><label>Till i fil (s)<input id=trimOut type=number min=0 step=.001></label><button id=applyEdit class=hot>Flytta / trimma</button><button id=undoEdit>Ångra</button><button id=resetEdit>Original</button></div>
+<small>Klicka i vågformen för att placera markören. Originalet sparas. Inställningar för osparade tagningar följer med när du sparar tagningen.</small></details>
+<details id=fx><summary id=fxTitle>Effekter</summary><div class=rack><label><input id=fxOn type=checkbox>Effekter på</label><select id=amp aria-label="Gitarrförstärkare"><option value=0>Ingen förstärkare</option><option value=1>Clean</option><option value=2>Crunch</option><option value=3>High gain</option></select><label>Välj IR (.wav)<input id=irFile type=file accept=".wav" hidden></label><button id=clearIR>Ta bort IR</button><small id=irName></small></div><div class=knobs id=knobs></div>
+<small>Gäller valt spår vid uppspelning och export. IR sparas i ditt privata bibliotek. Stoppa innan du ändrar kedjan.</small></details>
+<div class=rack><label>Importera WAV / tagning<input hidden type=file accept="audio/*" id=addAudio></label><small>Spåret läggs vid markören. För en hel tagning från datorappen, börja vid 0.</small></div>
 <div id=inputbox>
 <h3>01 &nbsp; / &nbsp; Ingång</h3>
 <nav><button id=connect>Anslut ljudingång</button><select id=devices hidden aria-label="Ljudenhet"></select><select id=channel hidden aria-label="Ingångskanal"></select><button id=listen hidden aria-pressed=false>Medhörning av</button></nav>
@@ -153,12 +193,13 @@ function updateSearch(){
  }
 }
 function refresh(){
+ displayFiles()
  $('project').textContent=s.title||'Namnlös'
  updateSearch()
  let items=songs.flatMap((v,i)=>v.removed?[new Option('🗑 '+v.title+' · '+new Date(v.removed).toLocaleString('sv-SE'),i)]:[])
  $('trash').replaceChildren(...items);$('restore').hidden=$('trash').hidden=!items.length;
 $('list').replaceChildren(...songs.flatMap((v,i)=>v.removed?[]:[new Option(v.title||'Namnlös',i,false,v===s)]))}
-function openSong(v){stop();logRoom("");s=v;$('job').textContent="";for(let k of ['title','url'])$(k).value=s[k]||'';$('lyrics').value=s.text;refresh();render(!s.text);youtube();load()}
+function openSong(v){stop();logRoom("");s=v;clearAudio();selected="";ci=0;undoStack=[];tempoLoad();displayFiles();$('job').textContent="";for(let k of ['title','url'])$(k).value=s[k]||'';$('lyrics').value=s.text;refresh();render(!s.text);youtube();load()}
 $('add').onclick=()=>{songs.push({title:'Ny låt',text:''});openSong(songs.at(-1));persist()}
 $('list').onchange=e=>openSong(songs[e.target.value])
 $('title').oninput=e=>{s.title=e.target.value;persist()}
@@ -319,7 +360,7 @@ $('login').onsubmit=async e=>{
  let {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('pwd').value})
  $('pwd').value=''
  if(error)throw error
- uid=data.user.id
+ uid=data.user.id;await getProfile()
  let r=await db.from('jump_books').select().eq('owner',uid).maybeSingle()
  if(r.error)throw r.error
  if(r.data){rev=r.data.rev;songs=r.data.songs}
@@ -351,12 +392,7 @@ async function upload(f){
  if(error)throw error
  return path
 }
-$('file').onchange=async e=>{
- let v=s,f=e.target.files[0];if(!f||busy)return;busy=true;e.target.value=''
- $('msg').textContent='Laddar upp…'
- try{let key=await upload(f);previews.delete(v);v.key=key;v.parts=null;if(v.title==='Ny låt')v.title=f.name.replace(/\.[^.]+$/,'');persist();if(v===s)openSong(v)}
- catch(err){$('msg').textContent=err.message}finally{busy=false}
-}
+$('file').onchange=e=>{let f=e.target.files[0];e.target.value='';if(f)replaceAudio(f)}
 let busy=false
 const previews=new WeakMap()
 let activeWorker=null,jobNumber=0
@@ -414,7 +450,7 @@ $('cloudParts').onclick=async()=>{
  $('job').textContent='Sparar '+names[key]+'…'
  paths[key]=await upload(file)
  }
- s.key=paths.Mix;delete paths.Mix;s.parts=Object.keys(paths).length?paths:null
+ rollback=null;s.sound={name:"Mix.mp3",bytes:previews.get(s).Mix.size};s.key=paths.Mix;delete paths.Mix;s.parts=Object.keys(paths).length?paths:null
  previews.delete(s);$('preview').hidden=true
  persist();await sync();$('job').textContent='Ljud uppladdat. Kontrollera sparstatus överst.'
  }catch(err){$('job').textContent='Kunde inte spara alla ljudfiler. '+err.message}
@@ -435,7 +471,7 @@ $('parts').onchange=async e=>{
  let path=await upload(f)
  if(k==='Mix')mix=path;else parts[k]=path
  }
- previews.delete(v);if(mix)v.key=mix
+ previews.delete(v);if(mix){v.key=mix;v.sound={name:"Mix"};rollback=null}
  v.parts=Object.keys(parts).length?parts:null
  persist();if(v===s)load()
  }catch(err){$('msg').textContent=err.message}finally{busy=false}
@@ -453,7 +489,7 @@ function updateMixer(save=true){
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
 const os=ios?(/iPhone/.test(ua)?'iPhone':'iPad'):/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Webb'
 const portable=ios||/Android/.test(ua)
-$('platform').textContent='Studio 2.0  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
+$('platform').textContent='Studio 3.0 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
 const hasAudio=!!(window.OfflineAudioContext&&window.Worker)
 $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
@@ -477,6 +513,10 @@ function showRoom(enabled){
 }
 $('desk').onclick=()=>showRoom(true);$('rehearse').onclick=()=>showRoom(false)
 function connectTrack(t){
+ t.ref=t.take?t.id:(showParts?s.parts?.[t.id]:s.key)||t.id
+ t.label=s.labels?.[t.ref]||t.label;t.link.textContent=t.label
+ wire(t)
+
  t.gain.disconnect()
  t.pan=ctx.createStereoPanner?.()||ctx.createGain();if(!t.pan.pan)t.pan.pan={value:0};t.meter=ctx.createAnalyser();t.meter.fftSize=1024
  t.gain.connect(t.pan).connect(t.meter).connect(bus)
@@ -497,19 +537,6 @@ function mirror(){
  q('.m').setAttribute('aria-pressed',t.mute);q('.m').classList.toggle('muted',t.mute)
  q('.solo').setAttribute('aria-pressed',t.solo);q('.vol').value=t.r.value;q('output').textContent=Math.round(100*t.r.value)+'%'
  }
-}
-function lengthSec(){return Math.max(0,...tracks.map(t=>t.offset+t.buf.duration))}
-function waveform(t,duration){
- const cv=t.strip.querySelector('canvas'),g=cv.getContext('2d'),samples=t.buf.getChannelData(0)
- const w=cv.width=1500,h=cv.height=90
- g.fillStyle=t.color
- const begin=Math.floor(t.offset/duration*w),count=Math.max(1,w*t.buf.duration/duration),step=samples.length/count
- for(let x=0;x<count;x++){
- let m=0
- for(let i=Math.floor(x*step);i<(x+1)*step&&i<samples.length;i+=Math.max(1,Math.floor(step/80)))m=Math.max(m,Math.abs(samples[i]))
- g.fillRect(begin+x,45-44*m,1,Math.max(1,88*m))
- }
- cv.onclick=e=>seekTo(e.offsetX/cv.clientWidth*duration)
 }
 function redraw(){
  $('project').textContent=s.title||'Namnlös'
@@ -539,13 +566,7 @@ function redraw(){
  }
  $('lanes').append(el);waveform(t,dur)
  })
- mirror()
-}
-function runSource(ac,t,target,when,from){
- const src=ac.createBufferSource();src.buffer=t.buf;src.connect(target)
- const skip=Math.max(0,from-t.offset)
- if(skip<t.buf.duration)src.start(when+Math.max(0,t.offset-from),skip)
- return src
+ mirror();drawEditor()
 }
 function seekTo(v){if(armed||loading)return;let active=start!==null;stop();pos=Math.min(v,lengthSec());if(active)play()}
 $('scrub').oninput=e=>seekTo(+e.target.value)
@@ -565,11 +586,11 @@ $('bounce').onclick=async()=>{
  const name=s.title
  $('bounce').disabled=true;logRoom('Skapar stereomix…')
  try{
- const ac=new OfflineAudioContext(2,Math.ceil(lengthSec()*ctx.sampleRate),ctx.sampleRate)
+ const ac=new OfflineAudioContext(2,Math.ceil((lengthSec()+(tracks.some(t=>settings(t).on&&(settings(t).room||settings(t).echo||settings(t).ir))?2.5:0))*ctx.sampleRate),ctx.sampleRate)
  for(let t of tracks){
  let g=ac.createGain(),pan=ac.createStereoPanner()
  g.gain.value=route(t)*bus.gain.value;pan.pan.value=t.pan.pan.value
- g.connect(pan).connect(ac.destination);runSource(ac,t,g,0,0)
+ g.connect(pan).connect(ac.destination);const input=ac.createGain();effects(ac,input,g,settings(t));runSource(ac,t,input,0,0)
  }
  let mix=await ac.startRendering(),peak=0
  for(let c=0;c<2;c++)for(let v of mix.getChannelData(c))peak=Math.max(peak,Math.abs(v))
@@ -631,13 +652,14 @@ $('listen').onclick=()=>{
 }
 function lockRoom(lock){
  controls(lock)
+ for(const el of document.querySelectorAll('#tempo input,#tempo select,#tempo button'))el.disabled=lock
  for(let k of ['go','rewind','scrub','flip','desk','rehearse','devices','channel','bounce','saveTakes','connect','delay','takeName'])$(k).disabled=lock
 }
 $('rec').onclick=async()=>{
  if(armed)return endRecord()
  if(!mic||loading||writing||busy)return
  await ctx.resume();stop();if(ready)player.pauseVideo()
- const when=ctx.currentTime+.12
+ const when=ctx.currentTime+.12+4*beat()*Number($("countIn").value)
  armed={offset:pos,name:$('takeName').value.trim()||'Tagning '+(1+(s.takes||[]).length+pendingFor().length),chunks:[],n:0}
  lockRoom(true);$('rec').textContent='■ Stoppa';$('rec').classList.add('running')
  tape.port.onmessage=e=>{
@@ -718,8 +740,6 @@ if(!ctx.createStereoPanner){
 window.addEventListener('pagehide',()=>{mic?.getTracks().forEach(t=>t.stop())})
 
 let urls=[]
-function now(){return start===null?pos:ctx.currentTime-start}
-function stop(){pos=Math.max(0,now());start=null;tracks.forEach(t=>{try{t.src?.stop()}catch{}t.src=null});$('play').textContent='▶ Spela'}
 $('split').onclick=()=>load(!showParts)
 let showParts=false
 async function load(parts){
@@ -744,12 +764,401 @@ async function load(parts){
  const buf=await ctx.decodeAudioData(await data.arrayBuffer());if(n!==serial)return;addTake(take,buf,data)
  }
  if(!tracks.length)return
+ for(let t of tracks){let f=settings(t);if(f.ir&&!impulses.has(f.ir)){try{let r=await bucket().download(f.ir);impulses.set(f.ir,await ctx.decodeAudioData(await r.data.arrayBuffer()));if(n!==serial)return;wire(t)}catch{logRoom('IR saknas. Läs in filen igen.')}}}
  $('seek').max=lengthSec();$('deck').hidden=false;$('split').hidden=!(stems.length&&(local||s.key));$('msg').textContent='Klicka på ett spårnamn för originalfilen. M tystar. S spelar bara valda spår.'
  }catch(e){if(n===serial){$('msg').textContent='Kunde inte läsa alla ljudspår.';logRoom(e.message)}}
  finally{if(n===serial){loading=false;$('rec').disabled=!mic;updateMixer(false);redraw()}}}
-function play(at=ctx.currentTime+.05){if(ready)player.pauseVideo();ctx.resume();if(!armed&&pos>=lengthSec())pos=0;start=at-pos;for(let t of tracks)t.src=runSource(ctx,t,t.gain,at,pos);$('play').textContent='Ⅱ Pausa'}
 $('play').onclick=()=>start===null?play():stop()
 $('seek').oninput=e=>{let run=start!==null;stop();pos=+e.target.value;if(run)play()}
 function clock(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')}
-setInterval(()=>{let x=Math.max(0,now()),r=$('seek');if(!armed&&x>=+r.max){stop();pos=0}r.value=x;$('time').textContent=clock(x)+' / '+clock(+r.max)},150)
+setInterval(()=>{let x=Math.max(0,now()),r=$('seek');if(!armed&&!cycle&&x>=+r.max){stop();pos=0}r.value=x;$('time').textContent=clock(x)+' / '+clock(+r.max)},150)
+const fmsg=m=>$('fileNote').textContent=m
+let rollback=null,choice=null,previewURL=null
+const mixKeys=['key','parts','sound']
+function audioOf(song){return Object.fromEntries(mixKeys.filter(k=>song[k]!=null).map(k=>[k,song[k]]))}
+function displayFiles(){
+ if(!s)return
+ const sel=$('targetSong'),value=sel.value
+ sel.replaceChildren(new Option('＋ Ny låt','new'),...songs.flatMap((v,i)=>v===s||v.removed?[]:[new Option(v.title+(v.key||v.parts?' · har ljud':''),i)]))
+ if([...sel.options].some(o=>o.value===value))sel.value=value
+ sel.onchange=()=>$('newTitle').hidden=sel.value!=='new';sel.onchange()
+ const a=s.sound
+ $('fileInfo').textContent=s.title+'  /  '+(s.key?(a?.name||'Mix · äldre fil utan namn')+(a?.bytes?' · '+mb(a.bytes):'')+(a?.duration?' · '+clock(a.duration):''):'Ingen mix')+' · '+Object.keys(s.parts||{}).length+' separata spår'
+ for(let k of ['transfer','copyFile','unlink'])$(k).disabled=!s.key&&!s.parts
+ $('previewFile').disabled=$('renameFile').disabled=!s.key
+ $('revertFile').disabled=!rollback
+}
+function mb(n){return (n/1e6).toFixed(2)+' MB'}
+function clearAudio(){
+ $('audition').pause();$('audition').removeAttribute('src');$('audition').hidden=true
+ if(previewURL)URL.revokeObjectURL(previewURL)
+ choice=null;$('replaceFile').disabled=true
+}
+function previewAudio(blob){
+ clearAudio();stop();if(ready)player.pauseVideo()
+ $('audition').src=previewURL=URL.createObjectURL(blob);$('audition').hidden=false
+ $('audition').play().catch(()=>{})
+}
+function allowed(){
+ if(busy||writing||armed||loading||saving||conflict||previews.has(s)){fmsg('Avsluta pågående arbete, spara eller stäng lokal förhandslyssning först.');return false}
+ return true
+}
+function swapAudio(v,a){
+ for(let k of mixKeys)delete v[k]
+ Object.assign(v,a)
+}
+function checkpoint(...list){
+ const saved=list.map(v=>[v,audioOf(v)])
+ rollback=()=>saved.forEach(([v,a])=>swapAudio(v,a))
+}
+async function commitAudio(msg){
+ clearAudio();persist();displayFiles();await load();await sync()
+ fmsg(conflict||dirty?'Kontrollera sparstatus överst.':msg)
+}
+$('vault').ontoggle=()=>{if($('vault').open)displayFiles();else clearAudio()}
+$('revertFile').onclick=()=>{if(!allowed()||!rollback)return;rollback();rollback=null;commitAudio('Ljudkopplingen återställd.')}
+$('renameFile').onclick=()=>{if(!allowed())return;const name=prompt('Visningsnamn för ljudfilen',s.sound?.name||'Mix');if(name?.trim()){checkpoint(s);s.sound={...s.sound,name:name.trim()};persist();displayFiles()}}
+$('previewFile').onclick=async()=>{const v=s;let r=await bucket().download(v.key);if(s!==v)return;if(r.error)return fmsg(r.error.message);previewAudio(r.data);fmsg(mb(r.data.size)+' · '+r.data.type)}
+$('replacement').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;previewAudio(f);choice=f;$('replaceFile').disabled=false;fmsg(f.name+' · '+mb(f.size)+' · provlyssna innan du byter.')}
+async function replaceAudio(f,storedPath=null){
+ if(!allowed()||!f)return
+ if((s.key||s.parts)&&!confirm('Ersätt mix och koppla loss separata spår för '+s.title+'?'))return
+ const v=s;busy=true;controls(true)
+ try{
+ const buf=await ctx.decodeAudioData(await f.arrayBuffer())
+ const path=storedPath||await upload(f)
+ checkpoint(v);swapAudio(v,{key:path,sound:{name:f.name||'Återkopplad fil',bytes:f.size,duration:buf.duration}})
+ if(v.title==='Ny låt'&&f.name)$('title').value=v.title=f.name.replace(/\.[^.]+$/,'')
+ await commitAudio('Ljudet är kopplat till '+v.title)
+ }catch(e){fmsg(e.message);$('msg').textContent='Import misslyckades. '+e.message}finally{busy=false;controls(false)}
+}
+$('replaceFile').onclick=()=>replaceAudio(choice)
+$('unlink').onclick=()=>{if(allowed()&&confirm('Koppla loss mix och separata spår från '+s.title+'?')){checkpoint(s);swapAudio(s,{});commitAudio('Ljudet finns kvar i lagringen.')}}
+function transfer(copy){
+ if(!allowed())return
+ let fresh=$('targetSong').value==='new',v=fresh?{title:$('newTitle').value.trim(),text:''}:songs[+$('targetSong').value]
+ if(!v?.title||v===s)return fmsg('Välj en annan låt eller ange en ny titel.')
+ if(v.key||v.parts||previews.has(v))return fmsg('Mållåten har redan ljud. Koppla loss det först eller välj en annan låt.')
+ if(!confirm((copy?'Kopiera':'Flytta')+' ljudet från '+s.title+' till '+v.title+'?'))return
+ if(fresh)songs.push(v)
+ checkpoint(s,v);swapAudio(v,structuredClone(audioOf(s)));if(!copy)swapAudio(s,{})
+ $('newTitle').value='';commitAudio((copy?'Kopierat':'Flyttat')+' till '+v.title+'. Välj låten i listan.')
+}
+$('transfer').onclick=()=>transfer(false);$('copyFile').onclick=()=>transfer(true)
+$('inventory').onclick=async()=>{
+ const box=$('storeList');box.replaceChildren();let files=[]
+ try{
+ for(let offset=0;;offset+=100){
+ const {data,error}=await bucket().list(uid,{limit:100,offset,sortBy:{column:'name',order:'asc'}})
+ if(error)throw error;files.push(...data.filter(f=>f.id));if(data.length<100)break
+ }
+ let total=0
+ for(let file of files){
+ const path=uid+'/'+file.name,n=+file.metadata?.size||0;total+=n
+ const refs=songs.filter(v=>[v.key,...Object.values(v.parts||{}),...(v.takes||[]).map(t=>t.path),...Object.values(v.fx||{}).map(f=>f.ir)].includes(path))
+ const row=document.createElement('div'),listen=document.createElement('button')
+ listen.textContent='Lyssna';row.append(listen,(refs.map(v=>v.title+(v.removed?' (papperskorg)':'')).join(', ')||'Utan koppling')+' · '+mb(n)+' · '+file.name.slice(0,8))
+ const get=async()=>{let r=await bucket().download(path);if(r.error)throw r.error;return r.data}
+ listen.onclick=()=>get().then(previewAudio).catch(e=>fmsg(e.message))
+ if(!refs.length){let link=document.createElement('button');link.textContent='Använd som mix';link.onclick=()=>get().then(b=>replaceAudio(b,path)).catch(e=>fmsg(e.message));row.append(' ',link)}
+ box.append(row)
+ }
+ $('space').textContent=files.length+' filer i ditt konto · '+mb(total)
+ }catch(e){fmsg(e.message)}
+}
+
+let selected='',ci=0,undoStack=[],clickTimer,cycle=null,pulses=[],playEpoch=0
+const trackNow=()=>tracks.find(t=>t.id===selected)||tracks[0]
+const round=n=>Math.round(n*1000)/1000
+const defaultClips=t=>[{at:t.offset,from:0,to:t.buf.duration}]
+const clips=t=>s.arrange?.[t.ref]??defaultClips(t)
+const endOf=c=>c.at+c.to-c.from
+function lengthSec(){return Math.max(0,...tracks.flatMap(t=>clips(t).map(endOf)))}
+function safeEdit(){if(armed||writing||busy||loading||conflict){logRoom('Avsluta pågående arbete först.');return false}stop();return true}
+function drawEditor(){
+ const t=trackNow()
+ $('editor').hidden=$('fx').hidden=!t
+ if(!t)return
+ selected=t.id
+ $('editTrack').replaceChildren(...tracks.map(x=>new Option(x.label,x.id,false,x===t)))
+ const cc=clips(t);ci=Math.max(0,Math.min(ci,cc.length-1))
+ $('clip').replaceChildren(...cc.map((c,i)=>new Option('Klipp '+(i+1)+' · '+round(c.at)+' s',i,false,i===ci)))
+ const c=cc[ci]
+ for(const [k,v] of [['where',c?.at],['trimIn',c?.from],['trimOut',c?.to]])$(k).value=v==null?'':round(v)
+ for(let x of tracks)x.strip?.classList.toggle('selected',x===t)
+ $('undoEdit').disabled=!undoStack.length
+ showFx()
+}
+$('editTrack').onchange=e=>{selected=e.target.value;ci=0;drawEditor()}
+$('clip').onchange=e=>{ci=+e.target.value;drawEditor()}
+function edit(op){
+ let t=trackNow();if(!t||!safeEdit())return
+ let before=clips(t),arr=structuredClone(before),c=arr[ci],x=pos
+ if(!c&&op!=='reset')return logRoom('Välj Original för att återställa spåret.')
+ if(op==='cut'){
+ if(x<=c.at+.005||x>=endOf(c)-.005)return logRoom('Placera markören inuti det valda klippet.')
+ const point=c.from+x-c.at
+ arr.splice(ci+1,0,{at:x,from:point,to:c.to});c.to=point;ci++
+ }else if(op==='copy'){arr.push({...c,at:Math.max(...arr.map(endOf))});ci=arr.length-1}
+ else if(op==='remove'){arr.splice(ci,1)}
+ else if(op==='reset'){arr=defaultClips(t);ci=0}
+ else {
+ let at=$('where').valueAsNumber,from=$('trimIn').valueAsNumber,to=$('trimOut').valueAsNumber
+ if(!(at>=0&&at<=3600&&from>=0&&to>from+.002&&to<=t.buf.duration+.001))return logRoom('Kontrollera tiderna i sekunder. Filens längd är '+round(t.buf.duration)+' s.')
+ arr[ci]={at,from,to:Math.min(to,t.buf.duration)}
+ }
+ undoStack.push([t.ref,before]);if(undoStack.length>40)undoStack.shift()
+ ;(s.arrange??={})[t.ref]=arr;pos=Math.min(pos,lengthSec());redraw();persist();logRoom('Klipp uppdaterat. Överlappande klipp spelas samtidigt.')
+}
+for(const [id,k] of Object.entries({cut:'cut',cloneClip:'copy',deleteClip:'remove',applyEdit:'apply',resetEdit:'reset'}))$(id).onclick=()=>edit(k)
+$('undoEdit').onclick=()=>{if(!safeEdit()||!undoStack.length)return;let [key,old]=undoStack.pop();s.arrange[key]=old;redraw();persist()}
+$('nameTrack').onclick=()=>{let t=trackNow();if(!t||!safeEdit())return;let n=prompt('Spårnamn',t.label)?.trim();if(n){(s.labels??={})[t.ref]=n;t.link.textContent=t.label=n;redraw();persist()}}
+$('addAudio').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||!safeEdit())return
+ writing=true;lockRoom(true)
+ try{
+ let b=await ctx.decodeAudioData(await f.arrayBuffer())
+ let take={id:crypto.randomUUID(),label:f.name,offset:pos,blob:wave(b)}
+ pending.set(s,[...pendingFor(),take]);addTake(take,b,take.blob);selected=take.id;updateMixer(false);redraw();$('deck').hidden=false;logRoom('Lokalt spår. Välj Spara tagningar när du är klar.')
+ }catch(err){logRoom(err.message)}finally{writing=false;lockRoom(false);redraw()}
+}
+function waveform(t,duration){
+ const cv=t.strip.querySelector('canvas'),g=cv.getContext('2d'),samples=t.buf.getChannelData(0),w=cv.width=1500,h=cv.height=90
+ for(let c of clips(t)){
+ const begin=c.at/duration*w,count=(c.to-c.from)/duration*w,step=(c.to-c.from)*t.buf.sampleRate/count,base=Math.floor(c.from*t.buf.sampleRate)
+ g.fillStyle=t.color+'20';g.fillRect(begin,0,count,h);g.fillStyle=t.color;g.fillRect(begin,0,2,h)
+ for(let x=0;x<count;x++){
+ let m=0
+ for(let i=base+Math.floor(x*step);i<base+(x+1)*step&&i<samples.length;i+=Math.max(1,Math.floor(step/60)))m=Math.max(m,Math.abs(samples[i]))
+ g.fillRect(begin+x,45-44*m,1,Math.max(1,88*m))
+ }}
+ cv.onclick=e=>{const time=e.offsetX/cv.clientWidth*duration;selected=t.id;ci=Math.max(0,clips(t).findIndex(c=>time>=c.at&&time<endOf(c)));drawEditor();seekTo(time)}
+}
+function runSource(ac,t,target,when,from,to=Infinity){
+ const nodes=[]
+ for(let c of clips(t)){
+ const a=Math.max(c.at,from),b=Math.min(endOf(c),to)
+ if(b<=a)continue
+ const src=ac.createBufferSource();src.buffer=t.buf;src.connect(target)
+ src.start(when+a-from,c.from+a-c.at,b-a);nodes.push(src)
+ }
+ return {stop(){nodes.forEach(n=>n.stop())}}
+}
+function tempoLoad(){
+ for(const [id,v] of Object.entries({bpm:120,clicker:false,repeat:false,countIn:0,loopA:0,loopB:8})){
+ const el=$(id);el[el.type==='checkbox'?'checked':'value']=s.tempo?.[id]??v
+ el.onchange=()=>{if(armed)return;stop();if(el.type==='number'&&!el.checkValidity())el.value=v;(s.tempo??={})[id]=el.type==='checkbox'?el.checked:+el.value;persist()}
+ }
+}
+for(let id of ['A','B'])$('set'+id).onclick=()=>{if(armed)return;let f=$('loop'+id);f.value=round(Math.max(0,now())).toFixed(2);f.onchange()}
+const beat=()=>60/Math.min(300,Math.max(30,+$('bpm').value||120))
+function tick(time,i){
+ const o=ctx.createOscillator(),v=ctx.createGain();o.frequency.value=i%4?850:1450
+ v.gain.setValueAtTime(.14,time);v.gain.exponentialRampToValueAtTime(.0001,time+.045);o.connect(v).connect(bus);o.start(time);o.stop(time+.05);pulses.push(o)
+ o.onended=()=>{pulses=pulses.filter(x=>x!==o)}
+}
+function now(){
+ if(start===null)return pos
+ const x=ctx.currentTime-start
+ return cycle&&x>=cycle.b?cycle.a+(x-cycle.b)%(cycle.b-cycle.a):x
+}
+function stop(){
+ pos=Math.max(0,now());start=null;cycle=null;clearInterval(clickTimer);playEpoch++
+ pulses.forEach(n=>{try{n.stop()}catch{}});pulses=[]
+ for(let t of tracks){for(let node of t.running||[])node.stop();t.running=[]}
+ $('play').textContent='▶ Spela'
+}
+function play(at=ctx.currentTime+.06){
+ if(ready)player.pauseVideo();ctx.resume()
+ if(!armed&&pos>=lengthSec())pos=0
+ const a=+$('loopA').value,b=Math.min(+$('loopB').value,lengthSec())
+ if(!armed&&$('repeat').checked){
+ if(!(a>=0&&b-a>=.2)){logRoom('Välj en loop på minst 0,2 sekunder inom låten.');return}
+ cycle={a,b};if(pos<a||pos>=b)pos=a
+ }
+ start=at-pos
+ const epoch=++playEpoch,seconds=beat(),count=armed?4*+$('countIn').value:0
+ for(let i=0;i<count;i++)tick(at-(count-i)*seconds,i)
+ let next=at,from=pos,click=at,idx=0
+ function schedule(){
+ if(epoch!==playEpoch)return
+ const horizon=ctx.currentTime+.22
+ while(next<=horizon){
+ for(let t of tracks){
+ const part=runSource(ctx,t,t.input,next,from,cycle?.b)
+ t.running??=[];t.running.push(part);if(t.running.length>4)t.running.shift()
+ }
+ if(!cycle){next=Infinity;break}
+ next+=b-from;from=a
+ }
+ if($('clicker').checked)while(click<=horizon){
+ if(click>=ctx.currentTime-.05)tick(click,idx)
+ click+=seconds;idx++
+ }
+ }
+ // Schedule the first segment even during count-in.
+ if(at>ctx.currentTime+.22){for(let t of tracks)t.running=[runSource(ctx,t,t.input,at,pos)];next=Infinity}
+ schedule();clickTimer=setInterval(schedule,35);$('play').textContent='Ⅱ Pausa'
+}
+
+const knobs=[['low','Bas',-15,15,0,'dB'],['mid','Mellan',-15,15,0,'dB'],['high','Diskant',-15,15,0,'dB'],['gate','Gate',-80,-15,-80,'dB'],['comp','Kompressor',-50,0,0,'dB'],['drive','Drive',1,40,8,''],['room','Reverb',0,80,0,'%'],['echo','Delay',0,80,0,'%'],['ms','Tid',50,900,320,'ms']]
+const impulses=new Map()
+function settings(t){return s.fx?.[t.ref]||{}}
+function writeFx(t,f){
+ if(!safeEdit())return showFx()
+ ;(s.fx??={})[t.ref]=f;wire(t);persist();showFx()
+}
+function showFx(){
+ let t=trackNow();if(!t)return
+ let f=settings(t)
+ $('fxTitle').textContent='Effekter · '+t.label;$('amp').value=f.amp||0;$('fxOn').checked=!!f.on
+ $('irName').textContent=f.ir?(f.irName+(impulses.has(f.ir)?'':' · kunde inte läsas')):'Ingen IR'
+ $('knobs').replaceChildren()
+ for(let [k,label,min,max,val,unit] of knobs){
+ const l=document.createElement('label'),o=document.createElement('output'),input=document.createElement('input')
+ input.type='range';input.min=min;input.max=max;input.value=f[k]??val
+ input.oninput=()=>o.textContent=input.value+' '+unit;input.oninput()
+ input.onchange=()=>writeFx(t,{...f,[k]:+input.value,on:true})
+ l.append(label,o,input);$('knobs').append(l)
+ }
+}
+$('fxOn').onchange=e=>writeFx(trackNow(),{...settings(trackNow()),on:e.target.checked})
+$('amp').onchange=e=>writeFx(trackNow(),{...settings(trackNow()),on:true,amp:+e.target.value})
+$('clearIR').onclick=()=>writeFx(trackNow(),{...settings(trackNow()),ir:null})
+$('irFile').onchange=async e=>{
+ const file=e.target.files[0],t=trackNow();e.target.value='';if(!file||!safeEdit()||!confirm('Spara denna IR-fil privat i Supabase?'))return
+ try{
+ const b=await ctx.decodeAudioData(await file.arrayBuffer());if(b.duration>5||b.numberOfChannels>2)throw Error('Använd en mono- eller stereo-IR på högst fem sekunder.')
+ const path=await upload(file);impulses.set(path,b)
+ if(tracks.includes(t))writeFx(t,{...settings(t),ir:path,irName:file.name,on:true})
+ }catch(err){logRoom(err.message)}
+}
+function effects(ac,input,dest,f){
+ let current=input
+ function put(n){current.connect(n);current=n;return n}
+ function eq(type,hz,db=0){let n=ac.createBiquadFilter();n.type=type;n.frequency.value=hz;n.gain.value=db;put(n)}
+ function shape(fn){let n=ac.createWaveShaper();n.curve=Float32Array.from({length:4097},(_,i)=>fn(i/2048-1));return n}
+ function gain(val){let n=ac.createGain();n.gain.value=val;return n}
+ if(f.on){
+ if(f.gate>-80){
+ let threshold=10**(f.gate/20),rect=shape(Math.abs),smooth=ac.createBiquadFilter();smooth.type='lowpass';smooth.frequency.value=15
+ const control=shape(x=>Math.max(0,Math.min(1,x*2-1))),g=gain(0)
+ current.connect(rect).connect(smooth).connect(gain(1/threshold)).connect(control).connect(g.gain);put(g)
+ }
+ if(f.amp){
+ eq('highpass',70);const drive=[0,.16,.68,1.8][f.amp]*(f.drive||8)
+ put(shape(x=>.62*Math.tanh(x*drive)));eq('lowpass',[0,8000,5700,4300][f.amp])
+ }
+ if(impulses.has(f.ir)){let ir=ac.createConvolver();ir.buffer=impulses.get(f.ir);put(ir)}
+ eq('lowshelf',150,f.low);eq('peaking',900,f.mid);eq('highshelf',4800,f.high)
+ if(f.comp<0){const c=ac.createDynamicsCompressor();c.threshold.value=f.comp;c.ratio.value=4;c.knee.value=8;put(c)}
+ function wet(n,value){const sum=gain(1);current.connect(n).connect(gain(value/100)).connect(sum);current.connect(sum);current=sum}
+ if(f.echo){let d=ac.createDelay(1);d.delayTime.value=(f.ms||320)/1000;wet(d,f.echo)}
+ if(f.room){let n=ac.createConvolver(),b=ac.createBuffer(2,ac.sampleRate*1.5,ac.sampleRate)
+ let seed=127
+ for(let c=0;c<2;c++){let a=b.getChannelData(c);for(let i=0;i<a.length;i++){seed=(seed*16807)%2147483647;a[i]=(seed/1073741824-1)*(1-i/a.length)**3}}
+ n.buffer=b;wet(n,f.room)}
+ }
+ current.connect(dest)
+}
+function wire(t){t.input??=ctx.createGain();t.input.disconnect();effects(ctx,t.input,t.gain,settings(t))}
+
+let me=null
+const bandMsg=t=>$('bandMsg').textContent=t
+async function getProfile(){
+ const r=await db.from('jump_profiles').select('*').eq('id',uid).maybeSingle()
+ if(['PGRST205','42P01'].includes(r.error?.code)){bandMsg('Privat läge. Kör band.sql i Supabase för att aktivera profiler.');return}
+ if(r.error)throw r.error
+ if(!r.data?.enabled){await db.auth.signOut({scope:'local'});throw Error('Profilen väntar på aktivering eller är pausad. Kontakta bandets admin.')}
+ me=r.data;$('profileName').textContent=me.display_name+' · Bandet'+(me.is_admin?' · Admin':'')
+ $('bandBody').hidden=false;$('adminBox').hidden=!me.is_admin
+}
+function button(label,fn){
+ const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(err){bandMsg(err.message)}finally{b.disabled=false}};return b
+}
+async function refreshBand(){
+ if(!me)return
+ const members=await db.from('jump_profiles').select('*')
+ if(members.error)throw members.error
+ const shares=await db.from('jump_shares').select('*').order('created_at',{ascending:false})
+ if(shares.error)throw shares.error
+ $('profiles').replaceChildren();$('sharedRows').replaceChildren()
+ for(let p of members.data){
+ if(!me.is_admin)break
+ const row=document.createElement('div');row.className='rack'
+ const name=document.createElement('input');name.value=p.display_name;name.maxLength=64;name.disabled=p.id===uid
+ const active=document.createElement('input'),admin=document.createElement('input');active.type=admin.type='checkbox';active.checked=p.enabled;admin.checked=p.is_admin
+ active.disabled=admin.disabled=p.id===uid
+ row.append(name,active,'Aktiv',admin,'Admin')
+ if(p.id!==uid)row.append(button('Spara profil',async()=>{
+ if(!name.value.trim()||!confirm('Ändra behörighet eller namn för '+p.display_name+'?'))return
+ let r=await db.from('jump_profiles').update({display_name:name.value.trim(),enabled:active.checked,is_admin:admin.checked}).eq('id',p.id).select()
+ if(r.error||!r.data.length)throw Error(r.error?.message||'Åtkomst nekad')
+ bandMsg('Profil sparad.');await refreshBand()
+ }))
+ const id=document.createElement('small');id.textContent=p.id;row.append(id);$('profiles').append(row)
+ }
+ if(!shares.data.length)$('sharedRows').textContent='Inga delade låtar än.'
+ for(const item of shares.data){
+ const row=document.createElement('div');row.className='rack'
+ const song=item.song,owner=members.data.find(p=>p.id===item.owner)
+ row.append(String(song.title)+' · '+(owner?.display_name||'Medlem')+' · '+new Date(item.created_at).toLocaleDateString('sv-SE')+' · '+item.paths.length+' ljudfiler')
+ const details=document.createElement('details'),head=document.createElement('summary'),text=document.createElement('pre')
+ head.textContent='Visa text';text.textContent=String(song.text||'');text.style.whiteSpace='pre-wrap';details.append(head,text);row.append(details)
+ row.append(button('Kopiera till mitt bibliotek',()=>importShared(item)))
+ if(item.owner===uid)row.append(button('Sluta dela',async()=>{
+ if(!confirm('Ta bort delningen för '+song.title+'?'))return
+ let r=await db.from('jump_shares').delete().eq('id',item.id)
+ if(r.error)throw r.error;await refreshBand();bandMsg('Delningen har tagits bort.')
+ }))
+ $('sharedRows').append(row)
+ }
+}
+$('members').ontoggle=()=>{if($('members').open)refreshBand().catch(e=>bandMsg(e.message))}
+$('refreshBand').onclick=()=>refreshBand().catch(e=>bandMsg(e.message))
+$('publish').onclick=async()=>{
+ if(!me||armed||busy||writing||conflict||previews.has(s)||pendingFor().length)return bandMsg('Spara eller stäng pågående arbete först.')
+ const song={title:s.title,text:s.text,url:s.url||'',tempo:s.tempo||{}}
+ if($('withAudio').checked){Object.assign(song,audioOf(s))}
+ if($('withTakes').checked)song.takes=s.takes||[]
+ const paths=[song.key,...Object.values(song.parts||{}),...(song.takes||[]).map(t=>t.path)].filter(Boolean)
+ if(!confirm('Dela ”'+song.title+'” med alla aktiva medlemmar? '+paths.length+' hela ljudfiler ingår.'))return
+ $('publish').disabled=true
+ try{
+ let r=await db.from('jump_shares').insert({song,paths})
+ if(r.error)throw r.error
+ $('withAudio').checked=$('withTakes').checked=false;bandMsg('Delat med bandet.');await refreshBand()
+ }catch(err){bandMsg(err.message)}finally{$('publish').disabled=false}
+}
+async function importShared(item){
+ if(!allowed())return bandMsg('Vänta tills pågående arbete är sparat.')
+ if(!confirm('Skapa en självständig kopia med '+item.paths.length+' ljudfiler?'))return
+ const x=item.song,v={title:String(x.title)+' (kopia)',text:String(x.text||''),url:String(x.url||'')}
+ if(x.tempo)v.tempo={bpm:Math.max(30,Math.min(300,+x.tempo.bpm||120))}
+ async function copy(path){
+ if(typeof path!=='string'||!item.paths.includes(path)||!path.startsWith(item.owner+'/')||!/^[-a-f0-9]+\/[-a-f0-9]+$/i.test(path))throw Error('Ogiltig ljudreferens')
+ const r=await bucket().download(path);if(r.error)throw r.error
+ return upload(r.data)
+ }
+ busy=true;controls(true)
+ try{
+ bandMsg('Kopierar…')
+ if(x.key)v.key=await copy(x.key)
+ if(x.parts){v.parts={};for(const k of Object.keys(names))if(k!=='Mix'&&x.parts[k])v.parts[k]=await copy(x.parts[k])}
+ if(Array.isArray(x.takes)){v.takes=[];for(let t of x.takes.slice(0,100))v.takes.push({id:crypto.randomUUID(),path:await copy(t.path),label:String(t.label),offset:Math.max(0,Math.min(3600,+t.offset||0))})}
+ songs.push(v);openSong(v);persist();await sync();bandMsg(dirty?'Kontrollera sparstatus.':'Kopierad till ditt bibliotek.')
+ }finally{busy=false;controls(false)}
+}
+$('changePwd').onsubmit=async e=>{
+ e.preventDefault()
+ const form=e.target,[a,b,btn]=form.elements
+ if(a.value!==b.value)return bandMsg('Lösenorden skiljer sig.')
+ btn.disabled=true
+ try{
+ const r=await db.auth.updateUser({password:a.value})
+ if(r.error)throw r.error
+ form.reset();bandMsg('Lösenord ändrat.')
+ }catch(err){bandMsg(err.message)}finally{btn.disabled=false}
+}
+
 </script></html>

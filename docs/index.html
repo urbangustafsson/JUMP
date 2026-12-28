@@ -81,7 +81,7 @@ body.perform{overflow:hidden}
 @media(max-width:640px){.transport,.strip{gap:7px}.transport button,.strip button{font-size:14px;padding:9px}#position{font-size:16px;margin-left:auto}#scrub{flex-basis:100%}#tabs small{margin:0}.strip input{width:84px}#bus input{width:105px}#bus .meter{flex-basis:55px;min-width:45px}#room h2{font-size:21px}}
 @media print{#tabs,#room{display:none!important}}
 </style>
-<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.6 β · Privat låtbibliotek</p><div id=providerLogin hidden><button type=button id=googleLogin><b>G</b>Fortsätt med Google</button><button type=button id=azureLogin><i aria-hidden=true></i>Fortsätt med Microsoft</button><small>eller logga in med e-post</small></div><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><label id=keepLabel><input type=checkbox id=keepLogin checked>Kom ihåg mig på den här enheten</label><button id=passwordLogin class=hot>Logga in</button><button type=button id=loginHelp>Hjälp</button><p id=problem></p></section></form>
+<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.6.1 β · Privat låtbibliotek</p><div id=providerLogin hidden><button type=button id=googleLogin><b>G</b>Fortsätt med Google</button><button type=button id=azureLogin><i aria-hidden=true></i>Fortsätt med Microsoft</button><small>eller logga in med e-post</small></div><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><label id=keepLabel><input type=checkbox id=keepLogin checked>Kom ihåg mig på den här enheten</label><button id=passwordLogin class=hot>Logga in</button><button type=button id=loginHelp>Hjälp</button><p id=problem></p></section></form>
 <div id=studio hidden><header><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><button id=logout>Logga ut</button><select id=list></select><button id=add>＋ Ny låt</button></header><small id=status></small><button id=sync>Spara nu</button> <div id=library><button id=remove>Ta bort låt</button><select id=trash aria-label="Papperskorg"></select><button id=restore>Återställ</button></div>
 <style>
 #studio :is(#vault,#tempo,#editor,#fx){border:1px solid #3b4149;border-radius:12px;padding:14px;margin:12px 0;background:#191c23}
@@ -108,7 +108,7 @@ body.perform{overflow:hidden}
 <p id=bandMsg role=status></p>
 <div id=bandBody hidden><div class=rack><button id=publish class=hot>Dela aktuell låt</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label><button id=refreshBand>Uppdatera</button></div>
 <small>Delningen är en ögonblicksbild av titel, ackord, text, YouTube-länk, tempo och tidsmarkeringar för delade ljudkällor. Ljud delas i original, även bortklippta delar. Kopior som andra sparat finns kvar om du slutar dela.</small>
-<details><summary>Byt mitt lösenord</summary><form id="changePwd" class="rack"><input aria-label="Nytt lösenord" type=password required minlength=12 autocomplete=new-password placeholder="Minst 12 tecken"><input aria-label="Upprepa lösenord" type=password required autocomplete=new-password placeholder="Upprepa lösenord"><button>Spara lösenord</button></form></details>
+<details><summary>Byt mitt lösenord</summary><form id="changePwd" class="rack"><input aria-label="Nytt lösenord" type=password required minlength=9 autocomplete=new-password placeholder="Minst 9 tecken"><input aria-label="Upprepa lösenord" type=password required minlength=9 autocomplete=new-password placeholder="Upprepa lösenord"><button>Spara lösenord</button></form></details>
 <h3 style="margin-top:20px">Bandets delade låtar</h3><div id=sharedRows></div>
 </div></details>
 <style>
@@ -216,7 +216,7 @@ body.perform{overflow:hidden}
 <div id=chatBox hidden><h2>Bandchatt</h2><button id=desktopNotes hidden>Datoraviseringar</button><small>Synligt för hela bandet · öppna bara filer du litar på.</small><button id=older hidden>Visa äldre meddelanden</button><div id=history></div><div id=emojis hidden></div><form id=compose><button type=button id=pickEmoji aria-expanded=false aria-controls=emojis aria-label="Välj emoji">😀</button><input type=file hidden id=attachment><button type=button onclick="document.getElementById('attachment').click()">Bifoga fil</button><input id=draft maxlength=1500 placeholder="Skriv till bandet…" aria-label="Meddelande"><button class=hot id=sendMsg>Skicka</button><small id=fileDesc role=status></small><button type=button hidden id=clearFile>Ta bort bilaga</button></form><small id=chatError role=status></small><small role=status id=chatState></small><small role=status id=sendError></small></div></div>
 <nav id=tabs><button id=rehearse aria-pressed=true>Reprummet</button><button id=desk aria-pressed=false>Studio</button><small id=platform></small></nav>
 <section id=room hidden>
-<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.6 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
+<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.6.1 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
 <div class=transport><button id=rewind title="Till början">↤</button><button class=hot id=go>▶ Spela</button><button id=rec disabled>● Spela in</button><output id=position>0:00</output><input type=range id=scrub min=0 max=1 step=.01 value=0 aria-label="Spelposition"></div>
 <div id=tempo class=rack>
 <label>BPM <input type=number min=30 max=300 value=120 id=bpm></label><label><input id=clicker type=checkbox>Klick 4/4</label>
@@ -337,8 +337,8 @@ body.perform{overflow:hidden}
 <p>Välj 😀 för att infoga en emoji vid markören. Datoraviseringar kan aktiveras i chatten när webbläsaren stöder det. Håll appen öppen. Bakgrundsflikar kan uppdateras långsammare. Den röda siffran visar andras olästa meddelanden. Öppna Chatt och rulla längst ned för att markera som läst. Chatten kontrolleras ungefär var fjärde sekund när sidan är synlig. Visa äldre meddelanden hämtar mer historik.</p>
 <p>Skriv ett meddelande eller välj Bifoga fil. Över 5 MB får du bekräfta. Tryck Skicka. Hämta bilagan med filnamnet. Alla i bandet kan läsa. Du kan ta bort egna inlägg och tillhörande bilagor. Redan nedladdade kopior finns kvar.</p></details>
 <details><summary>Admin, medlemmar och behörigheter</summary>
-<p>Öppna <b>Admin</b>. Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 12 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
-<p>Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details>
+<p>Öppna <b>Admin</b>. Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
+<p>Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess J.U.M.P-data. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details>
 <details><summary>Håll skärmen vaken och undvik skärmsläckaren</summary><p>Välj <b>Skärm</b> i menyn eller vid låtnamnet i spelläget. Automatiskt håller skärmen vaken under Spela med, helskärm, uppspelning och inspelning. Alltid på gäller även när du läser eller redigerar i en synlig flik. Av följer enhetens inställningar.</p><p>Grönt visar att webbläsaren håller skärmen vaken. Grått betyder vänteläge eller avstängt. Vid orange punkt, öppna Skärm för mer information. Appen försöker aktivera funktionen igen när du kommer tillbaka. Strömsparläge eller enhetens regler kan hindra den. Valet sparas per konto i webbläsaren.</p></details>
 <details id=deskGuide><summary>Datorverktyg, Python, Split och MP3</summary>
 <p>Under <b>Verktyg</b> hämtar du skripten en gång. Använd Python 3.11 eller 3.12 med Tkinter. Starta skriptet på datorn. Välj sedan din lokala video eller ljudfil i dialogrutan. Första starten kan kräva internet och flera GB ledigt för separation.</p>
@@ -930,7 +930,7 @@ function updateMixer(save=true){
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
 const os=ios?(/iPhone/.test(ua)?'iPhone':'iPad'):/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Webb'
 const portable=ios||/Android/.test(ua)
-$('platform').textContent='Studio 3.6 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
+$('platform').textContent='Studio 3.6.1 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
 const hasAudio=!!(window.OfflineAudioContext&&window.Worker)
 $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
@@ -1638,8 +1638,8 @@ $('changePwd').onsubmit=async e=>{
  }
  const a=$('pwd'),b=a.cloneNode()
  b.id='repeatPwd';a.after(b)
- for(const i of [a,b]){i.minLength=12;i.autocomplete='new-password';i.value=''}
- a.placeholder='Nytt lösenord, minst 12 tecken';b.placeholder='Upprepa lösenord'
+ for(const i of [a,b]){i.minLength=9;i.autocomplete='new-password';i.value=''}
+ a.placeholder='Nytt lösenord, minst 9 tecken';b.placeholder='Upprepa lösenord'
  $('email').readOnly=true;btn.disabled=true;btn.textContent='Spara lösenord'
  form.querySelector('p').textContent='Välj ditt lösenord för J.U.M.P'
  const back=document.createElement('a');back.href=location.pathname;back.textContent='Till inloggningen';msg.after(back)
@@ -2034,7 +2034,7 @@ async function mailAction(body){
  if(r.error){
  let reason
  try{reason=(await r.error.context.json()).error}catch{}
- throw Error(reason||'Mejlet kunde inte skickas. Kontrollera jump-admin och SMTP i Supabase.')
+ throw Error(reason||(body.action==='delete'?'Kontrollera jump-admin och uppdatera listan för att se om kontot finns kvar.':'Mejlet kunde inte skickas. Kontrollera jump-admin och SMTP i Supabase.'))
  }
  if(r.data?.error)throw Error(r.data.error)
 }
@@ -2113,6 +2113,21 @@ async function loadMembers(){
  if(!confirm('Skicka en länk för lösenordsåterställning till '+p.email+'?'))return adminNote('')
  await mailAction({action:'reset',id:p.id});adminNote('Supabase tog emot begäran om lösenordsåterställning för '+p.email+'.')
  }))
+ if(!own&&!p.is_admin&&p.email){
+ const del=adminAction(el('button','Ta bort användare'),async()=>{
+ const entered=prompt('Ta bort '+p.display_name+' ('+p.email+') permanent från J.U.M.P? Detta raderar kontot i Supabase-projektet, privata låtar, profil, delningar, chattinlägg och filer ('+fmtBytes(total)+'). Åtgärden kan inte ångras. Andras sparade kopior finns kvar.\\n\\nSkriv hela e-postadressen för att bekräfta.')
+ if(entered===null)return adminNote('Borttagningen avbröts.')
+ if(entered.trim().toLowerCase()!==p.email.toLowerCase())return adminNote('Adressen stämmer inte. Ingen användare togs bort.')
+ if(!confirm('Radera '+p.email+' och tillhörande data permanent?'))return adminNote('Borttagningen avbröts.')
+ adminNote('Tar bort '+p.email+'…')
+ await mailAction({action:'delete',id:p.id,email:entered.trim()})
+ card.remove()
+ await Promise.allSettled([loadMembers(),directory(),refreshBand()])
+ $('history').replaceChildren();delete $('history').dataset.sig
+ unread();updateReviews();adminNote('Kontot '+p.email+' har tagits bort.')
+ })
+ del.style.color='#ffadad';form.append(del)
+ }
  card.append(info,usage,form)
  return card
  })

@@ -81,7 +81,7 @@ body.perform{overflow:hidden}
 @media(max-width:640px){.transport,.strip{gap:7px}.transport button,.strip button{font-size:14px;padding:9px}#position{font-size:16px;margin-left:auto}#scrub{flex-basis:100%}#tabs small{margin:0}.strip input{width:84px}#bus input{width:105px}#bus .meter{flex-basis:55px;min-width:45px}#room h2{font-size:21px}}
 @media print{#tabs,#room{display:none!important}}
 </style>
-<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.2.5 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
+<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.2.6 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
 <div id=studio hidden><header><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><button id=logout>Logga ut</button><select id=list></select><button id=add>＋ Ny låt</button></header><small id=status></small><button id=sync>Spara nu</button> <div id=library><button id=remove>Ta bort låt</button><select id=trash aria-label="Papperskorg"></select><button id=restore>Återställ</button></div>
 <style>
 #studio :is(#vault,#tempo,#editor,#fx){border:1px solid #3b4149;border-radius:12px;padding:14px;margin:12px 0;background:#191c23}
@@ -122,6 +122,12 @@ body.perform{overflow:hidden}
 .monitorOut input{width:100%;margin:0;min-width:0;accent-color:#baf563}
 .monitorOut output{text-align:right;font-variant-numeric:tabular-nums}
 .perform #deck .monitorOut{grid-column:1/-1;grid-row:2;margin:0;padding:5px 10px}
+#chatBadge{display:inline-block;min-width:21px;padding:2px 6px;border-radius:20px;background:#d11e34;color:white;font:bold 14px/18px system-ui}
+#history article{display:flow-root}
+#history article button{font-size:13px;margin:6px 4px 0 0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#history .delChat{color:#ffb6bb;background:transparent}
+#fileDesc,#chatError,#sendError{color:#ffcb86;overflow-wrap:anywhere}
+#fileDesc{flex-basis:100%}
 #menus h2{margin:0 0 16px}
 #tabs{margin:10px 0}#tabs button[aria-expanded=true],#account[aria-expanded=true]{outline:1px solid #baf563;color:#baf563}
 #history{max-height:36vh;overflow:auto;overflow-wrap:anywhere}
@@ -141,17 +147,17 @@ body.perform{overflow:hidden}
 @media(max-width:680px){#platform{display:none}#tabs,#songbar{gap:5px}#tabs button,#songbar button{font-size:13px;padding:8px}#list{flex-basis:100%}#account{font-size:13px}.perform #deck #split{font-size:11px;padding:5px;max-width:80px}}
 @media print{#menus,#songbar{display:none}}
 </style>
-<button id=account>Min profil</button><button id=songsBtn>Låtar</button><button id=bandBtn>Bandet</button><button id=chatBtn>Chatt</button>
+<button id=account>Min profil</button><button id=songsBtn>Låtar</button><button id=bandBtn>Bandet</button><button id=chatBtn>Chatt <span id=chatBadge role=status hidden></span></button>
 <nav id=songbar></nav>
 <div id=menus hidden><button id=closePane>Stäng ×</button>
 <div id=manage hidden><h2>Mina låtar</h2></div>
 <div id=group hidden><h2>Bandet</h2><div id=roster></div></div>
 <div id=personal hidden><h2>Min profil</h2><div id=who></div><p>Profilbilden visas för bandet och beskärs till en kvadrat.</p>
 <nav><label>Välj bild <input type=file id=pic accept="image/jpeg,image/png,image/webp"></label><button id=noPic>Ta bort bild</button></nav><p role=status id=photoMsg></p><p id=lastMsg></p><p role=status id=pwdMsg></p></div>
-<div id=chatBox hidden><h2>Bandchatt</h2><small>Senaste 100 meddelandena · synliga för hela bandet</small><div id=history></div><form id=compose><input id=draft required maxlength=1500 placeholder="Skriv till bandet…" aria-label="Meddelande"><button class=hot id=sendMsg>Skicka</button></form><small role=status id=chatState></small><small role=status id=sendError></small></div></div>
+<div id=chatBox hidden><h2>Bandchatt</h2><small>Synligt för hela bandet · öppna bara filer du litar på.</small><button id=older hidden>Visa äldre meddelanden</button><div id=history></div><form id=compose><input type=file hidden id=attachment><button type=button onclick="document.getElementById('attachment').click()">Bifoga fil</button><input id=draft maxlength=1500 placeholder="Skriv till bandet…" aria-label="Meddelande"><button class=hot id=sendMsg>Skicka</button><small id=fileDesc role=status></small><button type=button hidden id=clearFile>Ta bort bilaga</button></form><small id=chatError role=status></small><small role=status id=chatState></small><small role=status id=sendError></small></div></div>
 <nav id=tabs><button id=rehearse aria-pressed=true>Reprummet</button><button id=desk aria-pressed=false>Studio</button><small id=platform></small></nav>
 <section id=room hidden>
-<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.2.5 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
+<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.2.6 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
 <div class=transport><button id=rewind title="Till början">↤</button><button class=hot id=go>▶ Spela</button><button id=rec disabled>● Spela in</button><output id=position>0:00</output><input type=range id=scrub min=0 max=1 step=.01 value=0 aria-label="Spelposition"></div>
 <div id=tempo class=rack>
 <label>BPM <input type=number min=30 max=300 value=120 id=bpm></label><label><input id=clicker type=checkbox>Klick 4/4</label>
@@ -649,7 +655,7 @@ function updateMixer(save=true){
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
 const os=ios?(/iPhone/.test(ua)?'iPhone':'iPad'):/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Webb'
 const portable=ios||/Android/.test(ua)
-$('platform').textContent='Studio 3.2.5 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
+$('platform').textContent='Studio 3.2.6 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
 const hasAudio=!!(window.OfflineAudioContext&&window.Worker)
 $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
@@ -1437,14 +1443,14 @@ async function directory(){
  if(f.error)$('photoMsg').textContent='Profilbilder kräver 3.2.sql.'
 }
 function panel(key){
- clearInterval(polling)
+ ++requestId
  for(let [k,id] of Object.entries(panels)){
  $(id).hidden=k!==key;$(k).setAttribute('aria-expanded',String(k===key))
  }
  $('menus').hidden=!key
  $('members').open=key==='bandBtn'
  if(key!=='songsBtn')$('vault').open=false
- if(key==='chatBtn'){readChat(true);polling=setInterval(()=>{if(!document.hidden)readChat()},4000)}
+ if(key==='chatBtn'){chatLimit=100;readChat(true)}
  if(key==='bandBtn'||key==='chatBtn')directory().catch(()=>{})
 }
 for(let [k,id] of Object.entries(panels)){
@@ -1459,7 +1465,7 @@ async function resumeSong(){
  try{volumeOut(localStorage.getItem('jump.out.'+uid)??100)}catch{}
  let index=Number(localStorage.getItem('jump.last.'+uid))
  if(me){
- people.set(uid,me.display_name);identity()
+ people.set(uid,me.display_name);identity();clearInterval(polling);polling=setInterval(pollChat,4000);unread()
  directory().catch(()=>{})
  try{let r=await db.from('jump_prefs').select('song').eq('owner',uid).maybeSingle()
  if(Number.isInteger(r.data?.song))index=r.data.song}catch{}
@@ -1493,35 +1499,135 @@ async function photo(file){
 }
 $('pic').onchange=e=>{if(e.target.files[0])photo(e.target.files[0]);e.target.value=''}
 $('noPic').onclick=()=>photo(null)
-let requestId=0
-async function readChat(force=false){
+let requestId=0,badgeSeq=0,seenId=0,chatLimit=100
+const chatFiles=()=>db.storage.from('jump-chat-files')
+const sizeText=n=>n>5000000&&n<5005000?'drygt 5 MB':n<1000000?Math.ceil(n/1000)+' kB':(n/1000000).toLocaleString('sv-SE',{maximumFractionDigits:2})+' MB'
+async function unread(id=null){
+ if(!me||document.hidden)return
+ const seq=++badgeSeq
+ try{
+ const r=await db.rpc('jump_unread',{read_id:id})
+ if(r.error)throw r.error
+ if(id)seenId=Math.max(seenId,id)
+ if(seq!==badgeSeq)return
+ const badge=$('chatBadge')
+ badge.hidden=!Number(r.data)
+ badge.textContent=String(r.data)
+ badge.setAttribute('aria-label',r.data+' olästa meddelanden')
+ $('chatBtn').title=r.data+' olästa meddelanden'
+ }catch{$('chatBtn').title='Kontrollera anslutningen och 3.2.6.sql'}
+}
+function chatOpen(){return !document.hidden&&!$('menus').hidden&&!$('chatBox').hidden}
+function markVisible(){
+ const box=$('history'),id=Number(box.dataset.latest)
+ if(chatOpen()&&id>seenId&&box.scrollHeight-box.scrollTop-box.clientHeight<10)unread(id)
+}
+$('history').onscroll=markVisible
+function chatAction(label,action){
+ const b=el('button',label)
+ b.onclick=async()=>{b.disabled=true;$('chatError').textContent=''
+ try{await action()}catch(e){$('chatError').textContent=e.message}finally{b.disabled=false}}
+ return b
+}
+async function removeMessage(m){
+ if(!confirm('Ta bort meddelandet från bandchatten för alla?'+(m.attachment?' Bilagan tas också bort.':'')))return
+ const r=await db.from('jump_chat').delete().eq('id',m.id).select('id')
+ if(r.error||!r.data?.length)throw Error('Kunde inte ta bort meddelandet. Uppdatera chatten och kontrollera behörigheten.')
+ await readChat()
+ if(m.attachment){
+ const result=await chatFiles().remove([m.attachment])
+ if(result.error||!result.data?.length)throw Error('Meddelandet är borta men bilagan kunde inte bekräftas borttagen från lagringen.')
+ }
+}
+async function getAttachment(m){
+ const r=await chatFiles().download(m.attachment)
+ if(r.error)throw Error('Kunde inte hämta bilagan.')
+ const a=el('a')
+ a.href=URL.createObjectURL(new Blob([r.data],{type:'application/octet-stream'}))
+ a.download=m.filename.replace(/[\\/\u0000-\u001f\u202a-\u202e]/g,'_')
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+async function readChat(force=false,older=false){
+ if(!chatOpen())return
  const seq=++requestId,box=$('history')
  try{
- let r=await db.from('jump_chat').select('*').order('id',{ascending:false}).limit(100)
+ const r={data:[]}
+ let before=null
+ while(r.data.length<=chatLimit){
+ let q=db.from('jump_chat').select('*').order('id',{ascending:false})
+ if(before!==null)q=q.lt('id',before)
+ const n=Math.min(500,chatLimit+1-r.data.length)
+ const page=await q.limit(n)
+ if(page.error)throw page.error
  if(seq!==requestId)return
+ r.data.push(...page.data)
+ if(page.data.length<n)break
+ before=page.data.at(-1).id
+ }
+ if(seq!==requestId||!chatOpen())return
  if(r.error)throw r.error
- let follow=force||box.scrollHeight-box.scrollTop-box.clientHeight<45
- let rows=r.data.reverse().map(m=>{
- let line=el('article'),label=el('small',(people.get(m.author)||'Medlem')+' · '+new Date(m.sent).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'}))
- line.append(portrait(m.author),label,el('div',m.body));return line
+ const follow=force||(!older&&box.scrollHeight-box.scrollTop-box.clientHeight<10)
+ const height=box.scrollHeight,top=box.scrollTop
+ $('older').hidden=r.data.length<=chatLimit
+ const sig=r.data.map(m=>m.id).join(',')+'|'+chatLimit+'|'+[...people.values()].join(',')
+ if(force||box.dataset.sig!==sig){
+ const rows=r.data.slice(0,chatLimit).reverse().map(m=>{
+ const line=el('article'),label=el('small',(people.get(m.author)||'Medlem')+' · '+new Date(m.sent).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'}))
+ line.append(portrait(m.author),label,el('div',m.body))
+ if(m.attachment)line.append(chatAction('↓ '+m.filename+' · '+sizeText(m.bytes),()=>getAttachment(m)))
+ if(m.author===uid||me?.is_admin){
+ const del=chatAction('Ta bort',()=>removeMessage(m));del.className='delChat';line.append(del)
+ }
+ return line
  })
+ box.dataset.sig=sig
+ box.dataset.latest=r.data[0]?.id||0
  box.replaceChildren(...(rows.length?rows:['Skriv första meddelandet till bandet.']))
- if(follow)box.scrollTop=box.scrollHeight
+ box.scrollTop=follow?box.scrollHeight:older?top+box.scrollHeight-height:top
+ }
  $('chatState').textContent=''
- }catch{$('chatState').textContent='Kunde inte läsa chatten. Kontrollera anslutningen och 3.2.sql.'}
+ markVisible()
+ }catch{$('chatState').textContent='Kunde inte läsa chatten. Kontrollera anslutningen och 3.2.6.sql.'}
 }
+$('older').onclick=()=>{chatLimit+=100;readChat(false,true)}
+function pollChat(){
+ if(!me||document.hidden)return
+ if(chatOpen())readChat()
+ unread()
+}
+document.addEventListener('visibilitychange',pollChat)
+const uploadField=$('attachment')
+function showAttachment(){
+ const file=uploadField.files[0]
+ $('fileDesc').textContent=file?file.name+' · '+sizeText(file.size)+(file.size>5000000?' · Över 5 MB!':''):''
+ $('clearFile').hidden=!file
+}
+uploadField.onchange=showAttachment
+$('clearFile').onclick=()=>{uploadField.value='';showAttachment()}
 $('compose').onsubmit=async e=>{
  e.preventDefault()
- let body=$('draft').value.trim()
- if(!body||$('sendMsg').disabled)return
- $('sendMsg').disabled=true
+ const file=uploadField.files[0],body=$('draft').value.trim()
+ if((!body&&!file)||$('sendMsg').disabled)return
+ if(file&&!file.size){$('sendError').textContent='Filen är tom.';return}
+ if(file&&file.size>5000000&&!confirm(file.name+' är större än 5 MB ('+sizeText(file.size)+'). Ladda upp ändå?'))return
+ const data={body:body||'Bifogad fil'}
+ const lock=v=>{for(const n of $('compose').elements)n.disabled=v}
+ lock(true)
+ $('sendError').textContent=file?'Laddar upp…':'Skickar…'
  try{
- let r=await db.from('jump_chat').insert({body})
- if(r.error)throw r.error
- if($('draft').value.trim()===body)$('draft').value=''
+ if(file){
+ data.attachment=uid+'/'+crypto.randomUUID();data.filename=file.name;data.bytes=file.size
+ const u=await chatFiles().upload(data.attachment,file,{contentType:'application/octet-stream',upsert:false})
+ if(u.error)throw Error('Uppladdningen misslyckades. Kontrollera anslutningen och Supabases storleksgräns.')
+ }
+ const r=await db.from('jump_chat').insert(data)
+ if(r.error){
+ if(file&&r.status>=400&&r.status<500)await chatFiles().remove([data.attachment])
+ throw Error('Meddelandet kunde inte sparas. Kontrollera 3.2.6.sql.')
+ }
+ $('draft').value='';uploadField.value='';showAttachment()
  $('sendError').textContent='';await readChat(true)
- }catch{$('sendError').textContent='Meddelandet skickades inte. Försök igen.'}
- finally{$('sendMsg').disabled=false}
+ }catch(err){$('sendError').textContent=err.message}finally{lock(false)}
 }
 ;(()=>{
 const section=$('localPython')

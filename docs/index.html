@@ -349,7 +349,7 @@ body.perform{overflow:hidden}
 <p>Koppla befintlig fil i Edge eller Chrome om du vill att appen ska minnas filen. Kontrollera testar läsåtkomst. Glöm tar bort kopplingen. Starta alltid skriptet själv på datorn.</p></details>
 </div><p id=noHelp hidden>Inga träffar. Prova ett kortare sökord.</p></dialog>
 <script>
-const APP_VERSION='4.0.0';
+const APP_VERSION='4.0.1';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
 document.getElementById('roomVersion').textContent=APP_VERSION;
@@ -975,7 +975,7 @@ function showRoom(enabled){
  if(!enabled)disconnectMic()
  document.body.classList.toggle('mixing',enabled)
  $('room').hidden=!enabled;$('desk').setAttribute('aria-pressed',enabled);$('rehearse').setAttribute('aria-pressed',!enabled)
- if(enabled){redraw();studio4Refresh()}
+ if(enabled){redraw();if(typeof studio4Refresh==='function')studio4Refresh()}
 }
 $('desk').onclick=()=>showRoom(true);$('rehearse').onclick=()=>showRoom(false)
 function connectTrack(t){
@@ -1004,6 +1004,7 @@ function mirror(){
  q('.solo').setAttribute('aria-pressed',t.solo);q('.vol').value=t.r.value;q('output').textContent=Math.round(100*t.r.value)+'%'
  }
 }
+function studio4Color(t,i){let n=String(t.label||'').toLowerCase();return /vocal|sång|voice/.test(n)?'#e85c57':/drum|trumm/.test(n)?'#36c995':/bass|bas/.test(n)?'#bd69ec':/guitar|gitarr/.test(n)?'#569ce8':/key|piano/.test(n)?'#e5b34e':['#9299a6','#74d5ed','#ffbf85','#c5a5ff'][i%4]}
 function redraw(){
  $('project').textContent=s.title||'Namnlös'
  const dur=lengthSec()
@@ -2226,7 +2227,6 @@ $('endHelp').onclick=()=>guide.close()
 $('pythonHelp').onclick=()=>help(topics.length-1)
 
 // Studio 4 layout: move existing controls, preserving their handlers and IDs.
-function studio4Color(t,i){let n=t.label.toLowerCase();return /vocal|sång|voice/.test(n)?'#e85c57':/drum|trumm/.test(n)?'#36c995':/bass|bas/.test(n)?'#bd69ec':/guitar|gitarr/.test(n)?'#569ce8':/key|piano/.test(n)?'#e5b34e':['#9299a6','#74d5ed','#ffbf85','#c5a5ff'][i%4]}
 const mk4=(tag,id,parent)=>{const n=document.createElement(tag);if(id)n.id=id;if(parent)parent.append(n);return n};
 const b4=(parent,label,fn)=>{const b=mk4('button','',parent);b.type='button';b.textContent=label;b.onclick=fn;return b};
 const room4=$('room'), menu4=mk4('nav','studio4menu'), views4=mk4('nav','studio4views'), work4=mk4('div','studio4work'), arr4=mk4('div','studio4arr',work4), lyr4=mk4('section','studio4lyrics',work4), mix4=mk4('section','studio4mix'), advanced4=mk4('div','studio4advanced');
@@ -2251,7 +2251,7 @@ function zoom4(d){zoomLevel4=Math.max(1,Math.min(4,zoomLevel4+d));$('lanes').sty
 function setView4(v){if(!viewButtons4[v])v='split';view4=v;arr4.hidden=v==='lyrics';lyr4.hidden=v==='tracks';lyr4.classList.toggle('full4',v==='lyrics');for(const k in viewButtons4)viewButtons4[k].setAttribute('aria-pressed',String(k===v));try{localStorage.setItem('jump4.view',v)}catch{}studio4Refresh()}
 function toggleMix4(){mixVisible4=!mixVisible4;mix4.hidden=!mixVisible4;mixButton4.setAttribute('aria-pressed',String(mixVisible4))}
 const lt4=mk4('nav','',lyr4);mk4('strong','',lt4).textContent='Text + ackord';const edit4=b4(lt4,'Redigera',()=>{if(text4.hidden){text4.value=s.text;text4.hidden=false;lines4.hidden=true;edit4.textContent='Spara text'}else{s.text=text4.value;$('lyrics').value=s.text;lyricsKey4=null;text4.hidden=true;lines4.hidden=false;edit4.textContent='Redigera';persist();render(false);studio4Refresh()}});let font4=16;b4(lt4,'A−',()=>{font4=Math.max(12,font4-2);lines4.style.fontSize=font4+'px'});b4(lt4,'A+',()=>{font4=Math.min(48,font4+2);lines4.style.fontSize=font4+'px'});const followButton4=b4(lt4,'Följ text',()=>{follow4=!follow4;followButton4.setAttribute('aria-pressed',String(follow4))});followButton4.setAttribute('aria-pressed','true');const text4=mk4('textarea','',lyr4);text4.hidden=true;const lines4=mk4('div','studio4lines',lyr4);
-function studio4Refresh(){if(!s||!document.getElementById('studio4lines'))return;const key=JSON.stringify([s.title,s.text,s.timings?.[audioCueKey(s)]]);if(key!==lyricsKey4){if(!text4.hidden){text4.hidden=true;lines4.hidden=false;edit4.textContent='Redigera'}lyricsKey4=key;rows4=readLines(s.text||'');const times=s.timings?.[audioCueKey(s)];if(times?.length===rows4.length)rows4.forEach((r,i)=>{if(Number.isFinite(times[i]))r.t=times[i]});lines4.replaceChildren();rows4.forEach(r=>{const n=lineNode(r.text);n.onclick=()=>{if(Number.isFinite(r.t))seekTo(r.t)};lines4.append(n)});if(!rows4.length)lines4.textContent='Inget ackordblad ännu.';active4=-1;}const dur=lengthSec();ruler4.replaceChildren(...Array.from({length:6},(_,i)=>el('span',clock(dur*i/5))))}
+window.studio4Refresh=function studio4Refresh(){if(!s||!document.getElementById('studio4lines'))return;const key=JSON.stringify([s.title,s.text,s.timings?.[audioCueKey(s)]]);if(key!==lyricsKey4){if(!text4.hidden){text4.hidden=true;lines4.hidden=false;edit4.textContent='Redigera'}lyricsKey4=key;rows4=readLines(s.text||'');const times=s.timings?.[audioCueKey(s)];if(times?.length===rows4.length)rows4.forEach((r,i)=>{if(Number.isFinite(times[i]))r.t=times[i]});lines4.replaceChildren();rows4.forEach(r=>{const n=lineNode(r.text);n.onclick=()=>{if(Number.isFinite(r.t))seekTo(r.t)};lines4.append(n)});if(!rows4.length)lines4.textContent='Inget ackordblad ännu.';active4=-1;}const dur=lengthSec();ruler4.replaceChildren(...Array.from({length:6},(_,i)=>el('span',clock(dur*i/5))))}
 setInterval(()=>{if(room4.hidden||lyr4.hidden)return;let t=Math.max(0,now()),idx=-1;rows4.forEach((r,i)=>{if(Number.isFinite(r.t)&&r.t<=t)idx=i});if(idx!==active4){lines4.children[active4]?.classList.remove('active');active4=idx;const n=lines4.children[idx];n?.classList.add('active');if(follow4&&n)lyr4.scrollTop=n.offsetTop-lines4.offsetTop-lyr4.clientHeight/3}},150);
 const profileLinks4=mk4('nav','profile4links');$('who').after(profileLinks4);profileLinks4.append($('wakeNav'),$('toolBtn'),$('adminBtn'),$('helpBtn'));for(const id of ['adminPanel','toolPanel']){const back=b4($(id),'← Min profil',()=>panel('account'));$(id).prepend(back)};$('adminBtn').firstChild.textContent='Administration ';$('songsBtn').textContent='Låtbibliotek';$('account').title='Profil och inställningar';
 // Admin and tools remain gated by the existing account permissions.

@@ -81,7 +81,7 @@ body.perform{overflow:hidden}
 @media(max-width:640px){.transport,.strip{gap:7px}.transport button,.strip button{font-size:14px;padding:9px}#position{font-size:16px;margin-left:auto}#scrub{flex-basis:100%}#tabs small{margin:0}.strip input{width:84px}#bus input{width:105px}#bus .meter{flex-basis:55px;min-width:45px}#room h2{font-size:21px}}
 @media print{#tabs,#room{display:none!important}}
 </style>
-<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.0.1 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
+<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.1 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
 <div id=studio hidden><header><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><button id=logout>Logga ut</button><select id=list></select><button id=add>＋ Ny låt</button></header><small id=status></small><button id=sync>Spara nu</button> <div id=library><button id=remove>Ta bort låt</button><select id=trash aria-label="Papperskorg"></select><button id=restore>Återställ</button></div>
 <style>
 #studio :is(#vault,#tempo,#editor,#fx){border:1px solid #3b4149;border-radius:12px;padding:14px;margin:12px 0;background:#191c23}
@@ -113,7 +113,7 @@ body.perform{overflow:hidden}
 <details id=adminBox hidden><summary>Hantera profiler</summary><p>Nya konton skapas i Supabase → Authentication → Users → Add user → Send invitation. Matcha användar-ID, ange namn och aktivera profilen här. Admin kan hantera andra profiler men kan inte öppna deras privata bibliotek.</p><div id=profiles></div></details></div></details>
 <nav id=tabs><button id=rehearse aria-pressed=true>Reprummet</button><button id=desk aria-pressed=false>Studio</button><small id=platform></small></nav>
 <section id=room hidden>
-<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.0.1 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
+<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.1 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
 <div class=transport><button id=rewind title="Till början">↤</button><button class=hot id=go>▶ Spela</button><button id=rec disabled>● Spela in</button><output id=position>0:00</output><input type=range id=scrub min=0 max=1 step=.01 value=0 aria-label="Spelposition"></div>
 <div id=tempo class=rack>
 <label>BPM <input type=number min=30 max=300 value=120 id=bpm></label><label><input id=clicker type=checkbox>Klick 4/4</label>
@@ -151,10 +151,10 @@ body.perform{overflow:hidden}
 <div id=separator style="margin-bottom:20px">
 <label class=hot>Separera i webbläsaren<input hidden id=demix type=file accept="audio/*,video/*"></label>
 <p><label>Extrahera enbart MP3<input hidden id=extract type=file accept="audio/*,video/*"></label></p>
-<small>Välj din egen video eller ljudfil. All bearbetning sker lokalt. AI-modellen är cirka 285 MB. Använd helst dator och håll fliken öppen.</small>
-<p id=job role=status></p><progress hidden id=progress max=100 style="width:100%;accent-color:#baf563"></progress>
+<small>Välj din egen video eller ljudfil. Separation sker lokalt. Mix och spår sparas automatiskt i ditt privata molnbibliotek. AI-modellen är cirka 285 MB. Använd helst dator och håll fliken öppen.</small>
+<p id=audioState role=status></p><button hidden id=zipAll>Hämta mix och spår · ZIP</button><p id=job role=status></p><progress hidden id=progress max=100 style="width:100%;accent-color:#baf563"></progress>
 <button hidden id=cancelJob>Avbryt</button>
-<div hidden id=preview><p>Lokalt resultat · försvinner om du laddar om. Klicka på ett spår i mixern för att hämta det.</p><button id=cloudParts class=hot>Spara ljud i biblioteket</button> <button id=discard>Stäng förhandslyssning</button></div>
+<div hidden id=preview><p>Lokalt resultat · hämta ZIP före omladdning om sparandet misslyckas. Klicka på ett spår i mixern för att hämta det.</p><button id=cloudParts class=hot>Spara ljud i biblioteket</button> <button id=discard>Stäng förhandslyssning</button></div>
 </div><hr>
 <label class=hot>Importera ljud eller video<input hidden id=file type=file accept="audio/*,video/*"></label>
 <p><label>Importera mix och spår<input type=file hidden multiple id=parts accept="audio/*"></label></p><details><summary>Alternativ med Python</summary><p>På dator med Python 3.11 eller 3.12. Hämta verktyget, kör det och välj din fil. Ja ger mix och sex spår. Nej ger enbart ljudet. Första gången hämtas ljudpaket och modell. Originalfilen stannar på datorn.</p><a download href="./JUMP-Split.py">Hämta JUMP-Split.py</a><p>Välj sedan Importera mix och spår och markera alla MP3 i den nya JUMP-mappen. Filerna sparas i ditt privata bibliotek. Länkar från YouTube används endast för uppspelning.</p></details><p id=msg>Välj exempelvis MP3, WAV eller MP4.</p>
@@ -368,7 +368,7 @@ $('login').onsubmit=async e=>{
  }catch(err){$('problem').textContent=err.message}
 }
 $('logout').onclick=async()=>{if([...pending.values()].some(p=>p.length))return notice("Spara eller kasta lokala tagningar före utloggning.");if(dirty||saving)return notice('Spara ändringarna först.');await db.auth.signOut({scope:'local'});location.reload()}
-function persist(){refresh();dirty=true;notice('Osparat');clearTimeout(timer);timer=setTimeout(sync,650)}
+function persist(){refresh();dirty=true;audioStatus();notice('Osparat');clearTimeout(timer);timer=setTimeout(sync,650)}
 async function sync(){
  if(!dirty||saving||conflict)return
  saving=true;dirty=false;notice('Sparar…')
@@ -378,9 +378,15 @@ async function sync(){
  let r=await (rev?q.update(row).eq('owner',uid).eq('rev',rev):q.insert(row)).select('rev')
  if(r.error&&r.error.code!=='23505')throw r.error
  if(!r.data?.length){dirty=conflict=true;notice('Ändrat på annan enhet. Hämta din text och ladda om.');return}
- rev++;notice('Sparat • '+new Date().toLocaleTimeString())
+ rev++
+ for(const [i,v] of songs.entries()){
+ const result=pendingAudio.get(v)
+ if(result&&previews.get(v)===result&&row.songs[i]?.key===sent.get(result).Mix){
+ previews.delete(v);pendingAudio.delete(v)
+ }}
+ notice('Sparat • '+new Date().toLocaleTimeString())
  }catch(e){dirty=true;notice('Kunde inte spara. Kontrollera nätet och försök igen.');return}
- finally{saving=false}
+ finally{saving=false;audioStatus()}
  if(dirty)sync()
 }
 window.onbeforeunload=e=>{if(armed||writing||[...pending.values()].some(p=>p.length)||dirty||saving||busy||songs.some(song=>previews.has(song))){e.preventDefault();e.returnValue=true}}
@@ -410,6 +416,8 @@ async function runSplit(e,extract){
  const f=e.target.files[0];e.target.value=''
  if(!f||busy)return
  if(previews.has(s)&&!confirm('Ersätt den lokala förhandslyssningen?'))return
+ if(!extract&&(s.key||s.parts)&&!confirm('Ersätt ljudet för ”'+s.title+'” efter separation? Mix och spår laddas upp automatiskt.'))return
+ let began
  const id=++jobNumber,v=s
  busy=true;controls(true);stop();if(ready)player.pauseVideo()
  $('progress').value=0;$('cancelJob').hidden=$('progress').hidden=false
@@ -425,38 +433,116 @@ async function runSplit(e,extract){
  worker.onmessage=({data})=>{
  if(data.error)reject(Error(data.error))
  else if(data.result)resolve(data.result)
- else{$('job').textContent=data.msg;$('progress').value=data.percent}
+ else{
+ const p=data.percent
+ if(p>=9)began??=performance.now()
+ $('progress').value=p*.91
+ $('job').textContent=data.msg+(p>=9?' · '+Math.floor((p-9)/.89)+' % · '+(p>9?estimate(began,p-9,89):'beräknar tid…'):'')
+ }
  }
  worker.postMessage({left,right,extract},[left.buffer,right.buffer])
  })
  if(id!==jobNumber)return
- previews.set(v,result)
+ activeWorker?.terminate();activeWorker=null
+ previews.set(v,result);pendingAudio.delete(v);audioStatus()
  if(v.title==='Ny låt'||!v.title.trim()){v.title=f.name.replace(/\.[^.]+$/,'');$('title').value=v.title;persist()}
- $('job').textContent=extract?'MP3 klar.':'Klart! Sex spår och originalmix.'
- await load()
+ $('job').textContent=extract?'MP3 klar.':'Sex spår och originalmix.'
+ if(!extract)await saveSplit(v)
+ await load(undefined,result)
  }catch(err){if(id===jobNumber)$('job').textContent=err.name==='EncodingError'?'Webbläsaren kan inte läsa ljudet. Prova MP4 med AAC i Edge eller välj WAV eller MP3.':'Kunde inte bearbeta filen. '+err.message}
  finally{if(id===jobNumber)doneJob()}
 }
 $('demix').onchange=e=>runSplit(e,false)
 $('extract').onchange=e=>runSplit(e,true)
 $('discard').onclick=()=>{if(confirm('Stäng och ta bort det lokala resultatet?')){previews.delete(s);$('job').textContent='';load()}}
-$('cloudParts').onclick=async()=>{
- if(busy||!previews.has(s)||conflict)return
- if((s.parts||s.key)&&!confirm('Ersätt låtens ljud? Tidigare ljudfiler ligger kvar i lagringen.'))return
- controls(true);busy=true
+const sent=new WeakMap(),pendingAudio=new WeakMap()
+function audioStatus(){
+ if(!s)return
+ const local=previews.get(s),n=local?Object.keys(local).length:Object.keys(s.parts||{}).length+Number(!!s.key)
+ const unsaved=!!local||dirty||saving||conflict
+ const el=$('audioState')
+ el.textContent=(unsaved?'● Ej bekräftat sparat':n?'✓ Sparat i biblioteket':'Ingen mix eller spår')+(n?' · '+n+' filer':'')
+ el.style.color=unsaved?'#ffcd89':'#baf563'
+ $('zipAll').hidden=!n
+ $('preview').hidden=!local
+}
+async function saveSplit(v){
+ const result=previews.get(v)
+ if(!result||conflict){$('job').textContent='Sparandet blockerat. Hämta ZIP innan du laddar om.';return}
+ const paths=sent.get(result)||{}
+ sent.set(result,paths)
+ $('cancelJob').hidden=true
+ const entries=Object.entries(result),startTime=performance.now()
+ let count=0
  try{
- const paths={}
- for(const [key,file] of Object.entries(previews.get(s))){
- $('job').textContent='Sparar '+names[key]+'…'
+ for(const [key,file] of entries){
+ if(!paths[key]){
+ $('job').textContent='Sparar '+names[key]+' · '+(count+1)+' av '+entries.length+(count?' · '+estimate(startTime,count,entries.length):'')
  paths[key]=await upload(file)
  }
- rollback=null;s.sound={name:"Mix.mp3",bytes:previews.get(s).Mix.size};s.key=paths.Mix;delete paths.Mix;s.parts=Object.keys(paths).length?paths:null
- previews.delete(s);$('preview').hidden=true
- persist();await sync();$('job').textContent='Ljud uppladdat. Kontrollera sparstatus överst.'
- }catch(err){$('job').textContent='Kunde inte spara alla ljudfiler. '+err.message}
- finally{controls(false);busy=false}
+ $('progress').value=90+9*(++count)/entries.length
+ }
+ if(conflict)throw Error('Ändrat på en annan enhet.')
+ const {Mix,...parts}=paths
+ rollback=null;v.sound={name:'Mix.mp3',bytes:result.Mix.size};v.key=Mix;v.parts=Object.keys(parts).length?parts:null
+ pendingAudio.set(v,result)
+ persist();while(saving)await new Promise(r=>setTimeout(r,80))
+ if(dirty)await sync()
+ if(previews.has(v))throw Error('Sparandet har inte bekräftats.')
+ $('job').textContent='Klart · '+count+' ljudfiler sparade.'
+ }catch(err){$('job').textContent='Ej sparat. Hämta ZIP innan du stänger. '+err.message}
+ finally{audioStatus()}
 }
-
+$('cloudParts').onclick=async()=>{
+ if(busy||!previews.has(s)||conflict)return
+ if((s.parts||s.key)&&!pendingAudio.has(s)&&!confirm('Ersätt låtens ljud?'))return
+ controls(true);busy=true
+ try{await saveSplit(s)}finally{doneJob()}
+}
+function estimate(startTime,n,total){
+ const sec=Math.max(1,Math.ceil((performance.now()-startTime)/1000*(total-n)/n))
+ return 'ca '+(sec>=60?Math.floor(sec/60)+' min ':'')+sec%60+' s kvar'
+}
+// ZIP STORE. MP3 är redan komprimerat.
+async function archive(files){
+ const table=Uint32Array.from({length:256},(_,c)=>{
+ for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1
+ return c
+ })
+ const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)]
+ let size=0,body=[],dir=[]
+ for(const [key,blob] of files){
+ const ext=blob.type.includes('wav')?'wav':blob.type.includes('mp4')?'mp4':blob.type.includes('webm')?'webm':blob.type.includes('ogg')?'ogg':'mp3'
+ const name=new TextEncoder().encode(key+'.'+ext)
+ let crc=-1
+ for(let i=0;i<blob.size;i+=1048576){
+ const chunk=new Uint8Array(await blob.slice(i,i+1048576).arrayBuffer())
+ for(const c of chunk)crc=table[(crc^c)&255]^(crc>>>8)
+ }
+ const meta=[...u16(20),0,0,0,0,0,0,33,0,...u32(~crc),...u32(blob.size),...u32(blob.size),...u16(name.length),0,0]
+ const header=new Uint8Array([80,75,3,4,...meta,...name])
+ body.push(header,blob)
+ dir.push(80,75,1,2,20,0,...meta,...Array(10).fill(0),...u32(size),...name)
+ size+=header.length+blob.size
+ if(size+dir.length>0xffffffff)throw Error('ZIP över 4 GB stöds inte.')
+ }
+ return new Blob([...body,new Uint8Array(dir),new Uint8Array([80,75,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(dir.length),...u32(size),0,0])],{type:'application/zip'})
+}
+$('zipAll').onclick=async e=>{
+ const b=e.currentTarget,v=s,local=previews.get(v),files=[]
+ b.disabled=true
+ try{
+ for(const [key,path] of Object.entries(local||{Mix:v.key,...v.parts})){
+ if(!path||!Object.hasOwn(names,key))continue
+ b.textContent='Packar '+names[key]+'…'
+ const r=local?{data:path}:await bucket().download(path)
+ if(r.error)throw r.error
+ files.push([key,r.data])
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(await archive(files));a.download=v.title+'-JUMP.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch(err){alert('ZIP misslyckades. '+err.message)}
+ finally{b.disabled=false;b.textContent='Hämta mix och spår · ZIP'}
+}
 $('parts').onchange=async e=>{
  if(busy)return
  let v=s,files=[...e.target.files],parts={},mix=null
@@ -489,7 +575,7 @@ function updateMixer(save=true){
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
 const os=ios?(/iPhone/.test(ua)?'iPhone':'iPad'):/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Webb'
 const portable=ios||/Android/.test(ua)
-$('platform').textContent='Studio 3.0.1 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
+$('platform').textContent='Studio 3.1 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
 const hasAudio=!!(window.OfflineAudioContext&&window.Worker)
 $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
@@ -742,7 +828,8 @@ window.addEventListener('pagehide',()=>{mic?.getTracks().forEach(t=>t.stop())})
 let urls=[]
 $('split').onclick=()=>load(!showParts)
 let showParts=false
-async function load(parts){
+async function load(parts,cached){
+ audioStatus()
  const local=previews.get(s),stems=local?Object.keys(local).filter(k=>k!=='Mix'):Object.keys(s.parts||{})
  $('preview').hidden=!local
  parts??=stems.length>0
@@ -750,7 +837,7 @@ async function load(parts){
  const stored=[...(s.takes||[]),...pendingFor()]
  
  try{for(let k of parts?stems:(local||s.key?['Mix']:[])){
- let {data,error}=local?{data:local[k]}:await bucket().download(parts?s.parts[k]:s.key);if(error)throw error;let buf=await ctx.decodeAudioData(await data.arrayBuffer());if(n!==serial)return;let url=URL.createObjectURL(data);urls.push(url)
+ let {data,error}=cached||local?{data:(cached||local)[k]}:await bucket().download(parts?s.parts[k]:s.key);if(error)throw error;let buf=await ctx.decodeAudioData(await data.arrayBuffer());if(n!==serial)return;let url=URL.createObjectURL(data);urls.push(url)
  let gain=ctx.createGain();gain.connect(ctx.destination);let t={buf,gain,mute:false,solo:false};tracks.push(t)
  let row=document.createElement('div');row.className='track';row.innerHTML='<a download href="'+url+'">'+names[k]+'</a><input type=range min=0 max=1 step=.01 value=1><button aria-pressed=false title="Tysta">M</button><button aria-pressed=false title="Solo">S</button>'
  let [a,r,b,c]=row.children;Object.assign(t,{r,b,c,id:k,label:names[k],link:a,offset:0});connectTrack(t);a.download=k+(data.type.includes('mpeg')?'.mp3':'')

@@ -23,17 +23,44 @@ header select{max-width:38%}
 @media(max-width:600px){header .badge{width:44px}header strong{font-size:26px}header select{flex:1;max-width:100%;min-width:0}header #logout{margin-left:auto}header{display:grid;grid-template-columns:44px 1fr auto}header select{grid-column:1/3;width:100%}}
 @media print{#studio:before{display:none}#studio section{background:white}}
 </style>
+<style>
+body{max-width:1530px}#sheet{font-size:22px;min-height:44vh}#lyrics{height:46vh}#ytlink{display:inline-block;margin:15px 0 5px;font-size:14px}#video iframe{width:100%;height:auto;aspect-ratio:16/9;min-height:200px;display:block}
+#tools,#cuebar{gap:7px}#tools button,#cuebar button{font-size:15px;padding:9px 13px}#reader{position:relative;overflow:auto;scrollbar-color:#555865 transparent;padding:8px 2vw 45vh;font:var(--size,30px)/1.35 system-ui;color:#d7dae2;overflow-wrap:anywhere;scrollbar-gutter:stable}
+.line{padding:.32em .45em;margin:.12em 0;white-space:pre-wrap;border-left:4px solid transparent;border-radius:6px;cursor:pointer}
+.line.active{background:#baf56318;border-color:#baf563;color:white}
+.line.next{outline:2px dashed #f8c56d}
+.line i{font-style:normal;display:inline-block;position:relative;padding-top:1.04em;min-width:var(--space);vertical-align:baseline}
+.line b{font:700 .8em/1 monospace;color:#baf563;background:none;top:0;white-space:nowrap}
+#bar{display:flex;flex-direction:column;gap:6px}
+#caption{display:flex;align-items:center;gap:12px}#caption em{font-style:normal;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#guide{font-size:14px;color:#cdd0dc}#count{color:#baf563;font-variant-numeric:tabular-nums}
+body.perform{overflow:hidden}
+.perform #studio{position:fixed;inset:0;background:#101116;padding:1.3vw;display:flex;flex-direction:column;gap:8px;z-index:5}
+.perform #studio>header,.perform #studio>#sync,.perform #studio>#status,.perform main>section,.perform aside section>:not(#video):not(#deck),.perform #mixer,.perform #split,.perform .movie #deck,.perform #studio:not(.movie) #video{display:none}
+.perform main{flex:1;min-height:0;margin:0;grid-template-columns:minmax(240px,30%) minmax(0,1fr);gap:10px}
+.perform aside{overflow:auto;min-width:0}.perform aside section{padding:8px;border:0}.perform #video iframe{margin:0 auto}
+.perform #studio:not(.movie) main{display:flex;flex-direction:column}.perform #studio:not(.movie) aside{flex:none}.perform #reader{flex:1;min-height:0}
+.perform #studio:not(.movie) #deck{display:flex;align-items:center;gap:12px;flex-direction:row-reverse}.perform #deck nav{flex-wrap:nowrap;white-space:nowrap}
+.perform #studio:not(.movie) aside section:has(#deck[hidden]){display:none}
+@media(max-width:720px) and (orientation:portrait){.perform .movie main{grid-template-columns:1fr;grid-template-rows:206px minmax(0,1fr)}.perform aside section{padding:0}.perform #video iframe{height:200px;max-width:356px;margin:auto}.perform #studio{padding:8px}.perform #reader{padding-inline:0}.line{padding-inline:.25em}}
+@media(max-width:720px),(max-height:520px){#tools button,#cuebar button,#tools select{font-size:13px;padding:7px}#caption{font-size:13px}#guide{font-size:12px}#bar{gap:4px}.perform #studio{gap:4px}.perform #deck small{display:none}}
+</style>
 <form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Reprummet · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
 <div id=studio hidden><header><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><button id=logout>Logga ut</button><select id=list></select><button id=add>＋ Ny låt</button></header><small id=status></small><button id=sync>Spara nu</button>
+<div id=bar hidden>
+<div id=caption><em id=songname></em><small id=state></small><span id=count></span></div>
+<nav id=tools><button id=back>← Tillbaka</button><button id=full>Helskärm</button><button id=less>A−</button><button id=more>A+</button><select id=source aria-label="Uppspelning"><option value=yt>YouTube</option><option value=file>Ljudfil</option><option value=paper>Endast text</option></select><button id=follow>Följ text</button><button id=record>Tidsätt</button></nav>
+<nav id=cuebar hidden><button id=tap class=hot>Markera rad</button><button id=undo>Ångra</button><button id=finish>Klar</button></nav>
+<div id=guide></div></div>
 <main><aside><section><h3>01 / Ljudkälla</h3>
 <label class=hot>Importera ljud eller video<input hidden id=file type=file accept="audio/*,video/*"></label>
 <p><label>Importera separata spår<input type=file hidden multiple id=parts accept="audio/*"></label></p><p id=msg>Välj exempelvis MP3, WAV eller MP4.</p>
 <div id=deck hidden><input type=range id=seek value=0 step=.01><nav><button id=play>▶ Spela</button><small id=time></small></nav><div id=mixer></div><button id=split>Byt mellan mix och spår</button></div>
-<hr><h3>YouTube • referens</h3><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><div id=video></div></section></aside>
-<section><input id=title placeholder="Låtens namn"><nav><h3 style="margin-right:auto">02 / Ackordblad</h3><label>Öppna .txt<input id=txt hidden type=file accept=".txt,.cho,.pro"></label><button onclick="print()">Skriv ut</button></nav>
+<hr><h3>YouTube • referens</h3><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">Logga in där med Premium. Ladda sedan om spelaren med Visa.</small><div id=video></div></section></aside>
+<section><input id=title placeholder="Låtens namn"><nav style="margin-bottom:20px"><button class=hot id=stage>▶ Spela med</button><button id=big>⛶ Helskärm</button></nav><nav><h3 style="margin-right:auto">02 / Ackordblad</h3><label>Öppna text / LRC<input id=txt hidden type=file accept=".txt,.lrc,.cho,.pro"></label><button onclick="print()">Skriv ut</button></nav>
 <textarea id=lyrics placeholder="Klistra in sångtexten här. Du kan också skriva [Am]före ett ord."></textarea>
 <nav><button class=hot id=edit>Visa ackordblad</button><button id=save>Hämta text med ackord</button></nav>
-<p id=hint>Klicka på valfri bokstav i ackordbladet för att sätta eller ändra ett ackord. Lämna tomt för att ta bort.</p><div id=sheet></div><small>Sparas i ditt privata låtbibliotek.</small></section></main></div>
+<p id=hint>Klicka på valfri bokstav i ackordbladet för att sätta eller ändra ett ackord. Lämna tomt för att ta bort.</p><div id=sheet></div><small>Sparas i ditt privata låtbibliotek.</small></section><div id=reader hidden></div></main></div>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const $=id=>document.getElementById(id), names={Mix:'Mix',vocals:'Sång',guitar:'Gitarr',bass:'Bas',drums:'Trummor',piano:'Piano',other:'Övrigt'}
 let songs=JSON.parse('[{"title":"Ny låt","text":""}]'),s,ctx=new AudioContext(),tracks=[],pos=0,start=null,serial=0
@@ -42,10 +69,139 @@ function openSong(v){stop();s=v;for(let k of ['title','url'])$(k).value=s[k]||''
 $('add').onclick=()=>{songs.push({title:'Ny låt',text:''});openSong(songs.at(-1));persist()}
 $('list').onchange=e=>openSong(songs[e.target.value])
 $('title').oninput=e=>{s.title=e.target.value;persist()}
-function youtube(){let id=($('url').value.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];$('video').innerHTML=id?'<iframe allowfullscreen src="https://www.youtube-nocookie.com/embed/'+id+'"></iframe>':$('url').value?'Kontrollera länken.':''}
+let player,videoID='',ready=false,playing=false,gen=0
+function youtube(){
+ const token=++gen
+ ready=playing=false;player?.destroy?.();player=null
+ const raw=$('url').value.trim()
+ videoID=(raw.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/)||[])[1]||''
+ $('video').textContent=raw&&!videoID?'Kontrollera videolänken.':''
+ if(!videoID){window.onYouTubeIframeAPIReady=()=>{};return}
+ let frame=document.createElement('iframe')
+ frame.title='YouTube';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true
+ frame.src='https://www.youtube.com/embed/'+videoID+'?enablejsapi=1&playsinline=1&origin='+encodeURIComponent(location.origin)
+ $('video').append(frame)
+ function init(){
+ if(token!==gen)return
+ player=new YT.Player(frame,{events:{onReady:()=>{if(token===gen)ready=true},onStateChange:e=>{if(token!==gen)return;playing=e.data===1;if(playing)stop()},onError:()=>{if(token===gen){ready=false;$('video').append('Videon kan inte spelas här. Prova en annan video.')}}}})
+ }
+ if(window.YT?.Player)init()
+ else {window.onYouTubeIframeAPIReady=init;if(!$('api')){let tag=document.createElement('script');tag.id='api';tag.src='https://www.youtube.com/iframe_api';document.head.append(tag)}}
+}
+const mode=()=>$('source').value
+let onstage=false,lines=[],focusRow=-1,next=0,historyRows=[],recording=false,following=true,fs=false
+let size=Number(localStorage.jumpSize)||(innerWidth<600?22:32)
+function resize(n){size=Math.max(14,Math.min(68,size+n));localStorage.jumpSize=size;$('reader').style.setProperty('--size',size+'px');focusRow=-2}
+$('less').onclick=()=>resize(-2);$('more').onclick=()=>resize(2)
+function readLines(txt){
+ let rows=[]
+ for(let raw of txt.split(/\r?\n/)){
+ let stamps=[...raw.matchAll(/\[(\d+):(\d{1,2}(?:[.,]\d+)?)\]/g)]
+ let text=raw.replace(/\[\d+:\d{1,2}(?:[.,]\d+)?\]/g,'').trimEnd()
+ if(!text.trim()||/^\[(ar|ti|al|by|offset|length):/i.test(text))continue
+ if(!stamps.length)rows.push({text,t:null})
+ for(let m of stamps)rows.push({text,t:60*Number(m[1])+Number(m[2].replace(',','.'))})
+ }
+ if(rows.every(r=>r.t!==null))rows.sort((a,b)=>a.t-b.t)
+ return rows
+}
+function lineNode(text){
+ let el=document.createElement('div');el.className='line'
+ let rx=/\[([A-GH][a-zA-Z0-9#♯♭+°\/().-]*)\]([^\s\[]*)/g,last=0
+ for(let m of text.matchAll(rx)){
+ el.append(text.slice(last,m.index))
+ let i=document.createElement('i'),b=document.createElement('b');b.textContent=m[1]
+ i.style.setProperty('--space',(m[1].length*.5+.15)+'em');i.append(b,m[2]||'\u200b');el.append(i);last=m.index+m[0].length
+ }
+ el.append(text.slice(last))
+ return el
+}
+function current(){return mode()==='yt'?(ready?player.getCurrentTime():0):mode()==='file'?Math.max(0,now()):0}
+function sourceKey(){return mode()==='yt'?videoID:'audio-'+(s.key||Object.values(s.parts||{})[0]||'')}
+function center(i){
+ let box=$('reader'),node=box.children[i];if(!node)return
+ box.scrollTo({top:Math.max(0,node.offsetTop-box.clientHeight*.31),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+function paint(){
+ for(let [i,el] of [...$('reader').children].entries())el.classList.toggle('next',recording&&i===next)
+ $('cuebar').hidden=!recording;$('record').classList.toggle('hot',recording)
+ $('follow').classList.toggle('hot',following)
+ $('tap').textContent=next>=lines.length?'Alla markerade':'Markera rad '+(next+1)
+ $('tap').disabled=next>=lines.length;$('undo').disabled=!historyRows.length
+ $('guide').textContent=recording?'Tryck på knappen eller mellanslag när den inramade raden börjar. Klicka på en rad för att välja den.':mode()==='paper'?'':lines.some(l=>l.t!==null)?'Klicka på en tidsatt rad för att spola dit.':'Välj Tidsätt för att synka raderna eller öppna en LRC-fil i redigeraren.'
+ if(recording)center(next)
+}
+function changeSource(){
+ let movie=mode()==='yt',paper=mode()==='paper'
+ if(!movie&&ready)player.pauseVideo()
+ if(mode()!=='file')stop()
+ $('studio').classList.toggle('movie',movie)
+ $('record').hidden=$('follow').hidden=paper
+ if(paper)$('deck').style.setProperty('display','none','important');else $('deck').style.removeProperty('display')
+ lines=readLines(s.text)
+ let saved=s.timings?.[sourceKey()]
+ let box=$('reader');box.replaceChildren();box.scrollTop=0
+ lines.forEach((r,i)=>{
+ if(saved?.length===lines.length&&Number.isFinite(saved[i]))r.t=saved[i]
+ let el=lineNode(r.text)
+ el.onclick=()=>{
+ if(recording){next=i;paint();return}
+ if(r.t===null||paper)return
+ if(movie){if(ready)player.seekTo(r.t,true)}
+ else if(tracks.length){let run=start!==null;stop();pos=Math.min(r.t,tracks[0].buf.duration);if(run)play()}
+ }
+ box.append(el)
+ })
+ recording=false;historyRows=[];focusRow=-2;next=0;following=true;paint()
+}
+$('source').onchange=changeSource
+$('follow').onclick=()=>{following=!following;focusRow=-2;paint()}
+$('record').onclick=()=>{recording=!recording;next=lines.findIndex(l=>l.t===null);if(next<0)next=0;paint()}
+$('finish').onclick=()=>{recording=false;focusRow=-2;paint()}
+function storeTimes(){s.timings??={};s.timings[sourceKey()]=lines.map(r=>r.t);persist();paint()}
+$('tap').onclick=()=>{
+ if(!recording||next>=lines.length)return
+ if(mode()==='yt'?!ready:start===null&&!tracks.length){$('guide').textContent='Starta uppspelningen först.';return}
+ let t=Math.round(current()*100)/100
+ if(next&&lines[next-1].t!==null&&t<=lines[next-1].t){$('guide').textContent='Vänta tills nästa rad börjar eller välj en tidigare rad.';return}
+ historyRows.push([next,lines[next].t]);lines[next++].t=t;storeTimes()
+}
+$('undo').onclick=()=>{if(historyRows.length){let [i,t]=historyRows.pop();lines[i].t=t;next=i;storeTimes()}}
+setInterval(()=>{
+ if(!onstage)return
+ let t=current()||0
+ $('state').textContent=$('status').textContent.split(' • ')[0]
+ $('count').textContent=mode()==='paper'?'':clock(t)
+ let index=-1,best=-1
+ if(mode()!=='paper')lines.forEach((r,i)=>{if(r.t!==null&&r.t<=t&&r.t>=best){best=r.t;index=i}})
+ if(index!==focusRow){
+ let ch=$('reader').children;ch[focusRow]?.classList.remove('active');ch[index]?.classList.add('active')
+ if(following&&!recording)center(Math.max(0,index));focusRow=index
+ }
+},120)
+function enterStage(full){
+ if(!s.text.trim()){render(true);$('lyrics').focus();$('lyrics').placeholder='Lägg in texten här innan du öppnar spelläget.';return}
+ if($('url').value.trim()!== (s.url||''))$('show').click()
+ onstage=true;document.body.classList.add('perform');$('bar').hidden=$('reader').hidden=false
+ $('songname').textContent=s.title
+ let audio=!!(s.key||s.parts)
+ $('source').options[0].disabled=!videoID;$('source').options[1].disabled=!audio
+ $('source').value=videoID&&start===null?'yt':audio?'file':'paper'
+ resize(0);changeSource();if(full)toggleFull()
+}
+function leave(){if(document.fullscreenElement===$('studio'))document.exitFullscreen();onstage=false;document.body.classList.remove('perform');$('bar').hidden=$('reader').hidden=true;$('deck').style.removeProperty('display');$('studio').classList.remove('movie');fs=false;$('full').textContent='Helskärm'}
+async function toggleFull(){
+ if(fs){leave();return}
+ if(document.fullscreenElement){await document.exitFullscreen();return}
+ try{await $('studio').requestFullscreen()}catch{fs=true;$('full').textContent='Stäng helskärm';$('guide').textContent='Skärmfyllande läge – webbläsarens menyer kan vara kvar.'}
+}
+document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElement?'Avsluta helskärm':'Helskärm';focusRow=-2}
+$('full').onclick=toggleFull;$('back').onclick=leave
+$('stage').onclick=()=>enterStage(false);$('big').onclick=()=>enterStage(true)
+document.addEventListener('keydown',e=>{if(!onstage)return;if(e.key==='Escape'&&!document.fullscreenElement)leave();if(recording&&e.code==='Space'&&e.target.tagName!=='SELECT'){e.preventDefault();if(!e.repeat)$('tap').click()}})
 $('show').onclick=()=>{s.url=$('url').value;persist();youtube()}
-$('lyrics').oninput=e=>{s.text=e.target.value;persist()}
-$('txt').onchange=async e=>{let v=s;v.text=await e.target.files[0].text();persist();if(v===s){$('lyrics').value=s.text;render(false)}}
+$('lyrics').oninput=e=>{if(s.text.split('\n').length!==e.target.value.split('\n').length)delete s.timings;s.text=e.target.value;persist()}
+$('txt').onchange=async e=>{let v=s;v.text=await e.target.files[0].text();delete v.timings;persist();if(v===s){$('lyrics').value=s.text;render(false)}}
 $('edit').onclick=()=>render($('lyrics').hidden)
 function render(edit){
  $('lyrics').hidden=!edit;$('sheet').hidden=$('hint').hidden=edit;$('edit').textContent=edit?'Visa ackordblad':'Redigera text'
@@ -133,7 +289,7 @@ async function load(parts=!!s.parts){showParts=parts;urls.forEach(u=>URL.revokeO
  let [,r,b]=row.children;r.oninput=()=>gain.gain.value=r.value;b.onclick=()=>{r.disabled=!r.disabled;b.classList.toggle('hot',r.disabled);gain.gain.value=r.disabled?0:r.value};$('mixer').append(row)}
  $('seek').max=tracks[0].buf.duration;$('deck').hidden=false;$('split').hidden=!(s.parts&&s.key);$('msg').textContent='Klicka på ett spårnamn för originalfilen. M tystar spåret.'
  }catch{$('msg').textContent='Kunde inte läsa ljudet. Importera filen igen.'}}
-function play(){ctx.resume();let at=ctx.currentTime+.05;start=at-pos;for(let t of tracks){t.src=ctx.createBufferSource();t.src.buffer=t.buf;t.src.connect(t.gain);t.src.start(at,pos)}$('play').textContent='Ⅱ Pausa'}
+function play(){if(ready)player.pauseVideo();ctx.resume();let at=ctx.currentTime+.05;start=at-pos;for(let t of tracks){t.src=ctx.createBufferSource();t.src.buffer=t.buf;t.src.connect(t.gain);t.src.start(at,pos)}$('play').textContent='Ⅱ Pausa'}
 $('play').onclick=()=>start===null?play():stop()
 $('seek').oninput=e=>{let run=start!==null;stop();pos=+e.target.value;if(run)play()}
 function clock(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')}

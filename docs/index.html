@@ -81,7 +81,7 @@ body.perform{overflow:hidden}
 @media(max-width:640px){.transport,.strip{gap:7px}.transport button,.strip button{font-size:14px;padding:9px}#position{font-size:16px;margin-left:auto}#scrub{flex-basis:100%}#tabs small{margin:0}.strip input{width:84px}#bus input{width:105px}#bus .meter{flex-basis:55px;min-width:45px}#room h2{font-size:21px}}
 @media print{#tabs,#room{display:none!important}}
 </style>
-<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.0 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
+<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.0.1 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
 <div id=studio hidden><header><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><button id=logout>Logga ut</button><select id=list></select><button id=add>＋ Ny låt</button></header><small id=status></small><button id=sync>Spara nu</button> <div id=library><button id=remove>Ta bort låt</button><select id=trash aria-label="Papperskorg"></select><button id=restore>Återställ</button></div>
 <style>
 #studio :is(#vault,#tempo,#editor,#fx){border:1px solid #3b4149;border-radius:12px;padding:14px;margin:12px 0;background:#191c23}
@@ -110,10 +110,10 @@ body.perform{overflow:hidden}
 <small>Delningen är en ögonblicksbild av titel, ackord, text, YouTube-länk och tempo. Ljud delas i original, även bortklippta delar. Kopior som andra sparat finns kvar om du slutar dela.</small>
 <details><summary>Byt mitt lösenord</summary><form id="changePwd" class="rack"><input aria-label="Nytt lösenord" type=password required minlength=12 autocomplete=new-password placeholder="Minst 12 tecken"><input aria-label="Upprepa lösenord" type=password required autocomplete=new-password placeholder="Upprepa lösenord"><button>Spara lösenord</button></form></details>
 <h3 style="margin-top:20px">Bandets delade låtar</h3><div id=sharedRows></div>
-<details id=adminBox hidden><summary>Hantera profiler</summary><p>Nya konton skapas i Supabase → Authentication → Users → Add user → Create new user. Matcha användar-ID, ange namn och aktivera profilen här. Admin kan hantera andra profiler men kan inte öppna deras privata bibliotek.</p><div id=profiles></div></details></div></details>
+<details id=adminBox hidden><summary>Hantera profiler</summary><p>Nya konton skapas i Supabase → Authentication → Users → Add user → Send invitation. Matcha användar-ID, ange namn och aktivera profilen här. Admin kan hantera andra profiler men kan inte öppna deras privata bibliotek.</p><div id=profiles></div></details></div></details>
 <nav id=tabs><button id=rehearse aria-pressed=true>Reprummet</button><button id=desk aria-pressed=false>Studio</button><small id=platform></small></nav>
 <section id=room hidden>
-<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.0 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
+<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.0.1 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
 <div class=transport><button id=rewind title="Till början">↤</button><button class=hot id=go>▶ Spela</button><button id=rec disabled>● Spela in</button><output id=position>0:00</output><input type=range id=scrub min=0 max=1 step=.01 value=0 aria-label="Spelposition"></div>
 <div id=tempo class=rack>
 <label>BPM <input type=number min=30 max=300 value=120 id=bpm></label><label><input id=clicker type=checkbox>Klick 4/4</label>
@@ -489,7 +489,7 @@ function updateMixer(save=true){
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
 const os=ios?(/iPhone/.test(ua)?'iPhone':'iPad'):/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Webb'
 const portable=ios||/Android/.test(ua)
-$('platform').textContent='Studio 3.0 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
+$('platform').textContent='Studio 3.0.1 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
 const hasAudio=!!(window.OfflineAudioContext&&window.Worker)
 $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
@@ -1161,4 +1161,46 @@ $('changePwd').onsubmit=async e=>{
  }catch(err){bandMsg(err.message)}finally{btn.disabled=false}
 }
 
+;(async()=>{
+ const q=new URLSearchParams(location.hash.slice(1))
+ if(!q.has('error')&&!['invite','recovery'].includes(q.get('type')))return
+ history.replaceState(null,'',location.pathname+location.search)
+ const form=$('login'),msg=$('problem'),btn=form.querySelector('button')
+ msg.setAttribute('role','status')
+ if(q.has('error')||!q.get('access_token')||!q.get('refresh_token')){
+ msg.textContent='Länken är ogiltig eller förbrukad. Be admin om en ny länk.';return
+ }
+ const a=$('pwd'),b=a.cloneNode()
+ b.id='repeatPwd';a.after(b)
+ for(const i of [a,b]){i.minLength=12;i.autocomplete='new-password';i.value=''}
+ a.placeholder='Nytt lösenord, minst 12 tecken';b.placeholder='Upprepa lösenord'
+ $('email').readOnly=true;btn.disabled=true;btn.textContent='Spara lösenord'
+ form.querySelector('p').textContent='Välj ditt lösenord för J.U.M.P'
+ const back=document.createElement('a');back.href=location.pathname;back.textContent='Till inloggningen';msg.after(back)
+ form.onsubmit=e=>e.preventDefault()
+ try{
+ const auth=supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:false}}).auth
+ const r=await auth.setSession({access_token:q.get('access_token'),refresh_token:q.get('refresh_token')})
+ if(r.error)throw r.error
+ const u=await auth.getUser()
+ if(u.error||!u.data.user.email)throw Error()
+ $('email').value=u.data.user.email
+ msg.textContent='Kontrollera att e-postadressen är din.'
+ btn.disabled=false
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ if(a.value!==b.value){msg.textContent='Lösenorden skiljer sig.';return}
+ btn.disabled=true
+ try{
+ const result=await auth.updateUser({password:a.value})
+ if(result.error)throw result.error
+ a.value=b.value='';a.hidden=b.hidden=btn.hidden=true
+ form.querySelector('p').textContent='Lösenordet är sparat'
+ msg.textContent='Logga in när bandets admin har aktiverat din profil.'
+ form.onsubmit=e=>e.preventDefault()
+ await auth.signOut({scope:'local'}).catch(()=>{})
+ }catch(err){msg.textContent=err.message;btn.disabled=false}
+ }
+ }catch{msg.textContent='Länken kunde inte verifieras. Be admin om en ny länk.'}
+})()
 </script></html>

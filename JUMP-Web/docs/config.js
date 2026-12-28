@@ -1,1 +1,0 @@
-const PROJECT_URL = "", PUBLISHABLE_KEY = ""

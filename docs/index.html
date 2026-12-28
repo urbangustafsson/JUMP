@@ -25,8 +25,8 @@ header select{max-width:38%}
 </style>
 <style>
 body{max-width:1530px}#sheet{font-size:22px;min-height:44vh}#lyrics{height:46vh}#ytlink{display:inline-block;margin:15px 0 5px;font-size:14px}#video iframe{width:100%;height:auto;aspect-ratio:16/9;min-height:200px;display:block}
-#tools,#cuebar{gap:7px}#tools button,#cuebar button{font-size:15px;padding:9px 13px}#reader{position:relative;overflow:auto;scrollbar-color:#555865 transparent;padding:8px 2vw 45vh;font:var(--size,30px)/1.35 system-ui;color:#d7dae2;overflow-wrap:anywhere;scrollbar-gutter:stable}
-.line{padding:.32em .45em;margin:.12em 0;white-space:pre-wrap;border-left:4px solid transparent;border-radius:6px;cursor:pointer}
+#tools,#cuebar{gap:7px}#tools button,#cuebar button{font-size:15px;padding:9px 13px}#reader{position:relative;overflow:auto;scrollbar-color:#555865 transparent;padding:8px 2vw 0;font:var(--size,30px)/1.35 system-ui;color:#d7dae2;overflow-wrap:anywhere;scrollbar-gutter:stable}
+#reader::after{content:'';display:block;height:70%}.line{padding:.32em .45em;margin:.12em 0;white-space:pre-wrap;border-left:4px solid transparent;border-radius:6px;cursor:pointer}
 .line.active{background:#baf56318;border-color:#baf563;color:white}
 .line.next{outline:2px dashed #f8c56d}
 .line i{font-style:normal;display:inline-block;position:relative;padding-top:1.04em;min-width:var(--space);vertical-align:baseline}
@@ -51,12 +51,12 @@ body.perform{overflow:hidden}
 </style><style>
 #title{margin-bottom:10px}
 #findChords{margin-bottom:20px;gap:8px}
-#findChords a{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;background:#252730;border:1px solid #444753;border-radius:9px;color:#fafafa;font-size:15px;font-weight:600;text-decoration:none}
+:is(#findChords,#ytTools) a{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;background:#252730;border:1px solid #444753;border-radius:9px;color:#fafafa;font-size:15px;font-weight:600;text-decoration:none}
 #findChords img{width:26px;height:26px;border-radius:6px}
-#findChords a[href]:hover,#findChords a:focus-visible{border-color:#baf563;background:#31353a}
-#findChords a[aria-disabled=true]{opacity:.55}
-#findChords a:after{content:'↗';color:#bfc3cc}
-@media(max-width:540px){#findChords small{width:100%}#findChords a{font-size:13px;padding:8px 6px;gap:5px}}
+:is(#findChords,#ytTools) a[href]:hover,:is(#findChords,#ytTools) a:focus-visible{border-color:#baf563;background:#31353a}
+:is(#findChords,#ytTools) a[aria-disabled=true]{opacity:.55}
+:is(#findChords,#ytTools) a:after{content:'↗';color:#bfc3cc}
+@media(max-width:540px){#findChords small{width:100%}:is(#findChords,#ytTools) a{font-size:13px;padding:8px 6px;gap:5px}}
 @media print{#findChords{display:none}}
 </style><style>
 #tabs{margin:18px 0;border-bottom:1px solid #363940;padding-bottom:12px}
@@ -81,7 +81,7 @@ body.perform{overflow:hidden}
 @media(max-width:640px){.transport,.strip{gap:7px}.transport button,.strip button{font-size:14px;padding:9px}#position{font-size:16px;margin-left:auto}#scrub{flex-basis:100%}#tabs small{margin:0}.strip input{width:84px}#bus input{width:105px}#bus .meter{flex-basis:55px;min-width:45px}#room h2{font-size:21px}}
 @media print{#tabs,#room{display:none!important}}
 </style>
-<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.2 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
+<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.2.2 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
 <div id=studio hidden><header><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><button id=logout>Logga ut</button><select id=list></select><button id=add>＋ Ny låt</button></header><small id=status></small><button id=sync>Spara nu</button> <div id=library><button id=remove>Ta bort låt</button><select id=trash aria-label="Papperskorg"></select><button id=restore>Återställ</button></div>
 <style>
 #studio :is(#vault,#tempo,#editor,#fx){border:1px solid #3b4149;border-radius:12px;padding:14px;margin:12px 0;background:#191c23}
@@ -107,7 +107,7 @@ body.perform{overflow:hidden}
 <details id=members><summary id=profileName>Bandet</summary>
 <p id=bandMsg role=status></p>
 <div id=bandBody hidden><div class=rack><button id=publish class=hot>Dela aktuell låt</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label><button id=refreshBand>Uppdatera</button></div>
-<small>Delningen är en ögonblicksbild av titel, ackord, text, YouTube-länk och tempo. Ljud delas i original, även bortklippta delar. Kopior som andra sparat finns kvar om du slutar dela.</small>
+<small>Delningen är en ögonblicksbild av titel, ackord, text, YouTube-länk, tempo och tidsmarkeringar för delade ljudkällor. Ljud delas i original, även bortklippta delar. Kopior som andra sparat finns kvar om du slutar dela.</small>
 <details><summary>Byt mitt lösenord</summary><form id="changePwd" class="rack"><input aria-label="Nytt lösenord" type=password required minlength=12 autocomplete=new-password placeholder="Minst 12 tecken"><input aria-label="Upprepa lösenord" type=password required autocomplete=new-password placeholder="Upprepa lösenord"><button>Spara lösenord</button></form></details>
 <h3 style="margin-top:20px">Bandets delade låtar</h3><div id=sharedRows></div>
 <details id=adminBox hidden><summary>Hantera profiler</summary><p>Nya konton skapas i Supabase → Authentication → Users → Add user → Send invitation. Matcha användar-ID, ange namn och aktivera profilen här. Admin kan hantera andra profiler men kan inte öppna deras privata bibliotek.</p><div id=profiles></div></details></div></details>
@@ -147,7 +147,7 @@ body.perform{overflow:hidden}
 <div id=chatBox hidden><h2>Bandchatt</h2><small>Senaste 100 meddelandena · synliga för hela bandet</small><div id=history></div><form id=compose><input id=draft required maxlength=1500 placeholder="Skriv till bandet…" aria-label="Meddelande"><button class=hot id=sendMsg>Skicka</button></form><small role=status id=chatState></small><small role=status id=sendError></small></div></div>
 <nav id=tabs><button id=rehearse aria-pressed=true>Reprummet</button><button id=desk aria-pressed=false>Studio</button><small id=platform></small></nav>
 <section id=room hidden>
-<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.2 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
+<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.2.2 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
 <div class=transport><button id=rewind title="Till början">↤</button><button class=hot id=go>▶ Spela</button><button id=rec disabled>● Spela in</button><output id=position>0:00</output><input type=range id=scrub min=0 max=1 step=.01 value=0 aria-label="Spelposition"></div>
 <div id=tempo class=rack>
 <label>BPM <input type=number min=30 max=300 value=120 id=bpm></label><label><input id=clicker type=checkbox>Klick 4/4</label>
@@ -193,7 +193,7 @@ body.perform{overflow:hidden}
 <label class=hot>Importera ljud eller video<input hidden id=file type=file accept="audio/*,video/*"></label>
 <p><label>Importera mix och spår<input type=file hidden multiple id=parts accept="audio/*"></label></p><details><summary>Alternativ med Python</summary><p>På dator med Python 3.11 eller 3.12. Hämta verktyget, kör det och välj din fil. Ja ger mix och sex spår. Nej ger enbart ljudet. Första gången hämtas ljudpaket och modell. Originalfilen stannar på datorn.</p><a download href="./JUMP-Split.py">Hämta JUMP-Split.py</a><p>Välj sedan Importera mix och spår och markera alla MP3 i den nya JUMP-mappen. Filerna sparas i ditt privata bibliotek. Länkar från YouTube används endast för uppspelning.</p></details><p id=msg>Välj exempelvis MP3, WAV eller MP4.</p>
 <div id=deck hidden><input type=range id=seek value=0 step=.01><nav><button id=play>▶ Spela</button><small id=time></small></nav><div id=mixer></div><button id=split hidden>Byt mellan mix och spår</button></div>
-<hr><h3>YouTube • referens</h3><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">Logga in där med Premium. Ladda sedan om spelaren med Visa.</small><div id=video></div></section></aside>
+<hr><h3>YouTube • referens</h3><nav id=ytTools style="margin-bottom:12px"><a id=ytSearch target="_blank" rel="noopener noreferrer"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect y="1" width="26" height="18" rx="5" fill="#f00"/><path d="M10 5.5V14.5L18 10Z" fill="white"/></svg>Sök på YouTube</a></nav><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">Logga in där med Premium. Ladda sedan om spelaren med Visa.</small><div id=video></div></section></aside>
 <section><input id=title placeholder="Låtens namn"><nav id=findChords aria-label="Sök ackord i ny flik"><small>Sök ackord</small><a id="ugSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACoUlEQVR4AcWXPWzTUBDH79lNmiBQk60ZEsHQDaSENRVsDK2YkEBFDEgslToxgYCBgSUjEpW6FBAMqAtCRWQmUVlppWQiDNAMdMMhSKXKh7m/E1fx17PjuslPshL72b7/u7t35yeISaVS54UQr/hvHqd0umh8fNZ1/b6maT/E0PjuBAw7hLCIgppMJl/TYOaTJsETz4t0Ov2bJj97E02ZonGQmqGQXFzo09xZnVp/BdUbimUM11dvdY3fR8/j0vdIBawsdWn/l6Avu6rlxas3OzR3Tj++D/eUNuNUrqqW8TsPE+SHrwc+rv8zDGxsxfnlHcpl+o57chmd1p8cOa7bPeMGklD3GsSM994fGr9g56tK78ozhiDMcPlKz/CSG7VvCl29myQ/pB5AfOFWGCltxgw3j1KuDsQ8uNdxPFv/7j97gDrwVHbDn7ZgPxEn06zrOPIDIbi0YA0NxDZ+njAEJjCAmXqxWOjRNufKKBeunTE8GImAIGQz1tc0kSfDVVPjZEQo3QhdB+w0RzwEw8gLczmuPZv1fC4yAaZhtzohQyrAL/YmqIowenu5S+MiFZCd77MA1XO8yMkHVy9e7lFYpOskl5G7sXmg8DJUWGSwNR+5ALMH5G8k6fpagj5Vx08pqYBiIXhMUZBabRobqYB6Y9DdgpCb1x1JCK+YvcMLqc9QPN6WjqhcUWn/QEiN2yshDMMrZiv3QuqBHX4YVazy5tCz6xWHZXi0TbfawtG4vPAtxUjE7RcDA3BljcOCPp/lczQgexMC+Ara2IpRJALsImQYM38ZC2w8sABTxMpSh4+eQwgMI1yPeeZBKmcoAaOYH6QQhRxpcoJCRBgia8dhwSrQaHoYG5M9mhK8N6xMfXOqYIuMP3x8oMmEA4axPS/A9n9i2izUKS8lGAAAAABJRU5ErkJggg==">Ultimate Guitar</a><a id="chSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAALVBMVEVHcEwKgoIKgoIKgoIKgoIJgoL///8AfHwOiYk2kZHd7e2419d3srKWw8NlqKh4Od4lAAAABXRSTlMAi8ww/XzM4P0AAAE2SURBVFiF1ZfbEoMgDEQFCeGm//+5La2VTEcoZp+6z+6ZXACTZXlrNdbRtJw16yK12nnzR1YgzH17lQH9J0HtPwir3k9U66CoX5MFA6ghABWoMlgGNYcb5+9KbsH8RH8AYGaiGLUA5pKTfyqoAByzP6QBMJ12FYBj8hAgeg8BgscAnDAAF2FOW9l7/i5A2Hd+HaZbABFAGpgHEbQKhLG/A2gt3H74rwEig271x4DcKqADpOkMrgEBBIhrtOsiaE3QARgFiAgKGgHchawDiKugPEh5vgjXgM1Ph/DrNuLvgU+FFC+SyKH2Iue7EZD/EvQqawCykzrAN0Hzc91AgJwO1ANGOOYTLaCOOBRiVfeLmSmNaXCa8TEPHnXhYRse9+GFA1558KULqIJDF0dwdXWnH1++kfX/AVsfUTpTg+rQAAAAAElFTkSuQmCC">Chordify</a></nav><nav style="margin-bottom:20px"><button class=hot id=stage>▶ Spela med</button><button id=big>⛶ Helskärm</button></nav><nav><h3 style="margin-right:auto">02 / Ackordblad</h3><label>Öppna text / LRC<input id=txt hidden type=file accept=".txt,.lrc,.cho,.pro"></label><button onclick="print()">Skriv ut</button></nav>
 <textarea id=lyrics placeholder="Klistra in sångtexten här. Du kan också skriva [Am]före ett ord."></textarea>
 <nav><button class=hot id=edit>Visa ackordblad</button><button id=save>Hämta text med ackord</button></nav>
@@ -216,7 +216,7 @@ $('restore').onclick=()=>{
 function updateSearch(){
  const title=$('title').value.trim().replace(/\s+/g,' ')
  const valid=title&&title.toLowerCase()!=='ny låt'
- for(const [id,name,base] of [['ugSearch','Ultimate Guitar','https://www.ultimate-guitar.com/search.php?search_type=title&value='],['chSearch','Chordify','https://chordify.net/?search=']]){
+ for(const [id,name,base] of [['ytSearch','YouTube','https://www.youtube.com/results?search_query='],['ugSearch','Ultimate Guitar','https://www.ultimate-guitar.com/search.php?search_type=title&value='],['chSearch','Chordify','https://chordify.net/?search=']]){
   const a=$(id)
   if(valid)a.href=base+encodeURIComponent(title)
   else a.removeAttribute('href')
@@ -285,7 +285,21 @@ function lineNode(text){
  return el
 }
 function current(){return mode()==='yt'?(ready?player.getCurrentTime():0):mode()==='file'?Math.max(0,now()):0}
-function sourceKey(){return mode()==='yt'?videoID:'audio-'+(s.key||Object.values(s.parts||{})[0]||'')}
+function audioCueKey(v){return 'audio-'+(v.key||Object.values(v.parts||{})[0]||'')}
+function sourceKey(){return mode()==='yt'?videoID:audioCueKey(s)}
+function videoCueKey(v){return String(v.url||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/)?.[1]}
+function copyCues(from,to){
+ const count=readLines(to.text).length
+ function transfer(key,dest){
+ const times=key&&from.timings?.[key]
+ if(!Array.isArray(times)||times.length!==count||!times.some(Number.isFinite))return
+ to.timings??={}
+ to.timings[dest]=times.map(t=>Number.isFinite(t)&&t>=0?t:null)
+ }
+ if(to.key||Object.keys(to.parts||{}).length||to.takes?.length)transfer(audioCueKey(from),audioCueKey(to))
+ const id=videoCueKey(to)
+ if(id)transfer(id,id)
+}
 function center(i){
  let box=$('reader'),node=box.children[i];if(!node)return
  box.scrollTo({top:Math.max(0,node.offsetTop-box.clientHeight*.31),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -293,11 +307,19 @@ function center(i){
 function paint(){
  for(let [i,el] of [...$('reader').children].entries())el.classList.toggle('next',recording&&i===next)
  $('cuebar').hidden=!recording;$('record').classList.toggle('hot',recording)
- $('follow').classList.toggle('hot',following)
+ const marked=lines.filter(l=>l.t!==null).length
+ $('follow').classList.toggle('hot',following&&marked>0)
+ $('follow').textContent='Följ text · '+(!marked?'saknar tider':following?'På':'Av')
+ $('follow').setAttribute('aria-pressed',String(!!marked&&following))
+ $('record').disabled=!lines.length
+ $('record').textContent=recording?'Avsluta tidsättning':'Tidsätt'
  $('tap').textContent=next>=lines.length?'Alla markerade':'Markera rad '+(next+1)
  $('tap').disabled=next>=lines.length;$('undo').disabled=!historyRows.length
  $('guide').textContent=recording?'Tryck på knappen eller mellanslag när den inramade raden börjar. Klicka på en rad för att välja den.':mode()==='paper'?'':lines.some(l=>l.t!==null)?'Klicka på en tidsatt rad för att spola dit.':'Välj Tidsätt för att synka raderna eller öppna en LRC-fil i redigeraren.'
- if(recording)center(next)
+ if(recording){
+ $('guide').textContent=marked+' av '+lines.length+' tidsatta · '+(next>=lines.length?'Välj Klar.':'Tryck mellanslag eller Markera rad när den inramade raden börjar.')
+ center(next)
+ }
 }
 function changeSource(){
  let movie=mode()==='yt',paper=mode()==='paper'
@@ -323,15 +345,28 @@ function changeSource(){
  recording=false;historyRows=[];focusRow=-2;next=0;following=true;paint()
 }
 $('source').onchange=changeSource
-$('follow').onclick=()=>{following=!following;focusRow=-2;paint()}
-$('record').onclick=()=>{recording=!recording;next=lines.findIndex(l=>l.t===null);if(next<0)next=0;paint()}
-$('finish').onclick=()=>{recording=false;focusRow=-2;paint()}
+$('follow').onclick=()=>{
+ if(!lines.some(l=>l.t!==null)){$('guide').textContent='Inga tider finns för den här källan. Välj Tidsätt eller importera en tidsatt LRC-fil.';return}
+ following=!following;focusRow=-2;paint()
+}
+$('record').onclick=()=>{
+ if(recording)return $('finish').click()
+ if(mode()==='file'){
+ if(loading||!tracks.length){$('guide').textContent=loading?'Ljudet laddas. Tryck Tidsätt igen när det är klart.':'Inget ljud laddat. Kontrollera ljudfilen.';return}
+ if(start===null)play()
+ }else if(mode()==='yt'){
+ if(!ready){$('guide').textContent='Starta YouTube-videon först.';return}
+ if(!playing)player.playVideo()
+ }
+ recording=true;next=lines.findIndex(l=>l.t===null);if(next<0)next=0;paint()
+}
+$('finish').onclick=()=>{recording=false;following=true;focusRow=-2;paint()}
 function storeTimes(){s.timings??={};s.timings[sourceKey()]=lines.map(r=>r.t);persist();paint()}
 $('tap').onclick=()=>{
  if(!recording||next>=lines.length)return
- if(mode()==='yt'?!ready:start===null&&!tracks.length){$('guide').textContent='Starta uppspelningen först.';return}
+ if(mode()==='yt'?(!ready||!playing):start===null){$('guide').textContent='Starta uppspelningen först.';return}
  let t=Math.round(current()*100)/100
- if(next&&lines[next-1].t!==null&&t<=lines[next-1].t){$('guide').textContent='Vänta tills nästa rad börjar eller välj en tidigare rad.';return}
+ if(lines.slice(0,next).some(l=>l.t!==null&&t<=l.t)){$('guide').textContent='Vänta tills nästa rad börjar eller välj en tidigare rad.';return}
  historyRows.push([next,lines[next].t]);lines[next++].t=t;storeTimes()
 }
 $('undo').onclick=()=>{if(historyRows.length){let [i,t]=historyRows.pop();lines[i].t=t;next=i;storeTimes()}}
@@ -343,7 +378,7 @@ setInterval(()=>{
  let index=-1,best=-1
  if(mode()!=='paper')lines.forEach((r,i)=>{if(r.t!==null&&r.t<=t&&r.t>=best){best=r.t;index=i}})
  if(index!==focusRow){
- let ch=$('reader').children;ch[focusRow]?.classList.remove('active');ch[index]?.classList.add('active')
+ let ch=$('reader').children;$('reader').querySelector('.active')?.classList.remove('active');ch[index]?.classList.add('active')
  if(following&&!recording)center(Math.max(0,index));focusRow=index
  }
 },120)
@@ -354,7 +389,7 @@ function enterStage(full){
  $('songname').textContent=s.title
  let audio=!!(tracks.length||previews.has(s)||s.key||s.parts)
  $('source').options[0].disabled=!videoID;$('source').options[1].disabled=!audio
- $('source').value=videoID&&start===null&&!s.parts&&!previews.has(s)?'yt':audio?'file':'paper'
+ $('source').value=videoID&&start===null&&!previews.has(s)&&(!audio||(!s.timings?.[audioCueKey(s)]&&(!s.parts||s.timings?.[videoID])))?'yt':audio?'file':'paper'
  resize(0);changeSource();if(full)toggleFull()
 }
 function leave(){if(document.fullscreenElement===$('studio'))document.exitFullscreen();onstage=false;document.body.classList.remove('perform');$('bar').hidden=$('reader').hidden=true;$('deck').style.removeProperty('display');$('studio').classList.remove('movie');fs=false;$('full').textContent='Helskärm'}
@@ -609,7 +644,7 @@ function updateMixer(save=true){
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
 const os=ios?(/iPhone/.test(ua)?'iPhone':'iPad'):/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Webb'
 const portable=ios||/Android/.test(ua)
-$('platform').textContent='Studio 3.2 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
+$('platform').textContent='Studio 3.2.2 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
 const hasAudio=!!(window.OfflineAudioContext&&window.Worker)
 $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
@@ -1242,6 +1277,7 @@ $('publish').onclick=async()=>{
  const song={title:s.title,text:s.text,url:s.url||'',tempo:s.tempo||{}}
  if($('withAudio').checked){Object.assign(song,audioOf(s))}
  if($('withTakes').checked)song.takes=s.takes||[]
+ copyCues(s,song)
  const paths=[song.key,...Object.values(song.parts||{}),...(song.takes||[]).map(t=>t.path)].filter(Boolean)
  if(!confirm('Dela ”'+song.title+'” med alla aktiva medlemmar? '+paths.length+' hela ljudfiler ingår.'))return
  $('publish').disabled=true
@@ -1267,6 +1303,7 @@ async function importShared(item){
  if(x.key)v.key=await copy(x.key)
  if(x.parts){v.parts={};for(const k of Object.keys(names))if(k!=='Mix'&&x.parts[k])v.parts[k]=await copy(x.parts[k])}
  if(Array.isArray(x.takes)){v.takes=[];for(let t of x.takes.slice(0,100))v.takes.push({id:crypto.randomUUID(),path:await copy(t.path),label:String(t.label),offset:Math.max(0,Math.min(3600,+t.offset||0))})}
+ copyCues(x,v)
  songs.push(v);openSong(v);persist();await sync();bandMsg(dirty?'Kontrollera sparstatus.':'Kopierad till ditt bibliotek.')
  }finally{busy=false;controls(false)}
 }

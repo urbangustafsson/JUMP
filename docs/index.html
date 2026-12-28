@@ -81,7 +81,7 @@ body.perform{overflow:hidden}
 @media(max-width:640px){.transport,.strip{gap:7px}.transport button,.strip button{font-size:14px;padding:9px}#position{font-size:16px;margin-left:auto}#scrub{flex-basis:100%}#tabs small{margin:0}.strip input{width:84px}#bus input{width:105px}#bus .meter{flex-basis:55px;min-width:45px}#room h2{font-size:21px}}
 @media print{#tabs,#room{display:none!important}}
 </style>
-<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.2.2 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
+<style>#members{padding:14px;background:#1a2026;margin:10px 0;border-radius:10px}.perform #members{display:none}#members .rack small{overflow-wrap:anywhere}#sharedRows{max-height:350px;overflow:auto}#members pre{max-width:85vw} @media print{#members{display:none}}</style><form id=login><section><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><p>Studio 3.2.5 β · Privat låtbibliotek</p><input id=email type=email required autocomplete=username placeholder="E-post"><input id=pwd required type=password autocomplete=current-password placeholder="Lösenord"><button class=hot>Logga in</button><p id=problem></p></section></form>
 <div id=studio hidden><header><span class="badge" aria-hidden="true"></span><strong>J.U.M.P</strong><button id=logout>Logga ut</button><select id=list></select><button id=add>＋ Ny låt</button></header><small id=status></small><button id=sync>Spara nu</button> <div id=library><button id=remove>Ta bort låt</button><select id=trash aria-label="Papperskorg"></select><button id=restore>Återställ</button></div>
 <style>
 #studio :is(#vault,#tempo,#editor,#fx){border:1px solid #3b4149;border-radius:12px;padding:14px;margin:12px 0;background:#191c23}
@@ -118,6 +118,10 @@ body.perform{overflow:hidden}
 #who .portrait{width:72px;height:72px}
 #menus{background:#191c23;border:1px solid #393d46;border-radius:14px;padding:16px;margin-bottom:16px}
 #closePane{float:right}#list{flex:1;min-width:100px;max-width:100%}
+.monitorOut{display:grid;grid-template-columns:auto minmax(50px,1fr) 4ch;align-items:center;gap:10px;padding:10px;background:#23272b;border:1px solid #495340;border-radius:9px;color:#baf563;font-size:14px;font-weight:650;margin:10px 0}
+.monitorOut input{width:100%;margin:0;min-width:0;accent-color:#baf563}
+.monitorOut output{text-align:right;font-variant-numeric:tabular-nums}
+.perform #deck .monitorOut{grid-column:1/-1;grid-row:2;margin:0;padding:5px 10px}
 #menus h2{margin:0 0 16px}
 #tabs{margin:10px 0}#tabs button[aria-expanded=true],#account[aria-expanded=true]{outline:1px solid #baf563;color:#baf563}
 #history{max-height:36vh;overflow:auto;overflow-wrap:anywhere}
@@ -147,7 +151,7 @@ body.perform{overflow:hidden}
 <div id=chatBox hidden><h2>Bandchatt</h2><small>Senaste 100 meddelandena · synliga för hela bandet</small><div id=history></div><form id=compose><input id=draft required maxlength=1500 placeholder="Skriv till bandet…" aria-label="Meddelande"><button class=hot id=sendMsg>Skicka</button></form><small role=status id=chatState></small><small role=status id=sendError></small></div></div>
 <nav id=tabs><button id=rehearse aria-pressed=true>Reprummet</button><button id=desk aria-pressed=false>Studio</button><small id=platform></small></nav>
 <section id=room hidden>
-<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.2.2 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
+<div class=roomtop><div><h3>J.U.M.P &nbsp; / &nbsp; STUDIO 3.2.5 β</h3><h2 id=project></h2></div><button id=bounce>↓ Exportera WAV-mix</button></div>
 <div class=transport><button id=rewind title="Till början">↤</button><button class=hot id=go>▶ Spela</button><button id=rec disabled>● Spela in</button><output id=position>0:00</output><input type=range id=scrub min=0 max=1 step=.01 value=0 aria-label="Spelposition"></div>
 <div id=tempo class=rack>
 <label>BPM <input type=number min=30 max=300 value=120 id=bpm></label><label><input id=clicker type=checkbox>Klick 4/4</label>
@@ -169,7 +173,7 @@ body.perform{overflow:hidden}
 <nav class=setup><input id=takeName placeholder="Spårnamn, t.ex. Gitarr" maxlength=60 aria-label="Spårnamn"><label title="Flyttar inspelningen tidigare för att kompensera fördröjning">Kompensation <input type=number min=0 max=1000 value=0 id=delay> ms</label></nav>
 </div>
 <h3>02 &nbsp; / &nbsp; Mixer</h3>
-<div id=bus><strong>Master</strong><input type=range id=master aria-label="Mastervolym" value=.8 min=0 max=1 step=.01><div class=meter><i id=outlevel></i></div><small id=peak></small></div>
+<div class=monitorOut title="Lyssningsvolym · påverkar inte WAV-exporten"><label for=out2>Master Out</label><input id=out2 type=range min=0 max=100 value=100 step=1><output for=out2>100%</output></div><div id=bus><strong>Master</strong><input type=range id=master aria-label="Mastervolym" value=.8 min=0 max=1 step=.01><div class=meter><i id=outlevel></i></div><small id=peak></small></div>
 <div id=lanes></div>
 <p id=empty>Spela in första spåret eller öppna Reprummet och importera ljud till låten.</p>
 <nav><button id=saveTakes hidden>Spara tagningar i biblioteket</button><button id=flip hidden>Byt mix / separata spår</button></nav>
@@ -191,8 +195,8 @@ body.perform{overflow:hidden}
 <div hidden id=preview><p>Lokalt resultat · hämta ZIP före omladdning om sparandet misslyckas. Klicka på ett spår i mixern för att hämta det.</p><button id=cloudParts class=hot>Spara ljud i biblioteket</button> <button id=discard>Stäng förhandslyssning</button></div>
 </div><hr>
 <label class=hot>Importera ljud eller video<input hidden id=file type=file accept="audio/*,video/*"></label>
-<p><label>Importera mix och spår<input type=file hidden multiple id=parts accept="audio/*"></label></p><details><summary>Alternativ med Python</summary><p>På dator med Python 3.11 eller 3.12. Hämta verktyget, kör det och välj din fil. Ja ger mix och sex spår. Nej ger enbart ljudet. Första gången hämtas ljudpaket och modell. Originalfilen stannar på datorn.</p><a download href="./JUMP-Split.py">Hämta JUMP-Split.py</a><p>Välj sedan Importera mix och spår och markera alla MP3 i den nya JUMP-mappen. Filerna sparas i ditt privata bibliotek. Länkar från YouTube används endast för uppspelning.</p></details><p id=msg>Välj exempelvis MP3, WAV eller MP4.</p>
-<div id=deck hidden><input type=range id=seek value=0 step=.01><nav><button id=play>▶ Spela</button><small id=time></small></nav><div id=mixer></div><button id=split hidden>Byt mellan mix och spår</button></div>
+<p><label>Importera mix och spår<input type=file hidden multiple id=parts accept="audio/*"></label></p><details id=localPython><summary>Python · separation och MP3</summary><p>Koppla en befintlig .py-fil en gång per konto och webbläsare. Filen stannar på datorn. Glöm tar bara bort kopplingen.</p><p>Starta skriptet i Utforskaren. Välj sedan en ljudfil eller video. För egna YouTube-videor kan du hämta MP4 från <a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Studio ↗</a>.</p><p>Efter separation väljer du Importera mix och spår och markerar alla sju MP3-filerna.</p></details><p id=msg>Välj exempelvis MP3, WAV eller MP4.</p>
+<div id=deck hidden><input type=range id=seek value=0 step=.01><nav><button id=play>▶ Spela</button><small id=time></small></nav><div class=monitorOut title="Lyssningsvolym · påverkar inte WAV-exporten"><label for=out1>Master Out</label><input id=out1 type=range min=0 max=100 value=100 step=1><output for=out1>100%</output></div><div id=mixer></div><button id=split hidden>Byt mellan mix och spår</button></div>
 <hr><h3>YouTube • referens</h3><nav id=ytTools style="margin-bottom:12px"><a id=ytSearch target="_blank" rel="noopener noreferrer"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect y="1" width="26" height="18" rx="5" fill="#f00"/><path d="M10 5.5V14.5L18 10Z" fill="white"/></svg>Sök på YouTube</a></nav><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">Logga in där med Premium. Ladda sedan om spelaren med Visa.</small><div id=video></div></section></aside>
 <section><input id=title placeholder="Låtens namn"><nav id=findChords aria-label="Sök ackord i ny flik"><small>Sök ackord</small><a id="ugSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACoUlEQVR4AcWXPWzTUBDH79lNmiBQk60ZEsHQDaSENRVsDK2YkEBFDEgslToxgYCBgSUjEpW6FBAMqAtCRWQmUVlppWQiDNAMdMMhSKXKh7m/E1fx17PjuslPshL72b7/u7t35yeISaVS54UQr/hvHqd0umh8fNZ1/b6maT/E0PjuBAw7hLCIgppMJl/TYOaTJsETz4t0Ov2bJj97E02ZonGQmqGQXFzo09xZnVp/BdUbimUM11dvdY3fR8/j0vdIBawsdWn/l6Avu6rlxas3OzR3Tj++D/eUNuNUrqqW8TsPE+SHrwc+rv8zDGxsxfnlHcpl+o57chmd1p8cOa7bPeMGklD3GsSM994fGr9g56tK78ozhiDMcPlKz/CSG7VvCl29myQ/pB5AfOFWGCltxgw3j1KuDsQ8uNdxPFv/7j97gDrwVHbDn7ZgPxEn06zrOPIDIbi0YA0NxDZ+njAEJjCAmXqxWOjRNufKKBeunTE8GImAIGQz1tc0kSfDVVPjZEQo3QhdB+w0RzwEw8gLczmuPZv1fC4yAaZhtzohQyrAL/YmqIowenu5S+MiFZCd77MA1XO8yMkHVy9e7lFYpOskl5G7sXmg8DJUWGSwNR+5ALMH5G8k6fpagj5Vx08pqYBiIXhMUZBabRobqYB6Y9DdgpCb1x1JCK+YvcMLqc9QPN6WjqhcUWn/QEiN2yshDMMrZiv3QuqBHX4YVazy5tCz6xWHZXi0TbfawtG4vPAtxUjE7RcDA3BljcOCPp/lczQgexMC+Ara2IpRJALsImQYM38ZC2w8sABTxMpSh4+eQwgMI1yPeeZBKmcoAaOYH6QQhRxpcoJCRBgia8dhwSrQaHoYG5M9mhK8N6xMfXOqYIuMP3x8oMmEA4axPS/A9n9i2izUKS8lGAAAAABJRU5ErkJggg==">Ultimate Guitar</a><a id="chSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAALVBMVEVHcEwKgoIKgoIKgoIKgoIJgoL///8AfHwOiYk2kZHd7e2419d3srKWw8NlqKh4Od4lAAAABXRSTlMAi8ww/XzM4P0AAAE2SURBVFiF1ZfbEoMgDEQFCeGm//+5La2VTEcoZp+6z+6ZXACTZXlrNdbRtJw16yK12nnzR1YgzH17lQH9J0HtPwir3k9U66CoX5MFA6ghABWoMlgGNYcb5+9KbsH8RH8AYGaiGLUA5pKTfyqoAByzP6QBMJ12FYBj8hAgeg8BgscAnDAAF2FOW9l7/i5A2Hd+HaZbABFAGpgHEbQKhLG/A2gt3H74rwEig271x4DcKqADpOkMrgEBBIhrtOsiaE3QARgFiAgKGgHchawDiKugPEh5vgjXgM1Ph/DrNuLvgU+FFC+SyKH2Iue7EZD/EvQqawCykzrAN0Hzc91AgJwO1ANGOOYTLaCOOBRiVfeLmSmNaXCa8TEPHnXhYRse9+GFA1558KULqIJDF0dwdXWnH1++kfX/AVsfUTpTg+rQAAAAAElFTkSuQmCC">Chordify</a></nav><nav style="margin-bottom:20px"><button class=hot id=stage>▶ Spela med</button><button id=big>⛶ Helskärm</button></nav><nav><h3 style="margin-right:auto">02 / Ackordblad</h3><label>Öppna text / LRC<input id=txt hidden type=file accept=".txt,.lrc,.cho,.pro"></label><button onclick="print()">Skriv ut</button></nav>
 <textarea id=lyrics placeholder="Klistra in sångtexten här. Du kan också skriva [Am]före ett ord."></textarea>
@@ -202,8 +206,8 @@ body.perform{overflow:hidden}
 const $=id=>document.getElementById(id), names={Mix:'Mix',vocals:'Sång',guitar:'Gitarr',bass:'Bas',drums:'Trummor',piano:'Piano',other:'Övrigt'}
 let songs=JSON.parse('[{"title":"Ny låt","text":""}]'),s,ctx=new AudioContext({latencyHint:'interactive'}),tracks=[],pos=0,start=null,serial=0
 $('remove').onclick=()=>{
- if(pendingFor().length)return notice('Kasta eller spara lokala tagningar i Studio först.');if(conflict||saving||busy)return notice('Vänta på sparandet eller lös konflikten först.')
- if(!confirm('Flytta ”'+s.title+'” till papperskorgen? Du kan återställa låten. Ljudfilerna ligger kvar.'))return
+ if($('publish').disabled)return notice('Vänta tills delningen är klar.');if(pendingFor().length)return notice('Kasta eller spara lokala tagningar i Studio först.');if(conflict||saving||busy)return notice('Vänta på sparandet eller lös konflikten först.')
+ if(!confirm('Flytta ”'+s.title+'” till papperskorgen? Kopplade delningar försvinner från Bandet. Äldre delningar måste tas bort separat. Ljudfilerna ligger kvar. Återställning delar inte låten igen.'))return
  let i=songs.indexOf(s);s.removed=Date.now()
  let v=songs.slice(i+1).find(x=>!x.removed)||songs.find(x=>!x.removed)
  if(!v){v={title:'Ny låt',text:''};songs.push(v)}
@@ -233,7 +237,7 @@ function refresh(){
  let items=songs.flatMap((v,i)=>v.removed?[new Option('🗑 '+v.title+' · '+new Date(v.removed).toLocaleString('sv-SE'),i)]:[])
  $('trash').replaceChildren(...items);$('restore').hidden=$('trash').hidden=!items.length;
 $('list').replaceChildren(...songs.flatMap((v,i)=>v.removed?[]:[new Option(v.title||'Namnlös',i,false,v===s)]))}
-function openSong(v){stop();logRoom("");s=v;remember(v);clearAudio();selected="";ci=0;undoStack=[];tempoLoad();displayFiles();$('job').textContent="";for(let k of ['title','url'])$(k).value=s[k]||'';$('lyrics').value=s.text;refresh();render(!s.text);youtube();load()}
+function openSong(v){stop();logRoom("");s=v;rememberSong(v);clearAudio();selected="";ci=0;undoStack=[];tempoLoad();displayFiles();$('job').textContent="";for(let k of ['title','url'])$(k).value=s[k]||'';$('lyrics').value=s.text;refresh();render(!s.text);youtube();load()}
 $('add').onclick=()=>{songs.push({title:'Ny låt',text:''});openSong(songs.at(-1));persist()}
 $('list').onchange=e=>openSong(songs[e.target.value])
 $('title').oninput=e=>{s.title=e.target.value;persist()}
@@ -448,6 +452,7 @@ async function sync(){
  if(r.error&&r.error.code!=='23505')throw r.error
  if(!r.data?.length){dirty=conflict=true;notice('Ändrat på annan enhet. Hämta din text och ladda om.');return}
  rev++
+ if($('members').open)checkWithdrawals()
  for(const [i,v] of songs.entries()){
  const result=pendingAudio.get(v)
  if(result&&previews.get(v)===result&&row.songs[i]?.key===sent.get(result).Mix){
@@ -644,17 +649,32 @@ function updateMixer(save=true){
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
 const os=ios?(/iPhone/.test(ua)?'iPhone':'iPad'):/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Webb'
 const portable=ios||/Android/.test(ua)
-$('platform').textContent='Studio 3.2.2 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
+$('platform').textContent='Studio 3.2.5 β  ·  '+os+'  ·  '+ctx.sampleRate/1000+' kHz'
 const hasAudio=!!(window.OfflineAudioContext&&window.Worker)
 $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
 if($('demix').parentElement.hidden)$('separator').querySelector('small').textContent='Extrahera ljud lokalt. Kör AI-separeringen på en dator och spara spåren för uppspelning här.'
-document.querySelector('a[href*="JUMP-Split.py"]').closest('details').hidden=portable
+$('localPython').hidden=portable
 if(!document.fullscreenEnabled){$('big').hidden=true;$('full').hidden=true}
 const canRecord=!!(isSecureContext&&navigator.mediaDevices?.getUserMedia&&ctx.audioWorklet&&window.AudioWorkletNode)
 $('inputbox').hidden=$('rec').hidden=!canRecord
 const bus=ctx.createGain(),outMeter=ctx.createAnalyser()
-bus.connect(outMeter).connect(ctx.destination);outMeter.fftSize=1024
+const listening=ctx.createGain()
+bus.connect(outMeter).connect(listening).connect(ctx.destination)
+function volumeOut(value,save=false){
+ const n=Math.max(0,Math.min(100,Math.round(Number(value))))
+ if(!Number.isFinite(n))return
+ for(const slider of document.querySelectorAll('.monitorOut input')){
+ slider.value=n;slider.nextElementSibling.textContent=n+'%'
+ slider.setAttribute('aria-valuetext',n+' procent')
+ }
+ if(save){
+ listening.gain.setTargetAtTime(n/100,ctx.currentTime,.01)
+ try{localStorage.setItem('jump.out.'+uid,String(n))}catch{}
+ }else listening.gain.value=n/100
+}
+for(const slider of document.querySelectorAll('.monitorOut input'))slider.oninput=()=>volumeOut(slider.value,true)
+outMeter.fftSize=1024
 let pending=new Map(),armed=null,mic=null,scope=null,monitor=null,workReady=false,loading=false,writing=false
 const logRoom=m=>$('info').textContent=m
 function pendingFor(){return pending.get(s)||[]}
@@ -1257,23 +1277,39 @@ async function refreshBand(){
  if(!shares.data.length)$('sharedRows').textContent='Inga delade låtar än.'
  for(const item of shares.data){
  const row=document.createElement('div');row.className='rack'
+ row.dataset.share=item.id
  const song=item.song,owner=members.data.find(p=>p.id===item.owner)
  row.append(String(song.title)+' · '+(owner?.display_name||'Medlem')+' · '+new Date(item.created_at).toLocaleDateString('sv-SE')+' · '+item.paths.length+' ljudfiler')
  const details=document.createElement('details'),head=document.createElement('summary'),text=document.createElement('pre')
  head.textContent='Visa text';text.textContent=String(song.text||'');text.style.whiteSpace='pre-wrap';details.append(head,text);row.append(details)
  row.append(button('Kopiera till mitt bibliotek',()=>importShared(item)))
- if(item.owner===uid)row.append(button('Sluta dela',async()=>{
- if(!confirm('Ta bort delningen för '+song.title+'?'))return
- let r=await db.from('jump_shares').delete().eq('id',item.id)
- if(r.error)throw r.error;await refreshBand();bandMsg('Delningen har tagits bort.')
+ if(!song.originId)row.append(el('small','Äldre delning'))
+ if(item.owner===uid||me.is_admin)row.append(button(item.owner===uid?'Sluta dela':'Ta bort från bandet',async()=>{
+ if(!confirm('Ta bort ”'+song.title+'” från Bandet?\nDelad av '+(owner?.display_name||'Medlem')+' · '+item.paths.length+' ljudfiler. Privata kopior påverkas inte.'))return
+ let r=await db.from('jump_shares').delete().eq('id',item.id).eq('owner',item.owner).select('id')
+ if(r.error)throw r.error;await refreshBand();bandMsg(r.data?.length?'Delningen har tagits bort.':'Ingen delning togs bort. Kontrollera behörigheten och 3.2.5.sql.')
  }))
  $('sharedRows').append(row)
  }
 }
+async function checkWithdrawals(){
+ if(!me||document.hidden||!$('members').open)return
+ try{
+ const rows=[...$('sharedRows').querySelectorAll('[data-share]')]
+ if(!rows.length)return
+ const result=await db.from('jump_shares').select('id').in('id',rows.map(r=>r.dataset.share))
+ if(result.error||!result.data)return
+ const ids=new Set(result.data.map(x=>x.id))
+ for(const row of rows)if(!ids.has(row.dataset.share))row.remove()
+ if(!$('sharedRows').childElementCount)$('sharedRows').textContent='Inga delade låtar än.'
+ }catch{}
+}
+setInterval(checkWithdrawals,5000)
 $('members').ontoggle=()=>{if($('members').open)refreshBand().catch(e=>bandMsg(e.message))}
 $('refreshBand').onclick=()=>refreshBand().catch(e=>bandMsg(e.message))
 $('publish').onclick=async()=>{
  if(!me||armed||busy||writing||conflict||previews.has(s)||pendingFor().length)return bandMsg('Spara eller stäng pågående arbete först.')
+ const original=s
  const song={title:s.title,text:s.text,url:s.url||'',tempo:s.tempo||{}}
  if($('withAudio').checked){Object.assign(song,audioOf(s))}
  if($('withTakes').checked)song.takes=s.takes||[]
@@ -1282,6 +1318,11 @@ $('publish').onclick=async()=>{
  if(!confirm('Dela ”'+song.title+'” med alla aktiva medlemmar? '+paths.length+' hela ljudfiler ingår.'))return
  $('publish').disabled=true
  try{
+ if(saving)return bandMsg('Vänta tills låten sparats och försök igen.')
+ if(!original.originId){original.originId=crypto.randomUUID();persist()}
+ await sync()
+ if(conflict||dirty||saving||original.removed||original!==s)return bandMsg('Delningen avbröts. Kontrollera att rätt låt är vald och sparad.')
+ song.originId=original.originId
  let r=await db.from('jump_shares').insert({song,paths})
  if(r.error)throw r.error
  $('withAudio').checked=$('withTakes').checked=false;bandMsg('Delat med bandet.');await refreshBand()
@@ -1415,6 +1456,7 @@ for(let id of ['desk','rehearse','add'])$(id).addEventListener('click',()=>panel
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!onstage)panel(null)})
 async function resumeSong(){
  panel(null);showRoom(false)
+ try{volumeOut(localStorage.getItem('jump.out.'+uid)??100)}catch{}
  let index=Number(localStorage.getItem('jump.last.'+uid))
  if(me){
  people.set(uid,me.display_name);identity()
@@ -1424,7 +1466,7 @@ async function resumeSong(){
  }
  return songs[index]&&!songs[index].removed?songs[index]:songs.find(v=>!v.removed)
 }
-function remember(v){
+function rememberSong(v){
  let song=songs.indexOf(v)
  if(!uid||song<0)return
  localStorage.setItem('jump.last.'+uid,song)
@@ -1481,4 +1523,64 @@ $('compose').onsubmit=async e=>{
  }catch{$('sendError').textContent='Meddelandet skickades inte. Försök igen.'}
  finally{$('sendMsg').disabled=false}
 }
+;(()=>{
+const section=$('localPython')
+let storage
+function files(){
+ return storage??=new Promise((resolve,reject)=>{
+ const q=indexedDB.open('jump-local-tools',1)
+ q.onupgradeneeded=()=>q.result.createObjectStore('tools')
+ q.onsuccess=()=>resolve(q.result)
+ q.onerror=()=>reject(q.error)
+ })
+}
+async function request(method,...args){
+ const base=await files()
+ return new Promise((resolve,reject)=>{
+ const t=base.transaction('tools',method==='get'?'readonly':'readwrite')
+ const r=t.objectStore('tools')[method](...args)
+ t.oncomplete=()=>resolve(r.result)
+ t.onabort=()=>reject(t.error)
+ })
+}
+for(const name of ['JUMP-Split','JUMP-MP3']){
+ const box=el('div'),msg=el('p'),pick=el('button','Koppla befintlig fil'),check=el('button','Kontrollera'),forget=el('button','Glöm'),link=el('a','Hämta '+name+'.py')
+ link.href='./'+name+'.py';link.download=name+'.py'
+ msg.setAttribute('role','status')
+ box.style.cssText='padding:12px 0;border-top:1px solid #444'
+ const row=el('nav')
+ row.append(pick,check,forget)
+ box.append(el('h4',name==='JUMP-Split'?'Separera instrument':'Skapa MP3 från lokal video'),msg,row,link)
+ section.append(box)
+ let handle
+ const key=()=>uid+'-'+name
+ async function status(ask=false){
+ check.hidden=forget.hidden=!handle
+ pick.textContent=handle?'Byt fil':'Koppla befintlig fil'
+ link.textContent=(handle?'Hämta igen · ':'Hämta ')+name+'.py'
+ if(!handle){msg.textContent='Ingen fil kopplad.';return}
+ try{
+ const permission=await handle[ask?'requestPermission':'queryPermission']({mode:'read'})
+ if(permission!=='granted'){msg.textContent=handle.name+' är ihågkommen. Klicka på Kontrollera för att ge läsåtkomst.';return}
+ const f=await handle.getFile()
+ msg.textContent='✓ '+f.name+' finns på datorn. Dubbelklicka på filen i Utforskaren.'
+ }catch{msg.textContent='Filen kan inte nås. Koppla den igen om du flyttat den.'}
+ }
+ check.hidden=forget.hidden=true
+ if(!window.showOpenFilePicker){pick.hidden=true;msg.textContent='Öppna i Edge eller Chrome på dator för att koppla filen.';continue}
+ section.addEventListener('toggle',async()=>{
+ if(!section.open||!uid)return
+ try{handle=await request('get',key());await status()}catch{msg.textContent='Lokal lagring är blockerad.'}
+ })
+ pick.onclick=async()=>{
+ try{
+ const [f]=await window.showOpenFilePicker({startIn:'downloads'})
+ if(!new RegExp('^'+name+'( \\(\\d+\\))?\\.py$','i').test(f.name)){msg.textContent='Välj '+name+'.py i detta steg.';return}
+ await request('put',f,key());handle=f;await status()
+ }catch(e){if(e.name!=='AbortError')msg.textContent='Kunde inte koppla filen i den här webbläsaren.'}
+ }
+ check.onclick=()=>status(true)
+ forget.onclick=async()=>{try{await request('delete',key());handle=null;await status()}catch{msg.textContent='Kunde inte ta bort kopplingen.'}}
+}
+})()
 </script></html>

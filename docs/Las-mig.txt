@@ -1,4 +1,4 @@
-J.U.M.P Studio 5.1.4
+J.U.M.P Studio 5.2.0
 
 1. Kom igång – navigering och första låten
 Låtbibliotek är startsidan och visar dina låtar, Setlistor hanterar sparade listor, Spelaren används för repetition och uppspelning och Studio för ljudspår och inspelning. Bandet och Chatt har egna knappar. Hjälp och Inställningar finns i huvudmenyn. Verktyg visas på dator.
@@ -9,14 +9,14 @@ Låtbibliotek är startsidan och visar dina låtar, Setlistor hanterar sparade l
 • Vänta tills ändringarna sparats.
 
 2. Studio – från första spåret till färdig mix
-Studio är främst avsedd för PC och Mac. Under Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.
+Varje låt är en egen arbetsyta med ljudspår, tagningar, mix, text och ackord. Välj låt i rubriken. Låt → Spara låt och tagningar sparar även lokala inspelningar. Vid osparat arbete kan du spara eller avbryta låtbytet. Import lägger till ett spår vid markören. Export skapar en separat WAV-mix. I Delad vy eller Text + ackord följer Följ text radtiderna för ljudfilen eller en tidsatt LRC-fil. Ackorden följer respektive textrad. Tider från YouTube gäller inte automatiskt för ljudfilen. Studio är främst avsedd för PC och Mac. Under Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.
 
 
-• Välj en låt med ljud i Låtbibliotek och öppna Studio. Saknas ljud kan du använda Projekt → Importera ljud. En YouTube- eller Spotify-länk ger inga redigerbara spår.
+• Välj en låt med ljud i Låtbibliotek och öppna Studio. Saknas ljud kan du använda Låt → Importera ljud. En YouTube- eller Spotify-länk ger inga redigerbara spår.
 
 • Välj Ljudspår för att se vågformer eller Delad vy för att följa texten samtidigt. Klicka i vågformen där du vill börja. Prova att spela upp och tysta originalgitarren med M om du har separata stämmor.
 
-• Öppna Verktyg → Inspelning. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.
+• Öppna Inspelning → Ljudingång. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.
 
 • Spela in en kort tagning, stoppa och lyssna. Välj Spara tagningar i biblioteket innan du byter låt eller laddar om. Kontrollera att sparandet är klart.
 
@@ -51,7 +51,7 @@ Om vald källa saknas, välj annan källa eller Nästa. YouTube kan blockera inb
 9. Studio – ordna och dölj spår
 Standardordningen är Sång, Gitarr, Bas, Trummor, Piano och Övrigt. Egna tagningar följer efter stämmorna. I Ordna och dölj spår sparas dina val per låt. Standardordning behåller dolda spår. Visa alla behåller ordningen.
 Öppna Studio för aktuell låt. Välj Ljudspår, Delad vy eller Text + ackord. Mixer visar eller döljer mixkontrollerna. Zoom ändrar tidslinjen. Under Ordna och dölj spår väljer du vilka spår som syns. Du kan även dölja mutade spår och visa alla igen. Att dölja ett spår ändrar inte ljudet; använd M för att tysta eller S för solo. Spårval sparas i ditt låtbibliotek.
-Master Out styr lyssningsvolymen och påverkar inte WAV-exporten. Studions Master styr mixnivån. Använd menyerna Projekt, Redigera, Spår, Visa och Verktyg för ytterligare funktioner.
+Master Out styr lyssningsvolymen och påverkar inte WAV-exporten. Studions Master styr mixnivån. Använd menyerna Låt, Redigera, Spår, Inspelning och Visa för ytterligare funktioner.
 
 10. iPhone och surfplatta – textföljning
 Öppna Spela med eller Studions textvy. Välj rätt ljudkälla och aktivera Följ text där kontrollen finns. Texten behöver vara tidsatt för just den källan. YouTube och ljudfil har separata tider. Om uppspelning blockeras efter låtbyte, tryck Spela. Vid problem med scrollning, kontrollera först att aktuell rad markeras och att rätt källa är vald.
@@ -109,7 +109,7 @@ Anslut ditt ljudkort och välj Anslut ljudingång. Tillåt mikrofonen och välj 
 Namnge spåret, placera markören och välj Spela in. Kompensation flyttar en fördröjd inspelning tidigare med angivet antal millisekunder. Kompensation minskar inte fördröjningen i hörlurarna. Med Scarlett kan du slå på Direct Monitor och stänga av medhörning i JUMP för att höra den rena gitarren direkt. Webbinspelning ger ett monospår åt gången. Spara tagningar i biblioteket innan du lämnar sidan. Importerad WAV eller tagning placeras vid markören.
 
 21. Tempo, loop och klippredigering
-Ställ BPM för klick i 4/4 och välj inräkning inför inspelning. För att öva ett avsnitt anger du A och B i sekunder och aktiverar Loop vid uppspelning.
+Under Inspelning → Click, Count-in och Loop väljer du Time Signature. Click markerar första slaget. Count-in ger en eller två hela takter före inspelningen. BPM räknas i fjärdedelar. I 6/8 hörs sex åttondelar per takt. A är starttid och B är sluttid i sekunder. A = 30 och B = 45 upprepar 15 sekunder. För att öva ett avsnitt anger du A och B i sekunder och aktiverar Loop vid uppspelning.
 
 Klicka i vågformen, välj spår och klipp vid markören. Kopiera, ta bort eller använd Placera vid för startpositionen. Från och Till väljer delen av originalfilen. Bekräfta med Flytta / trimma. Ångra backar ett steg och Original återställer klippet till utgångsläget.
 

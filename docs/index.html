@@ -287,7 +287,7 @@ body.perform{overflow:hidden}
 #loginHelp{margin-left:10px}
 #manual{width:min(720px,94vw);max-height:85dvh;border:1px solid #444953;background:#181b22;color:#eef1f7;border-radius:16px;padding:0 20px 20px;overscroll-behavior:contain}
 #manual::backdrop{background:#07090dd9}
-.helpTop{position:sticky;top:0;background:#181b22;padding:16px 0;z-index:1}
+button.context504{color:#bcf868;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:7px;font-size:13px}#topics code{overflow-wrap:anywhere}#topics li{margin-bottom:8px}.helpTop{position:sticky;top:0;background:#181b22;padding:16px 0;z-index:1}
 .helpTop h2{margin:0 auto 0 0;font-size:21px}
 #helpQuery{width:100%;margin-top:12px}
 #topics details{margin:0;padding:13px 3px;border-top:1px solid #353945}
@@ -307,30 +307,32 @@ body.perform{overflow:hidden}
 <dialog id=manual aria-labelledby=helpTitle>
 <div class=helpTop><nav><h2 id=helpTitle>Hjälp i J.U.M.P</h2><button id=endHelp>Stäng ×</button></nav>
 <input id=helpQuery type=search aria-label="Sök i hjälpen" placeholder="Sök efter t.ex. ljud, tidsätt eller admin"></div>
-<div id=topics><details id="youtubeHelp4410"><summary>YouTube – inloggning, cookies och uppspelningsproblem</summary>
-<p>Om videon inte startar, visar reklam trots Premium eller ber dig logga in: öppna YouTube i en vanlig flik med rätt konto. Spela en video där, återgå till J.U.M.P och välj Ladda om YouTube. Starta videon manuellt.</p>
-<h3>Edge (Windows och Mac)</h3><ol><li>Öppna Inställningar och sök efter cookies eller tredjepartscookies. Du kan även skriva <code>edge://settings/content/cookies</code> i adressfältet.</li><li>Lägg till <code>[*.]youtube.com</code> bland webbplatser som får använda cookies. Tillåt tredjepartscookies för undantaget om alternativet finns.</li><li>Om det inte räcker, testa ett webbplatsspecifikt undantag för <code>https://urbangustafsson.github.io</code> i cookieinställningarna eller spårningsskyddet. Ta bort undantag som inte hjälper.</li><li>Ladda om J.U.M.P och testa igen.</li></ol>
-<h3>Chrome (Windows och Mac)</h3><p>Öppna Inställningar → Integritet och säkerhet → Tredjepartscookies. Lägg till <code>[*.]youtube.com</code> som tillåtet undantag om inställningen finns. Ladda om spelaren.</p>
-<h3>iPhone och iPad (Safari)</h3><p>Logga in på youtube.com i Safari, inte bara i YouTube-appen. Öppna J.U.M.P i samma webbläsare. Kontrollera under Inställningar → Appar → Safari att alla cookies inte blockeras. Safari har normalt inget motsvarande webbplatsspecifikt undantag för spårning mellan webbplatser. För ett tillfälligt test kan du stänga av Förhindra spårning mellan webbplatser, testa igen och sedan återaktivera skyddet. Om det inte hjälper, öppna videon direkt på YouTube eller välj en annan ljudkälla.</p>
-<h3>Safari på Mac</h3><p>Kontrollera Safari → Inställningar → Integritet. Samma begränsningar för spårning mellan webbplatser kan gälla som på iPhone.</p>
-<p>Inställningarna är beroende av enhet, webbläsare och profil. J.U.M.P kan inte läsa YouTubes sessionskakor eller verifiera Premium. Exportera inte cookies och spara dem aldrig i GitHub eller Supabase. Vissa videor tillåter inte inbäddning; cookieundantag löser inte det.</p><p><a href="https://support.google.com/youtube/answer/7437518" target="_blank" rel="noopener noreferrer">YouTubes officiella hjälp ↗</a></p></details>
-<details open><summary>Kom igång – navigering och första låten</summary><p><b>Låtbibliotek</b> är startsidan och visar dina låtar, <b>Setlistor</b> hanterar sparade listor, <b>Spelaren</b> används för repetition och uppspelning och <b>Studio</b> för ljudspår och inspelning. Bandet och Chatt har egna knappar. Profilknappen samlar konto, hjälp och verktyg samt administration för behöriga.</p><ol><li>Välj Ny låt i biblioteket och ange artist och titel.</li><li>Importera ljud eller ange en YouTube-länk och tryck Visa.</li><li>Lägg in text och ackord. Använd Spela med och Tidsätt för att synkronisera.</li><li>Vänta tills ändringarna sparats.</li></ol></details>
-<details><summary>Setlistor – skapa, ordna och välj ljudkälla</summary><ol><li>Öppna Setlistor och välj Ny setlista. Ange namn.</li><li>Välj en låt och tryck Lägg till. Ändra ordning med pilarna eller dra och släpp.</li><li>Välj Auto, Ljudfil eller YouTube för varje låt. Auto prioriterar importerade ljudspår och använder annars YouTube. Valet sparas i setlistan.</li><li>Välj Spela setlista eller Spela härifrån för att starta vid en viss låt.</li></ol><p>Setlistor sparas per konto i molnet. Att ta bort en låt ur listan raderar inte låten ur biblioteket.</p></details>
-<details><summary>Gemensamt sidhuvud och navigering</summary><p>Klicka på J.U.M.P-loggan för att gå till Låtbibliotek. Samma meny visas i Spelaren. Gå till din profil → Inställningar → Visa Studio för att välja Automatiskt, Visa alltid eller Dölj alltid. Hela spelkön ligger bredvid texten på större skärmar och kan fällas ihop på mobilen.</p></details><details><summary>Spelkö – nästa, föregående, autoplay och repeat</summary><p>Öppna Spelaren och fäll ut Spelkö högst upp. Hela kön visas, även tidigare spelade låtar. Klicka på en låt för att spela den direkt. Den aktuella låten markeras. Slumpa växlar mellan slumpad och ursprunglig ordning under sessionen. Knappen ↻ 1 vid en låt spelar och upprepar den. Starta en setlista eller lägg till låtar från biblioteket. Använd Spela, Stopp, Nästa och Föregående. Autoplay startar nästa låt när aktuell låt tar slut. Välj paus mellan låtar och repeat för en låt eller hela kön.</p><p>Ändra ordning med pilarna eller dra och släpp. Kryss tar bort en köpost. Blanda kö ändrar ordningen. Rensa kö tar bort kommande låtar. Spara som setlista sparar kön som en lista. Källval kan ändras även i kön utan att ändra ursprunglig setlista. Efter byte av aktuell källa kan du behöva trycka Spela. Kön sparas lokalt per konto och enhet.</p><p>Om vald källa saknas, välj annan källa eller Nästa. YouTube kan blockera inbäddning eller automatisk uppspelning, särskilt på iPhone; tryck Spela vid behov.</p></details>
-<details><summary>Studio – ordna och dölj spår</summary><p>Standardordningen är Sång, Gitarr, Bas, Trummor, Piano och Övrigt. Egna tagningar följer efter stämmorna. I Ordna och dölj spår sparas dina val per låt. Standardordning behåller dolda spår. Visa alla behåller ordningen.</p><p>Öppna Studio för aktuell låt. Välj Ljudspår, Delad vy eller Text + ackord. Mixer visar eller döljer mixkontrollerna. Zoom ändrar tidslinjen. Under Ordna och dölj spår väljer du vilka spår som syns. Du kan även dölja mutade spår och visa alla igen. Att dölja ett spår ändrar inte ljudet; använd M för att tysta eller S för solo. Spårval sparas i ditt låtbibliotek.</p><p>Master Out styr lyssningsvolymen och påverkar inte WAV-exporten. Studions Master styr mixnivån. Använd menyerna Projekt, Redigera, Spår, Visa och Verktyg för ytterligare funktioner.</p></details>
+<div id=topics><details open><summary>Kom igång – navigering och första låten</summary><p><b>Låtbibliotek</b> är startsidan och visar dina låtar, <b>Setlistor</b> hanterar sparade listor, <b>Spelaren</b> används för repetition och uppspelning och <b>Studio</b> för ljudspår och inspelning. Bandet och Chatt har egna knappar. Profilknappen samlar konto, hjälp och verktyg samt administration för behöriga.</p><ol><li>Välj Ny låt i biblioteket och ange artist och titel.</li><li>Importera ljud eller ange en YouTube-länk och tryck Visa.</li><li>Lägg in text och ackord. Använd Spela med och Tidsätt för att synkronisera.</li><li>Vänta tills ändringarna sparats.</li></ol></details><details id="studio504"><summary>Studio – från första spåret till färdig mix</summary><p><b>Studio är främst avsedd för PC och Mac.</b> Under Profil → Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.</p>
+<ol><li>Välj en låt med ljud i Låtbibliotek och öppna Studio. Saknas ljud kan du använda Projekt → Importera ljud. En YouTube- eller Spotify-länk ger inga redigerbara spår.</li>
+<li>Välj Ljudspår för att se vågformer eller Delad vy för att följa texten samtidigt. Klicka i vågformen där du vill börja. Prova att spela upp och tysta originalgitarren med M om du har separata stämmor.</li>
+<li>Öppna Verktyg → Inspelning. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.</li>
+<li>Spela in en kort tagning, stoppa och lyssna. Välj <b>Spara tagningar i biblioteket</b> innan du byter låt eller laddar om. Kontrollera att sparandet är klart.</li>
+<li>Justera volym och panorering i Mixer. Välj Spår → Effekter för efterbearbetning. Exportera WAV-mix ger en färdig stereofil. Spara även tagningarna om du vill fortsätta redigera.</li></ol><p>Sök i hjälpen efter <b>medhörning</b>, <b>loop</b>, <b>VST3</b> eller <b>ordna</b> för mer information.</p></details>
+<details id="queue504"><summary>Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details>
+<details id="spotify504"><summary>Spotify i Spelaren</summary><p>Välj Sök på Spotify för att söka efter aktuellt låtnamn i en ny flik. Kopiera låtens delningslänk, klistra in den under Spotify och spara. Välj Spotify i setlistan eller kön. Spotify visas i en inbäddad spelare med egna kontroller. Ladda om Spotify eller öppna låten externt vid problem. Automatisk övergång, repeat, mixer och textsynk styr inte Spotify. Välj Nästa manuellt.</p></details>
+<details id="youtubeHelp4410"><summary>YouTube – problem med uppspelning</summary><p>Tryck Spela i videon. Vid krav på inloggning, öppna YouTube i samma webbläsarprofil, logga in och ladda om videon i JUMP. Om inbäddning blockeras, öppna videon på YouTube eller välj en annan källa. Extern uppspelning följer inte JUMP:s tidsmarkeringar.</p></details>
+
+<details><summary>Setlistor – skapa, ordna och välj ljudkälla</summary><ol><li>Öppna Setlistor och välj Ny setlista. Ange namn.</li><li>Välj en låt och tryck Lägg till. Ändra ordning med pilarna eller dra och släpp.</li><li>Välj Auto, Ljudfil, Spotify eller YouTube för varje låt. Auto prioriterar importerade ljudspår och använder annars YouTube. Valet sparas i setlistan.</li><li>Välj Spela setlista eller Spela härifrån för att starta vid en viss låt.</li></ol><p>Setlistor sparas per konto i molnet. Att ta bort en låt ur listan raderar inte låten ur biblioteket.</p></details>
+<details><summary>Gemensamt sidhuvud och navigering</summary><p>Klicka på J.U.M.P-loggan för att gå till Låtbibliotek. Samma meny visas i Spelaren. Gå till din profil → Inställningar → Visa Studio för att välja Automatiskt, Visa alltid eller Dölj alltid. Hela spelkön ligger bredvid texten på större skärmar och kan fällas ihop på mobilen.</p></details><details><summary>Spelkö – nästa, föregående, autoplay och repeat</summary><p>Öppna Spelaren och fäll ut Spelkö högst upp. Hela kön visas, även tidigare spelade låtar. Klicka på en låt för att spela den direkt. Den aktuella låten markeras. Slumpa växlar mellan slumpad och ursprunglig ordning under sessionen. Knappen ↻ 1 vid en låt spelar och upprepar den. Starta en setlista eller lägg till låtar från biblioteket. Använd Spela, Stopp, Nästa och Föregående. Autoplay startar nästa låt när aktuell låt tar slut. Välj paus mellan låtar och repeat för en låt eller hela kön.</p><p>Ändra ordning med pilarna eller dra och släpp. Kryss tar bort en köpost. Rensa kö tar bort kommande låtar. Spara som setlista sparar kön som en lista. Källval kan ändras även i kön utan att ändra ursprunglig setlista. Efter byte av aktuell källa kan du behöva trycka Spela. Kön sparas lokalt per konto och enhet.</p><p>Om vald källa saknas, välj annan källa eller Nästa. YouTube kan blockera inbäddning eller automatisk uppspelning, särskilt på iPhone; tryck Spela vid behov.</p></details>
+<details id="mix504"><summary>Studio – ordna och dölj spår</summary><p>Standardordningen är Sång, Gitarr, Bas, Trummor, Piano och Övrigt. Egna tagningar följer efter stämmorna. I Ordna och dölj spår sparas dina val per låt. Standardordning behåller dolda spår. Visa alla behåller ordningen.</p><p>Öppna Studio för aktuell låt. Välj Ljudspår, Delad vy eller Text + ackord. Mixer visar eller döljer mixkontrollerna. Zoom ändrar tidslinjen. Under Ordna och dölj spår väljer du vilka spår som syns. Du kan även dölja mutade spår och visa alla igen. Att dölja ett spår ändrar inte ljudet; använd M för att tysta eller S för solo. Spårval sparas i ditt låtbibliotek.</p><p>Master Out styr lyssningsvolymen och påverkar inte WAV-exporten. Studions Master styr mixnivån. Använd menyerna Projekt, Redigera, Spår, Visa och Verktyg för ytterligare funktioner.</p></details>
 <details><summary>iPhone och surfplatta – textföljning</summary><p>Öppna Spela med eller Studions textvy. Välj rätt ljudkälla och aktivera Följ text där kontrollen finns. Texten behöver vara tidsatt för just den källan. YouTube och ljudfil har separata tider. Om uppspelning blockeras efter låtbyte, tryck Spela. Vid problem med scrollning, kontrollera först att aktuell rad markeras och att rätt källa är vald.</p></details>
 <details><summary>Google, Microsoft och kopplade konton</summary><p>Välj Google eller ett privat Microsoft-konto vid inloggningen. Använd samma e-postadress som på din befintliga profil. Ett helt nytt konto måste godkännas av en administratör innan du kan öppna bandet. Försök igen efter godkännandet.</p><p>För att lägga till en annan inloggning, logga först in på rätt profil och öppna Min profil → Kopplade konton. Välj Koppla och slutför i samma flik. Kontrollera att profilen och låtarna stämmer. En metod som hör till någon annans konto kan inte flyttas här.</p><p>Admin ser en röd siffra för nya profiler. Kontrollera att adressen tillhör en bandmedlem innan du godkänner. Godkända börjar som vanliga medlemmar.</p></details>
 <details><summary>Inloggning, profil och lösenord</summary>
 <p>Öppna din inbjudan och ange ett eget lösenord. En administratör måste aktivera profilen. Du är kvar i sessionen efter F5. Med <b>Kom ihåg mig</b> kan du även återvända när du stängt webbläsaren. Avmarkera på delad dator och logga alltid ut där. Knappen Logga ut finns bredvid profilbilden högst upp i alla vyer.</p>
-<p>Klicka på ditt namn för att byta lösenord, välja profilbild eller logga ut. Bilden beskärs till en kvadrat och visas för bandet. Om sessionen löper ut kan du behöva logga in igen.</p></details>
-<details><summary>4.4.6 – Låtbibliotek och papperskorg</summary><p>Öppna trepunktsmenyn på en låtrad för att byta namn, öppna Studio, lägga i kön eller ta bort låten. Borttagning kräver bekräftelse. Hantera filer och papperskorg visar borttagna låtar och återställning. Ljudfiler raderas inte när låten flyttas till papperskorgen. Vid samma låtnamn får du välja om en separat version ska sparas. Setlistor behåller sina referenser så att återställda låtar kan återkomma.</p></details><details><summary>Låtar, spara, papperskorg och återställning</summary>
+<p>Klicka på ditt namn för att byta lösenord, välja profilbild eller ändra inställningar. Logga ut finns vid profilen. Bilden beskärs till en kvadrat och visas för bandet. Om sessionen löper ut kan du behöva logga in igen.</p></details>
+<details><summary>Låtbibliotek och papperskorg</summary><p>Öppna trepunktsmenyn på en låtrad för att byta namn, öppna Studio, lägga i kön eller ta bort låten. Borttagning kräver bekräftelse. Hantera filer och papperskorg visar borttagna låtar och återställning. Ljudfiler raderas inte när låten flyttas till papperskorgen. Vid samma låtnamn får du välja om en separat version ska sparas. Setlistor behåller sina referenser så att återställda låtar kan återkomma.</p>
 <p>Spelaren öppnar din senaste låt. Ändringar sparas automatiskt. <b>Spara nu</b> startar sparandet direkt. Vänta på Sparat innan du laddar om. Lokala tagningar och förhandslyssningar kan försvinna vid F5.</p>
-<p>Under <b>Låtar</b> kan du ta bort en låt och återställa den ur papperskorgen. Återställning delar inte låten igen. Vid konflikt mellan enheter, hämta först text och ljud du vill behålla. Ladda sedan om för att öppna den sparade versionen.</p></details>
+<p>Återställning delar inte låten igen. Vid konflikt mellan enheter, hämta först text och ljud du vill behålla. Ladda sedan om för att öppna den sparade versionen.</p></details>
 <details><summary>Importera, separera och hämta ljud</summary>
 <p><b>Importera ljud eller video</b> för en vanlig mix. <b>Separera i webbläsaren</b> delar upp ljudet i sång, gitarr, bas, trummor, piano och övrigt. Första gången hämtas en modell på cirka 285 MB. Håll fliken öppen tills alla filer sparats.</p>
 <p><b>Extrahera enbart MP3</b> hämtar ljudet ur en lokal fil. Välj Spara ljud i biblioteket om resultatet är en förhandslyssning. Vid fel, hämta ZIP innan du stänger. Packa upp ZIP och markera mixen och spåren tillsammans i <b>Importera mix och spår</b>. ZIP innehåller originalspåren utan egna tagningar och effekter.</p></details>
 <details><summary>Ljudfiler, lagring och flytt mellan låtar</summary>
-<p>Öppna <b>Låtar → Ljudfiler</b> för att provlyssna, ändra visningsnamn eller välja en ersättningsfil. Välj mållåt innan du flyttar eller kopierar ljud. Mix och stämmor följs åt. Text och tagningar stannar kvar.</p>
+<p>Öppna <b>Låtbibliotek → Hantera filer och papperskorg → Hantera ljudfiler</b> för att provlyssna, ändra visningsnamn eller välja en ersättningsfil. Välj mållåt innan du flyttar eller kopierar ljud. Mix och stämmor följs åt. Text och tagningar stannar kvar.</p>
 <p><b>Koppla loss</b> lämnar filerna i lagringen. Använd Ångra om den är tillgänglig. <b>Visa lagring</b> visar storlek och låtkopplingar. En fil utan koppling kan användas som mix.</p></details>
 <details><summary>Ackord, text, Ultimate Guitar och Chordify</summary>
 <p>Ange låttiteln och välj söktjänst. Sökningen öppnas i en ny flik. Klistra in text eller välj <b>Öppna text / LRC</b>. En LRC-fil kan innehålla färdiga tider. Import ersätter den aktuella texten och manuella tider.</p>
@@ -344,13 +346,13 @@ body.perform{overflow:hidden}
 <details><summary>Volym, Master Out, M och S</summary>
 <p>Växla mellan originalmix och separata spår. Dra reglagen för balans. <b>M</b> tystar spåret. <b>S</b> spelar bara valda solospår. Klicka på spårnamnet i Spelaren för att hämta originalfilen.</p>
 <p><b>Master Out</b> styr lyssningen för alla appens ljudspår och sparas på enheten. YouTube har egen volym. Studions <b>Master</b> påverkar även WAV-exporten. Vid tystnad, kontrollera båda reglagen, M och S samt datorns ljudutgång.</p></details>
-<details><summary>Studio, inspelning och medhörning</summary>
+<details id="record504"><summary>Studio, inspelning och medhörning</summary>
 <p>Anslut ditt ljudkort och välj <b>Anslut ljudingång</b>. Tillåt mikrofonen och välj enhet samt ingångskanal. Använd hörlurar vid medhörning. Om du redan hör ljudet direkt genom ljudkortet kan du lämna appens medhörning avstängd.</p>
-<p>Namnge spåret, placera markören och välj Spela in. Kompensation flyttar en fördröjd inspelning tidigare med angivet antal millisekunder. Spela in ett monospår åt gången. <b>Spara tagningar i biblioteket</b> innan du lämnar sidan. Importerad WAV eller tagning placeras vid markören.</p></details>
-<details><summary>Tempo, loop och klippredigering</summary>
+<p>Namnge spåret, placera markören och välj Spela in. Kompensation flyttar en fördröjd inspelning tidigare med angivet antal millisekunder. Kompensation minskar inte fördröjningen i hörlurarna. Med Scarlett kan du slå på Direct Monitor och stänga av medhörning i JUMP för att höra den rena gitarren direkt. Webbinspelning ger ett monospår åt gången. <b>Spara tagningar i biblioteket</b> innan du lämnar sidan. Importerad WAV eller tagning placeras vid markören.</p></details>
+<details id="tempo504"><summary>Tempo, loop och klippredigering</summary>
 <p>Ställ BPM för klick i 4/4 och välj inräkning inför inspelning. För att öva ett avsnitt anger du A och B i sekunder och aktiverar Loop vid uppspelning.</p>
 <p>Klicka i vågformen, välj spår och klipp vid markören. Kopiera, ta bort eller använd Placera vid för startpositionen. Från och Till väljer delen av originalfilen. Bekräfta med Flytta / trimma. Ångra backar ett steg och Original återställer klippet till utgångsläget.</p></details>
-<details><summary>Effekter, panorering och WAV-export</summary>
+<details id="fx504"><summary>Effekter, panorering och WAV-export</summary>
 <p>Stoppa uppspelningen, välj spår och slå på Effekter. Välj förstärkare, justera tonkontroller, gate, kompression, distorsion, reverb och eko. En IR-fil i WAV-format kan ge en högtalarkaraktär. Pan placerar ljudet mellan vänster och höger.</p>
 <p>Kontrollera nivåmätare, solo och tystade spår. <b>Exportera WAV-mix</b> skapar en stereofil med mix och effekter. YouTube-ljud ingår inte.</p></details>
 <details><summary>Bandet, dela låtar och hämta kopior</summary>
@@ -363,8 +365,24 @@ body.perform{overflow:hidden}
 <p>Öppna profilmenyn och välj <b>Administration</b> (endast administratörer). Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
 <p>Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess J.U.M.P-data. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details>
 <details><summary>Håll skärmen vaken och undvik skärmsläckaren</summary><p>Välj <b>Skärm</b> i menyn eller vid låtnamnet i spelläget. Automatiskt håller skärmen vaken under Spela med, helskärm, uppspelning och inspelning. Alltid på gäller även när du läser eller redigerar i en synlig flik. Av följer enhetens inställningar.</p><p>Grönt visar att webbläsaren håller skärmen vaken. Grått betyder vänteläge eller avstängt. Vid orange punkt, öppna Skärm för mer information. Appen försöker aktivera funktionen igen när du kommer tillbaka. Strömsparläge eller enhetens regler kan hindra den. Valet sparas per konto i webbläsaren.</p></details>
+<details id="engine504"><summary>Ljudmotor – Python, Scarlett och medhörning på PC/Mac</summary><p><b>Förbered datorn.</b> Installera <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.12 eller 3.11 i 64 bitar med Tkinter. Enbart 3.14 räcker inte för motorn. På Windows använder du ljudkortstillverkarens ASIO-drivrutin, på Mac Core Audio. Inbyggda gitarrljud fungerar utan extra plugin.</p>
+<ol><li>Hämta JUMP-Engine.py under Profil → Verktyg. Starta filen på samma dator som webbläsaren. I filens mapp kan du köra <code>py -3.12 JUMP-Engine.py</code> i PowerShell eller <code>python3.12 JUMP-Engine.py</code> i Terminal på Mac. För 3.11 byter du versionsnumret. Första starten behöver internet för att installera NumPy och sounddevice i en separat miljö.</li>
+<li>Välj Nej till VST3 första gången. Låt terminalen vara öppen och håll anslutningskoden privat. Stäng andra program som använder ASIO.</li>
+<li>Koppla gitarren till ingång 1, välj INST och anslut hörlurarna till Scarlett. Sänk hörlursvolymen. Stäng av Direct Monitor och webbläsarens medhörning när du lyssnar genom motorn.</li>
+<li>Välj Studio → Ljudmotor → Hämta ljudkort. Tillåt lokal anslutning för JUMP och ange koden. Välj exempelvis Focusrite USB ASIO, ingång 1, 48 000 Hz och 128 sampel. Välj Dry + Wet och Crunch. Tryck Anslut motor och höj motorns medhörning försiktigt från noll.</li>
+<li>Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Drive styr Crunch och Rock. Prova Eko sparsamt. Spela in tio sekunder och stoppa.</li></ol>
+<p><b>Dry</b> är ren mono för senare bearbetning. <b>Wet</b> är stereo med effekten inbakad. <b>Dry + Wet</b> ger båda och Dry är först tystat. Växla med M för att jämföra. Motorns WAV-filer hamnar i Music/JUMP i din användarmapp i en tidsstämplad mapp. Spara också i biblioteket för åtkomst i appen. Max åtta minuter per tagning. Koppla från motorn och avsluta med Ctrl+C.</p>
+<p><b>Knaster?</b> Prova 256 eller 512 sampel och samma samplingsfrekvens i ljudkort och dator. Större buffert kan öka fördröjningen. <b>Dubbel gitarr?</b> Använd bara en medhörningsväg. <b>Bakgrunden tyst?</b> Prova WASAPI i Windows om ASIO låser kortet. <b>Ingen kontakt?</b> Kontrollera terminalen, aktuell kod och lokal behörighet. Använd en JUMP-flik.</p></details>
+<details id="vst504"><summary>VST3 – TONE3000 och andra gitarrplugin</summary><p><b>Vad är VST3?</b> Ett tillägg som bearbetar ljud inuti ett värdprogram. Installera leverantörens VST3-version. En fristående app, en NAM-modell, en IR-fil eller en AU-plugin kan inte väljas som VST3 i JUMP.</p>
+<p><b>Öva utan JUMP.</b> I den fristående TONE3000-appen loggar du in, väljer ljudkort och ingång under Settings → System Settings och aktiverar Hear Yourself. Välj en förstärkare via Add Tone och vid behov en högtalare (Cab). Se <a href="https://www.tone3000.com/guides/tone3000-plugin" target="_blank" rel="noopener">TONE3000:s guide</a>. I exempelvis Cakewalk väljer du i stället gitarringången på ett ljudspår, lägger VST3 i spårets FX och aktiverar ingångsmedhörning. Exportera med effekter som WAV och importera i Studio om du vill använda det ljudet där. JUMP tar inte automatiskt emot ljudet från andra program.</p>
+<p><b>Spela in direkt i JUMP med VST3 (experimentellt).</b></p>
+<ol><li>Testa först ljudmotorn utan plugin. Stoppa, koppla från och avsluta hjälparen med Ctrl+C. Stäng andra ljudprogram.</li>
+<li>Starta JUMP-Engine.py igen och välj Ja. Välj en betrodd gitarreffekt installerad på datorn. I Windows finns den ofta i <code>C:\Program Files\Common Files\VST3</code>. Om den visas som mapp, leta under Contents → x86_64-win. På Mac kan filväljaren ha svårt att öppna VST3-paket. Använd då ett kompatibelt musikprogram och WAV-import.</li>
+<li>Hjälparen installerar pedalboard vid första användningen. Välj ljud i pluginfönstret och stäng fönstret så att hjälparen kan fortsätta. Låt terminalen vara öppen.</li>
+<li>Hämta ljudkort igen med den nya koden. Välj VST3 under Gitarrljud och Dry + Wet. Anslut motorn, höj medhörningen försiktigt och spela in. Pluginen ersätter motorns inbyggda gitarrljud. Studions spåreffekter kan lägga ytterligare effekt på Wet.</li></ol>
+<p>Hjälparen laddar en plugin åt gången. Starta om den för att byta plugin eller förinställning. Välj en ljudeffekt som klarar stereo och fasta ljudblock. Om pluginen inte öppnas eller ljudet hackar, starta om med Nej och använd de inbyggda ljuden. Ingen VST3 ingår i paketet.</p></details>
 <details id=deskGuide><summary>Datorverktyg, Python, Split och MP3</summary>
-<p>Under profilmenyn → <b>Verktyg</b> hämtar du skripten en gång. Använd Python 3.11 eller 3.12 med Tkinter. Starta skriptet på datorn. Välj sedan din lokala video eller ljudfil i dialogrutan. Första starten kan kräva internet och flera GB ledigt för separation.</p>
+<p>För snabbare lokal separation kan du prova JUMP-Parallel.py. Starta hjälparen och ange dess egen kod under Python · parallell CPU. Börja med fyra trådar. Den använder en annan kod än ljudmotorn. Webbläsarens separation kräver ingen Python.</p><p>Under profilmenyn → <b>Verktyg</b> hämtar du skripten en gång. Använd Python 3.11 eller 3.12 med Tkinter. Starta skriptet på datorn. Välj sedan din lokala video eller ljudfil i dialogrutan. Första starten kan kräva internet och flera GB ledigt för separation.</p>
 <p>Split ger originalmix och sex stämmor när du svarar Ja. Välj NVIDIA om du har ett kompatibelt kort eller använd CPU. Importera de sju MP3-filerna från den nya JUMP-mappen. MP3-konverteraren sparar en fil bredvid originalet. För egna videor kan du först hämta MP4 från YouTube Studio.</p>
 <p>Koppla befintlig fil i Edge eller Chrome om du vill att appen ska minnas filen. Kontrollera testar läsåtkomst. Glöm tar bort kopplingen. Starta alltid skriptet själv på datorn.</p></details>
 </div><p id=noHelp hidden>Inga träffar. Prova ett kortare sökord.</p></dialog>
@@ -385,7 +403,7 @@ body.perform{overflow:hidden}
 </style>
 <style>#accountActions445{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto}#accountActions445 #account{max-width:none;min-width:0;overflow:hidden}#accountActions445 #logout{display:inline-flex;align-items:center;gap:6px;flex:none;margin:0}#studio>header{position:sticky;top:0;z-index:19;background:#141619}@media(max-width:600px){#accountActions445 #logout span{display:none}#accountActions445 #account{max-width:120px}#accountActions445{gap:4px}}</style>
 <script>
-const APP_VERSION='5.0.3';
+const APP_VERSION='5.0.4';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
 document.getElementById('roomVersion').textContent=APP_VERSION;
@@ -449,7 +467,7 @@ function youtube(){
  let frame=document.createElement('iframe')
  frame.title='YouTube';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true
  frame.src='https://www.youtube.com/embed/'+videoID+'?enablejsapi=1&playsinline=1&origin='+encodeURIComponent(location.origin)
- const tools=document.createElement('nav');tools.className='ytLogin448';const login=document.createElement('a');login.href='https://www.youtube.com/';login.target='_blank';login.rel='noopener noreferrer';login.textContent='Logga in på YouTube ↗';const reload=document.createElement('button');reload.type='button';reload.textContent='Ladda om YouTube';reload.onclick=()=>youtube();const info=document.createElement('a');info.href='#youtubeHelp4410';info.textContent='ⓘ Problem med uppspelning?';info.onclick=e=>{e.preventDefault();help(topics.indexOf($('youtubeHelp4410')))};tools.append(login,reload,info);$('video').append(tools,frame)
+ const tools=document.createElement('nav');tools.className='ytLogin448';const login=document.createElement('a');login.href='https://www.youtube.com/';login.target='_blank';login.rel='noopener noreferrer';login.textContent='Logga in på YouTube ↗';const reload=document.createElement('button');reload.type='button';reload.textContent='Ladda om YouTube';reload.onclick=()=>youtube();const info=document.createElement('a');info.href='#youtubeHelp4410';info.textContent='ⓘ Problem med uppspelning?';info.onclick=e=>{e.preventDefault();window.jumpHelp('youtubeHelp4410')};tools.append(login,reload,info);$('video').append(tools,frame)
  function init(){
  if(token!==gen)return
  player=new YT.Player(frame,{events:{onReady:()=>{if(token===gen)ready=true},onStateChange:e=>{if(token!==gen)return;playing=e.data===1;if(playing)stop();screenPower.sync();window.queueVideoState42?.(e.data)},onAutoplayBlocked:()=>{if(token===gen)window.queueVideoBlocked42?.()},onError:()=>{if(token===gen){window.queueVideoBlocked42?.();ready=playing=false;screenPower.sync();$('video').append('Videon kan inte spelas här. Prova en annan video.')}}}})
@@ -2375,12 +2393,6 @@ for(const icon of emojiSet.split(' ')){
 
 ;(()=>{
 const guide=$('manual'),search=$('helpQuery')
-if(!canPython)$('deskGuide').remove()
-if(canPython&&canRecord){
-const note=document.createElement('details')
-note.innerHTML='<summary>Ljudmotor på dator · ASIO, Dry och Wet</summary><p>Starta JUMP-Engine.py från Verktyg. Välj Studio → Ljudmotor → Hämta ljudkort och ange koden. Välj ljudkort, kanal, 48 kHz och 128 sampel. Höj till 256 vid avbrott. Sänk hörlursvolymen före anslutning och slå av Direct Monitor vid effektmedhörning. Höj medhörningen försiktigt. Dry är ren mono, Wet är stereo efter effekter. Gain ändrar bara Wet. När båda spelas in börjar Dry tystat. Spela in med ordinarie knapp, högst åtta minuter. WAV sparas lokalt i Music/JUMP och läggs till i Studio. Välj Spara tagningar i biblioteket för molnlagring. Vid sen tagning, ange uppmätt fördröjning i Kompensation inför nästa inspelning. Testa VST3 genom att välja en betrodd plugin när hjälparen startas. Stäng pluginfönstret efter ljudvalet.</p>'
-$('deskGuide').before(note)
-}
 const topics=[...$('topics').children]
 search.oninput=()=>{
  const terms=search.value.trim().toLocaleLowerCase('sv').split(/\s+/)
@@ -2392,14 +2404,18 @@ search.oninput=()=>{
  $('noHelp').hidden=topics.some(d=>!d.hidden)
  guide.scrollTop=0
 }
-function help(topic=0){
- search.value='';search.oninput();topics[topic].open=true
- guide.showModal();search.focus()
- if(topic)guide.scrollTop=topics[topic].offsetTop-guide.querySelector('.helpTop').offsetHeight
+function help(id){
+ search.value='';search.oninput()
+ const target=topics.find(d=>d.id===id)||topics[0]
+ target.open=true
+ guide.showModal()
+ target.querySelector('summary').focus({preventScroll:true})
+ guide.scrollTop+=target.getBoundingClientRect().top-guide.querySelector('.helpTop').getBoundingClientRect().bottom-8
 }
+window.jumpHelp=help
 $('helpBtn').onclick=$('loginHelp').onclick=()=>help()
 $('endHelp').onclick=()=>guide.close()
-$('pythonHelp').onclick=()=>help(topics.length-1)
+$('pythonHelp').onclick=()=>help('deskGuide')
 
 function initNative(){
  const panel=document.createElement('details')
@@ -2488,7 +2504,7 @@ function initNative(){
  </div>
  <div class=amp-how>Dra vreden uppåt eller nedåt. Byt steg med − och +. Tab och piltangenter fungerar också.</div>
  </div>
- <details class=amp-help><summary>Anslut TONE3000 · VST3</summary><p>Koppla från motorn. Stäng hjälparen med Ctrl+C och starta JUMP-Engine.py igen. Välj Ja och öppna din betrodda VST3 i Program Files → Common Files → VST3. Välj ljud och stäng pluginfönstret. Låt terminalen stå öppen. Hämta ljudkort med den nya koden. Gitarrljud visar VST3 när pluginen är laddad.</p></details>
+ <div id="engineLinks504"></div>
  <div class=amp-controls><button id=nFind>Hämta ljudkort</button><button id=nOpen disabled class=hot>Anslut motor</button></div>
  <div class=amp-meters><div><div class=amp-meter-label>DRY <output id=nDry>−∞ dBFS</output></div><div class=nbar><i id=nDryBar></i></div></div>
  <div><div class=amp-meter-label>WET <output id=nWet>−∞ dBFS</output></div><div class=nbar><i id=nWetBar></i></div></div></div>
@@ -2779,7 +2795,7 @@ menuGroup4('Redigera',[['Klippredigering',()=>reveal4($('editor'))],['Ångra kli
 menuGroup4('Spår',[['Lägg till ljud',()=>$('addAudio').click()],['Spårnamn',()=>$('nameTrack').click()],['Effekter',()=>reveal4($('fx'))],['Ljudingång',()=>reveal4(input4)]]);
 menuGroup4('Visa',[['Ljudspår',()=>setView4('tracks')],['Delad vy',()=>setView4('split')],['Text + ackord',()=>setView4('lyrics')],['Mixer',()=>toggleMix4()],['Spårhantering',()=>trackDialog41()],['Helskärm',()=>{if(document.fullscreenElement)document.exitFullscreen();else room4.requestFullscreen?.().catch(()=>{})}]]);
 menuGroup4('Verktyg',[['Tempo och loop',()=>reveal4(tempo4)],['Synkronisering i Spelaren',()=>{$('rehearse').click();$('sync').click()}],['Inspelning',()=>reveal4(input4)]]);
-menuGroup4('Hjälp',[['Manual',()=>$('helpBtn').click()]]);
+menuGroup4('Hjälp',[['Studio',()=>help('studio504')],['Mixer',()=>help('mix504')],['Manual',()=>$('helpBtn').click()]]);
 let view4='split',mixVisible4=false,lyricsKey4=null,rows4=[],active4=-1,follow4=true;try{view4=localStorage.getItem('jump4.view')||'split'}catch{};
 const viewButtons4={};for(const [key,label] of [['tracks','Ljudspår'],['split','Delad vy'],['lyrics','Text + ackord']])viewButtons4[key]=b4(views4,label,()=>setView4(key));
 const mixButton4=b4(views4,'Mixer',()=>toggleMix4());b4(views4,'− Zoom',()=>zoom4(-1));b4(views4,'+ Zoom',()=>zoom4(1));let zoomLevel4=1;
@@ -2881,7 +2897,7 @@ function songId41(v){if(!v.uid41){v.uid41=crypto.randomUUID();persist()}return v
 const nav41=mk4('nav','nav41');head.after(nav41);const page41=mk4('section','page41');nav41.after(page41);page41.hidden=true;
 const prefBox503=mk4('details','settings503')
 profileLinks4.after(prefBox503)
-prefBox503.innerHTML='<summary>Inställningar</summary><label for="show503">Visa Studio</label><select id="show503"><option value="auto">Automatiskt</option><option value="yes">Visa alltid</option><option value="no">Dölj alltid</option></select><p>Automatiskt döljer Studio på telefoner och visar den på datorer och surfplattor. Datorns lokala ljudmotor kräver fortfarande en dator.</p><small role="status" id="prefStatus503"></small>'
+prefBox503.innerHTML='<summary>Inställningar</summary><label for="show503">Visa Studio</label><select id="show503"><option value="auto">Automatiskt</option><option value="yes">Visa alltid</option><option value="no">Dölj alltid</option></select><p>Studio är främst avsedd för PC och Mac. Automatiskt döljer Studio på telefoner och visar den på datorer och surfplattor. Datorns lokala ljudmotor kräver fortfarande en dator.</p><small role="status" id="prefStatus503"></small>'
 const select503=$('show503')
 function isPhone503(agent,mobile){
  if(/iPad|Tablet/i.test(agent)||(/Android/i.test(agent)&&!/Mobile/i.test(agent)&&!mobile))return false
@@ -2990,9 +3006,9 @@ const baseDraw44=drawQueue42;drawQueue42=function(){baseDraw44();const selected=
 setInterval(()=>{if(transport44.hidden)return;const yt=mode()==='yt'&&ready;const duration=yt?player.getDuration():lengthSec();const t=yt?player.getCurrentTime():now();if(Number.isFinite(duration)&&duration>0){seek44.max=duration;if(document.activeElement!==seek44)seek44.value=Math.max(0,t);time44.textContent=clock(t)+' / '+clock(duration)}},250);
 $('stage').onclick=()=>{navigate41('song');view44='lyrics';apply44()};$('big').onclick=()=>{navigate41('song');view44='lyrics';apply44();toggleFull()};
 const editBar449=mk4('nav','editBar449');layout431.before(editBar449);b4(editBar449,'← Låtbibliotek',()=>navigate41('library'));b4(editBar449,'Spara ändringar',async()=>{if(!s||busy||writing)return;const raw=$('url').value.trim(),sp=$('spotifyUrl').value.trim();if(raw&&!/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/.test(raw))return alert('Kontrollera YouTube-länken.');if(sp&&!spotifyLink(sp))return alert('Kontrollera Spotify-länken.');s.url=raw;s.spotifyUrl=spotifyLink(sp);persist();youtube();while(saving)await new Promise(r=>setTimeout(r,80));await sync();if(dirty||conflict)alert('Ändringarna är inte bekräftat sparade.');else notice('Ändringarna sparade')});b4(editBar449,'Spelaren',()=>navigate41('song'));const studioEdit503=b4(editBar449,'Studio',()=>navigate41('studio'));
-const help44=mk4('details','');mk4('summary','',help44).textContent='4.4 – Gemensam Spelare och spelkö';mk4('p','',help44).textContent='Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.';$('topics').prepend(help44);topics.unshift(help44);
-mk4('p','',help44).textContent='Spotify: välj Sök på Spotify för att söka efter aktuellt låtnamn i en ny flik. Kopiera låtens delningslänk, klistra in den under Spotify och spara. Välj Spotify i setlistan eller kön. Spotify visas i en inbäddad spelare med egna kontroller. Ladda om Spotify eller öppna låten externt vid problem. Automatisk övergång, repeat, mixer och textsynk styr inte Spotify. Välj Nästa manuellt.';
-mk4('p','',help44).textContent='Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.';
+
+
+
 apply44();
 
 window.queueDraw42=drawQueue42;
@@ -3007,6 +3023,23 @@ $('songsBtn').hidden=true;$('desk').hidden=true;$('rehearse').hidden=true;navBut
 // Keep existing account controls and server-side authorization.
 $('account').setAttribute('aria-label','Profil och inställningar');const pv41=mk4('small','', $('personal'));pv41.textContent='Version '+APP_VERSION;
 
+function link504(node,id,label){
+ if(!node)return
+ const btn=document.createElement('button')
+ btn.type='button';btn.className='context504';btn.textContent='? '+label
+ btn.setAttribute('aria-haspopup','dialog')
+ btn.onclick=()=>help(id)
+ node.append(btn)
+}
+link504(prefBox503,'studio504','Så fungerar Studio')
+link504(room4.querySelector('.roomtop'),'studio504','Studiohjälp')
+link504($('inputbox').querySelector('h3'),'record504','Inspelning')
+link504($('engineLinks504'),'engine504','Anslut ljudmotorn')
+link504($('engineLinks504'),'vst504','TONE3000 och VST3')
+link504($('tempo'),'tempo504','Tempo och loop')
+link504($('editor'),'tempo504','Klippredigering')
+link504($('fx'),'fx504','Effekter och export')
+link504($('pyPanel'),'deskGuide','Python och split')
 if(!specialLink){
  $('providerLogin').hidden=false
  $('googleLogin').onclick=()=>goProvider('google')

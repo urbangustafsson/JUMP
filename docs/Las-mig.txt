@@ -1,7 +1,7 @@
-J.U.M.P Studio 5.1.3
+J.U.M.P Studio 5.1.4
 
 1. Kom igång – navigering och första låten
-Låtbibliotek är startsidan och visar dina låtar, Setlistor hanterar sparade listor, Spelaren används för repetition och uppspelning och Studio för ljudspår och inspelning. Bandet och Chatt har egna knappar. Profilknappen samlar konto, hjälp och verktyg samt administration för behöriga.
+Låtbibliotek är startsidan och visar dina låtar, Setlistor hanterar sparade listor, Spelaren används för repetition och uppspelning och Studio för ljudspår och inspelning. Bandet och Chatt har egna knappar. Hjälp och Inställningar finns i huvudmenyn. Verktyg visas på dator.
 
 • Välj Ny låt i biblioteket och ange artist och titel.
 • Importera ljud eller ange en YouTube-länk och tryck Visa.
@@ -9,7 +9,7 @@ Låtbibliotek är startsidan och visar dina låtar, Setlistor hanterar sparade l
 • Vänta tills ändringarna sparats.
 
 2. Studio – från första spåret till färdig mix
-Studio är främst avsedd för PC och Mac. Under Profil → Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.
+Studio är främst avsedd för PC och Mac. Under Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.
 
 
 • Välj en låt med ljud i Låtbibliotek och öppna Studio. Saknas ljud kan du använda Projekt → Importera ljud. En YouTube- eller Spotify-länk ger inga redigerbara spår.
@@ -141,7 +141,7 @@ Grönt visar att webbläsaren håller skärmen vaken. Grått betyder vänteläge
 Förbered datorn. Installera Python (https://www.python.org/downloads/) 3.12 eller 3.11 i 64 bitar med Tkinter. Enbart 3.14 räcker inte för motorn. På Windows använder du ljudkortstillverkarens ASIO-drivrutin, på Mac Core Audio. Inbyggda gitarrljud fungerar utan extra plugin.
 
 
-• Hämta JUMP-Engine.py under Profil → Verktyg. Starta filen på samma dator som webbläsaren. I filens mapp kan du köra py -3.12 JUMP-Engine.py i PowerShell eller python3.12 JUMP-Engine.py i Terminal på Mac. För 3.11 byter du versionsnumret. Första starten behöver internet för att installera NumPy och sounddevice i en separat miljö.
+• Hämta JUMP-Engine.py under Verktyg. Starta filen på samma dator som webbläsaren. I filens mapp kan du köra py -3.12 JUMP-Engine.py i PowerShell eller python3.12 JUMP-Engine.py i Terminal på Mac. För 3.11 byter du versionsnumret. Första starten behöver internet för att installera NumPy och sounddevice i en separat miljö.
 
 • Välj Nej till VST3 första gången. Låt terminalen vara öppen och håll anslutningskoden privat. Stäng andra program som använder ASIO.
 
@@ -172,16 +172,16 @@ Spela in direkt i JUMP med VST3 (experimentellt).
 
 • Testa först ljudmotorn utan plugin. Stoppa, koppla från och avsluta hjälparen med Ctrl+C. Stäng andra ljudprogram.
 
-• Starta JUMP-Engine.py igen och välj Ja. Välj en betrodd gitarreffekt installerad på datorn. I Windows finns den ofta i C:\Program Files\Common Files\VST3. Om den visas som mapp, leta under Contents → x86_64-win. På Mac kan filväljaren ha svårt att öppna VST3-paket. Använd då ett kompatibelt musikprogram och WAV-import.
+• Starta JUMP-Engine.py igen och välj Ja. Välj Ja för en .vst3-mapp eller Nej för en enskild .vst3-fil. Ladda endast betrodda effekter. I Windows finns den ofta i C:\Program Files\Common Files\VST3. Om den visas som mapp, leta under Contents → x86_64-win. På Mac kan filväljaren ha svårt att öppna VST3-paket. Använd då ett kompatibelt musikprogram och WAV-import.
 
-• Hjälparen installerar pedalboard vid första användningen. Välj ljud i pluginfönstret och stäng fönstret så att hjälparen kan fortsätta. Låt terminalen vara öppen.
+• Hjälparen installerar pedalboard vid första användningen. Öppna redigeraren, välj ljud och stäng fönstret. Om redigeraren inte fungerar kan du prova standardljudet utan redigerare. Låt terminalen vara öppen.
 
-• Hämta ljudkort igen med den nya koden. Välj VST3 under Amp Model och Dry + Wet. Anslut motorn, höj medhörningen försiktigt och spela in. Pluginen ersätter motorns inbyggda gitarrljud. Studions spåreffekter kan lägga ytterligare effekt på Wet.
-Hjälparen laddar en plugin åt gången. Starta om den för att byta plugin eller förinställning. Välj en ljudeffekt som klarar stereo och fasta ljudblock. Om pluginen inte öppnas eller ljudet hackar, starta om med Nej och använd de inbyggda ljuden. Ingen VST3 ingår i paketet.
+• Efter Scan Devices visas pluginens namn eller ett fel under förstärkaren. En laddad plugin väljs automatiskt. Om du växlat till en inbyggd modell kan du välja Use VST3. Lyssna via Wet Monitor och välj Wet eller Dry + Wet för inspelning med effekt. Välj VST3 under Amp Model och Dry + Wet. Anslut motorn, höj medhörningen försiktigt och spela in. Pluginen ersätter motorns inbyggda gitarrljud. Studions spåreffekter kan lägga ytterligare effekt på Wet.
+Hjälparen laddar en plugin åt gången. Starta om den för att byta plugin eller förinställning. Välj en effekt som tar emot stereo. Mono- och stereoutgång stöds. Om pluginen inte öppnas eller ljudet hackar, starta om med Nej och använd de inbyggda ljuden. Ingen VST3 ingår i paketet.
 
 29. Datorverktyg, Python, Split och MP3
 För snabbare lokal separation kan du prova JUMP-Parallel.py. Starta hjälparen och ange dess egen kod under Python · parallell CPU. Börja med fyra trådar. Den använder en annan kod än ljudmotorn. Webbläsarens separation kräver ingen Python.
-Under profilmenyn → Verktyg hämtar du skripten en gång. Använd Python 3.11 eller 3.12 med Tkinter. Starta skriptet på datorn. Välj sedan din lokala video eller ljudfil i dialogrutan. Första starten kan kräva internet och flera GB ledigt för separation.
+Under Verktyg hämtar du skripten en gång. Använd Python 3.11 eller 3.12 med Tkinter. Starta skriptet på datorn. Välj sedan din lokala video eller ljudfil i dialogrutan. Första starten kan kräva internet och flera GB ledigt för separation.
 
 Split ger originalmix och sex stämmor när du svarar Ja. Välj NVIDIA om du har ett kompatibelt kort eller använd CPU. Importera de sju MP3-filerna från den nya JUMP-mappen. MP3-konverteraren sparar en fil bredvid originalet. För egna videor kan du först hämta MP4 från YouTube Studio.
 

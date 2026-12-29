@@ -314,7 +314,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <li>Öppna Inspelning → Ljudingång. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.</li>
 <li>Spela in en kort tagning, stoppa och lyssna. Välj <b>Spara tagningar i biblioteket</b> innan du byter låt eller laddar om. Kontrollera att sparandet är klart.</li>
 <li>Justera volym och panorering i Mixer. Välj Spår → Effekter för efterbearbetning. Exportera WAV-mix ger en färdig stereofil. Spara även tagningarna om du vill fortsätta redigera.</li></ol><p>Sök i hjälpen efter <b>medhörning</b>, <b>loop</b>, <b>VST3</b> eller <b>ordna</b> för mer information.</p></details>
-<details><summary>Spelaren på mobilen</summary><p>Tryck på en låttitel för text och ackord eller på ▶ för att spela. Öppna Kö för setlistor. Mixer styr ljudet och visar M och S för separata spår. För YouTube finns videon under Mixer. Aa · Mer innehåller textstorlek, ljudkälla och tidsättning. Helskärm fyller appytan med text. Tryck Avsluta för att få tillbaka kontrollerna.</p></details><details id="queue504"><summary>Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details>
+<details><summary>Bakgrundsljud på mobilen</summary><p>Välj Ljudfil i Spelaren. Justera spåren i Mixer, välj Aa · Mer → Bakgrundsljud och tryck på ▶ när mixen är klar. Du kan nu prova att låsa skärmen eller byta app. Telefonen avgör om ljudet fortsätter. Läget spelar den aktuella låten en gång och använder en tillfällig stereofil på enheten. Setlistan fortsätter inte automatiskt. Gå tillbaka till Spelaren för att ändra mixen. YouTube och Spotify styr sin egen uppspelning.</p></details><details><summary>Spelaren på mobilen</summary><p>Tryck på en låttitel för text och ackord eller på ▶ för att spela. Öppna Kö för setlistor. Mixer styr ljudet och visar M och S för separata spår. För YouTube finns videon under Mixer. Aa · Mer innehåller textstorlek, ljudkälla och tidsättning. Helskärm fyller appytan med text. Tryck Avsluta för att få tillbaka kontrollerna.</p></details><details id="queue504"><summary>Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details>
 <details id="spotify504"><summary>Spotify i Spelaren</summary><p>Välj Sök på Spotify för att söka efter aktuellt låtnamn i en ny flik. Kopiera låtens delningslänk, klistra in den under Spotify och spara. Välj Spotify i setlistan eller kön. Spotify visas i en inbäddad spelare med egna kontroller. Ladda om Spotify eller öppna låten externt vid problem. Automatisk övergång, repeat, mixer och textsynk styr inte Spotify. Välj Nästa manuellt.</p></details>
 <details id="youtubeHelp4410"><summary>YouTube – problem med uppspelning</summary><p>Tryck Spela i videon. Vid krav på inloggning, öppna YouTube i samma webbläsarprofil, logga in och ladda om videon i JUMP. Om inbäddning blockeras, öppna videon på YouTube eller välj en annan källa. Extern uppspelning följer inte JUMP:s tidsmarkeringar.</p></details>
 
@@ -451,7 +451,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.3.0';
+const APP_VERSION='5.3.2';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -822,7 +822,7 @@ function authClient(){
  db=supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{flowType:"pkce",storage,storageKey:key,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
  db.auth.onAuthStateChange((event,session)=>{
  if(!quitting&&!$('studio').hidden&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){
- stop();disconnectMic();clearInterval(polling);$('studio').hidden=true
+ window.endListen532?.();stop();disconnectMic();clearInterval(polling);$('studio').hidden=true
  location.reload()
  }
  })
@@ -1283,20 +1283,24 @@ function wave(buf){
  for(let c=0;c<n;c++){let a=buf.getChannelData(c);for(let i=0;i<len;i++)v.setInt16(44+(i*n+c)*2,Math.round(32767*Math.min(1,Math.max(-1,a[i]))),true)}
  return new Blob([b],{type:'audio/wav'})
 }
-$('bounce').onclick=async()=>{
- if(!tracks.length||armed)return
- const name=s.title
- $('bounce').disabled=true;logRoom('Skapar stereomix…')
- try{
+async function renderMix532(listen=false){
  const ac=new OfflineAudioContext(2,Math.ceil((lengthSec()+(tracks.some(t=>settings(t).on&&(settings(t).room||settings(t).echo||settings(t).ir))?2.5:0))*ctx.sampleRate),ctx.sampleRate)
  for(let t of tracks){
  let g=ac.createGain(),pan=ac.createStereoPanner()
- g.gain.value=route(t)*bus.gain.value;pan.pan.value=t.pan.pan.value
+ g.gain.value=route(t)*bus.gain.value*(listen?listening.gain.value:1);pan.pan.value=t.pan.pan.value
  g.connect(pan).connect(ac.destination);const input=ac.createGain();effects(ac,input,g,settings(t));runSource(ac,t,input,0,0)
  }
  let mix=await ac.startRendering(),peak=0
  for(let c=0;c<2;c++)for(let v of mix.getChannelData(c))peak=Math.max(peak,Math.abs(v))
  if(peak>1)for(let c=0;c<2;c++){let a=mix.getChannelData(c);for(let i=0;i<a.length;i++)a[i]*=.99/peak}
+ return {mix,peak}
+}
+$('bounce').onclick=async()=>{
+ if(!tracks.length||armed)return
+ const name=s.title
+ $('bounce').disabled=true;logRoom('Skapar stereomix…')
+ try{
+ const {mix,peak}=await renderMix532()
  const a=document.createElement('a');a.href=URL.createObjectURL(wave(mix));a.download=name+' - JUMP.wav';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  logRoom(peak>1?'WAV klar. Nivån sänktes för att undvika klippning.':'Stereomix klar · WAV 16 bit')
  }catch(e){logRoom('Export misslyckades. '+e.message)}finally{$('bounce').disabled=false}
@@ -1523,6 +1527,7 @@ function displayFiles(){
 }
 function mb(n){return (n/1e6).toFixed(2)+' MB'}
 function clearAudio(){
+ window.endListen532?.()
  $('audition').pause();$('audition').removeAttribute('src');$('audition').hidden=true
  if(previewURL)URL.revokeObjectURL(previewURL)
  choice=null;$('replaceFile').disabled=true
@@ -1970,7 +1975,7 @@ function portrait(id){
  return node
 }
 function identity(){
- $('account').replaceChildren(portrait(uid),me?.display_name||'Min profil')
+ $('account').replaceChildren(portrait(uid),el('span',me?.display_name||'Min profil'))
  const photoButton=el('button');photoButton.type='button';photoButton.className='photo4';photoButton.title='Ändra profilbild';photoButton.setAttribute('aria-label','Ändra profilbild');photoButton.append(portrait(uid));photoButton.onclick=()=>$('pic').click();$('who').replaceChildren(photoButton,me?.display_name||'Min profil')
  $('roster').replaceChildren()
  for(let [id,name] of people){let item=el('span');item.append(portrait(id),name);$('roster').append(item)}
@@ -3468,9 +3473,24 @@ const phone53=matchMedia('(max-width:760px), (max-height:520px) and (pointer:coa
 const root53=$('studio'),top53=mk4('div','phoneTop'),dock53=mk4('div','phoneDock')
 $('bar').before(top53);transport44.after(dock53)
 const menu53=b4($('studio').querySelector('header'),'☰ Meny',()=>root53.classList.toggle('expanded53'));menu53.id='phoneMenu'
+menu53.setAttribute('aria-label','Meny');menu53.setAttribute('aria-controls','nav41')
+menu53.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Meny</span>'
+function updateMenu531(){
+ const expanded=root53.classList.contains('expanded53')
+ menu53.setAttribute('aria-expanded',String(expanded))
+ menu53.querySelector('path').setAttribute('d',expanded?'M5 5l14 14M19 5L5 19':'M4 6h16M4 12h16M4 18h16')
+}
+function positionLogout531(){
+ const target=phone53.matches?profileLinks4:accountActions
+ target.append($('logout'))
+}
+positionLogout531()
+phone53.addEventListener('change',positionLogout531)
+menu53.addEventListener('click',updateMenu531)
+updateMenu531()
 function close53(){
  root53.dataset.drawer=''
- root53.classList.remove('expanded53')
+ root53.classList.remove('expanded53');updateMenu531()
  for(const b of dock53.children)b.setAttribute('aria-pressed','false')
 }
 function drawer53(key,b){
@@ -3523,6 +3543,97 @@ phone53.addEventListener('change',close53)
 new MutationObserver(()=>{if(!onstage){close53();root53.classList.remove('wide53');wide53.textContent='Helskärm'}}).observe(document.body,{attributes:true,attributeFilter:['class']})
 window.sync53=sync53
 window.phoneView53=()=>phone53.matches
+
+// Phone song actions live outside the narrow grid cell.
+const actions532=mk4('dialog','actions532',document.body)
+actions532.setAttribute('aria-labelledby','actionTitle532')
+const title532=mk4('h3','actionTitle532',actions532)
+const choices532=mk4('div','',actions532)
+b4(actions532,'Avbryt',()=>actions532.close())
+actions532.addEventListener('click',e=>{
+ if(e.target!==actions532)return
+ const r=actions532.getBoundingClientRect()
+ if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)actions532.close()
+})
+page41.addEventListener('click',e=>{
+ const d=e.target.closest('details.actions446')
+ if(!phone53.matches||!d||!e.target.closest('summary'))return
+ e.preventDefault()
+ closeMenus520()
+ title532.textContent=d.closest('.row41').querySelector('.title446').textContent
+ choices532.replaceChildren()
+ for(const original of d.querySelectorAll('button')){
+  const btn=b4(choices532,original.textContent,()=>{
+   actions532.close()
+   if(original.isConnected)original.click()
+  })
+  btn.disabled=original.disabled
+ }
+ actions532.showModal()
+ actions532.scrollTop=0
+})
+// A temporary stereo file hands playback to the system audio controls.
+const listen532=mk4('dialog','listen532',document.body)
+listen532.setAttribute('aria-labelledby','listenTitle532')
+const listenTitle532=mk4('h3','listenTitle532',listen532)
+const progress532=mk4('p','',listen532)
+progress532.setAttribute('role','status')
+const media532=mk4('audio','',listen532)
+media532.controls=true
+media532.preload='metadata'
+mk4('p','',listen532).textContent='Gäller den här låten. Starta ljudet innan du låser skärmen. Tillbaka pausar ljudet och återgår till samma position i Spelaren.'
+b4(listen532,'Tillbaka till Spelaren',()=>listen532.close())
+let task532=0,url532='',track532=null,prior532
+listen532.onclose=()=>{
+ ++task532
+ if(track532===s&&media532.readyState&&url532){
+  pos=media532.ended?0:Math.min(media532.currentTime,lengthSec())
+  focusRow=-2
+ }
+ media532.pause()
+ media532.removeAttribute('src')
+ media532.load()
+ if(url532)URL.revokeObjectURL(url532)
+ url532='';track532=null
+ try{if(prior532)navigator.audioSession.type=prior532}catch{}
+ prior532=null
+ try{if(navigator.mediaSession)navigator.mediaSession.metadata=null}catch{}
+}
+window.endListen532=()=>{if(listen532.open){track532=null;listen532.close()}}
+const listenBtn532=b4($('tools'),'Bakgrundsljud',async()=>{
+ if(!onstage||mode()!=='file'||loading||!tracks.length||armed||recording||busy||writing||!lengthSec()){
+  $('guide').textContent='Välj Ljudfil och vänta tills spåren laddats. Avsluta eventuell tidsättning eller inspelning.'
+  return
+ }
+ const duration=lengthSec()
+ if(duration>900){$('guide').textContent='För låtar över 15 minuter kan du exportera WAV i Studio och lyssna i en extern spelare.';return}
+ cancel42();stop();close53()
+ const offset=pos>=duration?0:pos,job=++task532
+ track532=s
+ listenTitle532.textContent=s.title
+ progress532.textContent='Förbereder en tillfällig mix på enheten…'
+ media532.hidden=true
+ listen532.showModal()
+ try{
+  const {mix}=await renderMix532(true)
+  if(job!==task532||!listen532.open||s!==track532)return
+  url532=URL.createObjectURL(wave(mix))
+  media532.onloadedmetadata=()=>{
+   if(job!==task532)return
+   media532.currentTime=offset
+   progress532.textContent='Tryck på ▶ för att spela med dina valda spårnivåer.'
+  }
+  media532.onplay=()=>{
+   try{if(navigator.audioSession){prior532??=navigator.audioSession.type;navigator.audioSession.type='playback'}}catch{}
+   try{navigator.mediaSession.metadata=new MediaMetadata({title:track532.title,artist:'J.U.M.P'})}catch{}
+   progress532.textContent='Bakgrundsljud · en låt utan automatisk fortsättning'
+  }
+  media532.onerror=()=>{if(job===task532)progress532.textContent='Mobilen kunde inte spela den tillfälliga filen.'}
+  media532.hidden=false
+  media532.src=url532
+ }catch{if(job===task532)progress532.textContent='Mixen kunde inte skapas. Prova med färre spår eller en kortare låt.'}
+})
+listenBtn532.id='listenBtn532'
 
 if(!specialLink){
  $('providerLogin').hidden=false
@@ -3634,5 +3745,93 @@ body.perform #studio[data-drawer=video] #layout431 aside{display:block!important
 #studio #phoneTop button:last-child{flex-shrink:0}
 #studio #home431{flex:1;overflow:hidden}
 body.perform #studio #layout431 main #reader{background:#101116}
+}
+
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+#studio>header,body.perform #studio[data-drawer=nav]>header{
+ flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:8px;
+ padding:4px 0;margin:0;background:transparent;overflow:visible;flex:none
+}
+#studio>header #home431{flex:1 1 auto;gap:7px;min-width:0;height:44px;padding:0;justify-content:flex-start}
+#studio>header #home431 strong{font-size:21px;line-height:1;letter-spacing:-.7px;white-space:nowrap}
+#studio>header #home431 .badge{display:block;width:32px;height:32px;flex:0 0 32px;margin:0;background-size:contain}
+#studio>header #accountActions445{flex:0 1 auto;min-width:44px;margin:0}
+#studio>header #accountActions445 #account,#studio>header #phoneMenu{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ box-sizing:border-box;height:44px;min-height:44px;margin:0;
+ background:#22242d;border:1px solid #353842;border-radius:12px;
+ color:#f0f1f5;font:500 14px/1 system-ui;padding:0 11px;white-space:nowrap
+}
+#studio>header #accountActions445 #account{padding:0 11px 0 6px;max-width:min(35vw,158px);flex:0 1 auto}
+#studio>header #account .portrait{width:30px;height:30px;flex:0 0 30px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px #ffffff30}
+#studio>header #account span:not(.portrait){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studio>header #phoneMenu{flex:none}
+#studio>header #phoneMenu[aria-expanded=true],#studio>header #account[aria-expanded=true]{border-color:#baf563;color:#baf563}
+#studio #profile4links #logout{display:inline-flex;align-items:center;gap:7px;margin:0}
+#studio #nav41,body.perform #studio[data-drawer=nav]>#nav41{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:3px 0 10px}
+#studio #nav41 button{min-height:42px;border-radius:10px;font:500 13px/1.2 system-ui}
+#studio #nav41 button[aria-current=page]{background:#baf563;color:#15200a;font-weight:650}
+}
+@media(max-width:359px){
+#studio>header #phoneMenu span{display:none}
+#studio>header #phoneMenu{width:44px}
+#studio>header #home431 strong{font-size:18px}
+#studio #nav41 button{font-size:12px}
+}
+#listenBtn532{display:none}
+:is(#actions532,#listen532)[open]{
+ box-sizing:border-box;width:min(420px,calc(100vw - 24px));max-width:calc(100vw - 24px);
+ max-height:calc(100dvh - 40px);margin:auto;padding:16px;border:1px solid #444753;
+ background:#191b23;color:#f5f6fa;border-radius:18px;overflow:auto;overscroll-behavior:contain;
+ box-shadow:0 12px 50px #0008;text-align:left;overflow-wrap:break-word
+}
+:is(#actions532,#listen532)::backdrop{background:#05060acc}
+:is(#actions532,#listen532) h3{margin:0 0 14px;font:600 17px/1.35 system-ui}
+:is(#actions532,#listen532) button{width:100%;margin:0;min-height:46px;font:500 16px/1.3 system-ui}
+#actions532>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#actions532>div button{text-align:left;padding:10px 14px;background:#252832;white-space:normal;word-break:normal;overflow-wrap:normal}
+#actions532>div button:first-child{color:#baf563}
+#actions532>div button:last-child{color:#ffaaa7}
+#actions532>button{margin-top:12px}
+#listen532 audio{width:100%;max-width:100%}
+#listen532 p{font:15px/1.5 system-ui;color:#d4d7df}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+ html{-webkit-text-size-adjust:100%}
+ #studio[data-source=file] #tools #listenBtn532{display:block;color:#baf563}
+ #studio #page41 .library446 .row41{grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px}
+ #studio #page41 .actions446 summary{list-style:none;padding:0;display:grid;place-items:center;min-height:44px;width:44px;background:#262932;border-radius:9px;font:600 24px/1 system-ui}
+ #studio #page41 .actions446 summary::-webkit-details-marker{display:none}
+ #studio #page41 .actions446 summary:before{content:none}
+ #studio #page41 .library446 .row41>button{height:44px;padding:0}
+ #studio #page41 .title446{word-break:normal;overflow-wrap:anywhere}
+ #studio #page41>button,#studio #profile4links button,#studio #editBar449 button{white-space:normal;max-width:100%;margin-inline:0;padding:9px}
+ #studio #page41>button{width:100%}
+ #studio #page41>button:first-of-type{background:#30333c}
+ #studio #editBar449{display:none}
+ body.editing449 #studio #editBar449{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #studio #editBar449 button{min-width:0;min-height:44px}
+ #login,#login section,#studio :is(#menus,#page41,#room,#layout431,main,aside,form,fieldset,section,nav,details,#group,#personal,#chatBox,#toolPanel,#adminPanel,#profile4links,#sharedRows,#manage446),dialog{box-sizing:border-box;min-width:0;max-width:100%}
+ #studio :is(#menus,#room,#layout431,#page41) :is(input,textarea,select,button,img,video,iframe),#login :is(input,button),dialog :is(textarea,input,select,button){box-sizing:border-box;max-width:100%}
+ #studio :is(#menus,#room,#page41,#editBar449) :is(form,nav)>*,#studio #profile4links>*,#studio #queue42opts>*{min-width:0;max-width:100%;white-space:normal}
+ #studio #accountActions445 #account span:not(.portrait){white-space:nowrap;word-break:normal;overflow-wrap:normal}
+ #studio #menus:not([hidden]){width:auto;max-height:calc(100dvh - 84px);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ #studio #menus :is(nav,form),#studio #room nav,#studio #queue42 nav,#studio #queue42opts{flex-wrap:wrap}
+ #studio #menus :is(p,a,small),#manual :is(p,a,li),#studio #history{overflow-wrap:anywhere}
+ #studio #queue42 .row41 select{flex-basis:100%}
+ #studio #queue42 .row41 button:not(.song43){flex:1;padding:5px}
+ #studio #queue42 .row41 .song43{width:100%;white-space:normal}
+ #studio #room #studio4menu details>div{position:fixed;inset:15dvh 12px auto;width:auto;max-height:70dvh;overflow:auto}
+ #studio #room #studio4views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studio #room #studio4views button{white-space:normal;padding:7px}
+ #studio #room .roomtop{flex-wrap:wrap}
+ body.editing449 #studio #layout431 main{grid-template-columns:minmax(0,1fr)}
+ body.editing449 #studio #sheet{overflow:auto;max-width:100%}
+ body.editing449 #studio #lyrics{width:100%;min-height:40dvh}
+ #studio #findChords{flex-wrap:wrap}
+ #studio #compose textarea{min-width:0}
+ #studio #history img{max-width:100%;object-fit:contain}
+ #manual[open],#wakeDialog[open]{box-sizing:border-box;width:calc(100vw - 20px);max-height:92dvh;overflow:auto}
+ #manual #helpQuery{width:100%}
+ #studio #layout431 #reader .line{word-break:normal;overflow-wrap:anywhere}
 }
 </style></html>

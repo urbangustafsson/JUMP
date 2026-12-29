@@ -252,7 +252,7 @@ body.perform{overflow:hidden}
 <small>Automatiskt stopp vid 24 miljoner sampel (cirka 8 minuter vid 48 kHz). Spela in ett monospår i taget från spelmarkören. M tystar och S väljer solospår. Använd hörlurar vid medhörning. Exporten använder mixerns inställningar. YouTube-ljud ingår inte.</small>
 </section>
 <button id=alertChat role=status hidden></button><div id=bar hidden>
-<div id=caption><em id=songname></em><small id=state></small><button class=wakeBtn id=wakeLive aria-haspopup=dialog><span>Skärm · Auto</span></button><button id=stageCount hidden></button><span id=count></span></div>
+<div id=caption><button type=button id=songname></button><small id=state></small><button class=wakeBtn id=wakeLive aria-haspopup=dialog><span>Skärm · Auto</span></button><button id=stageCount hidden></button><span id=count></span></div>
 <nav id=tools><button id=full>Helskärm</button><button id=less>A−</button><button id=more>A+</button><select id=source aria-label="Uppspelning"><option value=yt>YouTube</option><option value=file>Ljudfil</option><option value=paper>Endast text</option><option value=spotify>Spotify</option></select><button id=follow>Följ text</button><button id=record>Tidsätt</button></nav>
 <nav id=cuebar hidden><button id=tap class=hot>Markera rad</button><button id=undo>Ångra</button><button id=finish>Klar</button></nav>
 <div id=guide></div></div>
@@ -276,7 +276,7 @@ body.perform{overflow:hidden}
 </div><hr>
 <label class=hot>Importera ljud eller video<input hidden id=file type=file accept="audio/*,video/*"></label>
 <p><label>Importera mix och spår<input type=file hidden multiple id=parts accept="audio/*"></label></p><p id=msg>Välj exempelvis MP3, WAV eller MP4.</p>
-<div id=deck hidden><input type=range id=seek value=0 step=.01><nav><button id=play>▶ Spela</button><small id=time></small></nav><div class=monitorOut title="Lyssningsvolym · påverkar inte WAV-exporten"><label for=out1>Master Out</label><input id=out1 type=range min=0 max=100 value=100 step=1><output for=out1>100%</output></div><div id=mixer></div><button id=split hidden>Byt mellan mix och spår</button></div>
+<div id=deck hidden><input type=range id=seek value=0 step=.01><nav><button id=play>▶ Spela</button><small id=time></small></nav><div class=monitorOut title="Lyssningsvolym · påverkar inte WAV-exporten"><label for=out1>Output</label><input id=out1 type=range min=0 max=100 value=100 step=1><output for=out1>100%</output></div><div id=mixer></div><button id=split hidden type=button role=switch aria-label="Separata spår" aria-checked="false"><span>Mix</span><span>Spår</span></button></div>
 <hr><h3>YouTube • referens</h3><nav id=ytTools style="margin-bottom:12px"><a id=ytSearch target="_blank" rel="noopener noreferrer"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect y="1" width="26" height="18" rx="5" fill="#f00"/><path d="M10 5.5V14.5L18 10Z" fill="white"/></svg>Sök på YouTube</a></nav><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">YouTube: öppna YouTube för att kontrollera din inloggning. Ladda sedan om med Visa.</small><div id=video></div><hr><h3>Spotify • referens</h3><nav id=spotifyTools style="margin-bottom:12px"><a id=spotifySearch target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1ed760"/><path d="M7 12 Q17 8 25 14 M8 17 Q17 13 23 19 M10 22 Q16 19 21 23" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>Sök på Spotify</a></nav><nav><input id=spotifyUrl placeholder="Spotify-länk till låt" style="width:68%"><button id=spotifySave>Spara länk</button></nav><a id=spotifyOpen target="_blank" rel="noopener noreferrer" hidden>Öppna i Spotify ↗</a><small id=spotifyStatus style="display:block"></small></section></aside>
 <section><input id=title placeholder="Låtens namn"><nav id=findChords aria-label="Sök ackord i ny flik"><small>Sök ackord</small><a id="ugSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACoUlEQVR4AcWXPWzTUBDH79lNmiBQk60ZEsHQDaSENRVsDK2YkEBFDEgslToxgYCBgSUjEpW6FBAMqAtCRWQmUVlppWQiDNAMdMMhSKXKh7m/E1fx17PjuslPshL72b7/u7t35yeISaVS54UQr/hvHqd0umh8fNZ1/b6maT/E0PjuBAw7hLCIgppMJl/TYOaTJsETz4t0Ov2bJj97E02ZonGQmqGQXFzo09xZnVp/BdUbimUM11dvdY3fR8/j0vdIBawsdWn/l6Avu6rlxas3OzR3Tj++D/eUNuNUrqqW8TsPE+SHrwc+rv8zDGxsxfnlHcpl+o57chmd1p8cOa7bPeMGklD3GsSM994fGr9g56tK78ozhiDMcPlKz/CSG7VvCl29myQ/pB5AfOFWGCltxgw3j1KuDsQ8uNdxPFv/7j97gDrwVHbDn7ZgPxEn06zrOPIDIbi0YA0NxDZ+njAEJjCAmXqxWOjRNufKKBeunTE8GImAIGQz1tc0kSfDVVPjZEQo3QhdB+w0RzwEw8gLczmuPZv1fC4yAaZhtzohQyrAL/YmqIowenu5S+MiFZCd77MA1XO8yMkHVy9e7lFYpOskl5G7sXmg8DJUWGSwNR+5ALMH5G8k6fpagj5Vx08pqYBiIXhMUZBabRobqYB6Y9DdgpCb1x1JCK+YvcMLqc9QPN6WjqhcUWn/QEiN2yshDMMrZiv3QuqBHX4YVazy5tCz6xWHZXi0TbfawtG4vPAtxUjE7RcDA3BljcOCPp/lczQgexMC+Ara2IpRJALsImQYM38ZC2w8sABTxMpSh4+eQwgMI1yPeeZBKmcoAaOYH6QQhRxpcoJCRBgia8dhwSrQaHoYG5M9mhK8N6xMfXOqYIuMP3x8oMmEA4axPS/A9n9i2izUKS8lGAAAAABJRU5ErkJggg==">Ultimate Guitar</a><a id="chSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAALVBMVEVHcEwKgoIKgoIKgoIKgoIJgoL///8AfHwOiYk2kZHd7e2419d3srKWw8NlqKh4Od4lAAAABXRSTlMAi8ww/XzM4P0AAAE2SURBVFiF1ZfbEoMgDEQFCeGm//+5La2VTEcoZp+6z+6ZXACTZXlrNdbRtJw16yK12nnzR1YgzH17lQH9J0HtPwir3k9U66CoX5MFA6ghABWoMlgGNYcb5+9KbsH8RH8AYGaiGLUA5pKTfyqoAByzP6QBMJ12FYBj8hAgeg8BgscAnDAAF2FOW9l7/i5A2Hd+HaZbABFAGpgHEbQKhLG/A2gt3H74rwEig271x4DcKqADpOkMrgEBBIhrtOsiaE3QARgFiAgKGgHchawDiKugPEh5vgjXgM1Ph/DrNuLvgU+FFC+SyKH2Iue7EZD/EvQqawCykzrAN0Hzc91AgJwO1ANGOOYTLaCOOBRiVfeLmSmNaXCa8TEPHnXhYRse9+GFA1558KULqIJDF0dwdXWnH1++kfX/AVsfUTpTg+rQAAAAAElFTkSuQmCC">Chordify</a></nav><nav style="margin-bottom:20px"><button class=hot id=stage>▶ Spela med</button><button id=big>⛶ Helskärm</button></nav><nav><h3 style="margin-right:auto">02 / Ackordblad</h3><label>Öppna text / LRC<input id=txt hidden type=file accept=".txt,.lrc,.cho,.pro"></label><button onclick="print()">Skriv ut</button></nav>
 <textarea id=lyrics placeholder="Klistra in sångtexten här. Du kan också skriva [Am]före ett ord."></textarea>
@@ -314,7 +314,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <li>Öppna Inspelning → Ljudingång. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.</li>
 <li>Spela in en kort tagning, stoppa och lyssna. Välj <b>Spara tagningar i biblioteket</b> innan du byter låt eller laddar om. Kontrollera att sparandet är klart.</li>
 <li>Justera volym och panorering i Mixer. Välj Spår → Effekter för efterbearbetning. Exportera WAV-mix ger en färdig stereofil. Spara även tagningarna om du vill fortsätta redigera.</li></ol><p>Sök i hjälpen efter <b>medhörning</b>, <b>loop</b>, <b>VST3</b> eller <b>ordna</b> för mer information.</p></details>
-<details><summary>Bakgrundsljud på mobilen</summary><p>Välj Ljudfil i Spelaren. Justera spåren i Mixer, välj Aa · Mer → Bakgrundsljud och tryck på ▶ när mixen är klar. Du kan nu prova att låsa skärmen eller byta app. Telefonen avgör om ljudet fortsätter. Läget spelar den aktuella låten en gång och använder en tillfällig stereofil på enheten. Setlistan fortsätter inte automatiskt. Gå tillbaka till Spelaren för att ändra mixen. YouTube och Spotify styr sin egen uppspelning.</p></details><details><summary>Spelaren på mobilen</summary><p>Tryck på en låttitel för text och ackord eller på ▶ för att spela. Öppna Kö för setlistor. Mixer styr ljudet och visar M och S för separata spår. För YouTube finns videon under Mixer. Aa · Mer innehåller textstorlek, ljudkälla och tidsättning. Helskärm fyller appytan med text. Tryck Avsluta för att få tillbaka kontrollerna.</p></details><details id="queue504"><summary>Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details>
+<details><summary>Bakgrundsljud på mobilen</summary><p>Välj Ljudfil i Spelaren. Justera spåren i Mixer, välj Aa · Mer → Bakgrundsljud och tryck på ▶ när mixen är klar. Du kan nu prova att låsa skärmen eller byta app. Telefonen avgör om ljudet fortsätter. Läget spelar den aktuella låten en gång och använder en tillfällig stereofil på enheten. Setlistan fortsätter inte automatiskt. Gå tillbaka till Spelaren för att ändra mixen. YouTube och Spotify styr sin egen uppspelning.</p></details><details><summary>Spelaren på mobilen</summary><p>Tryck på en låttitel för text och ackord eller på ▶ för att spela. Öppna Kö för setlistor. Mixer styr ljudet och visar M och S för separata spår. För YouTube finns videon under Mixer. Aa · Mer innehåller textstorlek, ljudkälla och tidsättning. Helskärm fyller appytan med text. Tryck Avsluta för att få tillbaka kontrollerna.</p></details><details><summary>Välj låt och byt namn i Spelaren</summary><p>Tryck på låtrubriken. Överst kan du ändra namnet på den aktuella låten med Byt namn. Sök på låt eller artist och välj en rad för att öppna låten. Uppspelningen startar när du trycker på Spela. Tryck på klockan vid profilen för att öppna bandchatten.</p></details><details id="queue504"><summary>Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details>
 <details id="spotify504"><summary>Spotify i Spelaren</summary><p>Välj Sök på Spotify för att söka efter aktuellt låtnamn i en ny flik. Kopiera låtens delningslänk, klistra in den under Spotify och spara. Välj Spotify i setlistan eller kön. Spotify visas i en inbäddad spelare med egna kontroller. Ladda om Spotify eller öppna låten externt vid problem. Automatisk övergång, repeat, mixer och textsynk styr inte Spotify. Välj Nästa manuellt.</p></details>
 <details id="youtubeHelp4410"><summary>YouTube – problem med uppspelning</summary><p>Tryck Spela i videon. Vid krav på inloggning, öppna YouTube i samma webbläsarprofil, logga in och ladda om videon i JUMP. Om inbäddning blockeras, öppna videon på YouTube eller välj en annan källa. Extern uppspelning följer inte JUMP:s tidsmarkeringar.</p></details>
 
@@ -344,9 +344,9 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <details><summary>Tidsätt och Följ text</summary>
 <p>Välj rätt ljudkälla och vänta tills den laddats. Tryck <b>Tidsätt</b> för att starta. Tryck mellanslag eller Markera rad när den inramade raden börjar. Ångra tar tillbaka en markering. Klicka på en rad för att välja var du vill fortsätta. Avsluta med Klar.</p>
 <p><b>Följ text</b> rullar till aktuell rad. Klicka på en tidsatt rad för att spola. Videon och ljudfilen har separata tider. Ändrat antal textrader kan nollställa tiderna. Äldre delningar kan behöva delas på nytt.</p></details>
-<details><summary>Volym, Master Out, M och S</summary>
-<p>Växla mellan originalmix och separata spår. Dra reglagen för balans. <b>M</b> tystar spåret. <b>S</b> spelar bara valda solospår. Klicka på spårnamnet i Spelaren för att hämta originalfilen.</p>
-<p><b>Master Out</b> styr lyssningen för alla appens ljudspår och sparas på enheten. YouTube har egen volym. Studions <b>Master</b> påverkar även WAV-exporten. Vid tystnad, kontrollera båda reglagen, M och S samt datorns ljudutgång.</p></details>
+<details><summary>Volym, Output, M och S</summary>
+<p>Använd Mix / Spår när båda finns. På mobilen öppnar du Mixer för Output och Mix / Spår. Dra reglagen för balans. <b>M</b> tystar spåret. <b>S</b> spelar bara valda solospår. Klicka på spårnamnet i Spelaren för att hämta originalfilen.</p>
+<p><b>Output</b> i Spelaren och <b>Master Out</b> i Studio styr lyssningen för alla appens ljudspår och sparas på enheten. YouTube har egen volym. Studions <b>Master</b> påverkar även WAV-exporten. Vid tystnad, kontrollera båda reglagen, M och S samt datorns ljudutgång.</p></details>
 <details id="record504"><summary>Studio, inspelning och medhörning</summary>
 <p>Anslut ditt ljudkort och välj <b>Anslut ljudingång</b>. Tillåt mikrofonen och välj enhet samt ingångskanal. Använd hörlurar vid medhörning. Om du redan hör ljudet direkt genom ljudkortet kan du lämna appens medhörning avstängd.</p>
 <p>Namnge spåret, placera markören och välj Spela in. Kompensation flyttar en fördröjd inspelning tidigare med angivet antal millisekunder. Kompensation minskar inte fördröjningen i hörlurarna. Med Scarlett kan du slå på Direct Monitor och stänga av medhörning i JUMP för att höra den rena gitarren direkt. Webbinspelning ger ett monospår åt gången. <b>Spara tagningar i biblioteket</b> innan du lämnar sidan. Importerad WAV eller tagning placeras vid markören.</p></details>
@@ -451,7 +451,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.4.0';
+const APP_VERSION='5.4.1';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -676,11 +676,11 @@ setInterval(()=>{
  }
 },120)
 function enterStage(full){
- panel(null);if(!s.text.trim()&&!tracks.length&&!s.parts&&!s.key&&!previews.has(s)&&!videoID&&!spotifyLink(s.spotifyUrl)){render(true);$('lyrics').focus();$('lyrics').placeholder='Lägg in texten här innan du öppnar spelläget.';return}
+ panel(null);if(!s.text.trim()&&!tracks.length&&!s.parts&&!s.key&&!s.takes?.length&&!previews.has(s)&&!videoID&&!spotifyLink(s.spotifyUrl)){render(true);$('lyrics').focus();$('lyrics').placeholder='Lägg in texten här innan du öppnar spelläget.';return}
  if($('url').value.trim()!== (s.url||''))$('show').click()
  onstage=true;screenPower.sync();document.body.classList.add('perform');$('bar').hidden=$('reader').hidden=false
  $('songname').textContent=s.title
- let audio=!!(tracks.length||previews.has(s)||s.key||s.parts)
+ let audio=!!(tracks.length||previews.has(s)||s.key||s.parts||s.takes?.length)
  $('source').options[0].disabled=!videoID;$('source').options[1].disabled=!audio
  $('source').options[3].disabled=!spotifyLink(s.spotifyUrl);$('source').value=videoID&&start===null&&!previews.has(s)&&(!audio||(!s.timings?.[audioCueKey(s)]&&(!s.parts||s.timings?.[videoID])))?'yt':audio?'file':spotifyLink(s.spotifyUrl)?'spotify':'paper'
  resize(0);changeSource();window.queueDraw42?.();if(full)toggleFull()
@@ -1539,14 +1539,24 @@ if(!ctx.createStereoPanner){
 window.addEventListener('pagehide',()=>{mic?.getTracks().forEach(t=>t.stop())})
 
 let urls=[]
-$('split').onclick=()=>load(!showParts)
+$('split').onclick=async()=>{
+ if(loading||armed||writing||busy)return
+ const song=s,offset=Math.max(0,now()),resume=start!==null,token=serial+1
+ await load(!showParts)
+ if(song!==s||serial!==token||$('deck').hidden||!tracks.length)return
+ pos=Math.min(offset,lengthSec())
+ if(resume&&pos<lengthSec()&&mode()==='file')play()
+}
 let showParts=false
 async function load(parts,cached){
  audioStatus()
  const local=previews.get(s),stems=local?Object.keys(local).filter(k=>k!=='Mix'):Object.keys(s.parts||{})
  $('preview').hidden=!local
  parts??=stems.length>0
- showParts=parts;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];let n=++serial;stop();pos=0;tracks=[];$('deck').hidden=true;$('mixer').replaceChildren();$('msg').textContent=(s.key||s.parts)?'Läser ljud…':'Välj MP3 eller WAV. Video kräver stöd i webbläsaren.';loading=true;$('rec').disabled=true;redraw()
+ showParts=parts
+ $('split').setAttribute('aria-checked',String(!!parts))
+ $('split').title=parts?'Växla till originalmix':'Växla till separata spår'
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];let n=++serial;stop();pos=0;tracks=[];$('deck').hidden=true;$('mixer').replaceChildren();$('msg').textContent=(s.key||s.parts)?'Läser ljud…':'Välj MP3 eller WAV. Video kräver stöd i webbläsaren.';loading=true;$('rec').disabled=true;redraw()
  const stored=[...(s.takes||[]),...pendingFor()]
  
  try{for(let k of parts?stems:(local||s.key?['Mix']:[])){
@@ -2117,7 +2127,7 @@ const bell54=el('button')
 bell54.id='bell54';bell54.type='button'
 bell54.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8M10 20q2 2 4 0M12 2v1"/></svg><span hidden></span>'
 accountActions.prepend(bell54)
-bell54.onclick=()=>$('chatBtn').click()
+bell54.onclick=()=>panel($('chatBox').hidden?'chatBtn':null);bell54.setAttribute('aria-controls','chatBox')
 function updateBell54(){
  const source=$('chatBadge'),badge=bell54.querySelector('span'),count=source.textContent
  badge.hidden=source.hidden||!count||count==='0'
@@ -3454,7 +3464,7 @@ nav41.setAttribute('aria-label','Huvudmeny')
 const navButtons41={}
 
 for(const [k,label] of [['library','Låtbibliotek'],['sets','Setlistor'],['song','Spelaren'],['studio','Studio']])navButtons41[k]=b4(nav41,label,()=>navigate41(k));
-nav41.append($('bandBtn'),$('chatBtn'))
+nav41.append($('bandBtn'));$('chatBtn').hidden=true
 function dialog514(id,title){
  const dlg=mk4('dialog',id,$('studio'))
  dlg.setAttribute('aria-label',title)
@@ -3554,8 +3564,6 @@ const addPick44=mk4('select','addPick44',qb42);addPick44.setAttribute('aria-labe
 b4(qb42,'+ Lägg till i kön',()=>{const v=songs.find(x=>x.uid41===addPick44.value);if(v)enqueue42(v,false)});
 b4(qb42,'Återställ från setlista',()=>{const set=sets41.find(x=>x.id===setPick44.value)||sets41.find(x=>x.name===setName42);if(set)startSet42(set,0)});
 const transport44=mk4('div','transport44',$('studio'));transport44.append(qnav42);const seek44=mk4('input','seek44',transport44);seek44.type='range';seek44.min=0;seek44.step=.1;seek44.max=1;seek44.value=0;seek44.setAttribute('aria-label','Uppspelningsposition');const time44=mk4('span','',transport44);seek44.oninput=()=>{const t=+seek44.value;if(mode()==='yt'&&ready)player.seekTo(t,true);else if(tracks.length){const run=start!==null;stop();pos=t;if(run)play()}};
-const master44=mk4('input','master44',transport44);master44.type='range';master44.min=0;master44.max=100;master44.value=100;master44.setAttribute('aria-label','Master Out');mk4('span','',transport44).textContent='Master Out';
-master44.oninput=()=>{const out=$('out1');if(out){out.value=master44.value;out.dispatchEvent(new Event('input'))}if(mode()==='yt'&&ready)player.setVolume(+master44.value)};
 window.spotifySource447=()=>{if(current42&&s?.uid41===id42(current42)&&['spotify','yt','file'].includes(mode())){const old=current42;const a=all43();const i=a.indexOf(old);const e=entry42(old,mode());if(i>=0){a[i]=e;partition43(a,e);saveQueue42();drawQueue42()}}};
 const baseDraw44=drawQueue42;drawQueue42=function(){baseDraw44();const selected=setPick44.value;setPick44.replaceChildren(new Option('Välj setlista',''));for(const set of sets41)setPick44.append(new Option(set.name,set.id));setPick44.value=sets41.some(x=>x.id===selected)?selected:(sets41.find(x=>x.name===setName42)?.id||'');const a=addPick44.value;addPick44.replaceChildren(new Option('Välj låt',''));for(const v of songs)if(!v.removed)addPick44.append(new Option(v.title,songId41(v)));addPick44.value=a;transport44.hidden=!uid||(!onstage&&!current42);apply44()};
 setInterval(()=>{if(transport44.hidden)return;const yt=mode()==='yt'&&ready;const duration=yt?player.getDuration():lengthSec();const t=yt?player.getCurrentTime():now();if(Number.isFinite(duration)&&duration>0){seek44.max=duration;if(document.activeElement!==seek44)seek44.value=Math.max(0,t);time44.textContent=clock(t)+' / '+clock(duration)}},250);
@@ -3628,7 +3636,7 @@ function drawer53(key,b){
  b.setAttribute('aria-pressed','true')
 }
 b4(top53,'☰',()=>drawer53('nav',top53.firstChild)).setAttribute('aria-label','Meny')
-const name53=b4(top53,'',()=>navigate41('library'));name53.id='phoneTitle';name53.title='Välj låt'
+const name53=b4(top53,'',()=>show541());name53.id='phoneTitle';name53.title='Välj låt'
 const wide53=b4(top53,'Helskärm',()=>{
  close53()
  const wide=root53.classList.toggle('wide53')
@@ -3641,8 +3649,8 @@ for(const [key,label] of [['mix','Mixer'],['queue','Kö'],['options','Aa · Mer'
 const size53=mk4('div','phoneSize',top53)
 for(const id of ['less','more'])b4(size53,$(id).textContent,()=>$(id).click())
 const mini53=mk4('div','phoneVolume',root53)
-mini53.append('Volym ')
-const volume53=mk4('input','',mini53);volume53.type='range';volume53.setAttribute('aria-label','Volym')
+mini53.append('Output ')
+const volume53=mk4('input','',mini53);volume53.type='range';volume53.setAttribute('aria-label','Output')
 volume53.oninput=()=>{if(mode()==='yt'){if(ready)player.setVolume(+volume53.value)}else volumeOut(volume53.value,true)}
 const note53=mk4('small','',mini53)
 const video53=b4(mini53,'Visa video',()=>drawer53('video',video53))
@@ -3671,6 +3679,96 @@ window.sync53=sync53
 window.phoneView53=()=>phone53.matches
 
 // Phone song actions live outside the narrow grid cell.
+// The same picker serves the desktop caption and the phone title.
+const picker541=mk4('dialog','picker541',root53)
+picker541.setAttribute('aria-labelledby','choose541')
+const pickerHead541=mk4('div','',picker541)
+mk4('h3','choose541',pickerHead541).textContent='Välj låt'
+b4(pickerHead541,'Stäng',()=>picker541.close())
+const rename541=mk4('form','rename541',picker541)
+const title541=mk4('input','',rename541)
+title541.setAttribute('aria-label','Namn på aktuell låt')
+title541.required=true
+const save541=mk4('button','',rename541)
+save541.type='submit';save541.textContent='Byt namn'
+const message541=mk4('small','',picker541)
+message541.setAttribute('role','status')
+const search541=mk4('input','',picker541)
+search541.type='search';search541.placeholder='Sök låt eller artist'
+search541.setAttribute('aria-label',search541.placeholder)
+const results541=mk4('div','results541',picker541)
+let original541=null,picking541=false
+function list541(){
+ results541.replaceChildren()
+ const query=norm446(search541.value)
+ const groups=new Map()
+ for(const v of songs)if(!v.removed){
+  const k=norm446(v.title)
+  if(!groups.has(k))groups.set(k,[])
+  groups.get(k).push(v)
+ }
+ const matches=songs.filter(v=>!v.removed&&norm446(v.title).includes(query)).sort((a,b)=>String(a.title).localeCompare(String(b.title),'sv'))
+ for(const song of matches){
+  const button=b4(results541,song.title||'Namnlös',()=>select541(song))
+  const group=groups.get(norm446(song.title))
+  if(group.length>1){
+   const version=group.indexOf(song)+1
+   button.append(' · version '+version)
+  }
+  if(song===s)button.setAttribute('aria-current','true')
+ }
+ if(!matches.length)results541.textContent='Inga träffar'
+}
+function saveTitle541(){
+ if(original541!==s||conflict||writing||busy){message541.textContent='Kontrollera låten och sparstatus innan du byter namn.';return false}
+ const name=title541.value.trim()
+ if(!name){message541.textContent='Ange ett låtnamn.';title541.focus();return false}
+ if(name===s.title)return true
+ if(!rename446(s,name))return false
+ title541.value=s.title
+ $('songname').textContent=name53.textContent=s.title
+ drawQueue42();list541()
+ message541.textContent='Namnet ändrat. Sparas automatiskt.'
+ return true
+}
+rename541.onsubmit=e=>{e.preventDefault();saveTitle541()}
+async function select541(song){
+ if(picking541||song.removed||!songs.includes(song))return
+ if(original541!==s){picker541.close();return}
+ if(title541.value.trim()!==s.title&&!saveTitle541())return
+ if(song===s){picker541.close();return}
+ picking541=true
+ try{
+  if(!await window.allow520()||!picker541.open||original541!==s)return
+  picker541.close();cancel42()
+  if(ready)player.pauseVideo()
+  openSong(song)
+  if(!song.text?.trim()&&!song.key&&!song.parts&&!song.takes?.length&&!videoID&&!spotifyLink(song.spotifyUrl)&&!previews.has(song)){
+   navigate41('edit');render(true);return
+  }
+  enterStage(false)
+ }finally{picking541=false}
+}
+function show541(){
+ if(!s||picker541.open)return
+ if(recording){alert('Avsluta tidsättningen innan du byter låt.');return}
+ close53();panel(null);original541=s;title541.value=s.title
+ search541.value='';message541.textContent='Aktuell låt'
+ list541();picker541.showModal();results541.scrollTop=0
+}
+search541.oninput=list541
+name53.onclick=$('songname').onclick=show541
+for(const button of [name53,$('songname')]){
+ button.title='Välj låt eller byt namn'
+ button.setAttribute('aria-haspopup','dialog')
+ button.setAttribute('aria-controls','picker541')
+}
+picker541.addEventListener('click',e=>{
+ if(e.target!==picker541)return
+ const r=picker541.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker541.close()
+})
+
 const actions532=mk4('dialog','actions532',document.body)
 actions532.setAttribute('aria-labelledby','actionTitle532')
 const title532=mk4('h3','actionTitle532',actions532)
@@ -4024,5 +4122,46 @@ body.perform #studio #layout431 main #reader{background:#101116}
  #studio #room #lanes .strip{grid-template-columns:minmax(0,1fr)}
  #studio #room #lanes .strip canvas{grid-column:1;grid-row:2;min-height:48px;height:52px}
  #studio #room #studio4ruler{margin-left:0}
+}
+#studio #nav41 #chatBtn{display:none!important}
+#studio #caption #songname{display:block;min-width:0;max-width:100%;margin:0 auto 0 0;background:none;color:#f2f4f9;font:650 16px/1.35 system-ui;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 0}
+#studio #songname:after,#studio #phoneTitle:after{content:' ▾';color:#baf563;font-size:13px}
+#studio #songname:hover{color:#baf563}
+#studio #picker541[open]{display:flex;flex-direction:column;gap:10px;width:min(510px,calc(100vw - 24px));max-width:100%;max-height:82dvh;margin:auto;padding:16px;border:1px solid #444753;border-radius:16px;background:#191b23;color:#f2f4f9;box-sizing:border-box;box-shadow:0 12px 50px #0009;overflow:auto}
+#picker541::backdrop{background:#05060ac9}
+#picker541>div:first-child,#rename541{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#picker541 h3{margin:0;font:650 19px system-ui}
+#picker541 input{min-width:0;width:100%;box-sizing:border-box;margin:0;font-size:16px}
+#picker541 button{white-space:nowrap;min-height:42px}
+#picker541 small{color:#bdc3cf}
+#results541{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;overflow:auto;overscroll-behavior:contain;min-height:54px}
+#studio #results541 button{white-space:normal;text-align:left;overflow-wrap:anywhere;min-height:46px;background:#232630;font:500 15px/1.35 system-ui}
+#studio #results541 button[aria-current=true]{background:#293622;color:#baf563}
+#studio #results541 button[aria-current=true]:before{content:'✓  '}
+#studio #results541 button:hover{background:#383d48}
+#studio #deck #split:not([hidden]){max-width:none;white-space:nowrap;padding:3px;background:#15171e;border:1px solid #3c404b;border-radius:9px;font:500 13px system-ui}
+#split span{display:inline-block;padding:5px 8px;border-radius:6px;color:#b9bfca}
+#split[aria-checked=false] span:first-child,#split[aria-checked=true] span:last-child{background:#baf563;color:#15200a}
+#studio #deck .monitorOut{display:grid;grid-template-columns:auto minmax(68px,104px) 4ch;gap:7px;grid-row:1;grid-column:4;margin:0;background:none;border:0;padding:0 4px;font:500 13px system-ui;color:#e3e5ee}
+#studio #deck .monitorOut label{padding:0;background:none}
+#studio #deck .monitorOut output{font-size:12px;color:#baf563}
+#studio #deck #time{display:inline;white-space:nowrap}
+#studio #deck #seek{min-width:0}
+body.perform #studio:not(.movie) #deck:not([hidden]){grid-template-columns:auto minmax(60px,1fr) auto auto;gap:10px}
+body.perform #studio #deck #mixer{grid-column:1/-1;grid-row:2}
+@media(min-width:761px){
+ body.perform #studio #transport44:not([hidden]){display:flex;align-items:center;gap:10px;flex:none}
+ body.perform #studio #transport44 nav{margin:0}
+ body.perform #studio #transport44 :is(#seek44,#seek44+span){display:none}
+ body.perform #studio[data-source=yt] #transport44 :is(#seek44,#seek44+span){display:block}
+ body.perform #studio[data-source=yt] #seek44{max-width:180px;flex:1}
+ body.perform #studio.spotify447 #transport44{display:none!important}
+}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+ body.perform #studio #transport44 #seek44,body.perform #studio #transport44 #seek44+span{display:block}
+ body.perform #studio:is([data-source=paper],[data-source=spotify]) #transport44 :is(#seek44,#seek44+span){display:none}
+ body.perform #studio[data-drawer=mix] #layout431 #deck #split:not([hidden]){width:max-content;margin:6px auto}
+ #studio #phoneVolume input{flex:0 1 144px;max-width:48%}
+ #studio #picker541[open]{gap:7px;padding:12px;max-height:88dvh}
 }
 </style></html>

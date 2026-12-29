@@ -314,7 +314,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <li>Öppna Inspelning → Ljudingång. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.</li>
 <li>Spela in en kort tagning, stoppa och lyssna. Välj <b>Spara tagningar i biblioteket</b> innan du byter låt eller laddar om. Kontrollera att sparandet är klart.</li>
 <li>Justera volym och panorering i Mixer. Välj Spår → Effekter för efterbearbetning. Exportera WAV-mix ger en färdig stereofil. Spara även tagningarna om du vill fortsätta redigera.</li></ol><p>Sök i hjälpen efter <b>medhörning</b>, <b>loop</b>, <b>VST3</b> eller <b>ordna</b> för mer information.</p></details>
-<details id="queue504"><summary>Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details>
+<details><summary>Spelaren på mobilen</summary><p>Tryck på en låttitel för text och ackord eller på ▶ för att spela. Öppna Kö för setlistor. Mixer styr ljudet och visar M och S för separata spår. För YouTube finns videon under Mixer. Aa · Mer innehåller textstorlek, ljudkälla och tidsättning. Helskärm fyller appytan med text. Tryck Avsluta för att få tillbaka kontrollerna.</p></details><details id="queue504"><summary>Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details>
 <details id="spotify504"><summary>Spotify i Spelaren</summary><p>Välj Sök på Spotify för att söka efter aktuellt låtnamn i en ny flik. Kopiera låtens delningslänk, klistra in den under Spotify och spara. Välj Spotify i setlistan eller kön. Spotify visas i en inbäddad spelare med egna kontroller. Ladda om Spotify eller öppna låten externt vid problem. Automatisk övergång, repeat, mixer och textsynk styr inte Spotify. Välj Nästa manuellt.</p></details>
 <details id="youtubeHelp4410"><summary>YouTube – problem med uppspelning</summary><p>Tryck Spela i videon. Vid krav på inloggning, öppna YouTube i samma webbläsarprofil, logga in och ladda om videon i JUMP. Om inbäddning blockeras, öppna videon på YouTube eller välj en annan källa. Extern uppspelning följer inte JUMP:s tidsmarkeringar.</p></details>
 
@@ -451,7 +451,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.2.0';
+const APP_VERSION='5.3.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -614,8 +614,8 @@ function showSpotify447(force=false){
 }
 
 function changeSource(){
- if(mode()==='spotify'){if(ready)player.pauseVideo();stop();recording=false;$('cuebar').hidden=true;showSpotify447();return}closeSpotify447();
- let movie=mode()==='yt',paper=mode()==='paper'
+ window.sync53?.();if(mode()==='spotify'){if(ready)player.pauseVideo();stop();recording=false;$('cuebar').hidden=true;showSpotify447();if(!window.phoneView53?.())return}else closeSpotify447();
+ let movie=mode()==='yt',paper=['paper','spotify'].includes(mode())
  if(!movie&&ready)player.pauseVideo()
  if(mode()!=='file')stop()
  $('studio').classList.toggle('movie',movie)
@@ -3363,7 +3363,7 @@ nav41.append($('helpBtn'))
 
 nav41.after($('menus'))
 
-function navigate41(k){closeMenus520();if(k==='studio'&&!isStudio503())k='library';if(k==='home')k='library';if(armed||busy||writing)return;if(onstage&&k!=='song')leave();panel(null);pageMode41=k;document.body.classList.toggle('editing449',k==='edit');if(k==='edit'){stop();if(ready)player.pauseVideo();closeSpotify447()}document.body.classList.toggle('page41',['library','sets'].includes(k));page41.hidden=!document.body.classList.contains('page41');if(k==='studio'||!$('room').hidden)showRoom(k==='studio');if(k==='song'&&!onstage&&s)enterStage(false);for(const [id,b] of Object.entries(navButtons41))b.setAttribute('aria-current',id===k?'page':'false');if(!page41.hidden)drawPage41();window.queueDraw42?.()}
+function navigate41(k){close53();closeMenus520();if(k==='studio'&&!isStudio503())k='library';if(k==='home')k='library';if(armed||busy||writing)return;if(onstage&&k!=='song')leave();panel(null);pageMode41=k;document.body.classList.toggle('editing449',k==='edit');if(k==='edit'){stop();if(ready)player.pauseVideo();closeSpotify447()}document.body.classList.toggle('page41',['library','sets'].includes(k));page41.hidden=!document.body.classList.contains('page41');if(k==='studio'||!$('room').hidden)showRoom(k==='studio');if(k==='song'&&!onstage&&s)enterStage(false);for(const [id,b] of Object.entries(navButtons41))b.setAttribute('aria-current',id===k?'page':'false');if(!page41.hidden)drawPage41();window.queueDraw42?.()}
 async function edit449(v){if(!v||v!==s&&!await window.allow520())return;if(armed||busy||writing){alert('Avsluta pågående inspelning eller filarbete först.');return}cancel42();if(onstage)leave();if(s!==v)openSong(v);navigate41('edit');render(true);window.scrollTo(0,0)}
 async function open41(v,studio=false){if(armed||busy||writing)return;if(v!==s){if(!await window.allow520())return;openSong(v)}navigate41(studio?'studio':'song')}
 let filter41='',manage446=false;
@@ -3373,10 +3373,10 @@ function drawPage41(){
  b4(page41,manage446?'Stäng filhantering och papperskorg':'Hantera filer och papperskorg',()=>{manage446=!manage446;drawPage41()});
  if(manage446){const area=mk4('section','manage446',page41);mk4('h3','',area).textContent='Papperskorg';const removed=songs.filter(v=>v.removed);if(!removed.length)mk4('p','',area).textContent='Papperskorgen är tom.';for(const v of removed){const row=mk4('div','',area);row.className='row41';mk4('span','',row).textContent=v.title+' · '+new Date(v.removed).toLocaleString('sv-SE');b4(row,'Återställ',async()=>{if(busy||saving||conflict||armed||writing)return alert('Vänta tills pågående arbete är klart.');if(duplicate446(v,v.title)&&!confirm('En låt med samma namn finns redan. Återställ ändå?'))return;delete v.removed;persist();await sync();if(dirty||conflict)alert('Återställningen är ännu inte sparad i molnet.')})}b4(area,'Hantera ljudfiler',()=>{navigate41('song');panel('songsBtn');$('vault').open=true; $('menus').scrollIntoView({block:'start'})})}
  const input=mk4('input','',page41);input.placeholder='Sök låt eller artist';input.value=filter41;const list=mk4('div','',page41);list.className='library446';
- function rows(){list.replaceChildren();for(const v of songs.filter(v=>!v.removed&&norm446(v.title).includes(norm446(filter41))).sort((a,b)=>String(a.title).localeCompare(String(b.title),'sv'))){const r=mk4('div','',list);r.className='row41';const label=mk4('div','',r);label.className='title446';mk4('span','',label).textContent=v.title||'Namnlös';if(duplicate446(v,v.title)){const hint=mk4('small','',label);hint.textContent='Version '+(songs.filter(x=>!x.removed&&norm446(x.title)===norm446(v.title)).indexOf(v)+1)+' · '+[v.url?'YouTube':'',v.spotifyUrl?'Spotify':'',v.key?'Ljudfil':'',v.text?'Text':''].filter(Boolean).join(' · ')}b4(r,'Redigera',()=>edit449(v));b4(r,'▶',()=>go42(entry42(songId41(v),'auto'),true)).setAttribute('aria-label','Spela '+v.title);const d=mk4('details','',r);d.className='actions446';const sum=mk4('summary','',d);sum.textContent='⋮';sum.setAttribute('aria-label','Alternativ för '+v.title);const menu=mk4('div','',d);for(const [name,fn] of [['Redigera låt',()=>edit449(v)],['Öppna',()=>open41(v)],...(isStudio503()?[['Studio',()=>open41(v,true)]]:[]),['Spela härnäst',()=>enqueue42(v,true)],['Lägg i kön',()=>enqueue42(v,false)],['Byt namn',()=>{const n=prompt('Låtens namn',v.title);if(n!==null)rename446(v,n)}],['Ta bort låt',()=>remove446(v)]])b4(menu,name,()=>{d.open=false;fn()});}}
+ function rows(){list.replaceChildren();for(const v of songs.filter(v=>!v.removed&&norm446(v.title).includes(norm446(filter41))).sort((a,b)=>String(a.title).localeCompare(String(b.title),'sv'))){const r=mk4('div','',list);r.className='row41';const label=mk4('div','',r);label.className='title446';label.onclick=()=>open41(v);label.tabIndex=0;label.setAttribute('role','button');label.onkeydown=e=>{if(e.key==='Enter')label.click()};mk4('span','',label).textContent=v.title||'Namnlös';if(duplicate446(v,v.title)){const hint=mk4('small','',label);hint.textContent='Version '+(songs.filter(x=>!x.removed&&norm446(x.title)===norm446(v.title)).indexOf(v)+1)+' · '+[v.url?'YouTube':'',v.spotifyUrl?'Spotify':'',v.key?'Ljudfil':'',v.text?'Text':''].filter(Boolean).join(' · ')}b4(r,'Redigera',()=>edit449(v));b4(r,'▶',()=>go42(entry42(songId41(v),'auto'),true)).setAttribute('aria-label','Spela '+v.title);const d=mk4('details','',r);d.className='actions446';const sum=mk4('summary','',d);sum.textContent='⋮';sum.setAttribute('aria-label','Alternativ för '+v.title);const menu=mk4('div','',d);for(const [name,fn] of [['Redigera låt',()=>edit449(v)],['Öppna',()=>open41(v)],...(isStudio503()?[['Studio',()=>open41(v,true)]]:[]),['Spela härnäst',()=>enqueue42(v,true)],['Lägg i kön',()=>enqueue42(v,false)],['Byt namn',()=>{const n=prompt('Låtens namn',v.title);if(n!==null)rename446(v,n)}],['Ta bort låt',()=>remove446(v)]])b4(menu,name,()=>{d.open=false;fn()});}}
  input.oninput=()=>{filter41=input.value;rows()};rows()
 }
-function drawSets41(){if(!setsReady41){mk4('p','',page41).textContent='Setlistor är inte tillgängliga. Installera SQL för 4.1 och logga in igen.';return}b4(page41,'+ Ny setlista',()=>{const name=prompt('Namn på setlista');if(name?.trim()){const id=crypto.randomUUID();selectedSet41=id;saveSets41([...sets41,{id,name:name.trim(),songs:[]}])}});for(const set of sets41)b4(page41,set.name+' ('+set.songs.length+')',()=>{selectedSet41=set.id;drawPage41()});const set=sets41.find(x=>x.id===selectedSet41);if(!set)return;mk4('h3','',page41).textContent=set.name;b4(page41,'▶ Spela setlista',()=>startSet42(set,0));const change=patch=>saveSets41(sets41.map(x=>x.id===set.id?{...x,...patch}:x));b4(page41,'Byt namn',()=>{const name=prompt('Namn',set.name);if(name?.trim())change({name:name.trim()})});b4(page41,'Ta bort setlista',()=>{if(confirm('Ta bort setlistan? Låtarna behålls.'))saveSets41(sets41.filter(x=>x.id!==set.id))});const pick=mk4('select','',page41);pick.append(new Option('Välj låt',''));songs.forEach((v,i)=>{if(!v.removed)pick.append(new Option(v.title,i))});b4(page41,'Lägg till',async()=>{if(pick.value==='')return;const id=songId41(songs[+pick.value]);await sync();if(dirty||conflict||saving){alert('Vänta tills låtbiblioteket sparats och försök igen.');return}change({songs:[...set.songs,id]})});function move(i,j){if(j<0||j>=set.songs.length||i===j)return;const a=[...set.songs];a.splice(j,0,a.splice(i,1)[0]);change({songs:a})}set.songs.forEach((id,i)=>{const v=songs.find(v=>v.uid41===id42(id)&&!v.removed),r=mk4('div','',page41);r.className='row41';r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();const n=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(n)&&n>=0&&n<set.songs.length)move(n,i)};mk4('strong','',r).textContent=(i+1)+'. '+(v?.title||'Låt saknas');if(v){sourcePicker42(r,id,entry=>change({songs:set.songs.map((x,j)=>j===i?entry:x)}));b4(r,'Öppna',()=>open41(v));if(isStudio503())b4(r,'Studio',()=>open41(v,true));b4(r,'Spela härifrån',()=>startSet42(set,i));b4(r,'Lägg i kön',()=>enqueue42(v,false,source42(id)))}b4(r,'↑',()=>move(i,i-1));b4(r,'↓',()=>move(i,i+1));b4(r,'Ta bort',()=>change({songs:set.songs.filter((_,j)=>j!==i)}))})}
+function drawSets41(){if(!setsReady41){mk4('p','',page41).textContent='Setlistor är inte tillgängliga. Installera SQL för 4.1 och logga in igen.';return}b4(page41,'+ Ny setlista',()=>{const name=prompt('Namn på setlista');if(name?.trim()){const id=crypto.randomUUID();selectedSet41=id;saveSets41([...sets41,{id,name:name.trim(),songs:[]}])}});for(const set of sets41)b4(page41,set.name+' ('+set.songs.length+')',()=>{selectedSet41=set.id;drawPage41()});const set=sets41.find(x=>x.id===selectedSet41);if(!set)return;mk4('h3','',page41).textContent=set.name;b4(page41,'▶ Spela setlista',()=>startSet42(set,0)).className='start53';const change=patch=>saveSets41(sets41.map(x=>x.id===set.id?{...x,...patch}:x));b4(page41,'Byt namn',()=>{const name=prompt('Namn',set.name);if(name?.trim())change({name:name.trim()})});b4(page41,'Ta bort setlista',()=>{if(confirm('Ta bort setlistan? Låtarna behålls.'))saveSets41(sets41.filter(x=>x.id!==set.id))});const pick=mk4('select','',page41);pick.append(new Option('Välj låt',''));songs.forEach((v,i)=>{if(!v.removed)pick.append(new Option(v.title,i))});b4(page41,'Lägg till',async()=>{if(pick.value==='')return;const id=songId41(songs[+pick.value]);await sync();if(dirty||conflict||saving){alert('Vänta tills låtbiblioteket sparats och försök igen.');return}change({songs:[...set.songs,id]})});function move(i,j){if(j<0||j>=set.songs.length||i===j)return;const a=[...set.songs];a.splice(j,0,a.splice(i,1)[0]);change({songs:a})}set.songs.forEach((id,i)=>{const v=songs.find(v=>v.uid41===id42(id)&&!v.removed),r=mk4('div','',page41);r.className='row41';r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();const n=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(n)&&n>=0&&n<set.songs.length)move(n,i)};mk4('strong','',r).textContent=(i+1)+'. '+(v?.title||'Låt saknas');if(v){sourcePicker42(r,id,entry=>change({songs:set.songs.map((x,j)=>j===i?entry:x)}));b4(r,'Öppna',()=>open41(v));if(isStudio503())b4(r,'Studio',()=>open41(v,true));b4(r,'Spela härifrån',()=>startSet42(set,i));b4(r,'Lägg i kön',()=>enqueue42(v,false,source42(id)))}b4(r,'↑',()=>move(i,i-1));b4(r,'↓',()=>move(i,i+1));b4(r,'Ta bort',()=>change({songs:set.songs.filter((_,j)=>j!==i)}))})}
 
 // Queue is local to the authenticated user; setlists remain unchanged.
 let q42=[],past42=[],current42=null,setName42='',repeat42='off',delay42=0,auto42=true,queueOwner42=null,job42=0,internal42=false,queueStatus42='',drag42=-1,original43=null;
@@ -3402,7 +3402,7 @@ window.queueRestore42=()=>{cancel42();queueOwner42=uid;original43=null;q42=[];pa
 window.queueSong42=v=>{if(internal42||queueOwner42!==uid)return;cancel42();if(id42(current42)!==v.uid41){const a=all43();const existing=a.find(x=>id42(x)===v.uid41);if(existing){partition43(a,existing);current42=existing}else{if(current42)past42.push(current42);current42=entry42(songId41(v),'auto')}}saveQueue42();drawQueue42()};
 function enqueue42(v,first,source='auto'){const id=entry42(songId41(v),source);qp42.open=true;if(first)q42.unshift(id);else q42.push(id);saveQueue42();drawQueue42();notice('Låten lades i spelkön')}
 async function startSet42(set,i){if(armed||busy||writing)return;const target=set.songs[i];const valid=set.songs.filter(find42);i=valid.indexOf(target);if(i<0)i=0;const a=valid.map(x=>entry42(x,source42(x)));if(!a.length)return alert('Setlistan saknar tillgängliga låtar.');if(find42(a[i])!==s&&!await window.allow520())return;cancel42();original43=null;past42=a.slice(0,i);q42=a.slice(i+1);current42=a[i];setName42=set.name;repeat42='off';auto42=true;qp42.open=true;queueVisible44=true;setPick44.value=set.id;go42(a[i],true,true)}
-async function go42(id,run,checked=false){const v=find42(id);if(!v||armed||busy||writing)return;if(!checked&&v!==s&&!await window.allow520())return;const token=++job42;queueStatus42='Läser '+v.title+'…';current42=id;saveQueue42();const resume=ctx.resume().catch(()=>{});internal42=true;try{if(ready)player.pauseVideo();stop();if(s!==v)openSong(v);else pos=0;navigate41('song');if(onstage){$('songname').textContent=v.title;changeSource()}}catch(e){queueStatus42='Kunde inte öppna låten: '+e.message;drawQueue42();return}finally{internal42=false}drawQueue42();await resume;if(token!==job42||s!==v)return;if(source42(id)==='spotify'){if(ready)player.pauseVideo();stop();if(!onstage)enterStage(false);$('source').options[3].disabled=false;$('source').value='spotify';changeSource();queueStatus42='Spotify: använd den inbäddade spelarens kontroller. Nästa låt väljs manuellt.';drawQueue42();return}const serial42=serial;while(loading&&token===job42&&serial===serial42)await new Promise(r=>setTimeout(r,100));if(token!==job42||s!==v||serial!==serial42)return;if(source42(id)==='yt'&&!videoID){queueStatus42='YouTube-länk saknas. Välj annan källa eller Nästa.';drawQueue42();return}if(videoID&&(source42(id)==='yt'||(source42(id)==='auto'&&(!tracks.length||$('deck').hidden)))){if(!onstage)enterStage(false);if(onstage){$('songname').textContent=s.title;$('source').options[0].disabled=false;$('source').value='yt';changeSource()}queueStatus42='YouTube laddas…';drawQueue42();for(let i=0;i<150&&!ready&&token===job42;i++)await new Promise(r=>setTimeout(r,100));if(token!==job42||s!==v)return;if(ready&&run){player.playVideo();queueStatus42='YouTube · tryck Spela om videon inte startar.'}else queueStatus42=ready?'YouTube redo':'YouTube kunde inte laddas. Tryck Nästa eller försök igen.';drawQueue42();return}if(!tracks.length||$('deck').hidden){queueStatus42='Ljud saknas eller kunde inte läsas. Tryck Nästa för att fortsätta.';drawQueue42();return}if(onstage){$('songname').textContent=s.title;$('source').options[1].disabled=false;$('source').options[0].disabled=!videoID;$('source').value='file';changeSource()}queueStatus42='';if(run){if(ctx.state==='running'){pos=0;$('repeat').checked=false;play()}else queueStatus42='Tryck Spela för att fortsätta.'}drawQueue42()}
+async function go42(id,run,checked=false){const v=find42(id);if(!v||armed||busy||writing)return;if(!checked&&v!==s&&!await window.allow520())return;const token=++job42;queueStatus42='Läser '+v.title+'…';current42=id;saveQueue42();const resume=ctx.resume().catch(()=>{});internal42=true;try{if(ready)player.pauseVideo();stop();if(s!==v)openSong(v);else pos=0;navigate41('song');if(onstage){$('songname').textContent=v.title;changeSource()}}catch(e){queueStatus42='Kunde inte öppna låten: '+e.message;drawQueue42();return}finally{internal42=false}drawQueue42();await resume;if(token!==job42||s!==v)return;if(source42(id)==='spotify'){if(ready)player.pauseVideo();stop();if(!onstage)enterStage(false);$('source').options[3].disabled=false;$('source').value='spotify';changeSource();queueStatus42='Spotify: använd den inbäddade spelarens kontroller. Nästa låt väljs manuellt.';drawQueue42();return}const serial42=serial;while(loading&&token===job42&&serial===serial42)await new Promise(r=>setTimeout(r,100));if(token!==job42||s!==v||serial!==serial42)return;if(source42(id)==='yt'&&!videoID){queueStatus42='YouTube-länk saknas. Välj annan källa eller Nästa.';drawQueue42();return}if(videoID&&(source42(id)==='yt'||(source42(id)==='auto'&&(!tracks.length||$('deck').hidden)))){if(!onstage)enterStage(false);if(onstage){$('songname').textContent=s.title;$('source').options[0].disabled=false;$('source').value='yt';changeSource()}queueStatus42='YouTube laddas…';drawQueue42();for(let i=0;i<150&&!ready&&token===job42;i++)await new Promise(r=>setTimeout(r,100));if(token!==job42||s!==v)return;if(ready&&run){player.playVideo();queueStatus42='YouTube · tryck Spela om videon inte startar.'}else queueStatus42=ready?'YouTube redo':'YouTube kunde inte laddas. Tryck Nästa eller försök igen.';drawQueue42();return}if(!tracks.length||$('deck').hidden){if(phone53.matches&&onstage){$('source').value='paper';changeSource()}queueStatus42='Ljud saknas eller kunde inte läsas. Tryck Nästa för att fortsätta.';drawQueue42();return}if(onstage){$('songname').textContent=s.title;$('source').options[1].disabled=false;$('source').options[0].disabled=!videoID;$('source').value='file';changeSource()}queueStatus42='';if(run){if(ctx.state==='running'){pos=0;$('repeat').checked=false;play()}else queueStatus42='Tryck Spela för att fortsätta.'}drawQueue42()}
 async function next42(run){if(armed||busy||writing)return;if((q42.length||repeat42==='all')&&!await window.allow520())return;cancel42();if(!q42.length&&repeat42==='all'){q42=[...past42,...(current42?[current42]:[])].filter(find42);past42=[];current42=null}while(q42.length&&!find42(q42[0]))q42.shift();if(!q42.length){queueStatus42='Slut på spelkön';drawQueue42();saveQueue42();return}if(current42)past42.push(current42);go42(q42.shift(),run,true)}
 function previous42(){if(armed||busy||writing)return;if(past42.length)choose43(past42.length-1);else if(repeat42==='all'&&q42.length)choose43(all43().length-1)}
 window.queueEnded42=()=>{if(internal42||!auto42||!s||!current42||s.uid41!==id42(current42)||source42(current42)==='spotify')return;const token=++job42;queueStatus42=delay42?'Nästa låt om '+delay42+' s':'';drawQueue42();setTimeout(()=>{if(token!==job42||start!==null)return;if(repeat42==='one')go42(current42,true);else next42(true)},delay42*1000)};
@@ -3424,7 +3424,7 @@ b4(qb42,'+ Lägg till i kön',()=>{const v=songs.find(x=>x.uid41===addPick44.val
 b4(qb42,'Återställ från setlista',()=>{const set=sets41.find(x=>x.id===setPick44.value)||sets41.find(x=>x.name===setName42);if(set)startSet42(set,0)});
 const transport44=mk4('div','transport44',$('studio'));transport44.append(qnav42);const seek44=mk4('input','seek44',transport44);seek44.type='range';seek44.min=0;seek44.step=.1;seek44.max=1;seek44.value=0;seek44.setAttribute('aria-label','Uppspelningsposition');const time44=mk4('span','',transport44);seek44.oninput=()=>{const t=+seek44.value;if(mode()==='yt'&&ready)player.seekTo(t,true);else if(tracks.length){const run=start!==null;stop();pos=t;if(run)play()}};
 const master44=mk4('input','master44',transport44);master44.type='range';master44.min=0;master44.max=100;master44.value=100;master44.setAttribute('aria-label','Master Out');mk4('span','',transport44).textContent='Master Out';
-master44.oninput=()=>{const out=$('out');if(out){out.value=master44.value;out.dispatchEvent(new Event('input'))}if(mode()==='yt'&&ready)player.setVolume(+master44.value)};
+master44.oninput=()=>{const out=$('out1');if(out){out.value=master44.value;out.dispatchEvent(new Event('input'))}if(mode()==='yt'&&ready)player.setVolume(+master44.value)};
 window.spotifySource447=()=>{if(current42&&s?.uid41===id42(current42)&&['spotify','yt','file'].includes(mode())){const old=current42;const a=all43();const i=a.indexOf(old);const e=entry42(old,mode());if(i>=0){a[i]=e;partition43(a,e);saveQueue42();drawQueue42()}}};
 const baseDraw44=drawQueue42;drawQueue42=function(){baseDraw44();const selected=setPick44.value;setPick44.replaceChildren(new Option('Välj setlista',''));for(const set of sets41)setPick44.append(new Option(set.name,set.id));setPick44.value=sets41.some(x=>x.id===selected)?selected:(sets41.find(x=>x.name===setName42)?.id||'');const a=addPick44.value;addPick44.replaceChildren(new Option('Välj låt',''));for(const v of songs)if(!v.removed)addPick44.append(new Option(v.title,songId41(v)));addPick44.value=a;transport44.hidden=!uid||(!onstage&&!current42);apply44()};
 setInterval(()=>{if(transport44.hidden)return;const yt=mode()==='yt'&&ready;const duration=yt?player.getDuration():lengthSec();const t=yt?player.getCurrentTime():now();if(Number.isFinite(duration)&&duration>0){seek44.max=duration;if(document.activeElement!==seek44)seek44.value=Math.max(0,t);time44.textContent=clock(t)+' / '+clock(duration)}},250);
@@ -3464,6 +3464,66 @@ link504($('tempo'),'tempo504','Tempo och loop')
 link504($('editor'),'tempo504','Klippredigering')
 link504($('fx'),'fx504','Effekter och export')
 link504($('pyPanel'),'deskGuide','Python och split')
+const phone53=matchMedia('(max-width:760px), (max-height:520px) and (pointer:coarse)')
+const root53=$('studio'),top53=mk4('div','phoneTop'),dock53=mk4('div','phoneDock')
+$('bar').before(top53);transport44.after(dock53)
+const menu53=b4($('studio').querySelector('header'),'☰ Meny',()=>root53.classList.toggle('expanded53'));menu53.id='phoneMenu'
+function close53(){
+ root53.dataset.drawer=''
+ root53.classList.remove('expanded53')
+ for(const b of dock53.children)b.setAttribute('aria-pressed','false')
+}
+function drawer53(key,b){
+ const open=root53.dataset.drawer!==key
+ close53()
+ if(!open)return
+ if(key==='queue')qp42.open=true
+ root53.dataset.drawer=key
+ b.setAttribute('aria-pressed','true')
+}
+b4(top53,'☰',()=>drawer53('nav',top53.firstChild)).setAttribute('aria-label','Meny')
+const name53=b4(top53,'',()=>navigate41('library'));name53.id='phoneTitle';name53.title='Välj låt'
+const wide53=b4(top53,'Helskärm',()=>{
+ close53()
+ const wide=root53.classList.toggle('wide53')
+ wide53.textContent=wide?'Avsluta':'Helskärm'
+ focusRow=-2
+})
+for(const [key,label] of [['mix','Mixer'],['queue','Kö'],['options','Aa · Mer']]){
+ const b=b4(dock53,label,()=>drawer53(key,b))
+}
+const size53=mk4('div','phoneSize',top53)
+for(const id of ['less','more'])b4(size53,$(id).textContent,()=>$(id).click())
+const mini53=mk4('div','phoneVolume',root53)
+mini53.append('Volym ')
+const volume53=mk4('input','',mini53);volume53.type='range';volume53.setAttribute('aria-label','Volym')
+volume53.oninput=()=>{if(mode()==='yt'){if(ready)player.setVolume(+volume53.value)}else volumeOut(volume53.value,true)}
+const note53=mk4('small','',mini53)
+const video53=b4(mini53,'Visa video',()=>drawer53('video',video53))
+const stop53=qnav42.children[2]
+for(const [b,t] of [[qprev42,'Föregående'],[stop53,'Stopp'],[qnext42,'Nästa']])b.setAttribute('aria-label',t)
+function sync53(){
+ name53.textContent=s?.title||'Välj låt'
+ root53.dataset.source=mode()
+ note53.textContent=mode()==='yt'?'YouTube har en gemensam volym.':tracks.length?'M tystar spåret. S spelar solo.':'Inga ljudspår laddade.'
+ video53.hidden=mode()!=='yt'
+ if(document.activeElement!==volume53)volume53.value=mode()==='yt'?(ready?player.getVolume?.()??100:100):$('out1').value
+ root53.classList.toggle('empty53',!s?.text?.trim())
+}
+new MutationObserver(sync53).observe($('songname'),{childList:true})
+$('source').addEventListener('change',()=>{sync53();close53()})
+dock53.addEventListener('click',sync53)
+$('reader').addEventListener('pointerdown',close53)
+$('record').addEventListener('click',close53)
+$('finish').addEventListener('click',close53)
+nav41.addEventListener('click',close53)
+qp42.addEventListener('click',e=>{if(e.target.closest('.song43'))close53()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone53.matches){if(root53.dataset.drawer)close53();else if(root53.classList.contains('wide53'))wide53.click()}})
+phone53.addEventListener('change',close53)
+new MutationObserver(()=>{if(!onstage){close53();root53.classList.remove('wide53');wide53.textContent='Helskärm'}}).observe(document.body,{attributes:true,attributeFilter:['class']})
+window.sync53=sync53
+window.phoneView53=()=>phone53.matches
+
 if(!specialLink){
  $('providerLogin').hidden=false
  $('googleLogin').onclick=()=>goProvider('google')
@@ -3472,4 +3532,107 @@ if(!specialLink){
 }
 else $('keepLabel').hidden=$('loginHelp').hidden=true
 })()
-</script></html>
+</script><style>#phoneTop,#phoneDock,#phoneMenu,#phoneVolume{display:none}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+body{margin:0;padding:8px;overflow-wrap:anywhere}
+#studio{min-width:0;width:100%;padding:0}
+#studio button,dialog button{min-height:40px}
+#studio input:not([type=checkbox]),#studio select,dialog input,dialog select,textarea{max-width:100%;min-width:0;font-size:16px}
+#studio section,dialog,#menus,#page41{min-width:0;max-width:100%;padding:12px}
+#studio #phoneMenu{display:block;white-space:nowrap}
+#studio #nav41{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
+#studio #nav41 button{font-size:13px;padding:4px;white-space:normal;margin:0}
+body:not(.perform) #studio:not(.expanded53) #nav41>:nth-child(n+4){display:none!important}
+#studio #accountActions445 #account{max-width:68px}
+#page41 h2{font-size:19px;margin:4px 0 12px}
+#page41>input{width:100%;margin:10px 0}
+#page41 .row41,#queue42 .row41,#editBar449{flex-wrap:wrap;gap:5px}
+#studio #page41 .library446 .row41{display:grid;grid-template-columns:minmax(0,1fr) 44px 38px;align-items:center;padding:9px 0}
+#page41 .library446 .row41>button:first-of-type{display:none}
+#page41 .library446 .title446{width:auto;min-width:0;cursor:pointer;font:500 16px/1.35 system-ui}
+#page41 .actions446 summary{text-align:center;padding:10px 4px}
+#studio .row41>*{min-width:0;max-width:100%}
+#studio .row41>.song43{flex:1 0 100%;text-align:left}
+#studio #queue42 .row41{display:flex;flex-wrap:wrap}
+#studio #queue42 .row41 button{padding:6px 10px}
+#studio #queue42 .row41 select{flex:1;font-size:14px}
+#studio #menus:not([hidden]){position:fixed;inset:64px 8px auto;max-height:calc(100dvh - 80px);overflow:auto;z-index:90}
+#studio #adminRows,#studio #sharedRows,#studio #room,#studio #toolPanel{overflow:auto;max-width:100%}
+#studio #editBar449 button{flex:1;font-size:13px}
+body.editing449 #queue42{display:none!important}
+body.perform #studio{display:flex!important;position:fixed;inset:0;height:100dvh;padding:6px 10px max(6px,env(safe-area-inset-bottom));gap:4px;overflow:hidden;background:#101116}
+body.perform #studio>header,body.perform #studio>#nav41,body.perform #studio #view44,body.perform #studio #caption,body.perform #studio #tools,body.perform #studio #guide,body.perform #studio #queue42,body.perform #studio #layout431 aside,body.perform #studio #full,body.perform #studio #bar:where(:not(:has(#cuebar:not([hidden])))){display:none!important}
+body.perform #studio #phoneTop,body.perform #studio #phoneDock{display:flex;align-items:center;gap:6px;flex:none}
+#phoneTitle{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;background:none;font-size:16px;font-weight:600;padding:4px}
+#phoneTop{border-bottom:1px solid #34353d;padding-bottom:5px}
+#phoneTop button,#phoneDock button{padding:6px 10px;font-size:14px}
+#phoneTop>button:first-child{width:42px;font-size:20px}
+#phoneDock button{flex:1;background:#20212a;color:#dddfe7}
+#phoneDock button[aria-pressed=true]{color:#baf563;box-shadow:inset 0 0 0 1px #baf563}
+#phoneSize{display:none}
+body.perform #studio #layout431,body.perform #studio #layout431 main{display:flex!important;flex-direction:column;min-height:0;flex:1 1 0;width:100%;gap:0;overflow:hidden;margin:0}
+body.perform #studio #layout431 #reader{display:block!important;flex:1 1 0;min-height:0;width:100%;padding:8px 0;scrollbar-gutter:auto;overscroll-behavior:contain;color:#f6f6fc;line-height:1.32}
+#reader .line{padding:.22em .2em;margin:.14em 0;border-left-width:3px}
+#reader .line i{max-width:100%;padding-top:1.12em}
+#reader .line b{font:700 .88em/1 system-ui;color:#bafa72}
+#studio.empty53 #reader:before{content:'Ingen text ännu. Välj Aa · Mer → Redigera låt.';display:block;font:16px/1.5 system-ui;color:#bbb;padding:20px}
+body.perform #studio #transport44:not([hidden]){display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:0;flex:none}
+#studio #transport44 nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 2.2fr 1fr 1fr;gap:6px;margin:0}
+#studio #transport44 nav button{min-width:0;min-height:44px;font-size:0;padding:0}
+#transport44 nav button:nth-child(1):before{content:'|◀';font-size:16px}
+#transport44 nav button:nth-child(3):before{content:'■';font-size:18px}
+#transport44 nav button:nth-child(4):before{content:'▶|';font-size:16px}
+#studio #transport44 nav button:nth-child(2){font-size:16px;background:#baf563;color:#15200a;font-weight:700}
+#studio #seek44{width:100%;height:28px;margin:0}
+#transport44 span{font-size:13px;font-variant-numeric:tabular-nums}
+#master44,#master44+span,#studio:is([data-source=paper],[data-source=spotify]) #seek44,#studio:is([data-source=paper],[data-source=spotify]) #seek44+span{display:none}
+body.perform #studio:is([data-source=paper],[data-source=spotify]) #transport44 nav button:is(:nth-child(2),:nth-child(3)){display:none}
+body.perform #studio:is([data-source=paper],[data-source=spotify]) #transport44 nav{grid-template-columns:1fr 1fr}
+body.perform #studio[data-drawer=nav]>header,body.perform #studio[data-drawer=nav]>#nav41,body.perform #studio[data-drawer=options] #bar,body.perform #studio[data-drawer=options] #tools,body.perform #studio[data-drawer=options] #guide,body.perform #studio[data-drawer=queue] #queue42,body.perform #studio[data-drawer=queue] #view44,body.perform #studio[data-drawer=queue] #bar,body.perform #studio[data-drawer=mix] #phoneVolume,body.perform #studio:is([data-drawer=mix],[data-drawer=video]) #layout431 aside{display:flex!important;flex-wrap:wrap;gap:6px;max-height:45dvh;overflow:auto;flex:none}
+body.perform #studio[data-drawer=nav] #phoneMenu,#view44 button{display:none!important}
+body.perform #studio[data-drawer=queue] #queue42{display:block!important;width:100%;max-height:48dvh;margin:0}
+body.perform #studio[data-drawer=queue] #layout431 main{display:none!important}
+body.perform #studio[data-drawer=queue] #queue42{flex:1;max-height:none}
+#studio #phoneVolume{align-items:center;font-size:14px}
+#phoneVolume small{width:100%}
+body.perform #studio[data-drawer=mix] #layout431 aside{display:none!important}
+body.perform #studio[data-drawer=mix][data-source=file] #layout431 aside{display:block!important;max-height:48dvh}
+body.perform #studio[data-drawer=mix] #layout431 #deck:not([hidden]),body.perform #studio[data-drawer=mix] #layout431 #mixer,body.perform #studio[data-drawer=mix] #layout431 #split:not([hidden]){display:block!important}
+#studio #layout431 #mixer .track{display:grid;grid-template-columns:minmax(70px,1fr) minmax(70px,1.3fr) 42px 42px;gap:4px;align-items:center}
+#studio #mixer .track input{width:100%}
+body.perform #studio #deck>:is(nav,#seek,.monitorOut){display:none!important}
+body.perform #studio #spotify447{max-height:28dvh;overflow:auto;padding:2px;margin:0}
+body.perform #studio.wide53 #phoneDock,body.perform #studio.wide53 #phoneTop>button:first-child,body.perform #studio.wide53 #phoneTitle,body.perform #studio.wide53 #transport44,body.perform #studio.wide53 #spotify447{display:none!important}
+body.perform #studio.wide53 #phoneSize{display:flex;gap:6px;margin-left:auto}
+body.perform #studio.wide53 #reader{font-size:calc(var(--size) * 1.12)}
+}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+#studio #menus #closePane{display:block;position:sticky;top:0;z-index:5;margin:0 0 6px auto}
+#studio #page41 .start53{display:block;width:100%;background:#baf563;color:#15200a;font-weight:650;margin-bottom:12px}
+#studio #page41>select{width:100%;margin:8px 0}
+#studio #page41>.row41{display:flex;flex-wrap:wrap;border-bottom:1px solid #393944;padding:10px 0}
+#studio #page41>.row41>:first-child{flex-basis:100%}
+#studio #history{height:36dvh;overflow-y:auto}
+#studio #compose{gap:6px}
+#studio #compose textarea{width:100%;flex-basis:100%}
+#studio #group nav,#studio #adminPanel form,#studio #personal nav,#studio #toolPanel nav{display:flex;flex-wrap:wrap;gap:6px}
+#studio #adminRows>*,#studio #sharedRows>*{max-width:100%;flex-wrap:wrap}
+#manual[open]{width:96vw;max-height:90dvh;padding:12px}
+#manual .helpTop{flex-wrap:wrap;gap:6px}
+#manual summary{padding:10px 0}
+#studio #phoneTop,#studio #phoneDock,#studio #transport44{min-width:0}
+body.perform #studio.wide53 #transport44:not([hidden]){display:none!important}
+body.perform #studio[data-drawer=options] #bar{flex-wrap:nowrap}
+body.perform #studio[data-drawer=options] #tools{overflow:visible}
+body.perform #studio #layout431 aside section{width:100%;padding:0}
+body.perform #studio[data-drawer=video] #layout431 aside{display:block!important;width:100%}
+#studio #phoneVolume input{flex:1}
+#studio #phoneVolume small{display:block}
+#studio #phoneTop #phoneTitle{font-size:15px}
+#studio #phoneTop button{white-space:nowrap}
+#studio #phoneTop #phoneTitle{padding:0}
+#studio #phoneTop button:last-child{flex-shrink:0}
+#studio #home431{flex:1;overflow:hidden}
+body.perform #studio #layout431 main #reader{background:#101116}
+}
+</style></html>

@@ -112,86 +112,158 @@ LOCK=threading.Lock()
 TOKEN=secrets.token_hex(6)
 LIMIT=256*1024*1024
 
+import re, uuid
+from urllib.parse import unquote
+JOBS={}
+FIFO=queue.Queue()
+STOP=threading.Event()
+
+def work():
+    while not STOP.is_set():
+        ident=FIFO.get()
+        if ident is None:return
+        with LOCK:
+            job=JOBS.get(ident)
+            if not job:continue
+            job.update(state='running',percent=0)
+        proc=None
+        try:
+            n=job['threads']
+            env=dict(os.environ,JUMP_CPU='1',JUMP_THREADS=str(n),OMP_NUM_THREADS=str(n),MKL_NUM_THREADS=str(n),PYTHONIOENCODING='utf-8')
+            src=ROOT/ident/'input.bin'
+            proc=subprocess.Popen([str(PY),str(Path(__file__).resolve()),'--worker',str(src)],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
+            with LOCK:
+                job['proc']=proc
+                if STOP.is_set() or job.get('cancel'):proc.terminate()
+            with proc.stdout:
+                for line in proc.stdout:
+                    print(line.rstrip(),flush=True)
+                    match=re.search(r'(\d+)%\|',line)
+                    if match:
+                        with LOCK:job['percent']=min(99,int(match[1]))
+            if proc.wait() or not all((ROOT/ident/'input-JUMP'/(k+'.mp3')).stat().st_size for k in KEYS):
+                raise RuntimeError('Kontrollera Python-fönstret')
+            src.unlink(missing_ok=True)
+            with LOCK:job.update(state='ready',percent=100)
+        except Exception as exc:
+            print('Jobb',ident,exc,flush=True)
+            with LOCK:job.update(state='error')
+        finally:
+            if proc and proc.poll() is None:proc.kill();proc.wait()
+            with LOCK:
+                job.pop('proc',None)
+                if job.get('cancel'):
+                    JOBS.pop(ident,None)
+                    shutil.rmtree(ROOT/ident,ignore_errors=True)
+
 class Bridge(BaseHTTPRequestHandler):
-    timeout=60
+    timeout=90
     def allowed(self):
         return self.headers.get('Host')==f'{HOST}:{PORT}' and self.headers.get('Origin')==ORIGIN
-    def headers_out(self,status):
+    def reply(self,status,data=None):
+        body=json.dumps(data).encode() if data is not None else b''
         self.send_response(status)
         self.send_header('Access-Control-Allow-Origin',ORIGIN)
         self.send_header('Access-Control-Allow-Methods','POST, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers','content-type, x-jump-code, x-jump-threads')
+        self.send_header('Access-Control-Allow-Headers','content-type, x-jump-code, x-jump-owner, x-jump-meta')
         self.send_header('Access-Control-Allow-Private-Network','true')
         self.send_header('Cache-Control','no-store')
-        self.send_header('Content-Type','application/x-ndjson')
+        self.send_header('Content-Type','application/json')
         self.end_headers()
+        if body:self.wfile.write(body)
     def do_OPTIONS(self):
         if not self.allowed():return self.send_error(403)
-        self.headers_out(204)
-    def emit(self,**msg):
-        self.wfile.write((json.dumps(msg)+'\n').encode())
+        self.reply(204)
     def do_POST(self):
         if not self.allowed():return self.send_error(403)
-        if not secrets.compare_digest(self.headers.get('X-Jump-Code','').encode(),TOKEN.encode()):
-            return self.headers_out(401)
-        if self.path=='/check':return self.headers_out(204)
-        threads=self.headers.get('X-Jump-Threads')
-        if self.path!='/split' or threads not in ('1','2','4','6','8'):return self.headers_out(400)
-        size=self.headers.get('Content-Length','')
-        if not size.isdecimal() or len(size)>10 or not 0<int(size)<=LIMIT:return self.headers_out(413)
-        if not LOCK.acquire(False):return self.headers_out(409)
-        try:
-            with tempfile.TemporaryDirectory(prefix='jump-') as tmp:
-                src=Path(tmp)/'input.bin'
-                remaining=int(size)
-                with src.open('wb') as f:
-                    while remaining:
-                        chunk=self.rfile.read(min(remaining,1024*1024))
-                        if not chunk:return
+        if not secrets.compare_digest(self.headers.get('X-Jump-Code','').encode(),TOKEN.encode()):return self.reply(401)
+        owner=self.headers.get('X-Jump-Owner','')
+        if not re.fullmatch('[a-f0-9-]{36}',owner):return self.reply(400)
+        if self.path=='/jobs':
+            with LOCK:
+                rows=[{k:j[k] for k in ('id','title','target','original','state','percent','threads')} for j in JOBS.values() if j['owner']==owner and j['state']!='receiving']
+            return self.reply(200,dict(version=55,jobs=rows))
+        if self.path=='/queue':
+            try:
+                meta=json.loads(unquote(self.headers['X-Jump-Meta']))
+                size=int(self.headers['Content-Length'])
+                target=str(uuid.UUID(meta['target'])) if meta['target'] else ''
+                title=meta['title']
+                original=meta['original']
+                n=int(meta['threads'])
+                if n not in (1,2,4,6,8) or not isinstance(title,str) or not isinstance(original,str) or len(title)>512 or len(original)>4096:raise ValueError()
+            except (TypeError,KeyError,ValueError):return self.reply(400)
+            if not 0<size<=LIMIT:return self.reply(413)
+            ident=str(uuid.uuid4())
+            with LOCK:
+                if len(JOBS)>=24 or target and any(j['owner']==owner and j['target']==target for j in JOBS.values()):return self.reply(409)
+                JOBS[ident]=dict(id=ident,owner=owner,target=target,original=original,title=title,threads=min(n,os.cpu_count() or 1),state='receiving',percent=0)
+            try:
+                folder=ROOT/ident
+                folder.mkdir()
+                with (folder/'input.bin').open('wb') as f:
+                    while size:
+                        chunk=self.rfile.read(min(size,1024*1024))
+                        if not chunk:raise OSError('Överföringen avbröts')
                         f.write(chunk)
-                        remaining-=len(chunk)
-                self.headers_out(200)
-                n=min(int(threads),os.cpu_count() or 1)
-                self.emit(status=f'Demucs · {n} CPU-trådar')
-                env=dict(os.environ,JUMP_CPU='1',JUMP_THREADS=str(n),OMP_NUM_THREADS=str(n),MKL_NUM_THREADS=str(n),PYTHONIOENCODING='utf-8')
-                p=subprocess.Popen([str(PY),str(Path(__file__).resolve()),'--worker',str(src)],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
-                q=queue.Queue()
-                def read():
-                    for line in p.stdout:
-                        print(line.rstrip(),flush=True)
-                        if '%|' in line:q.put(line.strip()[:140])
-                threading.Thread(target=read,daemon=True).start()
-                try:
-                    while p.poll() is None:
-                        try:self.emit(status=q.get(timeout=2))
-                        except queue.Empty:self.emit(tick=True)
-                    if p.returncode:return self.emit(error='Python avbröt. Läs felmeddelandet i Python-fönstret.')
-                    for key in KEYS:
-                        data=(Path(tmp)/'input-JUMP'/(key+'.mp3')).read_bytes()
-                        for i in range(0,len(data),196608):
-                            self.emit(key=key,data=base64.b64encode(data[i:i+196608]).decode())
-                    self.emit(done=True)
-                finally:
-                    if p.poll() is None:
-                        p.terminate()
-                        p.wait()
-        except (BrokenPipeError,ConnectionResetError):pass
-        finally:LOCK.release()
+                        size-=len(chunk)
+            except OSError:
+                with LOCK:JOBS.pop(ident,None)
+                shutil.rmtree(ROOT/ident,ignore_errors=True)
+                return self.reply(500)
+            with LOCK:
+                JOBS[ident]['state']='queued'
+                FIFO.put(ident)
+            return self.reply(202,{'id':ident})
+        parts=self.path.strip('/').split('/')
+        if len(parts)<2:return self.reply(404)
+        action,ident=parts[:2]
+        with LOCK:
+            job=JOBS.get(ident)
+            if not job or job['owner']!=owner or job['state']=='receiving':return self.reply(404)
+            if action=='get' and len(parts)==3 and parts[2] in KEYS and job['state']=='ready':
+                stream=(ROOT/ident/'input-JUMP'/(parts[2]+'.mp3')).open('rb')
+            elif action=='drop':
+                if job['state']=='running':
+                    job['cancel']=True
+                    if job.get('proc'):job['proc'].terminate()
+                else:
+                    del JOBS[ident]
+                    shutil.rmtree(ROOT/ident,ignore_errors=True)
+                return self.reply(204)
+            else:return self.reply(400)
+        with stream:
+            self.send_response(200)
+            self.send_header('Access-Control-Allow-Origin',ORIGIN)
+            self.send_header('Content-Type','audio/mpeg')
+            self.send_header('Content-Length',str(os.fstat(stream.fileno()).st_size))
+            self.send_header('Cache-Control','no-store')
+            self.end_headers()
+            shutil.copyfileobj(stream,self.wfile)
+
+def serve():
+    global ROOT,PY
+    print('J.U.M.P 5.5.0 · lokal jobbkö. Förbereder Python ...',flush=True)
+    PY=setup(False)
+    with tempfile.TemporaryDirectory(prefix='jump-queue-',ignore_cleanup_errors=True) as tmp, ThreadingHTTPServer((HOST,PORT),Bridge) as http:
+        ROOT=Path(tmp)
+        worker=threading.Thread(target=work,daemon=True)
+        worker.start()
+        print('Anslutningskod:',TOKEN,'\nBehåll fönstret öppet tills JUMP visar Sparat. Ctrl+C avslutar kön och tar bort lokala resultat.',flush=True)
+        try:http.serve_forever()
+        finally:
+            STOP.set()
+            with LOCK:
+                for j in JOBS.values():
+                    if j.get('proc'):j['proc'].terminate()
+            FIFO.put(None)
+            worker.join(timeout=10)
 
 if __name__=='__main__':
-    if len(sys.argv)==3 and sys.argv[1]=='--worker':
-        process(Path(sys.argv[2]),True)
+    if len(sys.argv)==3 and sys.argv[1]=='--worker':process(Path(sys.argv[2]),True)
     else:
-        try:
-            print('J.U.M.P 4.4.13a - lokal CPU-hjälpare. Förbereder Python ...',flush=True)
-            PY=setup(False)
-            with ThreadingHTTPServer((HOST,PORT),Bridge) as http:
-                print('Anslutningskod:',TOKEN,'\nLåt fönstret vara öppet. Avsluta med Ctrl+C.',flush=True)
-                http.serve_forever()
+        try:serve()
         except KeyboardInterrupt:pass
-        except OSError as exc:
-            print('Kontrollera om hjälparen redan körs.' if getattr(exc,'winerror',0)==10048 else 'Systemfel',exc)
-            input('Tryck Enter för att stänga.')
         except Exception as exc:
-            print('Kunde inte starta.',exc)
+            print('Kontrollera om en annan hjälpare redan körs.',exc)
             input('Tryck Enter för att stänga.')

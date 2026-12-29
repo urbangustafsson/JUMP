@@ -271,7 +271,7 @@ if __name__=='__main__':
                 print('VST3 kunde inte starta. Fortsätter med inbyggda ljud.',exc)
                 plugin=None
             engine=Engine(plugin)
-            print('J.U.M.P Engine 5.0 beta | Anslutningskod:',CODE,'\nAvsluta med Ctrl+C.',flush=True)
+            print('J.U.M.P Engine 5.0.1 | Anslutningskod:',CODE,'\nAvsluta med Ctrl+C.',flush=True)
             try:
                 while True:
                     server.handle_request()

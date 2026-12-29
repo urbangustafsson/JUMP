@@ -375,7 +375,7 @@ body.perform{overflow:hidden}
 </style>
 <style>#accountActions445{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto}#accountActions445 #account{max-width:none;min-width:0;overflow:hidden}#accountActions445 #logout{display:inline-flex;align-items:center;gap:6px;flex:none;margin:0}#studio>header{position:sticky;top:0;z-index:19;background:#141619}@media(max-width:600px){#accountActions445 #logout span{display:none}#accountActions445 #account{max-width:120px}#accountActions445{gap:4px}}</style>
 <script>
-const APP_VERSION='5.0.0 β';
+const APP_VERSION='5.0.1 β';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
 document.getElementById('roomVersion').textContent=APP_VERSION;
@@ -2396,36 +2396,104 @@ function initNative(){
  const panel=document.createElement('details')
  panel.id='nativePanel'
  panel.innerHTML=`<style>
- #nativePanel{margin:12px 0;padding:14px;background:#151b20;border:1px solid #42505b;border-radius:12px}
- #nativePanel summary{color:#bcf976;font-weight:bold}
- #nativePanel .ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:12px;margin:12px 0}
- #nativePanel label{display:grid;gap:6px;color:#cad3dd;font-size:13px;min-width:0}
- #nativePanel select,#nativePanel input{min-width:0;width:100%;box-sizing:border-box}
- #nativePanel output{font-variant-numeric:tabular-nums}
- #nativePanel .nbar{height:8px;background:#080b10;border-radius:6px;overflow:hidden}
- #nativePanel .nbar i{display:block;height:100%;background:linear-gradient(90deg,#61dcb4,#bdff67 75%,#ffd268 89%,#ff665c 98%);clip-path:inset(0 100% 0 0)}
- #nStatus{overflow-wrap:anywhere}
+ #nativePanel{--brass:#d9bd87;--ink:#272015;box-sizing:border-box;margin:12px 0;padding:16px;background:repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(150deg,#292a28,#121311 75%);border:1px solid #494640;border-radius:13px;box-shadow:0 6px 18px #0006,inset 0 1px #ffffff18;color:#eee8dd}
+ #studio #nativePanel>summary{color:#e2c99b;font-weight:650;font-size:15px;letter-spacing:.02em}
+ #nativePanel .amp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 12px;flex-wrap:wrap}
+ #nativePanel .amp-brand{font:900 italic 26px/1 Arial,sans-serif;letter-spacing:-.08em;color:#e3c88e;text-shadow:0 2px 2px #000}
+ #nativePanel .amp-brand small{display:block;color:#a49b88;font:600 10px/1.6 system-ui;letter-spacing:.18em;margin-top:3px}
+ #nativePanel .amp-power{display:flex;align-items:center;gap:9px;font-size:12px;color:#c6bda8}
+ #nativePanel .amp-led{width:9px;height:9px;border-radius:50%;background:#5e5041;border:1px solid #8a7355;box-shadow:0 0 0 3px #090a08,inset 0 1px 2px #0009}
+ #nativePanel[data-live=true] .amp-led{background:#ff9850;box-shadow:0 0 0 3px #090a08,0 0 12px #ff8a41}
+ #nativePanel .amp-face{position:relative;padding:16px;border:1px solid #f3d9a1;border-radius:8px;background:repeating-linear-gradient(0deg,#fff1 0 1px,#00000008 1px 2px,transparent 2px 4px),linear-gradient(115deg,#c1a06b,#f0d7a4 45%,#d1b078 85%);box-shadow:0 2px 6px #0009,inset 0 1px 2px #fff8;color:var(--ink)}
+ #nativePanel .ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:0}
+ #nativePanel label{display:grid;gap:5px;color:var(--ink);font-size:11px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;min-width:0;background:none;padding:0;border-radius:0;cursor:default}
+ #nativePanel select{min-width:0;width:100%;font-size:13px;font-weight:500;letter-spacing:normal;text-transform:none;color:#f6ead3;background:#302a22;border:1px solid #8f754f;border-radius:5px;padding:8px;box-shadow:inset 0 1px 4px #0006}
+ #nativePanel select:disabled{opacity:.65}
+ #nativePanel .amp-divider{height:1px;background:#8b6b4073;box-shadow:0 1px #fff5;margin:15px 0}
+ #nativePanel .amp-knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:14px;align-items:start}
+ #nativePanel .amp-knob{position:relative;display:grid;justify-items:center;gap:5px;text-align:center;min-width:0}
+ #nativePanel .amp-label{font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;line-height:1.2}
+ #nativePanel .amp-dial{position:relative;width:100px;height:100px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;user-select:none;outline:none}
+ #nativePanel .amp-dial:before{content:'';position:absolute;inset:2px;border-radius:50%;background:conic-gradient(from 225deg,#735a38 0deg,#735a38 270deg,transparent 270deg);mask:radial-gradient(transparent 65%,#000 66% 68%,transparent 69%);opacity:.45}
+ #nativePanel .amp-tick{position:absolute;left:calc(50% - 1px);top:2px;width:2px;height:7px;background:#604624;transform-origin:1px 48px;transform:rotate(var(--tick));opacity:.85}
+ #nativePanel .amp-tick:nth-of-type(3n){height:9px;background:#38271a}
+ #nativePanel .amp-dial-core{position:relative;width:73px;height:73px;border-radius:50%;background:repeating-conic-gradient(#292821 0 3deg,#11120f 3deg 6deg);border:2px solid #171713;box-shadow:0 4px 7px #30210c99,inset 0 0 0 2px #565044;transform:rotate(var(--angle,-135deg))}
+ #nativePanel .amp-dial-core:before{content:'';position:absolute;inset:8px;border-radius:50%;background:repeating-radial-gradient(circle,#fff0 0 2px,#ffffff14 3px 4px),conic-gradient(from 0deg,#a7854e,#f1d8a1,#a17b43,#f9dfab,#ac894e);border:1px solid #d5b680;box-shadow:inset 0 1px 2px #fff9}
+ #nativePanel .amp-dial-core:after{content:'';position:absolute;top:3px;left:calc(50% - 2px);width:4px;height:15px;border-radius:2px;background:#fff0c4;box-shadow:0 0 1px 1px #0009}
+ #nativePanel .amp-knob input[type=range]{position:absolute;width:1px;height:1px;opacity:0;padding:0;margin:0;clip-path:inset(50%);pointer-events:none}
+ #nativePanel .amp-knob input:focus-visible+.amp-dial{outline:2px solid #2e2011;outline-offset:3px;border-radius:50%}
+ #nativePanel .amp-knob:has(input:disabled) .amp-dial{opacity:.48;cursor:not-allowed}
+ #nativePanel .amp-knob:has(input:disabled) output{opacity:.65}
+ #nativePanel .amp-scale{width:98px;display:flex;justify-content:space-between;font:600 9px system-ui;color:#503b22;margin-top:-7px}
+ #nativePanel .amp-knob output{display:block;min-width:70px;text-align:center;font:700 13px/1.2 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;background:#242019;color:#f4d99f;padding:5px 9px;border-radius:4px;border:1px solid #987340;box-shadow:inset 0 1px 3px #0008}
+ #nativePanel .amp-controls{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px}
+ #nativePanel .amp-controls button{border:1px solid #766143;background:linear-gradient(#3e3930,#24211b);color:#f4e3bf;border-radius:6px;padding:9px 13px;font-size:13px}
+ #nativePanel .amp-controls button.hot{background:linear-gradient(#ebd3a3,#ba9456);color:#261e13;border-color:#f6ddb0;font-weight:750}
+ #nativePanel .amp-controls button:not(:disabled):hover{filter:brightness(1.15)}
+ #nativePanel .amp-controls button:focus-visible,#nativePanel select:focus-visible{outline:2px solid #fff3cc;outline-offset:2px}
+ #nativePanel .amp-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:14px;margin-top:14px;background:#10110f;border:1px solid #34312b;border-radius:6px;padding:12px}
+ #nativePanel .amp-meter-label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#d8cab0;font-size:12px;font-weight:700}
+ #nativePanel .amp-meter-label output{font:500 11px ui-monospace,Consolas,monospace;color:#e7d8b7}
+ #nativePanel .nbar{height:10px;background:repeating-linear-gradient(90deg,#2c2d24 0 5px,#141610 5px 7px);border-radius:2px;overflow:hidden;margin-top:7px}
+ #nativePanel .nbar i{display:block;height:100%;background:linear-gradient(90deg,#8ab95f,#d5c65e 75%,#f3a448 89%,#e2624d 98%);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px);clip-path:inset(0 100% 0 0)}
+ #nativePanel p,#nativePanel small{color:#bfb6a4;font-size:12px}
+ #nativePanel a{color:#f3d79a}
+ #nativePanel #nStats:not(:empty){display:block;margin-top:9px}
+ #nativePanel #nStatus{overflow-wrap:anywhere;margin:9px 0 0}
+ #nativePanel .amp-help{margin:10px 0 0}
+ #nativePanel .amp-how{color:#5d462b;font-size:11px;margin:9px 0 0;text-align:center}
+ #nativePanel[data-live=true] #nOpen{background:linear-gradient(#58463b,#332b25);color:#ffdcbb;border-color:#bc8b5e}
  </style>
  <summary>Ljudmotor · ASIO & inspelning med effekter</summary>
- <p>Starta <a href="./JUMP-Engine.py" download>JUMP-Engine.py</a> på datorn. Sänk hörlursvolymen och stäng av Direct Monitor när du lyssnar genom motorn.</p>
- <nav><button id=nFind>Hämta ljudkort</button><button id=nOpen disabled class=hot>Anslut motor</button></nav>
+ <div class=amp-head><div class=amp-brand>J.U.M.P<small>STUDIO · AUDIO ENGINE</small></div><div class=amp-power><span class=amp-led aria-hidden=true></span><span id=nPower>Frånkopplad</span></div></div>
+ <div class=amp-face>
  <div class=ngrid>
  <label>Ljudkort<select id=nDevice><option>Ange kod via Hämta ljudkort</option></select></label>
  <label>Ingång<select id=nCh><option value=0>1 · Gitarr</option><option value=1>2</option></select></label>
  <label>Samplingsfrekvens<select id=nRate><option>48000</option><option>44100</option></select></label>
  <label>Buffert · sampel<select id=nSize><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
- </div><div class=ngrid>
  <label>Inspelning<select id=nMode><option value=both>Dry + Wet</option><option value=dry>Dry · ren</option><option value=wet>Wet · effekt</option></select></label>
  <label>Gitarrljud<select id=nFx><option value=clean>Ren</option><option value=crunch selected>Crunch</option><option value=rock>Rock</option><option value=vst disabled>VST3 · ej laddad</option></select></label>
- <label><span>Gain · Wet <output id=nGv></output></span><input id=nGain type=range min=-24 max=24 value=0></label>
- <label><span>Drive <output id=nDv></output></span><input id=nDrive type=range min=1 max=16 value=4></label>
- <label><span>Eko <output id=nEv></output></span><input id=nEcho type=range min=0 max=45 value=0></label>
- <label><span>Medhörning · Wet <output id=nLv></output></span><input id=nListen type=range min=0 max=80 value=0></label>
+ </div><div class=amp-divider></div>
+ <div class=amp-knobs>
+ <div class=amp-knob><span class=amp-label id=nGainLabel>Gain · Wet</span><input id=nGain type=range aria-labelledby=nGainLabel min=-24 max=24 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>-24</span><span>24</span></span><output id=nGv for=nGain></output></div>
+ <div class=amp-knob><span class=amp-label id=nDriveLabel>Drive</span><input id=nDrive type=range aria-labelledby=nDriveLabel min=1 max=16 value=4><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>1</span><span>16</span></span><output id=nDv for=nDrive></output></div>
+ <div class=amp-knob><span class=amp-label id=nEchoLabel>Eko</span><input id=nEcho type=range aria-labelledby=nEchoLabel min=0 max=45 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>45</span></span><output id=nEv for=nEcho></output></div>
+ <div class=amp-knob><span class=amp-label id=nListenLabel>Medhörning · Wet</span><input id=nListen type=range aria-labelledby=nListenLabel min=0 max=80 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>80</span></span><output id=nLv for=nListen></output></div>
  </div>
- <div class=ngrid><div>Dry · <output id=nDry>−∞ dBFS</output><div class=nbar><i id=nDryBar></i></div></div>
- <div>Wet · <output id=nWet>−∞ dBFS</output><div class=nbar><i id=nWetBar></i></div></div></div>
- <small id=nStats></small><p role=status id=nStatus>Medhörning börjar på 0 %. Använd Studions Spela in. Lokala WAV-kopior sparas i Music/JUMP.</p>`
+ <div class=amp-how>Dra vreden uppåt eller nedåt. Tab och piltangenter fungerar också.</div>
+ </div>
+ <div class=amp-controls><button id=nFind>Hämta ljudkort</button><button id=nOpen disabled class=hot>Anslut motor</button></div>
+ <div class=amp-meters><div><div class=amp-meter-label>DRY <output id=nDry>−∞ dBFS</output></div><div class=nbar><i id=nDryBar></i></div></div>
+ <div><div class=amp-meter-label>WET <output id=nWet>−∞ dBFS</output></div><div class=nbar><i id=nWetBar></i></div></div></div>
+ <small id=nStats></small><p role=status id=nStatus>Medhörning börjar på 0 %. Använd Studions Spela in. Lokala WAV-kopior sparas i Music/JUMP.</p>
+ <p class=amp-help>Starta <a href="./JUMP-Engine.py" download>JUMP-Engine.py</a> på datorn. Sänk hörlursvolymen och stäng av Direct Monitor när du lyssnar genom motorn.</p>`
  $('inputbox').querySelector('h3').after(panel)
+ // The original native range inputs remain the source of truth for keyboard and API updates.
+ for(const input of panel.querySelectorAll('.amp-knob input')){
+  const dial=input.nextElementSibling
+  for(let i=0;i<=10;i++){
+   const tick=document.createElement('span');tick.className='amp-tick'
+   tick.style.setProperty('--tick',(-135+i*27)+'deg');dial.prepend(tick)
+  }
+  let drag=null
+  dial.addEventListener('pointerdown',e=>{
+   if(input.disabled||e.button!==0||drag)return
+   e.preventDefault();input.focus({preventScroll:true})
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,value:+input.value}
+   dial.setPointerCapture(e.pointerId)
+  })
+  dial.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId||input.disabled)return
+   const delta=(drag.y-e.clientY)+(e.clientX-drag.x)
+   const range=+input.max-+input.min
+   const value=Math.max(+input.min,Math.min(+input.max,Math.round(drag.value+delta*range/180)))
+   if(value!==+input.value){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}))}
+  })
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])dial.addEventListener(name,e=>{
+   if(drag?.id===e.pointerId){drag=null;if(name==='pointerup'&&dial.hasPointerCapture(e.pointerId))dial.releasePointerCapture(e.pointerId)}
+  })
+ }
  const button=document.createElement('button')
  button.textContent='Ljudmotor'
  $('rec').after(button)
@@ -2452,12 +2520,19 @@ function initNative(){
   $('deviceInfo').hidden=live
   $('inlevel').parentElement.hidden=live
   button.textContent=live?'Ljudmotor · på':'Ljudmotor'
+  panel.dataset.live=String(live)
+  $('nPower').textContent=changing?(live?'Bearbetar':'Ansluter…'):live?'Ansluten':'Frånkopplad'
   $('rec').disabled=changing||(!armed&&(loading||writing||!(live||mic)))
   $('nListen').disabled=!live
   $('nDrive').disabled=['vst','clean'].includes($('nFx').value)
  }
  function update(){
-  for(const [a,b,u] of [['nGain','nGv',' dB'],['nDrive','nDv',''],['nListen','nLv',' %'],['nEcho','nEv',' %']])$(b).textContent=$(a).value+u
+  for(const [a,b,u] of [['nGain','nGv',' dB'],['nDrive','nDv',''],['nListen','nLv',' %'],['nEcho','nEv',' %']]){
+   const input=$(a),value=input.value+u
+   $(b).textContent=value
+   input.setAttribute('aria-valuetext',value)
+   input.nextElementSibling.style.setProperty('--angle',(-135+270*(+input.value-+input.min)/(+input.max-+input.min))+'deg')
+  }
   $('nDrive').disabled=['vst','clean'].includes($('nFx').value)
   clearTimeout(timer)
   if(live)timer=setTimeout(()=>{if(live)api('set',opts()).catch(warn)},40)

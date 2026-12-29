@@ -354,14 +354,14 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <p>Under Inspelning → Click, Count-in och Loop väljer du Time Signature. Click markerar första slaget. Count-in ger en eller två hela takter före inspelningen. BPM räknas i fjärdedelar. I 6/8 hörs sex åttondelar per takt. A är starttid och B är sluttid i sekunder. A = 30 och B = 45 upprepar 15 sekunder. För att öva ett avsnitt anger du A och B i sekunder och aktiverar Loop vid uppspelning.</p>
 <p>Klicka i vågformen, välj spår och klipp vid markören. Kopiera, ta bort eller använd Placera vid för startpositionen. Från och Till väljer delen av originalfilen. Bekräfta med Flytta / trimma. Ångra backar ett steg och Original återställer klippet till utgångsläget.</p></details>
 <details id="fx504"><summary>Effekter, panorering och WAV-export</summary>
-<p>Stoppa uppspelningen, välj spår och slå på Effekter. Välj förstärkare, justera tonkontroller, gate, kompression, distorsion, reverb och eko. En IR-fil i WAV-format kan ge en högtalarkaraktär. Pan placerar ljudet mellan vänster och höger.</p>
+<p>Dra det runda Pan-vredet åt vänster eller höger. L och R visar sidan, C är mitten. Dubbeltryck för att centrera. Stoppa uppspelningen, välj + FX på spåret och slå på Effekter. En färgad FX-knapp visar att effekterna är aktiva. Klicka på BPM ovanför spåren för Click, Count-in och Loop. Välj förstärkare, justera tonkontroller, gate, kompression, distorsion, reverb och eko. En IR-fil i WAV-format kan ge en högtalarkaraktär. Pan placerar ljudet mellan vänster och höger.</p>
 <p>Kontrollera nivåmätare, solo och tystade spår. <b>Exportera WAV-mix</b> skapar en stereofil med mix och effekter. YouTube-ljud ingår inte.</p></details>
 <details><summary>Bandet, dela låtar och hämta kopior</summary>
 <p>Välj låt och öppna <b>Bandet</b>. Kryssa i mix och separata spår eller egna tagningar om de ska följa med. Välj Dela aktuell låt. Ljudet delas i original, även bortklippta delar. Text, ackord, tempo, länk och tider för delade källor följer med.</p>
 <p>Visa text eller välj Kopiera till mitt bibliotek. Kopian är självständig. Senare ändringar kräver ny delning. Sluta dela tar bort bandets post. När du raderar originallåten avslutas kopplade delningar. Äldre delningar kan behöva tas bort manuellt.</p></details>
 <details><summary>Chatt, olästa meddelanden och bilagor</summary>
 <p>Välj 😀 för att infoga en emoji vid markören. Datoraviseringar kan aktiveras i chatten när webbläsaren stöder det. Håll appen öppen. Bakgrundsflikar kan uppdateras långsammare. Den röda siffran visar andras olästa meddelanden. Öppna Chatt och rulla längst ned för att markera som läst. Chatten kontrolleras ungefär var fjärde sekund när sidan är synlig. Visa äldre meddelanden hämtar mer historik.</p>
-<p>Skriv ett meddelande eller välj Bifoga fil. Över 5 MB får du bekräfta. Tryck Skicka. Hämta bilagan med filnamnet. Alla i bandet kan läsa. Du kan ta bort egna inlägg och tillhörande bilagor. Redan nedladdade kopior finns kvar.</p></details>
+<p>Skriv ett meddelande eller välj Bifoga fil. Över 5 MB får du bekräfta. Tryck Skicka. Klockan vid profilen visar antalet olästa meddelanden och öppnar chatten. JPG, PNG, GIF och WebP upp till 5 MB visas i chatten när du rullar fram till dem. Tryck på filnamnet för att hämta originalet. Alla i bandet kan läsa. Du kan ta bort egna inlägg och tillhörande bilagor. Redan nedladdade kopior finns kvar.</p></details>
 <details><summary>Admin, medlemmar och behörigheter</summary>
 <p>Öppna profilmenyn och välj <b>Administration</b> (endast administratörer). Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
 <p>Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess J.U.M.P-data. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details>
@@ -451,7 +451,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.3.2';
+const APP_VERSION='5.4.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -822,7 +822,7 @@ function authClient(){
  db=supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{flowType:"pkce",storage,storageKey:key,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
  db.auth.onAuthStateChange((event,session)=>{
  if(!quitting&&!$('studio').hidden&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){
- window.endListen532?.();stop();disconnectMic();clearInterval(polling);$('studio').hidden=true
+ window.endListen532?.();stop();disconnectMic();clearInterval(polling);$('studio').hidden=true;$('chatBadge').hidden=true;$('history').replaceChildren();delete $('history').dataset.sig
  location.reload()
  }
  })
@@ -1239,6 +1239,62 @@ function mirror(){
  q('.solo').setAttribute('aria-pressed',t.solo);q('.vol').value=t.r.value;q('output').textContent=Math.round(100*t.r.value)+'%'
  }
 }
+function pan54(t,dial){
+ const label=dial.parentElement.querySelector('span')
+ const value=()=>Math.round(t.pan.pan.value*100)
+ function set(n,save=true){
+  n=Math.max(-100,Math.min(100,Math.round(n)))
+  const text=n<0?'L '+-n:n>0?'R '+n:'C'
+  dial.style.setProperty('--angle',n*1.35+'deg')
+  dial.setAttribute('aria-valuenow',n)
+  dial.setAttribute('aria-valuetext',n===0?'Mitten':Math.abs(n)+' % '+(n<0?'vänster':'höger'))
+  label.textContent=text
+  if(save){t.pan.pan.value=n/100;remember()}
+ }
+ dial.setAttribute('aria-label','Pan · '+t.label)
+ dial.title='Dra åt vänster eller höger. Dubbeltryck för mitten.'
+ let p=null,last=0
+ dial.onpointerdown=e=>{
+  if(e.button!==0||p)return
+  dial.setPointerCapture(e.pointerId)
+  p={id:e.pointerId,x:e.clientX,y:e.clientY,n:value(),drag:false}
+ }
+ dial.onpointermove=e=>{
+  if(p?.id!==e.pointerId)return
+  const dx=e.clientX-p.x,dy=p.y-e.clientY
+  if(!p.drag&&Math.hypot(dx,dy)<3)return
+  p.drag=true;set(p.n+(Math.abs(dx)>Math.abs(dy)?dx:dy)*(e.shiftKey?.2:1.5))
+ }
+ dial.onpointerup=e=>{
+  if(e.pointerId!==p?.id)return
+  const stamp=Date.now()
+  if(!p.drag&&stamp-last<400){set(0);last=0}else last=p.drag?0:stamp
+  p=null
+ }
+ dial.onlostpointercapture=dial.onpointercancel=()=>{p=null}
+ dial.onkeydown=e=>{
+  const n=value(),step=e.shiftKey?1:5
+  const key={Home:-100,End:100,ArrowLeft:n-step,ArrowRight:n+step,ArrowDown:n-step,ArrowUp:n+step,Enter:0,' ':0}[e.key]
+  if(typeof key==='number'){e.preventDefault();e.stopPropagation();set(key)}
+ }
+ set(value(),false)
+}
+function fxMark54(t){
+ const b=t.strip?.querySelector('.fx54')
+ if(!b)return
+ const active=!!settings(t).on
+ b.textContent=active?'FX ●':'+ FX'
+ b.classList.toggle('enabled54',active)
+ b.setAttribute('aria-label','Effekter · '+t.label+(active?' · på':' · av'))
+ b.setAttribute('aria-expanded',String($('fx').open&&trackNow()===t))
+}
+function openFx54(t){
+ const fx=$('fx')
+ if(fx.open&&trackNow()===t){fx.open=false;tracks.forEach(fxMark54);return}
+ selected=t.id;ci=0;drawEditor()
+ fx.open=true;tracks.forEach(fxMark54)
+ fx.scrollIntoView({block:'nearest'})
+}
 function studio4Color(t,i){let n=String(t.label||'').toLowerCase();return /vocal|sång|voice/.test(n)?'#e85c57':/drum|trumm/.test(n)?'#36c995':/bass|bas/.test(n)?'#bd69ec':/guitar|gitarr/.test(n)?'#569ce8':/key|piano/.test(n)?'#e5b34e':['#9299a6','#74d5ed','#ffbf85','#c5a5ff'][i%4]}
 function redraw(){
  fill520()
@@ -1254,17 +1310,22 @@ function redraw(){
  const el=t.strip=document.createElement('div')
  t.color=studio4Color(t,i)
  el.className='strip';el.style.setProperty('--hue',t.color)
- el.innerHTML='<a></a><button class=m title="Tysta">M</button><button class=solo title="Solo">S</button><label>Volym <input class=vol type=range min=0 max=1 step=.01><output></output></label><label>Pan <input type=range class=pan min=-1 max=1 step=.01></label><div class=meter><i></i></div><small></small><canvas></canvas>'
+ el.innerHTML='<div class="head54"><a></a><button class=m title="Mute">M</button><button class=solo title="Solo">S</button><button class=fx54 aria-controls=fx>+ FX</button><label class=volume54><input class=vol type=range min=0 max=1 step=.01><output></output></label><div class=dial54><button type=button role=slider class=pan aria-valuemin=-100 aria-valuemax=100></button><span>C</span></div><div class=meter><i></i></div><small></small></div><canvas></canvas>'
  const q=k=>el.querySelector(k)
  q('a').href=t.link.href;q('a').download=t.link.download;q('a').textContent=t.label+' ↓'
  q('small').textContent=t.take?(t.take.path?'Sparad':'Lokal')+' · '+t.offset.toFixed(2)+' s':clock(t.buf.duration)
  q('.m').onclick=()=>t.b.click();q('.solo').onclick=()=>t.c.click()
  q('.vol').oninput=e=>{t.r.value=e.target.value;updateMixer()}
- q('.pan').value=t.pan.pan.value;q('.pan').oninput=e=>{t.pan.pan.value=+e.target.value;remember()}
+ q('a').dataset.index=String(i+1).padStart(2,'0')
+ q('a').title=t.label
+ q('.vol').setAttribute('aria-label','Volym · '+t.label)
+ pan54(t,q('.pan'))
+ q('.fx54').onclick=()=>openFx54(t)
+ fxMark54(t)
  if(t.take&&!t.take.path){
  const remove=document.createElement('button');remove.textContent='Kasta'
  remove.onclick=()=>{if(!armed&&!writing&&!loading&&confirm('Kasta den lokala tagningen?')){stop();pending.set(s,pendingFor().filter(r=>r!==t.take));load(showParts)}}
- el.append(remove)
+ remove.className='discard54';q('.head54').append(remove)
  }
  $('lanes').append(el);waveform(t,dur);window.applyTrack41(t)
  })
@@ -1462,6 +1523,8 @@ function level(node,el){
 setInterval(()=>{
  if($('room').hidden)return
  let sec=Math.max(0,now());$('position').textContent=clock(sec);$('scrub').value=sec
+ const tb=$('tempo54')
+ if(tb){const text=$('bpm').value+' BPM · '+$('meter520').selectedOptions[0].textContent+($('clicker').checked?' · Click':'');if(tb.textContent!==text)tb.textContent=text}
  $('go').textContent=start===null?'▶ Spela':'Ⅱ Pausa'
  if(scope)level(scope,$('inlevel'))
  let peak=level(outMeter,$('outlevel'));$('peak').textContent=peak>0?'Klipper!':peak<-54?'−∞ dB':peak.toFixed(1)+' dB'
@@ -1749,6 +1812,7 @@ function writeFx(t,f){
  ;(s.fx??={})[t.ref]=f;wire(t);persist();showFx()
 }
 function showFx(){
+ tracks.forEach(fxMark54)
  let t=trackNow();if(!t)return
  let f=settings(t)
  $('fxTitle').textContent='Effekter · '+t.label;$('amp').value=f.amp||0;$('fxOn').checked=!!f.on
@@ -2049,6 +2113,63 @@ async function photo(file){
 $('pic').onchange=e=>{if(e.target.files[0])photo(e.target.files[0]);e.target.value=''}
 $('noPic').onclick=()=>photo(null)
 let requestId=0,badgeSeq=0,seenId=0,chatLimit=100
+const bell54=el('button')
+bell54.id='bell54';bell54.type='button'
+bell54.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8M10 20q2 2 4 0M12 2v1"/></svg><span hidden></span>'
+accountActions.prepend(bell54)
+bell54.onclick=()=>$('chatBtn').click()
+function updateBell54(){
+ const source=$('chatBadge'),badge=bell54.querySelector('span'),count=source.textContent
+ badge.hidden=source.hidden||!count||count==='0'
+ badge.textContent=+count>99?'99+':count
+ bell54.title=badge.hidden?'Bandchatt':count==='!'?'Kontrollera chatten':count+' olästa meddelanden'
+ bell54.setAttribute('aria-label',bell54.title)
+ bell54.setAttribute('aria-expanded',String(!$('chatBox').hidden))
+}
+const bellWatch54=new MutationObserver(updateBell54)
+bellWatch54.observe($('chatBadge'),{attributes:true,childList:true,subtree:true})
+bellWatch54.observe($('chatBox'),{attributes:true,attributeFilter:['hidden']})
+updateBell54()
+const photos54=new Map()
+function imageType54(a){
+ const header=String.fromCharCode(...a)
+ if(a[0]===255&&a[1]===216&&a[2]===255)return 'image/jpeg'
+ if(header.startsWith('\x89PNG\r\n\x1a\n'))return 'image/png'
+ if(/^GIF8[79]a/.test(header))return 'image/gif'
+ if(header.startsWith('RIFF')&&header.slice(8,12)==='WEBP')return 'image/webp'
+ return ''
+}
+async function preview54(img){
+ const key=img.dataset.key,owner=uid
+ try{
+  const {data,error}=await chatFiles().download(key)
+  if(error||!data||data.size>5000000)throw Error()
+  const mime=imageType54(new Uint8Array(await data.slice(0,12).arrayBuffer()))
+  if(!mime||!img.isConnected||owner!==uid)throw Error()
+  const url=URL.createObjectURL(data.slice(0,data.size,mime))
+  photos54.set(img,url)
+  img.onerror=()=>{URL.revokeObjectURL(url);photos54.delete(img);img.remove()}
+  img.src=url
+ }catch{img.remove()}
+}
+const observe54=new IntersectionObserver(entries=>{
+ for(const item of entries)if(item.isIntersecting){
+  observe54.unobserve(item.target);preview54(item.target)
+ }
+},{root:$('history'),rootMargin:'120px'})
+function attach54(line,m){
+ if(/\.(jpe?g|png|gif|webp)$/i.test(m.filename)&&m.bytes>0&&m.bytes<=5000000&&m.attachment.split('/')[0]===m.author){
+  const img=el('img');img.className='inline54';img.alt=m.filename;img.dataset.key=m.attachment;img.decoding='async'
+  line.append(img);observe54.observe(img)
+ }
+ line.append(chatAction('↓ '+m.filename+' · '+sizeText(m.bytes),()=>getAttachment(m)))
+}
+new MutationObserver(records=>{
+ for(const r of records)for(const node of r.removedNodes)for(const img of node.querySelectorAll?.('.inline54')||[]){
+  observe54.unobserve(img)
+  if(photos54.has(img)){URL.revokeObjectURL(photos54.get(img));photos54.delete(img)}
+ }
+}).observe($('history'),{childList:true})
 const chatFiles=()=>db.storage.from('jump-chat-files')
 const sizeText=n=>n>5000000&&n<5005000?'drygt 5 MB':n<1000000?Math.ceil(n/1000)+' kB':(n/1000000).toLocaleString('sv-SE',{maximumFractionDigits:2})+' MB'
 async function unread(id=null){
@@ -2123,7 +2244,7 @@ async function readChat(force=false,older=false){
  const rows=r.data.slice(0,chatLimit).reverse().map(m=>{
  const line=el('article'),label=el('small',(people.get(m.author)||'Medlem')+' · '+new Date(m.sent).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'}))
  line.append(portrait(m.author),label,el('div',m.body))
- if(m.attachment)line.append(chatAction('↓ '+m.filename+' · '+sizeText(m.bytes),()=>getAttachment(m)))
+ if(m.attachment)attach54(line,m)
  if(m.author===uid||me?.is_admin){
  const del=chatAction('Ta bort',()=>removeMessage(m));del.className='delChat';line.append(del)
  }
@@ -3126,6 +3247,11 @@ const import4=$('addAudio').closest('.rack');import4.hidden=true;$('import520').
 function fold4(label,node){const d=mk4('details','',advanced4);mk4('summary','',d).textContent=label;d.append(node);return d}
 const tempo4=fold4('Click, Count-in och Loop',$('tempo')), input4=fold4('Inspelning och ljudingång',$('inputbox'));advanced4.append($('editor'),$('fx'),import4);
 function menuGroup4(label,items){const d=mk4('details','',menu4);mk4('summary','',d).textContent=label;const box=mk4('div','',d);for(const [name,fn] of items)b4(box,name,()=>{d.open=false;fn()});d.addEventListener('toggle',()=>{if(d.open)for(const other of menu4.querySelectorAll('details'))if(other!==d)other.open=false});}
+$('fx').addEventListener('toggle',()=>tracks.forEach(fxMark54))
+const tempo54=b4(room4.querySelector('.transport'),'Tempo',()=>reveal4(tempo4))
+tempo54.id='tempo54'
+tempo54.title='BPM, Click, Count-in och Loop'
+tempo54.before($('scrub'))
 function reveal4(d){d.open=true;d.scrollIntoView({block:'nearest'})}
 function closeMenus520(except){
  for(const d of document.querySelectorAll('#studio4menu details[open],details.actions446[open]'))if(d!==except)d.open=false
@@ -3833,5 +3959,70 @@ body.perform #studio #layout431 main #reader{background:#101116}
  #manual[open],#wakeDialog[open]{box-sizing:border-box;width:calc(100vw - 20px);max-height:92dvh;overflow:auto}
  #manual #helpQuery{width:100%}
  #studio #layout431 #reader .line{word-break:normal;overflow-wrap:anywhere}
+}
+#studio #accountActions445 #bell54{position:relative;display:grid;place-items:center;flex:none;width:40px;height:42px;padding:0;background:transparent;color:#d9dce6;border-radius:12px}
+#bell54 svg{width:22px;height:22px}
+#bell54[aria-expanded=true] svg,#bell54:hover svg{color:#baf563}
+#bell54 span:not([hidden]){position:absolute;right:-2px;top:0;min-width:18px;padding:0 4px;border-radius:14px;background:#d52c48;color:white;font:700 11px/18px system-ui;box-shadow:0 0 0 2px #15161a}
+#studio #history article img.inline54{display:block;float:none;margin:8px 0;width:min(100%,360px);height:clamp(125px,25vh,220px);border-radius:10px;object-fit:contain;object-position:left center;background:#101217}
+#studio #room .transport{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#191c23;border:1px solid #343943;padding:8px 10px;border-radius:12px;box-shadow:0 3px 14px #0003}
+#room .transport button{border-radius:9px;min-height:36px;font:600 13px system-ui}
+#room #position{font:600 19px/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#eef2f8;min-width:60px;text-align:center;margin:0}
+#room #go{background:#baf563;color:#141913;min-width:86px}
+#room #rec{color:#ff8793;background:#39242e}
+#room #rec:enabled{box-shadow:inset 0 0 0 1px #ff708480}
+#room #scrub{flex:1 1 155px;min-width:85px;width:auto;margin:0;accent-color:#c3ef8a}
+#room #tempo54{color:#dfe3ef;background:#101216;font-variant-numeric:tabular-nums}
+#room #studio4views{padding:7px 0;gap:4px}
+#room #studio4views button{font-size:13px;border-radius:8px;padding:8px 11px}
+#room #studio4views button[aria-pressed=true]{color:#baf563;background:#263325}
+#studio #room #studio4arr{--panel54:236px}
+#studio #room #studio4ruler{margin-left:calc(var(--panel54) + 18px);font:11px ui-monospace,monospace}
+#studio #room #lanes .strip{display:grid;grid-template-columns:var(--panel54) minmax(75px,1fr);grid-template-rows:auto;align-items:stretch;gap:9px;margin:4px 0;padding:5px 5px 5px 8px;border-radius:8px;background:#1b1e25;border-left:3px solid var(--hue)}
+#studio #room #lanes .strip.selected{background:#262a33;box-shadow:inset 0 0 0 1px var(--hue)}
+#studio #room #lanes .strip canvas{grid-column:2;grid-row:1;width:100%;height:100%;min-height:78px;border-radius:5px}
+#room .head54{display:grid;min-width:0;grid-template-columns:minmax(0,1fr) 36px 36px 45px;align-items:center;gap:4px;grid-template-areas:'name name mute solo' 'fx volume volume pan' 'info meter meter pan'}
+#studio #room .head54 a{display:block;grid-area:name;max-width:none;min-width:0;font:600 13px/1.35 system-ui;color:#f2f3f8;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#room .head54 a:before{content:attr(data-index);color:var(--hue);font:700 11px monospace;margin-right:6px}
+#studio #room .head54 button{min-width:0;min-height:27px;font:600 12px system-ui;padding:3px;border-radius:7px;line-height:1.2}
+.head54 .m{grid-area:mute}.head54 .solo{grid-area:solo}
+#studio #room .head54 .fx54{grid-area:fx;color:var(--hue);background:#10141b;border:1px solid #373d49}
+#studio #room .head54 .enabled54{background:var(--hue);color:#101219;border-color:transparent}
+#studio #room .head54 .fx54[aria-expanded=true]{outline:1px solid var(--hue);outline-offset:1px}
+#studio #room .head54 .volume54{grid-area:volume;display:flex;min-width:0;gap:2px;align-items:center;margin:0}
+#studio #room .head54 .vol{margin:0;width:100%;min-width:0;accent-color:var(--hue);height:24px}
+#studio #room .volume54 output{min-width:0;width:30px;font:10px monospace;flex:none}
+#studio #room .head54 small{grid-area:info;font:10px system-ui;color:#a8afbf;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#studio #room .head54 .meter{grid-area:meter;width:100%;margin:0}
+#room .dial54{grid-area:pan;display:grid;justify-items:center;align-self:center;gap:0}
+#studio #room .head54 .pan{position:relative;display:grid;place-items:center;background:transparent;width:40px;height:38px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:1px;padding:0}
+.head54 .pan:before,.head54 .pan:after{content:'';position:absolute}
+.head54 .pan:before{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 25%,#fffdf4,#e8e4d7 55%,#b4afa4);box-shadow:0 2px 5px #0009,0 0 0 2px #101318,0 0 0 3px #626976}
+.head54 .pan:after{width:3px;height:11px;background:#33353a;border-radius:2px;transform:rotate(var(--angle)) translateY(-8px)}
+.dial54 span{font:600 10px/1.1 monospace;color:#e3e5ee}
+#room .head54 .discard54{grid-column:1/-1}
+#room #fx[open]{background:#1b1e26;border:1px solid #444854;padding:12px;border-radius:12px;margin:8px 0}
+#room #fx[open] summary{font-weight:600;color:#baf563}
+#room #fx:not([open]){margin:0}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+ #studio>header #accountActions445 #account{padding:0 6px;max-width:min(28vw,130px)}
+ #studio>header #accountActions445{gap:4px;flex:none}
+ #studio #room #studio4arr{--panel54:196px}
+ #studio #room .head54{grid-template-columns:minmax(0,1fr) 32px 32px 42px}
+ #studio #room .head54 button{min-height:34px}
+ #studio #room .transport{padding:6px;gap:5px}
+ #studio #room .transport button{padding:6px 9px;min-height:39px}
+ #studio #room #scrub{order:10;flex:1 0 100%;height:24px}
+ #studio #room #fx .knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+}
+@media(max-width:409px){
+ #studio>header #accountActions445 #account span:not(.portrait){display:none}
+ #studio>header #accountActions445 #account{width:44px}
+}
+@media(max-width:365px){
+ #studio #room #studio4arr{--panel54:100%}
+ #studio #room #lanes .strip{grid-template-columns:minmax(0,1fr)}
+ #studio #room #lanes .strip canvas{grid-column:1;grid-row:2;min-height:48px;height:52px}
+ #studio #room #studio4ruler{margin-left:0}
 }
 </style></html>

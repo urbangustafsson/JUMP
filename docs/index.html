@@ -56,12 +56,12 @@ body.perform{overflow:hidden}
 </style><style>
 #title{margin-bottom:10px}
 #findChords{margin-bottom:20px;gap:8px}
-:is(#findChords,#ytTools) a{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;background:#252730;border:1px solid #444753;border-radius:9px;color:#fafafa;font-size:15px;font-weight:600;text-decoration:none}
+:is(#findChords,#ytTools,#spotifyTools) a{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;background:#252730;border:1px solid #444753;border-radius:9px;color:#fafafa;font-size:15px;font-weight:600;text-decoration:none}
 #findChords img{width:26px;height:26px;border-radius:6px}
-:is(#findChords,#ytTools) a[href]:hover,:is(#findChords,#ytTools) a:focus-visible{border-color:#baf563;background:#31353a}
-:is(#findChords,#ytTools) a[aria-disabled=true]{opacity:.55}
-:is(#findChords,#ytTools) a:after{content:'↗';color:#bfc3cc}
-@media(max-width:540px){#findChords small{width:100%}:is(#findChords,#ytTools) a{font-size:13px;padding:8px 6px;gap:5px}}
+:is(#findChords,#ytTools,#spotifyTools) a[href]:hover,:is(#findChords,#ytTools,#spotifyTools) a:focus-visible{border-color:#baf563;background:#31353a}
+:is(#findChords,#ytTools,#spotifyTools) a[aria-disabled=true]{opacity:.55}
+:is(#findChords,#ytTools,#spotifyTools) a:after{content:'↗';color:#bfc3cc}
+@media(max-width:540px){#findChords small{width:100%}:is(#findChords,#ytTools,#spotifyTools) a{font-size:13px;padding:8px 6px;gap:5px}}
 @media print{#findChords{display:none}}
 </style><style>
 #tabs{margin:18px 0;border-bottom:1px solid #363940;padding-bottom:12px}
@@ -267,7 +267,7 @@ body.perform{overflow:hidden}
 <label class=hot>Importera ljud eller video<input hidden id=file type=file accept="audio/*,video/*"></label>
 <p><label>Importera mix och spår<input type=file hidden multiple id=parts accept="audio/*"></label></p><p id=msg>Välj exempelvis MP3, WAV eller MP4.</p>
 <div id=deck hidden><input type=range id=seek value=0 step=.01><nav><button id=play>▶ Spela</button><small id=time></small></nav><div class=monitorOut title="Lyssningsvolym · påverkar inte WAV-exporten"><label for=out1>Master Out</label><input id=out1 type=range min=0 max=100 value=100 step=1><output for=out1>100%</output></div><div id=mixer></div><button id=split hidden>Byt mellan mix och spår</button></div>
-<hr><h3>YouTube • referens</h3><nav id=ytTools style="margin-bottom:12px"><a id=ytSearch target="_blank" rel="noopener noreferrer"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect y="1" width="26" height="18" rx="5" fill="#f00"/><path d="M10 5.5V14.5L18 10Z" fill="white"/></svg>Sök på YouTube</a></nav><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">Logga in där med Premium. Ladda sedan om spelaren med Visa.</small><div id=video></div><hr><h3>Spotify • referens</h3><nav><input id=spotifyUrl placeholder="Spotify-länk till låt" style="width:68%"><button id=spotifySave>Spara länk</button></nav><a id=spotifyOpen target="_blank" rel="noopener noreferrer" hidden>Öppna i Spotify ↗</a><small id=spotifyStatus style="display:block"></small></section></aside>
+<hr><h3>YouTube • referens</h3><nav id=ytTools style="margin-bottom:12px"><a id=ytSearch target="_blank" rel="noopener noreferrer"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect y="1" width="26" height="18" rx="5" fill="#f00"/><path d="M10 5.5V14.5L18 10Z" fill="white"/></svg>Sök på YouTube</a></nav><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">Logga in där med Premium. Ladda sedan om spelaren med Visa.</small><div id=video></div><hr><h3>Spotify • referens</h3><nav id=spotifyTools style="margin-bottom:12px"><a id=spotifySearch target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1ed760"/><path d="M7 12 Q17 8 25 14 M8 17 Q17 13 23 19 M10 22 Q16 19 21 23" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>Sök på Spotify</a></nav><nav><input id=spotifyUrl placeholder="Spotify-länk till låt" style="width:68%"><button id=spotifySave>Spara länk</button></nav><a id=spotifyOpen target="_blank" rel="noopener noreferrer" hidden>Öppna i Spotify ↗</a><small id=spotifyStatus style="display:block"></small></section></aside>
 <section><input id=title placeholder="Låtens namn"><nav id=findChords aria-label="Sök ackord i ny flik"><small>Sök ackord</small><a id="ugSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACoUlEQVR4AcWXPWzTUBDH79lNmiBQk60ZEsHQDaSENRVsDK2YkEBFDEgslToxgYCBgSUjEpW6FBAMqAtCRWQmUVlppWQiDNAMdMMhSKXKh7m/E1fx17PjuslPshL72b7/u7t35yeISaVS54UQr/hvHqd0umh8fNZ1/b6maT/E0PjuBAw7hLCIgppMJl/TYOaTJsETz4t0Ov2bJj97E02ZonGQmqGQXFzo09xZnVp/BdUbimUM11dvdY3fR8/j0vdIBawsdWn/l6Avu6rlxas3OzR3Tj++D/eUNuNUrqqW8TsPE+SHrwc+rv8zDGxsxfnlHcpl+o57chmd1p8cOa7bPeMGklD3GsSM994fGr9g56tK78ozhiDMcPlKz/CSG7VvCl29myQ/pB5AfOFWGCltxgw3j1KuDsQ8uNdxPFv/7j97gDrwVHbDn7ZgPxEn06zrOPIDIbi0YA0NxDZ+njAEJjCAmXqxWOjRNufKKBeunTE8GImAIGQz1tc0kSfDVVPjZEQo3QhdB+w0RzwEw8gLczmuPZv1fC4yAaZhtzohQyrAL/YmqIowenu5S+MiFZCd77MA1XO8yMkHVy9e7lFYpOskl5G7sXmg8DJUWGSwNR+5ALMH5G8k6fpagj5Vx08pqYBiIXhMUZBabRobqYB6Y9DdgpCb1x1JCK+YvcMLqc9QPN6WjqhcUWn/QEiN2yshDMMrZiv3QuqBHX4YVazy5tCz6xWHZXi0TbfawtG4vPAtxUjE7RcDA3BljcOCPp/lczQgexMC+Ara2IpRJALsImQYM38ZC2w8sABTxMpSh4+eQwgMI1yPeeZBKmcoAaOYH6QQhRxpcoJCRBgia8dhwSrQaHoYG5M9mhK8N6xMfXOqYIuMP3x8oMmEA4axPS/A9n9i2izUKS8lGAAAAABJRU5ErkJggg==">Ultimate Guitar</a><a id="chSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAALVBMVEVHcEwKgoIKgoIKgoIKgoIJgoL///8AfHwOiYk2kZHd7e2419d3srKWw8NlqKh4Od4lAAAABXRSTlMAi8ww/XzM4P0AAAE2SURBVFiF1ZfbEoMgDEQFCeGm//+5La2VTEcoZp+6z+6ZXACTZXlrNdbRtJw16yK12nnzR1YgzH17lQH9J0HtPwir3k9U66CoX5MFA6ghABWoMlgGNYcb5+9KbsH8RH8AYGaiGLUA5pKTfyqoAByzP6QBMJ12FYBj8hAgeg8BgscAnDAAF2FOW9l7/i5A2Hd+HaZbABFAGpgHEbQKhLG/A2gt3H74rwEig271x4DcKqADpOkMrgEBBIhrtOsiaE3QARgFiAgKGgHchawDiKugPEh5vgjXgM1Ph/DrNuLvgU+FFC+SyKH2Iue7EZD/EvQqawCykzrAN0Hzc91AgJwO1ANGOOYTLaCOOBRiVfeLmSmNaXCa8TEPHnXhYRse9+GFA1558KULqIJDF0dwdXWnH1++kfX/AVsfUTpTg+rQAAAAAElFTkSuQmCC">Chordify</a></nav><nav style="margin-bottom:20px"><button class=hot id=stage>▶ Spela med</button><button id=big>⛶ Helskärm</button></nav><nav><h3 style="margin-right:auto">02 / Ackordblad</h3><label>Öppna text / LRC<input id=txt hidden type=file accept=".txt,.lrc,.cho,.pro"></label><button onclick="print()">Skriv ut</button></nav>
 <textarea id=lyrics placeholder="Klistra in sångtexten här. Du kan också skriva [Am]före ett ord."></textarea>
 <nav><button class=hot id=edit>Visa ackordblad</button><button id=save>Hämta text med ackord</button></nav>
@@ -359,7 +359,7 @@ body.perform{overflow:hidden}
 @media(max-width:850px){#layout431.hasQueue431,.perform #layout431.hasQueue431{display:flex;flex-direction:column}#queue42{order:-1;max-height:38vh;width:100%}.perform #queue42,.perform #queue42[open]{max-height:35vh;flex:none}.perform #layout431 main{height:auto;flex:1;min-height:0}#home431 strong{font-size:24px}.perform #home431 .badge{width:34px}.perform #home431 strong{font-size:22px}}
 </style>
 <script>
-const APP_VERSION='4.4.3';
+const APP_VERSION='4.4.4';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
 document.getElementById('roomVersion').textContent=APP_VERSION;
@@ -381,7 +381,7 @@ $('restore').onclick=()=>{
 function updateSearch(){
  const title=$('title').value.trim().replace(/\s+/g,' ')
  const valid=title&&title.toLowerCase()!=='ny låt'
- for(const [id,name,base] of [['ytSearch','YouTube','https://www.youtube.com/results?search_query='],['ugSearch','Ultimate Guitar','https://www.ultimate-guitar.com/search.php?search_type=title&value='],['chSearch','Chordify','https://chordify.net/?search=']]){
+ for(const [id,name,base] of [['ytSearch','YouTube','https://www.youtube.com/results?search_query='],['spotifySearch','Spotify','https://open.spotify.com/search/'],['ugSearch','Ultimate Guitar','https://www.ultimate-guitar.com/search.php?search_type=title&value='],['chSearch','Chordify','https://chordify.net/?search=']]){
   const a=$(id)
   if(valid)a.href=base+encodeURIComponent(title)
   else a.removeAttribute('href')
@@ -407,7 +407,7 @@ $('list').replaceChildren(...songs.flatMap((v,i)=>v.removed?[]:[new Option(v.tit
 function openSong(v){window.queueSong42?.(v);stop();logRoom("");s=v;rememberSong(v);clearAudio();selected="";ci=0;undoStack=[];tempoLoad();displayFiles();$('job').textContent="";for(let k of ['title','url'])$(k).value=s[k]||'';$('lyrics').value=s.text;refresh();render(!s.text);youtube();load()}
 $('add').onclick=()=>{songs.push({title:'Ny låt',text:''});openSong(songs.at(-1));persist()}
 $('list').onchange=e=>openSong(songs[e.target.value])
-$('title').oninput=e=>{s.title=e.target.value;persist()}
+$('title').oninput=e=>{s.title=e.target.value;updateSearch();persist()}
 let player,videoID='',ready=false,playing=false,gen=0
 function youtube(){
  const token=++gen
@@ -2360,7 +2360,7 @@ const baseDraw44=drawQueue42;drawQueue42=function(){baseDraw44();const selected=
 setInterval(()=>{if(transport44.hidden)return;const yt=mode()==='yt'&&ready;const duration=yt?player.getDuration():lengthSec();const t=yt?player.getCurrentTime():now();if(Number.isFinite(duration)&&duration>0){seek44.max=duration;if(document.activeElement!==seek44)seek44.value=Math.max(0,t);time44.textContent=clock(t)+' / '+clock(duration)}},250);
 $('stage').onclick=()=>{navigate41('song');view44='lyrics';apply44()};$('big').onclick=()=>{navigate41('song');view44='lyrics';apply44();toggleFull()};
 const help44=mk4('details','');mk4('summary','',help44).textContent='4.4 – Gemensam Spelare och spelkö';mk4('p','',help44).textContent='Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.';$('topics').prepend(help44);topics.unshift(help44);
-mk4('p','',help44).textContent='Spotify: klistra in låtens delningslänk under Spotify och spara. Välj Spotify (extern) i setlistan eller kön. Öppna länken för uppspelning i Spotify. Automatisk övergång, repeat, mixer och textsynk styr inte extern Spotify-uppspelning. Välj Nästa manuellt.';
+mk4('p','',help44).textContent='Spotify: välj Sök på Spotify för att söka efter aktuellt låtnamn i en ny flik. Kopiera låtens delningslänk, klistra in den under Spotify och spara. Välj Spotify (extern) i setlistan eller kön. Öppna länken för uppspelning i Spotify. Automatisk övergång, repeat, mixer och textsynk styr inte extern Spotify-uppspelning. Välj Nästa manuellt.';
 apply44();
 
 window.queueDraw42=drawQueue42;

@@ -3,12 +3,37 @@ from pathlib import Path
 import subprocess,sys,tempfile,venv,shutil
 
 import zipfile,os
+def compatible(cmd):
+    try:
+        probe="import sys; print('OK' if sys.version_info[:2] in ((3,11),(3,12)) and sys.maxsize>2**32 else 'NO')"
+        return subprocess.check_output(cmd+['-c',probe],timeout=10,stderr=subprocess.DEVNULL).strip()==b'OK'
+    except (OSError,subprocess.SubprocessError):
+        return False
+
 def setup(gpu=False):
-    if sys.version_info[:2] not in [(3,11),(3,12)]:
-        raise RuntimeError("Installera Python 3.11 eller 3.12 (64 bitar).")
-    env=Path.home()/('.jump-cu121-v1' if gpu else '.jump-audio-v1')
-    py=env/('Scripts/python.exe' if sys.platform=='win32' else 'bin/python')
-    if not py.exists(): venv.create(env,with_pip=True)
+    home=Path.home()
+    rel='Scripts/python.exe' if sys.platform=='win32' else 'bin/python'
+    print('Startad med',sys.version.split()[0],sys.executable,flush=True)
+    env=home/'.jump-audio-v1'
+    if env.exists() and not compatible([str(env/rel)]):
+        env=home/'.jump-audio-413'
+    py=env/rel
+    if not compatible([str(py)]):
+        candidates=[[sys.executable]]
+        for v in ('3.12','3.11'):
+            if sys.platform=='win32':
+                folder='Python'+v.replace('.','')
+                candidates.extend([[str(home/'AppData'/'Local'/'Programs'/'Python'/folder/'python.exe')],
+                    [str(Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/folder/'python.exe')],['py','-'+v]])
+            else:
+                candidates.append(['python'+v])
+        base=next((c for c in candidates if compatible(c)),None)
+        if not base:
+            raise RuntimeError('Hittade ingen 64-bitars Python 3.12 eller 3.11. Installera Python 3.12 (64 bitar) och starta om hjälparen.')
+        if env.exists():
+            raise RuntimeError('Kontrollera den befintliga miljön '+str(env))
+        subprocess.run(base+['-m','venv',str(env)],check=True)
+    print('Använder',py,flush=True)
     if not (env/'ok').exists():
         cmd=[str(py),'-m','pip','install']
         subprocess.run(cmd+['torch==2.5.1','torchaudio==2.5.1']+([] if sys.platform=='darwin' else ['--index-url','https://download.pytorch.org/whl/'+('cu121' if gpu else 'cpu')]),check=True)
@@ -158,12 +183,15 @@ if __name__=='__main__':
         process(Path(sys.argv[2]),True)
     else:
         try:
-            print('J.U.M.P 4.4.13 - lokal CPU-hjälpare. Förbereder Python ...',flush=True)
+            print('J.U.M.P 4.4.13a - lokal CPU-hjälpare. Förbereder Python ...',flush=True)
             PY=setup(False)
             with ThreadingHTTPServer((HOST,PORT),Bridge) as http:
                 print('Anslutningskod:',TOKEN,'\nLåt fönstret vara öppet. Avsluta med Ctrl+C.',flush=True)
                 http.serve_forever()
         except KeyboardInterrupt:pass
+        except OSError as exc:
+            print('Kontrollera om hjälparen redan körs.' if getattr(exc,'winerror',0)==10048 else 'Systemfel',exc)
+            input('Tryck Enter för att stänga.')
         except Exception as exc:
-            print('Kunde inte starta. Kontrollera Python 3.11/3.12 och att hjälparen inte redan körs.',exc)
+            print('Kunde inte starta.',exc)
             input('Tryck Enter för att stänga.')

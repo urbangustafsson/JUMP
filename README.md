@@ -1,9 +1,5 @@
-J.U.M.P Studio 5.1.1
+J.U.M.P Studio 5.1.2
 
-Öppna Panel-5.1.1.html lokalt för att prova reglagen utan ljud. Den filen behöver inte publiceras.
+Från 5.1.1 ersätter du docs/index.html och docs/Las-mig.txt. Behåll JUMP-Engine.py 5.1.0 och övriga filer. Ingen SQL behövs. Panel-5.1.2.html är en fristående visning utan konto eller ljud.
 
-Från 5.1.0 räcker det att ersätta docs/index.html och docs/Las-mig.txt. Vänta på GitHub Pages och tryck Ctrl+F5. Behåll din lokala JUMP-Engine.py 5.1.0.
-
-Från 5.0.4 behöver du även ersätta docs/JUMP-Engine.py och den lokala kopian med den som medföljer. Stoppa först pågående inspelning och avsluta den gamla motorn. Ingen SQL-ändring behövs.
-
-Studio → Audio Engine → Scan Devices. Växla Input och Sample Rate innan du ansluter. En lampa lyser vid valt alternativ. Klicka på texten runt ett vred eller dra uppåt och nedåt. VST3 blir valbart när en plugin är laddad.
+Audio Engine sparar dina senaste val per konto i den här webbläsaren. Efter Scan Devices väljs samma ljudkort om det finns kvar. VST3 kräver att pluginen laddas igen. Wet Monitor startar på 0 %. Sänk hörlursvolymen och välj Restore Wet Monitor för att återställa din sparade nivå efter anslutning.

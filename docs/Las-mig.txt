@@ -1,4 +1,4 @@
-J.U.M.P Studio 5.0.4
+J.U.M.P Studio 5.1.0
 
 1. Kom igång – navigering och första låten
 Låtbibliotek är startsidan och visar dina låtar, Setlistor hanterar sparade listor, Spelaren används för repetition och uppspelning och Studio för ljudspår och inspelning. Bandet och Chatt har egna knappar. Profilknappen samlar konto, hjälp och verktyg samt administration för behöriga.
@@ -149,7 +149,11 @@ Förbered datorn. Installera Python (https://www.python.org/downloads/) 3.12 ell
 
 • Välj Studio → Ljudmotor → Hämta ljudkort. Tillåt lokal anslutning för JUMP och ange koden. Välj exempelvis Focusrite USB ASIO, ingång 1, 48 000 Hz och 128 sampel. Välj Dry + Wet och Crunch. Tryck Anslut motor och höj motorns medhörning försiktigt från noll.
 
-• Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Drive styr Crunch och Rock. Prova Eko sparsamt. Spela in tio sekunder och stoppa.
+• Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Ingång och samplingsfrekvens växlar med tryckknappar. Lampan lyser vid ingång 2 respektive 44,1 kHz. Dra vreden uppåt eller nedåt. Stegvreden kan även styras med + och − eller piltangenterna. Koppla från motorn före byte av ljudkort, ingång, frekvens eller buffert.
+
+Gitarrljud har kvar Ren, Crunch och Rock. Prova BTQ Clean eller Black 2×12 för rent komp, Tweed 4×10, AC15 eller AC30TB för lätt överstyrning, UK ’70s, UK ’80s eller UK ’90s för rock och Cali Metal eller US HiGain för tyngre dist. Line ger samma neutrala grundsignal som Ren. Det är egna ljud inspirerade av MINI3 G2. Drive styr överstyrningen utom vid Ren, Line och VST3. Tone går från mörk till ljus med 5 som neutralpunkt. Medhörning styr enbart lyssningen.
+
+Effekter ger Comp, Chorus, Flanger eller Tremolo. Delay / Reverb ger A.Delay, T.Echo, Spring eller Room. Höj Mix från noll för att höra effekten. VST3 ersätter förstärkare, Tone och Effekter. Delay / Reverb ligger sist även med VST3. Börja med låg medhörning när du byter ljud. Spela in tio sekunder och stoppa.
 Dry är ren mono för senare bearbetning. Wet är stereo med effekten inbakad. Dry + Wet ger båda och Dry är först tystat. Växla med M för att jämföra. Motorns WAV-filer hamnar i Music/JUMP i din användarmapp i en tidsstämplad mapp. Spara också i biblioteket för åtkomst i appen. Max åtta minuter per tagning. Koppla från motorn och avsluta med Ctrl+C.
 
 Knaster? Prova 256 eller 512 sampel och samma samplingsfrekvens i ljudkort och dator. Större buffert kan öka fördröjningen. Dubbel gitarr? Använd bara en medhörningsväg. Bakgrunden tyst? Prova WASAPI i Windows om ASIO låser kortet. Ingen kontakt? Kontrollera terminalen, aktuell kod och lokal behörighet. Använd en JUMP-flik.

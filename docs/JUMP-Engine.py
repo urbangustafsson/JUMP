@@ -44,6 +44,7 @@ HOST='127.0.0.1'
 PORT=47614
 CODE=secrets.token_hex(8)
 ORIGIN='https://urbangustafsson.github.io'
+AMPS={'btq': (1.1, 0.18, 0.12, 0.02), 'black': (1.55, 0.41, -0.24, 0.04), 'tweed': (2.4, -0.23, 0.42, 0.18), 'ac15': (2.85, 0.22, 0.38, 0.12), 'ac30': (3.5, 0.57, 0.21, 0.08), 'uk70': (4.4, -0.07, 0.59, 0.14), 'uk80': (6.6, 0.26, 0.48, 0.06), 'uk90': (9, 0.12, 0.19, 0.09), 'cali': (12, 0.31, -0.48, 0.01), 'us': (16, -0.09, -0.22, 0.04), 'line': (0, 0, 0, 0)}
 class Engine:
     def __init__(self,plugin=None):
         self.plugin=plugin
@@ -61,6 +62,11 @@ class Engine:
         self.cab=np.array([1,4,8,12,14,12,8,4,1],np.float32)/64
         self.echo=np.zeros((round(.29*sr),2),np.float32)
         self.ptr=0
+        self.history=np.zeros(40,np.float32)
+        self.post=np.zeros(5,np.float32)
+        self.modbuf=np.zeros(round(.04*sr),np.float32)
+        self.sample=0
+        self.space=None
         self.drops=0
         self.peak=self.wetpeak=0
         self.fault=''
@@ -69,31 +75,68 @@ class Engine:
         self.setopts({})
     def setopts(self,a):
         mode=a.get('fx','clean')
-        if mode not in ('clean','crunch','rock','vst') or (mode=='vst' and self.plugin is None):
+        if (mode not in AMPS and mode not in ('clean','crunch','rock','vst')) or (mode=='vst' and self.plugin is None):
             raise ValueError('Välj en tillgänglig effekt.')
         def num(key,default,lo,hi):return max(lo,min(hi,float(a.get(key,default))))
         self.opts=(mode,10**(num('gain',0,-24,24)/20),num('echo',0,0,45)/100,
-                   num('listen',0,0,80)/100,num('drive',4,1,16))
+                   num('listen',0,0,80)/100,num('drive',4,1,16),
+                   num('tone',5,0,10),a.get('mod','off'),a.get('space','echo'))
     def process(self,x):
-        mode,gain,mix,vol,drive=self.opts
+        mode,gain,mix,vol,drive,tone,mod,space=self.opts
         y=x*gain
         if mode=='vst':
             z=self.plugin.process(np.stack((y,y)),self.sr,buffer_size=len(x),reset=False)
             if z.shape!=(2,len(x)):raise ValueError('VST3 ger fel blockstorlek. Välj inbyggd effekt.')
             wet=z.T.copy()
         else:
-            if mode!='clean':
+            pre=np.concatenate((self.history,y))
+            self.history=pre[-40:].copy()
+            if mode in AMPS and mode!='line':
+                boost,bright,mid,bias=AMPS[mode]
+                low=np.convolve(pre,np.full(41,1/41,np.float32),'valid')
+                body=np.convolve(pre[24:],np.full(17,1/17,np.float32),'valid')
+                shape=y+bright*(y-body)+mid*(body-low)
+                raw=(np.tanh(shape*(drive*boost*.5)+bias)-np.tanh(np.float32(bias)))*.87
+            elif mode in ('crunch','rock'):
                 raw=np.tanh(y*drive*(3 if mode=='rock' else 1))
-                buf=np.concatenate((self.prev,raw))
-                self.prev=buf[-8:].copy()
+            else:raw=y
+            buf=np.concatenate((self.prev,raw))
+            self.prev=buf[-8:].copy()
+            if mode not in ('clean','line'):
                 y=np.convolve(buf,self.cab,mode='valid')*.65
-            wet=np.column_stack((y,y))
-        if mix:
-            idx=(np.arange(len(x))+self.ptr)%len(self.echo)
-            back=self.echo[idx]
-            self.echo[idx]=wet+.32*back
+            buf=np.concatenate((self.post,y))
+            self.post=buf[-5:].copy()
+            if tone!=5:
+                y=y+(tone-5)*.17*(y-np.convolve(buf,np.full(6,1/6,np.float32),'valid'))
+            if mod=='comp':y=np.tanh(y*2)*.74
+            if mod in ('chorus','flange','trem'):
+                pos=self.sample+np.arange(len(x))
+                if mod=='trem':y=y*(.72+.28*np.sin(pos*(2*np.pi*4.6/self.sr)))
+                else:
+                    base,swing,hz=(.017,.003,.84) if mod=='chorus' else (.002,.0017,.34)
+                    lag=(base+swing*np.sin(pos*(2*np.pi*hz/self.sr)))*self.sr
+                    bank=np.concatenate((self.modbuf,y))
+                    j=len(self.modbuf)+np.arange(len(x))-lag
+                    k=j.astype(int)
+                    y=.72*y+.4*(bank[k]+(bank[k+1]-bank[k])*(j-k))
+            self.modbuf=np.concatenate((self.modbuf,y))[-len(self.modbuf):].copy()
+            self.sample+=len(x)
+            wet=np.column_stack((y,y)).astype(np.float32,copy=False)
+        if space!=self.space:
+            self.echo.fill(0)
+            self.space=space
+        if mix and space!='off':
+            taps={'analog':[(.215,1)],'spring':[(.031,.54),(.047,-.36),(.073,.34),(.097,.24)],
+                  'room':[(.023,.39),(.039,.34),(.061,.32),(.083,.24),(.113,.14)]}.get(space,[(.29,1)])
+            idx=np.arange(len(x))+self.ptr
+            back=sum(self.echo[(idx-round(t*self.sr))%len(self.echo)]*level for t,level in taps)
+            if space=='analog':back=np.tanh(back*1.35)*.8
+            self.echo[idx%len(self.echo)]=wet+.37*back
             self.ptr=(self.ptr+len(x))%len(self.echo)
             wet+=mix*back
+        elif self.ptr:
+            self.echo.fill(0)
+            self.ptr=0
         if not np.isfinite(wet).all():raise ValueError('Ogiltigt ljud från effekten.')
         self.peak=max(self.peak,float(np.max(np.abs(x))))
         self.wetpeak=max(self.wetpeak,float(np.max(np.abs(wet))))
@@ -184,7 +227,7 @@ class Engine:
                 else:self.blocks=None
     def call(self,path,a):
         self.last=time.monotonic()
-        if path=='/devices':return dict(devices=self.devices(),plugin=bool(self.plugin is not None))
+        if path=='/devices':return dict(retro=True,devices=self.devices(),plugin=bool(self.plugin is not None))
         if path=='/open':return self.connect(a)
         if path=='/close':
             self.close()
@@ -271,7 +314,7 @@ if __name__=='__main__':
                 print('VST3 kunde inte starta. Fortsätter med inbyggda ljud.',exc)
                 plugin=None
             engine=Engine(plugin)
-            print('J.U.M.P Engine 5.0.1 | Anslutningskod:',CODE,'\nAvsluta med Ctrl+C.',flush=True)
+            print('J.U.M.P Engine 5.1.0 | Anslutningskod:',CODE,'\nAvsluta med Ctrl+C.',flush=True)
             try:
                 while True:
                     server.handle_request()

@@ -370,8 +370,8 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <li>Välj Nej till VST3 första gången. Låt terminalen vara öppen och håll anslutningskoden privat. Stäng andra program som använder ASIO.</li>
 <li>Koppla gitarren till ingång 1, välj INST och anslut hörlurarna till Scarlett. Sänk hörlursvolymen. Stäng av Direct Monitor och webbläsarens medhörning när du lyssnar genom motorn.</li>
 <li>Välj Studio → Ljudmotor → Hämta ljudkort. Tillåt lokal anslutning för JUMP och ange koden. Välj exempelvis Focusrite USB ASIO, ingång 1, 48 000 Hz och 128 sampel. Välj Dry + Wet och Crunch. Tryck Anslut motor och höj motorns medhörning försiktigt från noll.</li>
-<li>Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Drive styr Crunch och Rock. Prova Eko sparsamt. Spela in tio sekunder och stoppa.</li></ol>
-<p><b>Dry</b> är ren mono för senare bearbetning. <b>Wet</b> är stereo med effekten inbakad. <b>Dry + Wet</b> ger båda och Dry är först tystat. Växla med M för att jämföra. Motorns WAV-filer hamnar i Music/JUMP i din användarmapp i en tidsstämplad mapp. Spara också i biblioteket för åtkomst i appen. Max åtta minuter per tagning. Koppla från motorn och avsluta med Ctrl+C.</p>
+<li>Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Prova först utan eko. Spela in tio sekunder och stoppa.</li></ol>
+<p>Ingång och samplingsfrekvens växlar med tryckknappar. Lampan lyser vid ingång 2 respektive 44,1 kHz. Dra vreden uppåt eller nedåt. Stegvreden kan även styras med + och − eller piltangenterna. Koppla från motorn före byte av ljudkort, ingång, frekvens eller buffert.</p><p>Gitarrljud har kvar Ren, Crunch och Rock. Prova BTQ Clean eller Black 2×12 för rent komp, Tweed 4×10, AC15 eller AC30TB för lätt överstyrning, UK ’70s, UK ’80s eller UK ’90s för rock och Cali Metal eller US HiGain för tyngre dist. Line ger samma neutrala grundsignal som Ren. Det är egna ljud inspirerade av MINI3 G2. Drive styr överstyrningen utom vid Ren, Line och VST3. Tone går från mörk till ljus med 5 som neutralpunkt. Medhörning styr enbart lyssningen.</p><p>Effekter ger Comp, Chorus, Flanger eller Tremolo. Delay / Reverb ger A.Delay, T.Echo, Spring eller Room. Höj Mix från noll för att höra effekten. VST3 ersätter förstärkare, Tone och Effekter. Delay / Reverb ligger sist även med VST3. Börja med låg medhörning när du byter ljud.</p><p><b>Dry</b> är ren mono för senare bearbetning. <b>Wet</b> är stereo med effekten inbakad. <b>Dry + Wet</b> ger båda och Dry är först tystat. Växla med M för att jämföra. Motorns WAV-filer hamnar i Music/JUMP i din användarmapp i en tidsstämplad mapp. Spara också i biblioteket för åtkomst i appen. Max åtta minuter per tagning. Koppla från motorn och avsluta med Ctrl+C.</p>
 <p><b>Knaster?</b> Prova 256 eller 512 sampel och samma samplingsfrekvens i ljudkort och dator. Större buffert kan öka fördröjningen. <b>Dubbel gitarr?</b> Använd bara en medhörningsväg. <b>Bakgrunden tyst?</b> Prova WASAPI i Windows om ASIO låser kortet. <b>Ingen kontakt?</b> Kontrollera terminalen, aktuell kod och lokal behörighet. Använd en JUMP-flik.</p></details>
 <details id="vst504"><summary>VST3 – TONE3000 och andra gitarrplugin</summary><p><b>Vad är VST3?</b> Ett tillägg som bearbetar ljud inuti ett värdprogram. Installera leverantörens VST3-version. En fristående app, en NAM-modell, en IR-fil eller en AU-plugin kan inte väljas som VST3 i JUMP.</p>
 <p><b>Öva utan JUMP.</b> I den fristående TONE3000-appen loggar du in, väljer ljudkort och ingång under Settings → System Settings och aktiverar Hear Yourself. Välj en förstärkare via Add Tone och vid behov en högtalare (Cab). Se <a href="https://www.tone3000.com/guides/tone3000-plugin" target="_blank" rel="noopener">TONE3000:s guide</a>. I exempelvis Cakewalk väljer du i stället gitarringången på ett ljudspår, lägger VST3 i spårets FX och aktiverar ingångsmedhörning. Exportera med effekter som WAV och importera i Studio om du vill använda det ljudet där. JUMP tar inte automatiskt emot ljudet från andra program.</p>
@@ -403,7 +403,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 </style>
 <style>#accountActions445{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto}#accountActions445 #account{max-width:none;min-width:0;overflow:hidden}#accountActions445 #logout{display:inline-flex;align-items:center;gap:6px;flex:none;margin:0}#studio>header{position:sticky;top:0;z-index:19;background:#141619}@media(max-width:600px){#accountActions445 #logout span{display:none}#accountActions445 #account{max-width:120px}#accountActions445{gap:4px}}</style>
 <script>
-const APP_VERSION='5.0.4';
+const APP_VERSION='5.1.0';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
 document.getElementById('roomVersion').textContent=APP_VERSION;
@@ -2090,7 +2090,7 @@ $('compose').onsubmit=async e=>{
 if(!canPython)return
 const section=$('localPython')
 if(canPython&&canRecord){const audioLink=el('a','Hämta JUMP-Engine.py')
-audioLink.href='./JUMP-Engine.py';audioLink.download='JUMP-Engine.py'
+audioLink.href='./JUMP-Engine.py?v=510';audioLink.download='JUMP-Engine.py'
 section.append(el('h3','Lokal ljudmotor'),audioLink,el('p','Starta hjälparen och välj Studio → Ljudmotor.'))}
 const helperLink=el('a','Hämta JUMP-Parallel.py')
 helperLink.href='./JUMP-Parallel.py';helperLink.download='JUMP-Parallel.py'
@@ -2482,11 +2482,36 @@ function initNative(){
  #nativePanel #nStats:not(:empty){display:block;margin-top:9px}
  #nativePanel #nStatus{overflow-wrap:anywhere;margin:9px 0 0}
  #nativePanel .amp-help{margin:10px 0 0}
- #nativePanel .amp-how{color:#5d462b;font-size:11px;margin:9px 0 0;text-align:center}
+ #nativePanel .amp-how{color:#cabfa8;font-size:11px;margin:9px 0 0;text-align:center}
  #nativePanel[data-live=true] #nOpen{background:linear-gradient(#58463b,#332b25);color:#ffdcbb;border-color:#bc8b5e}
+#nativePanel .amp-face{--ink:#d8cab0;background:repeating-linear-gradient(115deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(115deg,#41423f,#30312f 65%,#393836);border:4px double #96876f;box-shadow:0 3px 8px #0006,inset 0 0 18px #16171570;border-radius:12px}
+#nativePanel .selectorBank,#nativePanel .amp-knobs{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px 0;background:none;border:0;box-shadow:none;padding:0}
+#nativePanel .rotary,#nativePanel .amp-knob{border:1px solid #988c77;border-radius:6px;overflow:hidden;padding:0 0 9px;margin:0 3px;align-content:start;color:#dfcfae}
+#nativePanel .rotary strong,#nativePanel .amp-label{background:#bcae93;color:#292b29;width:100%;font:bold 12px/25px 'Arial Narrow',sans-serif;letter-spacing:.065em}
+#nativePanel .amp-divider{background:none;box-shadow:none;margin:12px 0}
+#nativePanel .amp-tick,#nativePanel .amp-tick:nth-of-type(3n),#nativePanel .switchDial i{background:#b5ac99;width:4px;height:4px;border-radius:50%}
+#nativePanel .amp-dial:before{display:none}
+#nativePanel .amp-scale,#nativePanel .stepRow output,#nativePanel .amp-knob output,#nativePanel .context504{color:#e1cba5}
+#nativePanel .amp-knob output{background:none;border:none;box-shadow:none}
+#nativePanel .ivory,#nativePanel .amp-dial-core{background:repeating-conic-gradient(#4b4a44 0 3deg,#323330 3deg 6deg);border:1px solid #272825;box-shadow:0 5px 7px #141512b0,inset 0 2px 3px #a2967a70}
+#nativePanel .amp-dial-core:before,#nativePanel .ivory:before{content:'';position:absolute;inset:5px;border:1px solid #645f54;border-radius:50%;background:radial-gradient(ellipse at 30% 14%,#8d8779 0%,#55554f 14%,#454440 35%,#2d2e2c 80%);box-shadow:inset 0 2px 3px #a6987855}
+#nativePanel .ivory b:before{background:linear-gradient(90deg,#403f39,#62615a 30%,#827e71 50%,#57554f 60%,#363633)}
+#nativePanel .ivory b:after,#nativePanel .amp-dial-core:after{background:#deca9f}
+#nativePanel [data-source=nFx] .ivory{background:radial-gradient(circle at 30% 24%,#d1b88e,#947854)}
+#nativePanel [data-source=nFx] .ivory:before{background:#bfa57a}
+#nativePanel [data-source=nFx] b:before{background:linear-gradient(90deg,#896e4d,#c6aa7f 35%,#e0c49a 50%,#b89567 90%)}
+#nativePanel [data-source=nFx] b:after{background:#393933}
+#nativePanel .push510{position:relative;align-self:center;width:47px;min-width:0;height:47px;padding:0;margin:20px auto 19px;border-radius:50%;background:linear-gradient(#595951,#353631);border:3px solid #242522;box-shadow:0 3px 5px #171815,inset 0 2px 3px #9a9280,0 0 0 2px #8c836e}
+#nativePanel .push510:before{content:'';position:absolute;top:-18px;left:16px;width:9px;height:9px;border-radius:50%;background:#694d37;box-shadow:0 0 0 2px #282823}
+#nativePanel .push510[aria-pressed=true]{box-shadow:inset 0 3px 6px #171715,0 0 0 2px #93876e}
+#nativePanel .push510[aria-pressed=true]:before{background:#ffa752;box-shadow:0 0 9px #ed9349}
+#nativePanel .amp-knob input:focus-visible+.amp-dial{outline-color:#ecc688}
+#nativePanel .stepRow{gap:1px}
+#nativePanel .stepRow button{background:#42423b;border-color:#827864}
+
  </style>
  <summary>Ljudmotor · ASIO & inspelning med effekter</summary>
- <div class=amp-head><div class=amp-brand>J.U.M.P<small>STUDIO · AUDIO ENGINE</small></div><div class=amp-power><span class=amp-led aria-hidden=true></span><span id=nPower>Frånkopplad</span></div></div>
+ <div class=amp-head><div class=amp-brand>J.U.M.P<small>MINI  ·  STUDIO  5.1</small></div><div class=amp-power><span class=amp-led aria-hidden=true></span><span id=nPower>Frånkopplad</span></div></div>
  <div class=amp-face>
  <div class=ngrid>
  <label>Ljudkort<select id=nDevice><option>Ange kod via Hämta ljudkort</option></select></label>
@@ -2494,12 +2519,15 @@ function initNative(){
  <label>Samplingsfrekvens<select id=nRate><option>48000</option><option>44100</option></select></label>
  <label>Buffert · sampel<select id=nSize><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
  <label>Inspelning<select id=nMode><option value=both>Dry + Wet</option><option value=dry>Dry · ren</option><option value=wet>Wet · effekt</option></select></label>
- <label>Gitarrljud<select id=nFx><option value=clean>Ren</option><option value=crunch selected>Crunch</option><option value=rock>Rock</option><option value=vst disabled>VST3 · ej laddad</option></select></label>
+ <label>Gitarrljud<select id=nFx><option value=clean>Ren</option><option value=crunch selected>Crunch</option><option value=rock>Rock</option><option value="btq">BTQ Clean</option><option value="black">Black 2×12</option><option value="tweed">Tweed 4×10</option><option value="ac15">AC15</option><option value="ac30">AC30TB</option><option value="uk70">UK ’70s</option><option value="uk80">UK ’80s</option><option value="uk90">UK ’90s</option><option value="cali">Cali Metal</option><option value="us">US HiGain</option><option value="line">Line</option><option value=vst disabled>VST3 · ej laddad</option></select></label>
+ <label>Effekter<select id=nMod><option value=off>Av</option><option value=comp>Comp</option><option value=chorus>Chorus</option><option value=flange>Flanger</option><option value=trem>Tremolo</option></select></label>
+ <label>Delay / Reverb<select id=nSpace><option value=off>Av</option><option value=analog>A.Delay</option><option selected value=echo>T.Echo</option><option value=spring>Spring</option><option value=room>Room</option></select></label>
  </div><div class=amp-divider></div>
  <div class=amp-knobs>
  <div class=amp-knob><span class=amp-label id=nGainLabel>Gain · Wet</span><input id=nGain type=range aria-labelledby=nGainLabel min=-24 max=24 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>-24</span><span>24</span></span><output id=nGv for=nGain></output></div>
  <div class=amp-knob><span class=amp-label id=nDriveLabel>Drive</span><input id=nDrive type=range aria-labelledby=nDriveLabel min=1 max=16 value=4><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>1</span><span>16</span></span><output id=nDv for=nDrive></output></div>
- <div class=amp-knob><span class=amp-label id=nEchoLabel>Eko</span><input id=nEcho type=range aria-labelledby=nEchoLabel min=0 max=45 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>45</span></span><output id=nEv for=nEcho></output></div>
+ <div class=amp-knob><span class=amp-label id=nToneLabel>Tone</span><input id=nTone type=range aria-labelledby=nToneLabel min=0 max=10 value=5><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>10</span></span><output id=nTv for=nTone></output></div>
+ <div class=amp-knob><span class=amp-label id=nEchoLabel>Delay / Reverb · Mix</span><input id=nEcho type=range aria-labelledby=nEchoLabel min=0 max=45 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>45</span></span><output id=nEv for=nEcho></output></div>
  <div class=amp-knob><span class=amp-label id=nListenLabel>Medhörning · Wet</span><input id=nListen type=range aria-labelledby=nListenLabel min=0 max=80 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>80</span></span><output id=nLv for=nListen></output></div>
  </div>
  <div class=amp-how>Dra vreden uppåt eller nedåt. Byt steg med − och +. Tab och piltangenter fungerar också.</div>
@@ -2509,13 +2537,13 @@ function initNative(){
  <div class=amp-meters><div><div class=amp-meter-label>DRY <output id=nDry>−∞ dBFS</output></div><div class=nbar><i id=nDryBar></i></div></div>
  <div><div class=amp-meter-label>WET <output id=nWet>−∞ dBFS</output></div><div class=nbar><i id=nWetBar></i></div></div></div>
  <small id=nStats></small><p role=status id=nStatus>Medhörning börjar på 0 %. Använd Studions Spela in. Lokala WAV-kopior sparas i Music/JUMP.</p>
- <p class=amp-help>Starta <a href="./JUMP-Engine.py" download>JUMP-Engine.py</a> på datorn. Sänk hörlursvolymen och stäng av Direct Monitor när du lyssnar genom motorn.</p>`
+ <p class=amp-help>Starta <a href="./JUMP-Engine.py?v=510" download>JUMP-Engine.py</a> på datorn. Sänk hörlursvolymen och stäng av Direct Monitor när du lyssnar genom motorn.</p>`
  $('inputbox').querySelector('h3').after(panel)
  const switches=[]
  const bank=document.createElement('div')
  bank.className='selectorBank'
  panel.querySelector('.ngrid').after(bank)
- for(const id of ['nCh','nRate','nSize','nMode','nFx']){
+ for(const id of ['nCh','nRate','nSize','nMode','nFx','nMod','nSpace']){
   const sel=$(id),label=sel.parentElement,title=label.firstChild.textContent.trim()
   const box=document.createElement('div')
   box.className='rotary'
@@ -2523,6 +2551,23 @@ function initNative(){
   bank.append(box)
   label.style.display='none'
   box.querySelector('strong').textContent=title
+  box.dataset.source=id
+  if(sel.options.length===2){
+   const push=document.createElement('button')
+   push.type='button';push.className='push510'
+   const out=box.querySelector('output')
+   box.querySelector('.switchDial').replaceWith(push)
+   box.querySelectorAll('.stepRow button').forEach(b=>b.remove())
+   const refresh=()=>{
+    push.disabled=sel.disabled||sel.options[1].disabled
+    push.setAttribute('aria-pressed',String(sel.selectedIndex===1))
+    out.textContent=id==='nRate'?(Number(sel.value)/1000).toLocaleString('sv-SE')+' kHz':sel.selectedOptions[0].textContent
+    push.setAttribute('aria-label',title+' · '+out.textContent)
+    push.title=id==='nRate'?'Växla mellan 48 och 44,1 kHz':'Växla mellan ingång 1 och 2'
+   }
+   push.onclick=()=>{sel.selectedIndex=1-sel.selectedIndex;refresh();sel.dispatchEvent(new Event('change',{bubbles:true}))}
+   switches.push(refresh);refresh();continue
+  }
   const dial=box.querySelector('.switchDial'),[minus,plus]=box.querySelectorAll('button'),value=box.querySelector('output')
   minus.setAttribute('aria-label','Föregående · '+title);plus.setAttribute('aria-label','Nästa · '+title)
   dial.setAttribute('aria-label',title)
@@ -2533,7 +2578,7 @@ function initNative(){
   const index=()=>choices().findIndex(o=>o.selected)
   function render(){
    const list=choices(),k=index(),locked=sel.disabled||list.length<2
-   const angle=i=>(i-(list.length-1)/2)*(list.length===2?72:54)
+   const angle=i=>(i-(list.length-1)/2)*(Math.min(64,274/(list.length-1)))
    ticks.forEach((t,i)=>{t.hidden=i>=list.length;t.classList.toggle('active',i===k);t.style.setProperty('--a',angle(i)+'deg')})
    dial.style.setProperty('--a',angle(k)+'deg')
    box.dataset.locked=String(locked)
@@ -2575,7 +2620,7 @@ function initNative(){
     const rect=dial.getBoundingClientRect()
     const dx=e.clientX-rect.left-rect.width/2,dy=rect.top+45-e.clientY
     const n=choices().length
-    set(Math.hypot(dx,dy)<13?(index()+1)%n:Math.round(Math.atan2(dx,dy)*180/Math.PI/(n===2?72:54)+(n-1)/2))
+    set(Math.hypot(dx,dy)<13?(index()+1)%n:Math.round(Math.atan2(dx,dy)*180/Math.PI/(Math.min(64,274/(n-1)))+(n-1)/2))
    }
    drag=null
   }
@@ -2622,7 +2667,7 @@ function initNative(){
   return path==='wet'||path==='dry'?r.blob():r.json()
  }
  const warn=e=>status(e instanceof TypeError?'Kontrollera att JUMP-Engine.py körs och att lokala anslutningar tillåts. '+e.message:e.message)
- const opts=()=>({fx:$('nFx').value,drive:+$('nDrive').value,gain:+$('nGain').value,echo:+$('nEcho').value,listen:+$('nListen').value})
+ const opts=()=>({fx:$('nFx').value,tone:+$('nTone').value,mod:$('nMod').value,space:$('nSpace').value,drive:+$('nDrive').value,gain:+$('nGain').value,echo:+$('nEcho').value,listen:+$('nListen').value})
  function ui(){
   $('nFind').disabled=live||changing||!!armed
   $('nOpen').disabled=changing||!!armed||!devices.length
@@ -2638,20 +2683,26 @@ function initNative(){
   $('nPower').textContent=changing?(live?'Bearbetar':'Ansluter…'):live?'Ansluten':'Frånkopplad'
   $('rec').disabled=changing||(!armed&&(loading||writing||!(live||mic)))
   $('nListen').disabled=!live
-  $('nDrive').disabled=['vst','clean'].includes($('nFx').value)
+  $('nTone').disabled=$('nMod').disabled=$('nFx').value==='vst'
+  $('nEcho').disabled=$('nSpace').value==='off'
+  syncSwitches()
+  $('nDrive').disabled=['vst','clean','line'].includes($('nFx').value)
  }
  function update(){
-  for(const [a,b,u] of [['nGain','nGv',' dB'],['nDrive','nDv',''],['nListen','nLv',' %'],['nEcho','nEv',' %']]){
+  for(const [a,b,u] of [['nTone','nTv',''],['nGain','nGv',' dB'],['nDrive','nDv',''],['nListen','nLv',' %'],['nEcho','nEv',' %']]){
    const input=$(a),value=input.value+u
    $(b).textContent=value
    input.setAttribute('aria-valuetext',value)
    input.nextElementSibling.style.setProperty('--angle',(-135+270*(+input.value-+input.min)/(+input.max-+input.min))+'deg')
   }
-  $('nDrive').disabled=['vst','clean'].includes($('nFx').value)
+  $('nTone').disabled=$('nMod').disabled=$('nFx').value==='vst'
+  $('nEcho').disabled=$('nSpace').value==='off'
+  syncSwitches()
+  $('nDrive').disabled=['vst','clean','line'].includes($('nFx').value)
   clearTimeout(timer)
   if(live)timer=setTimeout(()=>{if(live)api('set',opts()).catch(warn)},40)
  }
- for(const id of ['nGain','nDrive','nListen','nEcho','nFx'])$(id).oninput=update
+ for(const id of ['nGain','nDrive','nListen','nEcho','nFx','nTone','nMod','nSpace'])$(id).oninput=update
  $('nDevice').onchange=()=>{
   const mono=devices.find(d=>d.id===+$('nDevice').value)?.channels===1
   $('nCh').options[1].disabled=mono
@@ -2666,11 +2717,12 @@ function initNative(){
   changing=true;ui()
   try{
    const r=await api('devices')
+   if(!r.retro){devices=[];throw Error('Uppdatera JUMP-Engine.py till 5.1.0 och starta om hjälparen.')}
    devices=r.devices
    $('nDevice').replaceChildren(...devices.map(d=>new Option(d.label,d.id)))
    $('nDevice').onchange()
-   $('nFx').options[3].disabled=!r.plugin
-   $('nFx').options[3].textContent=r.plugin?'VST3 · lokalt ljud':'VST3 · ej laddad'
+   $('nFx').querySelector('[value=vst]').disabled=!r.plugin
+   $('nFx').querySelector('[value=vst]').textContent=r.plugin?'VST3 · lokalt ljud':'VST3 · ej laddad'
    if(r.plugin)$('nFx').value='vst'
    else if($('nFx').value==='vst')$('nFx').value='crunch'
    syncSwitches()

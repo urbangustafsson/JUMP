@@ -353,7 +353,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <details><summary>YouTube, Spela med och helskärm</summary>
 <p>Välj <b>Sök på YouTube</b> vid videon, kopiera videolänken och klistra in den i appen. Tryck Visa. Om en video inte tillåter inbäddning, välj en annan. Länken används för uppspelning.</p>
 <p>I spelläget väljer du YouTube, Ljudfil eller Endast text. A− och A+ ändrar textstorlek. Använd Helskärm där det stöds och välj Låtbibliotek i huvudmenyn för att redigera en låt. Välj Ljudfil för att visa mixern och stämmorna.</p></details>
-<details><summary>Tidsätt och Följ text</summary><p>Låtbiblioteket visar mix, stämmor och länkade källor. Varje källa visar hur många textrader som har tider. Automatisk följning räknas inte som tidsättning.</p><p>Välj Ljudfil eller YouTube i Spelaren och öppna Ändra tider. Skriv rätt tid eller töm ett fält. Rensa alla tar bort tiderna för vald källa först när du sparar och bekräftar. Återställ ångrar ändringar före sparandet. Mix och stämmor delar tidsättning.</p>
+<details><summary>Tidsätt och Följ text</summary><p>I Spelarens helskärmsläge kan du trycka på texten eller ackorden för att spela, pausa och fortsätta. Dra för att bläddra. Stopp går tillbaka till början. Lämna helskärm för att spola genom att trycka på en tidsatt rad. Vid tidsättning väljer ett tryck fortfarande rad.</p><p>Låtbiblioteket visar mix, stämmor och länkade källor. Varje källa visar hur många textrader som har tider. Automatisk följning räknas inte som tidsättning.</p><p>Välj Ljudfil eller YouTube i Spelaren och öppna Ändra tider. Skriv rätt tid eller töm ett fält. Rensa alla tar bort tiderna för vald källa först när du sparar och bekräftar. Återställ ångrar ändringar före sparandet. Mix och stämmor delar tidsättning.</p>
 <p>Välj rätt ljudkälla och vänta tills den laddats. Tryck <b>Tidsätt</b> för att starta. Tryck mellanslag eller Markera rad när den inramade raden börjar. Ångra tar tillbaka en markering. Klicka på en rad för att välja var du vill fortsätta. Avsluta med Klar.</p>
 <p><b>Följ text</b> använder sparade radtider i Spelaren och Helskärm. Auto rullar efter låtens längd när tider saknas. På + Auto uppskattar mellanrummen vid delvis tidsatt text. Uppskattningarna sparas inte. På mobilen finns reglaget under Aa · Mer. Rulla själv för att pausa följningen i drygt tre sekunder under uppspelning. Klicka på en tidsatt rad för att spola. Videon och ljudfilen har separata tider. Ändrat antal textrader kan nollställa tiderna. Äldre delningar kan behöva delas på nytt.</p></details>
 <details><summary>Volym, Output, M och S</summary>
@@ -463,7 +463,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.5.1';
+const APP_VERSION='5.5.3';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -613,7 +613,7 @@ function paint(){
  $('record').textContent=recording?'Avsluta tidsättning':'Tidsätt'
  $('tap').textContent=next>=lines.length?'Alla markerade':'Markera rad '+(next+1)
  $('tap').disabled=next>=lines.length;$('undo').disabled=!historyRows.length
- $('guide').textContent=recording?'Tryck på knappen eller mellanslag när den inramade raden börjar. Klicka på en rad för att välja den.':mode()==='paper'?'':lines.some(l=>l.t!==null)?'Klicka på en tidsatt rad för att spola dit.':'Auto följer låtens längd ungefärligt. Använd Tidsätt för exakt radföljning.'
+ $('guide').textContent=recording?'Tryck på knappen eller mellanslag när den inramade raden börjar. Klicka på en rad för att välja den.':mode()==='paper'?'':lines.some(l=>l.t!==null)?'Tryck på en rad för att spola i vanlig vy eller spela och pausa i helskärm.':'Auto följer låtens längd ungefärligt. Använd Tidsätt för exakt radföljning.'
  if(recording){
  $('guide').textContent=marked+' av '+lines.length+' tidsatta · '+(next>=lines.length?'Välj Klar.':'Tryck mellanslag eller Markera rad när den inramade raden börjar.')
  center(next)
@@ -638,7 +638,7 @@ function markers551(label,v){
  bar.className='markers551';label.append(bar)
  const rows=readLines(v.text||'')
  function badge(text,tone=''){
-  const n=document.createElement('span');n.className=tone;n.textContent=text;bar.append(n)
+  const n=document.createElement('span');n.className=text.startsWith('YouTube ·')?'youtube553':text==='Spotify'?'spotify553':tone;n.textContent=text;bar.append(n)
  }
  function source(name,key){
   const times=v.timings?.[key]
@@ -3657,10 +3657,38 @@ function dialog514(id,title){
 }
 const settings514=dialog514('settingsDialog514','Inställningar')
 mk4('h2','',settings514).textContent='Inställningar'
-prefBox503.open=true
-prefBox503.querySelector('summary').hidden=true
+const summary553=prefBox503.querySelector('summary')
+summary553.textContent='Visa Studio'
+const current553=mk4('span','current553',summary553)
+prefBox503.querySelector('label').remove()
+select503.hidden=true
+const choices553=mk4('div','choices553')
+select503.after(choices553)
+prefBox503.querySelector('p').textContent='Automatiskt visar Studio på datorer och surfplattor och döljer den på telefoner.'
+function update553(){
+ current553.textContent=select503.selectedOptions[0].textContent
+ for(const button of choices553.children){
+  button.setAttribute('aria-pressed',String(button.value===select503.value))
+  button.disabled=select503.disabled
+ }
+}
+for(const option of select503.options){
+ const button=b4(choices553,option.textContent,async()=>{
+  if(select503.disabled)return
+  prefBox503.open=false
+  summary553.focus()
+  if(option.value===select503.value)return
+  select503.value=option.value
+  const saving553=select503.onchange()
+  update553()
+  await saving553
+  update553()
+ })
+ button.value=option.value
+}
 settings514.append(prefBox503)
-const showSettings514=()=>{settings514.showModal();select503.focus()}
+settings514.addEventListener('close',()=>{prefBox503.open=false})
+const showSettings514=()=>{prefBox503.open=false;update553();settings514.showModal()}
 const settingsButton514=b4(nav41,'Inställningar',showSettings514)
 settingsButton514.id='settingsBtn514'
 settingsButton514.setAttribute('aria-haspopup','dialog')
@@ -3846,6 +3874,31 @@ const volume53=mk4('input','',mini53);volume53.type='range';volume53.setAttribut
 volume53.oninput=()=>{if(mode()==='yt'){if(ready)player.setVolume(+volume53.value)}else volumeOut(volume53.value,true)}
 const note53=mk4('small','',mini53)
 const video53=b4(mini53,'Visa video',()=>drawer53('video',video53))
+function full552(){
+ return onstage&&(fs||document.fullscreenElement===root53||(phone53.matches&&root53.classList.contains('wide53')))
+}
+const area552=$('reader')
+let press552=null
+area552.addEventListener('pointerdown',e=>{
+ press552=e.isPrimary&&e.button===0?{x:e.clientX,y:e.clientY,id:e.pointerId,time:performance.now()}:null
+})
+area552.addEventListener('pointermove',e=>{
+ if(press552&&press552.id===e.pointerId&&Math.hypot(e.clientX-press552.x,e.clientY-press552.y)>10)press552=null
+})
+area552.addEventListener('pointercancel',()=>press552=null)
+area552.addEventListener('click',e=>{
+ if(!full552()||recording||!['file','yt'].includes(mode())||e.target.closest('button,a,input,select,textarea'))return
+ e.stopImmediatePropagation()
+ const p=press552;press552=null
+ if(e.detail&&(!p||performance.now()-p.time>550||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10))return
+ if(mode()==='file'&&(loading||!tracks.length)||mode()==='yt'&&!ready)return
+ cancel42()
+ if(mode()==='yt'){if(playing)player.pauseVideo();else player.playVideo()}
+ else if(start===null)play()
+ else stop()
+ drawQueue42()
+},true)
+
 const stop53=qnav42.children[2]
 for(const [b,t] of [[qprev42,'Föregående'],[stop53,'Stopp'],[qnext42,'Nästa']])b.setAttribute('aria-label',t)
 function sync53(){
@@ -4610,4 +4663,23 @@ body.perform #studio #deck #mixer{grid-column:1/-1;grid-row:2}
 #times551 .rows551{overflow:auto;min-height:0}
 #times551 label{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:6px;border-top:1px solid #343641;padding:6px 0;background:none;color:#eee;overflow-wrap:anywhere;font:14px system-ui}
 #times551 input{min-width:0;width:100%;box-sizing:border-box;font:16px monospace;padding:8px}
+</style><style>
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+ body.perform #studio.wide53:is([data-source=file],[data-source=yt]) #transport44:not([hidden]){display:grid!important;grid-template-columns:1fr;gap:0}
+ body.perform #studio.wide53 #transport44 :is(#seek44,#seek44+span){display:none!important}
+ body.perform #studio.wide53 #transport44 nav{grid-row:1}
+}
+</style><style>
+#page41 .markers551 .youtube553{color:#ffb6b6;background:#42252c}
+#page41 .markers551 .spotify553{color:#96e7b6;background:#18382d}
+#settingsDialog514 #settings503 summary{display:flex;align-items:center;gap:8px;padding:13px 12px;border:1px solid #40434d;background:#242630;border-radius:10px;color:#eff0f5;font-weight:600;list-style:none;flex-wrap:wrap}
+#settings503 summary::-webkit-details-marker{display:none}
+#settings503 summary::after{content:'';width:7px;height:7px;border:solid #baf563;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px}
+#settings503[open] summary::after{transform:rotate(225deg);margin:4px 4px 0}
+#current553{margin-left:auto;color:#baf563;font-size:14px}
+#choices553{display:grid;gap:4px;padding-top:6px}
+#choices553 button{background:#242630;border:1px solid transparent;text-align:left;padding:10px 12px;min-height:44px;color:#e8e9ef;border-radius:9px}
+#choices553 button[aria-pressed=true]{color:#c3ff78;background:#253422;border-color:#58793f}
+#choices553 button[aria-pressed=true]::after{content:'✓';float:right}
+#settings503:not([open])>:not(summary),#settings503 #show503{display:none!important}
 </style></html>

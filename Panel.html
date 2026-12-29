@@ -1,0 +1,255 @@
+<!doctype html><html lang="sv"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>JUMP • Panel 5.1</title><style>*{box-sizing:border-box}body{background:#1b1b19;color:#d6c6a9;font:15px system-ui;max-width:1220px;margin:4vh auto;padding:16px}summary{cursor:pointer}</style><div id=inputbox><h3>J.U.M.P / 5.1.0 · Förhandsvisning utan ljud</h3></div><p>Dra vreden uppåt och nedåt. Tryck på ingång eller samplingsfrekvens för att växla läge.</p><script>const $=id=>document.getElementById(id);
+function initNative(){
+ const panel=document.createElement('details')
+ panel.id='nativePanel'
+ panel.innerHTML=`<style>
+ #nativePanel{--brass:#d9bd87;--ink:#272015;box-sizing:border-box;margin:12px 0;padding:16px;background:repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(150deg,#292a28,#121311 75%);border:1px solid #494640;border-radius:13px;box-shadow:0 6px 18px #0006,inset 0 1px #ffffff18;color:#eee8dd}
+ #studio #nativePanel>summary{color:#e2c99b;font-weight:650;font-size:15px;letter-spacing:.02em}
+ #nativePanel .selectorBank{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:16px 3px;padding:17px 6px 13px;border:1px solid #55422c;border-radius:6px;box-shadow:inset 0 2px 6px #000b,0 1px #ffedc5;background:repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 3px),linear-gradient(#2c2929,#171617)}
+ #nativePanel .rotary{display:grid;justify-items:center;gap:6px;color:#edcf98;text-align:center;min-width:0}
+ #nativePanel .rotary strong{font:750 10px/14px system-ui;letter-spacing:.055em;text-transform:uppercase}
+ #nativePanel .switchDial{position:relative;width:96px;height:86px;touch-action:none;user-select:none;cursor:ns-resize;border-radius:50%}
+ #nativePanel .switchDial:focus-visible{outline:2px solid #ffe3a2;outline-offset:2px}
+ #nativePanel .switchDial i{position:absolute;left:47px;top:2px;height:8px;width:2px;background:#a78a5d;transform-origin:1px 43px;transform:rotate(var(--a))}
+ #nativePanel .switchDial i.active{background:#fff5cc;box-shadow:0 0 6px #ffc878}
+ #nativePanel .ivory{position:absolute;left:23px;top:20px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fffdf4,#eedac2 58%,#ab8b72 76%);box-shadow:0 6px 7px #000c,inset 0 2px 2px #fff9,inset 0 -3px 4px #65473099}
+ #nativePanel .ivory b{position:absolute;inset:0;transform:rotate(var(--a));transition:transform .13s ease;filter:drop-shadow(2px 3px 2px #21120a88)}
+ #nativePanel .ivory b:before{content:'';position:absolute;inset:-9px 13px -10px;clip-path:polygon(45% 0,55% 0,97% 94%,91% 100%,9% 100%,3% 94%);background:linear-gradient(90deg,#9d7960,#e6cab1 20%,#fff9ee 48%,#eedccc 55%,#c0977a 100%);border-radius:5px}
+ #nativePanel .ivory b:after{content:'';position:absolute;left:24px;top:-7px;height:24px;width:2px;background:#513a26;border-radius:2px}
+ #nativePanel .stepRow{display:flex;align-items:center;gap:3px}
+ #nativePanel .stepRow button{min-width:24px;padding:0;width:24px;height:26px;border:1px solid #69573e;background:#292620;color:#f8deb2;border-radius:5px;font:18px/1 system-ui}
+ #nativePanel .stepRow output{width:85px;color:#ffedc8;font:650 12px/1.3 system-ui}
+ #nativePanel .rotary[data-locked=true] .switchDial{opacity:.63;cursor:default}
+ #nativePanel .stepRow button:disabled{opacity:.38}
+ #nativePanel .amp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 12px;flex-wrap:wrap}
+ #nativePanel .amp-brand{font:900 italic 26px/1 Arial,sans-serif;letter-spacing:-.08em;color:#e3c88e;text-shadow:0 2px 2px #000}
+ #nativePanel .amp-brand small{display:block;color:#a49b88;font:600 10px/1.6 system-ui;letter-spacing:.18em;margin-top:3px}
+ #nativePanel .amp-power{display:flex;align-items:center;gap:9px;font-size:12px;color:#c6bda8}
+ #nativePanel .amp-led{width:9px;height:9px;border-radius:50%;background:#5e5041;border:1px solid #8a7355;box-shadow:0 0 0 3px #090a08,inset 0 1px 2px #0009}
+ #nativePanel[data-live=true] .amp-led{background:#ff9850;box-shadow:0 0 0 3px #090a08,0 0 12px #ff8a41}
+ #nativePanel .amp-face{position:relative;padding:16px;border:1px solid #f3d9a1;border-radius:8px;background:repeating-linear-gradient(0deg,#fff1 0 1px,#00000008 1px 2px,transparent 2px 4px),linear-gradient(115deg,#c1a06b,#f0d7a4 45%,#d1b078 85%);box-shadow:0 2px 6px #0009,inset 0 1px 2px #fff8;color:var(--ink)}
+ #nativePanel .ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:0}
+ #nativePanel label{display:grid;gap:5px;color:var(--ink);font-size:11px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;min-width:0;background:none;padding:0;border-radius:0;cursor:default}
+ #nativePanel select{min-width:0;width:100%;font-size:13px;font-weight:500;letter-spacing:normal;text-transform:none;color:#f6ead3;background:#302a22;border:1px solid #8f754f;border-radius:5px;padding:8px;box-shadow:inset 0 1px 4px #0006}
+ #nativePanel select:disabled{opacity:.65}
+ #nativePanel .amp-divider{height:1px;background:#8b6b4073;box-shadow:0 1px #fff5;margin:15px 0}
+ #nativePanel .amp-knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:14px;align-items:start}
+ #nativePanel .amp-knob{position:relative;display:grid;justify-items:center;gap:5px;text-align:center;min-width:0}
+ #nativePanel .amp-label{font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;line-height:1.2}
+ #nativePanel .amp-dial{position:relative;width:100px;height:100px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;user-select:none;outline:none}
+ #nativePanel .amp-dial:before{content:'';position:absolute;inset:2px;border-radius:50%;background:conic-gradient(from 225deg,#735a38 0deg,#735a38 270deg,transparent 270deg);mask:radial-gradient(transparent 65%,#000 66% 68%,transparent 69%);opacity:.45}
+ #nativePanel .amp-tick{position:absolute;left:calc(50% - 1px);top:2px;width:2px;height:7px;background:#604624;transform-origin:1px 48px;transform:rotate(var(--tick));opacity:.85}
+ #nativePanel .amp-tick:nth-of-type(3n){height:9px;background:#38271a}
+ #nativePanel .amp-dial-core{position:relative;width:73px;height:73px;border-radius:50%;background:repeating-conic-gradient(#292821 0 3deg,#11120f 3deg 6deg);border:2px solid #171713;box-shadow:0 4px 7px #30210c99,inset 0 0 0 2px #565044;transform:rotate(var(--angle,-135deg))}
+ #nativePanel .amp-dial-core:before{content:'';position:absolute;inset:8px;border-radius:50%;background:repeating-radial-gradient(circle,#fff0 0 2px,#ffffff14 3px 4px),conic-gradient(from 0deg,#a7854e,#f1d8a1,#a17b43,#f9dfab,#ac894e);border:1px solid #d5b680;box-shadow:inset 0 1px 2px #fff9}
+ #nativePanel .amp-dial-core:after{content:'';position:absolute;top:3px;left:calc(50% - 2px);width:4px;height:15px;border-radius:2px;background:#fff0c4;box-shadow:0 0 1px 1px #0009}
+ #nativePanel .amp-knob input[type=range]{position:absolute;width:1px;height:1px;opacity:0;padding:0;margin:0;clip-path:inset(50%);pointer-events:none}
+ #nativePanel .amp-knob input:focus-visible+.amp-dial{outline:2px solid #2e2011;outline-offset:3px;border-radius:50%}
+ #nativePanel .amp-knob:has(input:disabled) .amp-dial{opacity:.48;cursor:not-allowed}
+ #nativePanel .amp-knob:has(input:disabled) output{opacity:.65}
+ #nativePanel .amp-scale{width:98px;display:flex;justify-content:space-between;font:600 9px system-ui;color:#503b22;margin-top:-7px}
+ #nativePanel .amp-knob output{display:block;min-width:70px;text-align:center;font:700 13px/1.2 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;background:#242019;color:#f4d99f;padding:5px 9px;border-radius:4px;border:1px solid #987340;box-shadow:inset 0 1px 3px #0008}
+ #nativePanel .amp-controls{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px}
+ #nativePanel .amp-controls button{border:1px solid #766143;background:linear-gradient(#3e3930,#24211b);color:#f4e3bf;border-radius:6px;padding:9px 13px;font-size:13px}
+ #nativePanel .amp-controls button.hot{background:linear-gradient(#ebd3a3,#ba9456);color:#261e13;border-color:#f6ddb0;font-weight:750}
+ #nativePanel .amp-controls button:not(:disabled):hover{filter:brightness(1.15)}
+ #nativePanel .amp-controls button:focus-visible,#nativePanel select:focus-visible{outline:2px solid #fff3cc;outline-offset:2px}
+ #nativePanel .amp-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:14px;margin-top:14px;background:#10110f;border:1px solid #34312b;border-radius:6px;padding:12px}
+ #nativePanel .amp-meter-label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#d8cab0;font-size:12px;font-weight:700}
+ #nativePanel .amp-meter-label output{font:500 11px ui-monospace,Consolas,monospace;color:#e7d8b7}
+ #nativePanel .nbar{height:10px;background:repeating-linear-gradient(90deg,#2c2d24 0 5px,#141610 5px 7px);border-radius:2px;overflow:hidden;margin-top:7px}
+ #nativePanel .nbar i{display:block;height:100%;background:linear-gradient(90deg,#8ab95f,#d5c65e 75%,#f3a448 89%,#e2624d 98%);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px);clip-path:inset(0 100% 0 0)}
+ #nativePanel p,#nativePanel small{color:#bfb6a4;font-size:12px}
+ #nativePanel a{color:#f3d79a}
+ #nativePanel #nStats:not(:empty){display:block;margin-top:9px}
+ #nativePanel #nStatus{overflow-wrap:anywhere;margin:9px 0 0}
+ #nativePanel .amp-help{margin:10px 0 0}
+ #nativePanel .amp-how{color:#cabfa8;font-size:11px;margin:9px 0 0;text-align:center}
+ #nativePanel[data-live=true] #nOpen{background:linear-gradient(#58463b,#332b25);color:#ffdcbb;border-color:#bc8b5e}
+#nativePanel .amp-face{--ink:#d8cab0;background:repeating-linear-gradient(115deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(115deg,#41423f,#30312f 65%,#393836);border:4px double #96876f;box-shadow:0 3px 8px #0006,inset 0 0 18px #16171570;border-radius:12px}
+#nativePanel .selectorBank,#nativePanel .amp-knobs{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px 0;background:none;border:0;box-shadow:none;padding:0}
+#nativePanel .rotary,#nativePanel .amp-knob{border:1px solid #988c77;border-radius:6px;overflow:hidden;padding:0 0 9px;margin:0 3px;align-content:start;color:#dfcfae}
+#nativePanel .rotary strong,#nativePanel .amp-label{background:#bcae93;color:#292b29;width:100%;font:bold 12px/25px 'Arial Narrow',sans-serif;letter-spacing:.065em}
+#nativePanel .amp-divider{background:none;box-shadow:none;margin:12px 0}
+#nativePanel .amp-tick,#nativePanel .amp-tick:nth-of-type(3n),#nativePanel .switchDial i{background:#b5ac99;width:4px;height:4px;border-radius:50%}
+#nativePanel .amp-dial:before{display:none}
+#nativePanel .amp-scale,#nativePanel .stepRow output,#nativePanel .amp-knob output,#nativePanel .context504{color:#e1cba5}
+#nativePanel .amp-knob output{background:none;border:none;box-shadow:none}
+#nativePanel .ivory,#nativePanel .amp-dial-core{background:repeating-conic-gradient(#4b4a44 0 3deg,#323330 3deg 6deg);border:1px solid #272825;box-shadow:0 5px 7px #141512b0,inset 0 2px 3px #a2967a70}
+#nativePanel .amp-dial-core:before,#nativePanel .ivory:before{content:'';position:absolute;inset:5px;border:1px solid #645f54;border-radius:50%;background:radial-gradient(ellipse at 30% 14%,#8d8779 0%,#55554f 14%,#454440 35%,#2d2e2c 80%);box-shadow:inset 0 2px 3px #a6987855}
+#nativePanel .ivory b:before{background:linear-gradient(90deg,#403f39,#62615a 30%,#827e71 50%,#57554f 60%,#363633)}
+#nativePanel .ivory b:after,#nativePanel .amp-dial-core:after{background:#deca9f}
+#nativePanel [data-source=nFx] .ivory{background:radial-gradient(circle at 30% 24%,#d1b88e,#947854)}
+#nativePanel [data-source=nFx] .ivory:before{background:#bfa57a}
+#nativePanel [data-source=nFx] b:before{background:linear-gradient(90deg,#896e4d,#c6aa7f 35%,#e0c49a 50%,#b89567 90%)}
+#nativePanel [data-source=nFx] b:after{background:#393933}
+#nativePanel .push510{position:relative;align-self:center;width:47px;min-width:0;height:47px;padding:0;margin:20px auto 19px;border-radius:50%;background:linear-gradient(#595951,#353631);border:3px solid #242522;box-shadow:0 3px 5px #171815,inset 0 2px 3px #9a9280,0 0 0 2px #8c836e}
+#nativePanel .push510:before{content:'';position:absolute;top:-18px;left:16px;width:9px;height:9px;border-radius:50%;background:#694d37;box-shadow:0 0 0 2px #282823}
+#nativePanel .push510[aria-pressed=true]{box-shadow:inset 0 3px 6px #171715,0 0 0 2px #93876e}
+#nativePanel .push510[aria-pressed=true]:before{background:#ffa752;box-shadow:0 0 9px #ed9349}
+#nativePanel .amp-knob input:focus-visible+.amp-dial{outline-color:#ecc688}
+#nativePanel .stepRow{gap:1px}
+#nativePanel .stepRow button{background:#42423b;border-color:#827864}
+
+ </style>
+ <summary>Ljudmotor · ASIO & inspelning med effekter</summary>
+ <div class=amp-head><div class=amp-brand>J.U.M.P<small>MINI  ·  STUDIO  5.1</small></div><div class=amp-power><span class=amp-led aria-hidden=true></span><span id=nPower>Frånkopplad</span></div></div>
+ <div class=amp-face>
+ <div class=ngrid>
+ <label>Ljudkort<select id=nDevice><option>Ange kod via Hämta ljudkort</option></select></label>
+ <label>Ingång<select id=nCh><option value=0>1 · Gitarr</option><option value=1>2</option></select></label>
+ <label>Samplingsfrekvens<select id=nRate><option>48000</option><option>44100</option></select></label>
+ <label>Buffert · sampel<select id=nSize><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
+ <label>Inspelning<select id=nMode><option value=both>Dry + Wet</option><option value=dry>Dry · ren</option><option value=wet>Wet · effekt</option></select></label>
+ <label>Gitarrljud<select id=nFx><option value=clean>Ren</option><option value=crunch selected>Crunch</option><option value=rock>Rock</option><option value="btq">BTQ Clean</option><option value="black">Black 2×12</option><option value="tweed">Tweed 4×10</option><option value="ac15">AC15</option><option value="ac30">AC30TB</option><option value="uk70">UK ’70s</option><option value="uk80">UK ’80s</option><option value="uk90">UK ’90s</option><option value="cali">Cali Metal</option><option value="us">US HiGain</option><option value="line">Line</option><option value=vst disabled>VST3 · ej laddad</option></select></label>
+ <label>Effekter<select id=nMod><option value=off>Av</option><option value=comp>Comp</option><option value=chorus>Chorus</option><option value=flange>Flanger</option><option value=trem>Tremolo</option></select></label>
+ <label>Delay / Reverb<select id=nSpace><option value=off>Av</option><option value=analog>A.Delay</option><option selected value=echo>T.Echo</option><option value=spring>Spring</option><option value=room>Room</option></select></label>
+ </div><div class=amp-divider></div>
+ <div class=amp-knobs>
+ <div class=amp-knob><span class=amp-label id=nGainLabel>Gain · Wet</span><input id=nGain type=range aria-labelledby=nGainLabel min=-24 max=24 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>-24</span><span>24</span></span><output id=nGv for=nGain></output></div>
+ <div class=amp-knob><span class=amp-label id=nDriveLabel>Drive</span><input id=nDrive type=range aria-labelledby=nDriveLabel min=1 max=16 value=4><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>1</span><span>16</span></span><output id=nDv for=nDrive></output></div>
+ <div class=amp-knob><span class=amp-label id=nToneLabel>Tone</span><input id=nTone type=range aria-labelledby=nToneLabel min=0 max=10 value=5><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>10</span></span><output id=nTv for=nTone></output></div>
+ <div class=amp-knob><span class=amp-label id=nEchoLabel>Delay / Reverb · Mix</span><input id=nEcho type=range aria-labelledby=nEchoLabel min=0 max=45 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>45</span></span><output id=nEv for=nEcho></output></div>
+ <div class=amp-knob><span class=amp-label id=nListenLabel>Medhörning · Wet</span><input id=nListen type=range aria-labelledby=nListenLabel min=0 max=80 value=0><div class=amp-dial aria-hidden=true><span class=amp-dial-core></span></div><span class=amp-scale aria-hidden=true><span>0</span><span>80</span></span><output id=nLv for=nListen></output></div>
+ </div>
+ <div class=amp-how>Dra vreden uppåt eller nedåt. Byt steg med − och +. Tab och piltangenter fungerar också.</div>
+ </div>
+ <div id="engineLinks504"></div>
+ <div class=amp-controls><button id=nFind>Hämta ljudkort</button><button id=nOpen disabled class=hot>Anslut motor</button></div>
+ <div class=amp-meters><div><div class=amp-meter-label>DRY <output id=nDry>−∞ dBFS</output></div><div class=nbar><i id=nDryBar></i></div></div>
+ <div><div class=amp-meter-label>WET <output id=nWet>−∞ dBFS</output></div><div class=nbar><i id=nWetBar></i></div></div></div>
+ <small id=nStats></small><p role=status id=nStatus>Medhörning börjar på 0 %. Använd Studions Spela in. Lokala WAV-kopior sparas i Music/JUMP.</p>
+ <p class=amp-help>Starta <a href="./JUMP-Engine.py?v=510" download>JUMP-Engine.py</a> på datorn. Sänk hörlursvolymen och stäng av Direct Monitor när du lyssnar genom motorn.</p>`
+ $('inputbox').querySelector('h3').after(panel)
+ const switches=[]
+ const bank=document.createElement('div')
+ bank.className='selectorBank'
+ panel.querySelector('.ngrid').after(bank)
+ for(const id of ['nCh','nRate','nSize','nMode','nFx','nMod','nSpace']){
+  const sel=$(id),label=sel.parentElement,title=label.firstChild.textContent.trim()
+  const box=document.createElement('div')
+  box.className='rotary'
+  box.innerHTML='<strong></strong><div class="switchDial" role="slider" tabindex="0" aria-valuemin="1"><span class="ivory"><b></b></span></div><div class="stepRow"><button type="button">−</button><output></output><button type="button">+</button></div>'
+  bank.append(box)
+  label.style.display='none'
+  box.querySelector('strong').textContent=title
+  box.dataset.source=id
+  if(sel.options.length===2){
+   const push=document.createElement('button')
+   push.type='button';push.className='push510'
+   const out=box.querySelector('output')
+   box.querySelector('.switchDial').replaceWith(push)
+   box.querySelectorAll('.stepRow button').forEach(b=>b.remove())
+   const refresh=()=>{
+    push.disabled=sel.disabled||sel.options[1].disabled
+    push.setAttribute('aria-pressed',String(sel.selectedIndex===1))
+    out.textContent=id==='nRate'?(Number(sel.value)/1000).toLocaleString('sv-SE')+' kHz':sel.selectedOptions[0].textContent
+    push.setAttribute('aria-label',title+' · '+out.textContent)
+    push.title=id==='nRate'?'Växla mellan 48 och 44,1 kHz':'Växla mellan ingång 1 och 2'
+   }
+   push.onclick=()=>{sel.selectedIndex=1-sel.selectedIndex;refresh();sel.dispatchEvent(new Event('change',{bubbles:true}))}
+   switches.push(refresh);refresh();continue
+  }
+  const dial=box.querySelector('.switchDial'),[minus,plus]=box.querySelectorAll('button'),value=box.querySelector('output')
+  minus.setAttribute('aria-label','Föregående · '+title);plus.setAttribute('aria-label','Nästa · '+title)
+  dial.setAttribute('aria-label',title)
+  const ticks=Array.from(sel.options,(_,i)=>{
+   const tick=document.createElement('i');dial.prepend(tick);return tick
+  })
+  const choices=()=>Array.from(sel.options).filter(o=>!o.disabled)
+  const index=()=>choices().findIndex(o=>o.selected)
+  function render(){
+   const list=choices(),k=index(),locked=sel.disabled||list.length<2
+   const angle=i=>(i-(list.length-1)/2)*(Math.min(64,274/(list.length-1)))
+   ticks.forEach((t,i)=>{t.hidden=i>=list.length;t.classList.toggle('active',i===k);t.style.setProperty('--a',angle(i)+'deg')})
+   dial.style.setProperty('--a',angle(k)+'deg')
+   box.dataset.locked=String(locked)
+   minus.disabled=locked||k<=0;plus.disabled=locked||k>=list.length-1
+   const text=id==='nRate'?(Number(sel.value)/1000).toLocaleString('sv-SE')+' kHz':id==='nFx'&&sel.value==='vst'?'VST3':sel.selectedOptions[0]?.textContent||'–'
+   value.textContent=text
+   dial.tabIndex=locked?-1:0
+   for(const [attr,v] of Object.entries({disabled:locked,valuemax:list.length,valuenow:k+1,valuetext:text}))dial.setAttribute('aria-'+attr,String(v))
+  }
+  switches.push(render)
+  function set(k){
+   const list=choices()
+   if(sel.disabled||list.length<2)return
+   const opt=list[Math.max(0,Math.min(list.length-1,k))]
+   if(opt.selected)return
+   sel.value=opt.value;render()
+   for(const type of ['input','change'])sel.dispatchEvent(new Event(type,{bubbles:true}))
+  }
+  minus.onclick=()=>set(index()-1);plus.onclick=()=>set(index()+1)
+  dial.onkeydown=e=>{
+   const k=index(),n={Home:0,End:choices().length-1,ArrowRight:k+1,ArrowUp:k+1,ArrowLeft:k-1,ArrowDown:k-1}[e.key]
+   if(typeof n==='number'){e.preventDefault();e.stopPropagation();set(n)}
+  }
+  let drag
+  dial.onpointerdown=e=>{
+   if(e.button!==0||drag||sel.disabled||choices().length<2)return
+   e.preventDefault();dial.focus({preventScroll:true});dial.setPointerCapture(e.pointerId)
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,k:index(),moved:false}
+  }
+  dial.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return
+   const dx=e.clientX-drag.x,dy=drag.y-e.clientY
+   if(Math.max(Math.abs(dx),Math.abs(dy))>5)drag.moved=true
+   if(drag.moved)set(drag.k+Math.round((Math.abs(dx)>Math.abs(dy)?dx:dy)/22))
+  }
+  dial.onpointerup=e=>{
+   if(drag?.id!==e.pointerId)return
+   if(!drag.moved){
+    const rect=dial.getBoundingClientRect()
+    const dx=e.clientX-rect.left-rect.width/2,dy=rect.top+45-e.clientY
+    const n=choices().length
+    set(Math.hypot(dx,dy)<13?(index()+1)%n:Math.round(Math.atan2(dx,dy)*180/Math.PI/(Math.min(64,274/(n-1)))+(n-1)/2))
+   }
+   drag=null
+  }
+  dial.onlostpointercapture=dial.onpointercancel=()=>{drag=null}
+  render()
+ }
+ const syncSwitches=()=>switches.forEach(fn=>fn())
+ // The original native range inputs remain the source of truth for keyboard and API updates.
+ for(const input of panel.querySelectorAll('.amp-knob input')){
+  const dial=input.nextElementSibling
+  for(let i=0;i<=10;i++){
+   const tick=document.createElement('span');tick.className='amp-tick'
+   tick.style.setProperty('--tick',(-135+i*27)+'deg');dial.prepend(tick)
+  }
+  let drag=null
+  dial.addEventListener('pointerdown',e=>{
+   if(input.disabled||e.button!==0||drag)return
+   e.preventDefault();input.focus({preventScroll:true})
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,value:+input.value}
+   dial.setPointerCapture(e.pointerId)
+  })
+  dial.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId||input.disabled)return
+   const delta=(drag.y-e.clientY)+(e.clientX-drag.x)
+   const range=+input.max-+input.min
+   const value=Math.max(+input.min,Math.min(+input.max,Math.round(drag.value+delta*range/180)))
+   if(value!==+input.value){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}))}
+  })
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])dial.addEventListener(name,e=>{
+   if(drag?.id===e.pointerId){drag=null;if(name==='pointerup'&&dial.hasPointerCapture(e.pointerId))dial.releasePointerCapture(e.pointerId)}
+  })
+ }
+ function update(){
+  for(const [a,b,u] of [['nTone','nTv',''],['nGain','nGv',' dB'],['nDrive','nDv',''],['nListen','nLv',' %'],['nEcho','nEv',' %']]){
+   const input=$(a),value=input.value+u
+   $(b).textContent=value
+   input.setAttribute('aria-valuetext',value)
+   input.nextElementSibling.style.setProperty('--angle',(-135+270*(+input.value-+input.min)/(+input.max-+input.min))+'deg')
+  }
+  $('nTone').disabled=$('nMod').disabled=$('nFx').value==='vst'
+  $('nEcho').disabled=$('nSpace').value==='off'
+  syncSwitches()
+  $('nDrive').disabled=['vst','clean','line'].includes($('nFx').value)
+  clearTimeout(timer)
+  if(live)timer=setTimeout(()=>{if(live)api('set',opts()).catch(warn)},40)
+ }
+ for(const id of ['nGain','nDrive','nListen','nEcho','nFx','nTone','nMod','nSpace'])$(id).oninput=update
+let timer,live=false;update();panel.open=true;
+panel.querySelectorAll('.amp-controls,.amp-meters,.amp-help,#nStatus,.ngrid').forEach(el=>el.remove())}
+initNative()</script></html>

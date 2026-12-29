@@ -375,7 +375,7 @@ body.perform{overflow:hidden}
 </style>
 <style>#accountActions445{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto}#accountActions445 #account{max-width:none;min-width:0;overflow:hidden}#accountActions445 #logout{display:inline-flex;align-items:center;gap:6px;flex:none;margin:0}#studio>header{position:sticky;top:0;z-index:19;background:#141619}@media(max-width:600px){#accountActions445 #logout span{display:none}#accountActions445 #account{max-width:120px}#accountActions445{gap:4px}}</style>
 <script>
-const APP_VERSION='4.4.13';
+const APP_VERSION='5.0.0 β';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
 document.getElementById('roomVersion').textContent=APP_VERSION;
@@ -1020,7 +1020,7 @@ $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
 $('gpuChoice').hidden=splitStored449.hidden=$('demix').parentElement.hidden;
 if($('demix').parentElement.hidden)$('separator').querySelector('small').textContent='Extrahera ljud lokalt. Kör AI-separeringen på en dator och spara spåren för uppspelning här.'
-const canPython=!portable&&!navigator.userAgentData?.mobile&&!/CrOS|Mobile|Tablet|Windows Phone|SmartTV|Tizen|Xbox|PlayStation|webOS/i.test(ua)&&/Windows NT|Macintosh|Linux (x86_64|aarch64)/i.test(ua)
+const canPython=!portable&&!navigator.userAgentData?.mobile&&!(navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches&&!/Windows NT/.test(ua))&&!/CrOS|Mobile|Tablet|Windows Phone|SmartTV|Tizen|Xbox|PlayStation|webOS/i.test(ua)&&/Windows NT|Macintosh|Linux (x86_64|aarch64)/i.test(ua)
 $('toolBtn').hidden=!canPython
 ;(()=>{
  if(!canPython)return
@@ -1115,6 +1115,7 @@ function volumeOut(value,save=false){
 for(const slider of document.querySelectorAll('.monitorOut input'))slider.oninput=()=>volumeOut(slider.value,true)
 outMeter.fftSize=1024
 let pending=new Map(),armed=null,mic=null,scope=null,monitor=null,workReady=false,loading=false,writing=false
+let nativeAudio=null
 const logRoom=m=>$('info').textContent=m
 function pendingFor(){return pending.get(s)||[]}
 function showRoom(enabled){
@@ -1134,7 +1135,7 @@ function connectTrack(t){
  t.gain.disconnect()
  t.pan=ctx.createStereoPanner?.()||ctx.createGain();if(!t.pan.pan)t.pan.pan={value:0};t.meter=ctx.createAnalyser();t.meter.fftSize=1024
  t.gain.connect(t.pan).connect(t.meter).connect(bus)
- const pref=s.levels?.[t.id]||{}
+ const pref=s.levels?.[t.id]||{mute:!!t.take?.startMuted}
  t.r.value=pref.volume??1;t.pan.pan.value=pref.pan??0;t.mute=!!pref.mute;t.solo=!!pref.solo
 }
 function remember(){
@@ -1221,6 +1222,7 @@ const processor=`class Tape extends AudioWorkletProcessor{
 let tape,source,splitter,silent
 function disconnectMic(){
  if(armed)return
+ if(nativeAudio?.live)nativeAudio.close()
  mic?.getTracks().forEach(t=>t.stop());mic=null
  for(let node of [source,splitter,monitor,scope,tape,silent])node?.disconnect()
  scope=null;$('rec').disabled=true;$('connect').textContent='Anslut ljudingång'
@@ -1269,9 +1271,11 @@ function lockRoom(lock){
  controls(lock)
  for(const el of document.querySelectorAll('#tempo input,#tempo select,#tempo button'))el.disabled=lock
  for(let k of ['go','rewind','scrub','flip','desk','rehearse','devices','channel','bounce','saveTakes','connect','delay','takeName'])$(k).disabled=lock
+ if(nativeAudio?.live)$('connect').disabled=true
 }
 $('rec').onclick=async()=>{
  if(armed)return endRecord()
+ if(nativeAudio?.live)return nativeAudio.record()
  if(!mic||loading||writing||busy)return
  await ctx.resume();stop();if(ready)player.pauseVideo()
  const when=ctx.currentTime+.12+4*beat()*Number($("countIn").value)
@@ -1288,6 +1292,7 @@ $('rec').onclick=async()=>{
 }
 function endRecord(){
  if(!armed||armed.ending)return
+ if(armed.native)return nativeAudio.finish()
  armed.ending=true;stop();tape.port.postMessage(null)
 }
 function finishRecord(){
@@ -1323,19 +1328,19 @@ $('saveTakes').onclick=async()=>{
  for(const t of pendingFor()){
  logRoom('Laddar upp '+t.label+'…')
  t.path=await upload(t.blob)
- ;(s.takes??=[]).push({path:t.path,id:t.id,offset:t.offset,label:t.label})
+ ;(s.takes??=[]).push({path:t.path,id:t.id,offset:t.offset,label:t.label,...(t.startMuted?{startMuted:true}:{})})
  pending.set(s,pendingFor().filter(x=>x!==t));persist()
  }
  await sync();logRoom(dirty||conflict?'Kontrollera sparstatus. Hämta WAV innan du laddar om.':'Tagningarna är sparade.')
  }catch(e){logRoom('Kunde inte spara. Hämta din WAV. '+e.message)}
- finally{writing=false;lockRoom(false);$('rec').disabled=!mic;redraw()}
+ finally{writing=false;lockRoom(false);$('rec').disabled=!mic&&!nativeAudio?.live;redraw()}
 }
 const samples=new Float32Array(1024)
 function level(node,el){
  node.getFloatTimeDomainData(samples);let m=0
  for(let v of samples)m=Math.max(m,Math.abs(v))
  const db=20*Math.log10(m||1e-6)
- el.style.transform='scaleX('+Math.min(1,Math.max(0,1+db/54))+')'
+ el.style.transform='none';el.style.clipPath='inset(0 '+Math.min(100,Math.max(0,-db*100/54))+'% 0 0)'
  return db
 }
 setInterval(()=>{
@@ -1383,7 +1388,7 @@ async function load(parts,cached){
  for(let t of tracks){let f=settings(t);if(f.ir&&!impulses.has(f.ir)){try{let r=await bucket().download(f.ir);impulses.set(f.ir,await ctx.decodeAudioData(await r.data.arrayBuffer()));if(n!==serial)return;wire(t)}catch{logRoom('IR saknas. Läs in filen igen.')}}}
  $('seek').max=lengthSec();$('deck').hidden=false;$('split').hidden=!(stems.length&&(local||s.key));$('msg').textContent='Klicka på ett spårnamn för originalfilen. M tystar. S spelar bara valda spår.'
  }catch(e){if(n===serial){$('msg').textContent='Kunde inte läsa alla ljudspår.';logRoom(e.message)}}
- finally{if(n===serial){loading=false;$('rec').disabled=!mic;updateMixer(false);redraw()}}}
+ finally{if(n===serial){loading=false;$('rec').disabled=!mic&&!nativeAudio?.live;updateMixer(false);redraw()}}}
 $('play').onclick=()=>start===null?play():stop()
 $('seek').oninput=e=>{let run=start!==null;stop();pos=+e.target.value;if(run)play()}
 function clock(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')}
@@ -2056,6 +2061,9 @@ $('compose').onsubmit=async e=>{
 ;(()=>{
 if(!canPython)return
 const section=$('localPython')
+if(canPython&&canRecord){const audioLink=el('a','Hämta JUMP-Engine.py')
+audioLink.href='./JUMP-Engine.py';audioLink.download='JUMP-Engine.py'
+section.append(el('h3','Lokal ljudmotor'),audioLink,el('p','Starta hjälparen och välj Studio → Ljudmotor.'))}
 const helperLink=el('a','Hämta JUMP-Parallel.py')
 helperLink.href='./JUMP-Parallel.py';helperLink.download='JUMP-Parallel.py'
 section.append(el('h3','Parallell CPU från appen'),helperLink,el('p','Starta hjälparen och öppna Python · parallell CPU vid ljudimporten.'))
@@ -2359,6 +2367,11 @@ for(const icon of emojiSet.split(' ')){
 ;(()=>{
 const guide=$('manual'),search=$('helpQuery')
 if(!canPython)$('deskGuide').remove()
+if(canPython&&canRecord){
+const note=document.createElement('details')
+note.innerHTML='<summary>Ljudmotor på dator · ASIO, Dry och Wet</summary><p>Starta JUMP-Engine.py från Verktyg. Välj Studio → Ljudmotor → Hämta ljudkort och ange koden. Välj ljudkort, kanal, 48 kHz och 128 sampel. Höj till 256 vid avbrott. Sänk hörlursvolymen före anslutning och slå av Direct Monitor vid effektmedhörning. Höj medhörningen försiktigt. Dry är ren mono, Wet är stereo efter effekter. Gain ändrar bara Wet. När båda spelas in börjar Dry tystat. Spela in med ordinarie knapp, högst åtta minuter. WAV sparas lokalt i Music/JUMP och läggs till i Studio. Välj Spara tagningar i biblioteket för molnlagring. Vid sen tagning, ange uppmätt fördröjning i Kompensation inför nästa inspelning. Testa VST3 genom att välja en betrodd plugin när hjälparen startas. Stäng pluginfönstret efter ljudvalet.</p>'
+$('deskGuide').before(note)
+}
 const topics=[...$('topics').children]
 search.oninput=()=>{
  const terms=search.value.trim().toLocaleLowerCase('sv').split(/\s+/)
@@ -2379,6 +2392,201 @@ $('helpBtn').onclick=$('loginHelp').onclick=()=>help()
 $('endHelp').onclick=()=>guide.close()
 $('pythonHelp').onclick=()=>help(topics.length-1)
 
+function initNative(){
+ const panel=document.createElement('details')
+ panel.id='nativePanel'
+ panel.innerHTML=`<style>
+ #nativePanel{margin:12px 0;padding:14px;background:#151b20;border:1px solid #42505b;border-radius:12px}
+ #nativePanel summary{color:#bcf976;font-weight:bold}
+ #nativePanel .ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:12px;margin:12px 0}
+ #nativePanel label{display:grid;gap:6px;color:#cad3dd;font-size:13px;min-width:0}
+ #nativePanel select,#nativePanel input{min-width:0;width:100%;box-sizing:border-box}
+ #nativePanel output{font-variant-numeric:tabular-nums}
+ #nativePanel .nbar{height:8px;background:#080b10;border-radius:6px;overflow:hidden}
+ #nativePanel .nbar i{display:block;height:100%;background:linear-gradient(90deg,#61dcb4,#bdff67 75%,#ffd268 89%,#ff665c 98%);clip-path:inset(0 100% 0 0)}
+ #nStatus{overflow-wrap:anywhere}
+ </style>
+ <summary>Ljudmotor · ASIO & inspelning med effekter</summary>
+ <p>Starta <a href="./JUMP-Engine.py" download>JUMP-Engine.py</a> på datorn. Sänk hörlursvolymen och stäng av Direct Monitor när du lyssnar genom motorn.</p>
+ <nav><button id=nFind>Hämta ljudkort</button><button id=nOpen disabled class=hot>Anslut motor</button></nav>
+ <div class=ngrid>
+ <label>Ljudkort<select id=nDevice><option>Ange kod via Hämta ljudkort</option></select></label>
+ <label>Ingång<select id=nCh><option value=0>1 · Gitarr</option><option value=1>2</option></select></label>
+ <label>Samplingsfrekvens<select id=nRate><option>48000</option><option>44100</option></select></label>
+ <label>Buffert · sampel<select id=nSize><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
+ </div><div class=ngrid>
+ <label>Inspelning<select id=nMode><option value=both>Dry + Wet</option><option value=dry>Dry · ren</option><option value=wet>Wet · effekt</option></select></label>
+ <label>Gitarrljud<select id=nFx><option value=clean>Ren</option><option value=crunch selected>Crunch</option><option value=rock>Rock</option><option value=vst disabled>VST3 · ej laddad</option></select></label>
+ <label><span>Gain · Wet <output id=nGv></output></span><input id=nGain type=range min=-24 max=24 value=0></label>
+ <label><span>Drive <output id=nDv></output></span><input id=nDrive type=range min=1 max=16 value=4></label>
+ <label><span>Eko <output id=nEv></output></span><input id=nEcho type=range min=0 max=45 value=0></label>
+ <label><span>Medhörning · Wet <output id=nLv></output></span><input id=nListen type=range min=0 max=80 value=0></label>
+ </div>
+ <div class=ngrid><div>Dry · <output id=nDry>−∞ dBFS</output><div class=nbar><i id=nDryBar></i></div></div>
+ <div>Wet · <output id=nWet>−∞ dBFS</output><div class=nbar><i id=nWetBar></i></div></div></div>
+ <small id=nStats></small><p role=status id=nStatus>Medhörning börjar på 0 %. Använd Studions Spela in. Lokala WAV-kopior sparas i Music/JUMP.</p>`
+ $('inputbox').querySelector('h3').after(panel)
+ const button=document.createElement('button')
+ button.textContent='Ljudmotor'
+ $('rec').after(button)
+ button.onclick=()=>{panel.open=true;$('inputbox').parentElement.open=true;panel.scrollIntoView({block:'center'})}
+ const status=t=>$('nStatus').textContent=t
+ let code='',live=false,changing=false,interval,latency=0,devices=[],meterBusy=false,timer,epoch=0
+ const engineURL='http://127.0.0.1:47614/'
+ async function api(path,body={},keepalive=false){
+  const r=await fetch(engineURL+path,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',keepalive,
+   headers:{'X-Jump-Code':code,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(path==='status'?5000:60000)})
+  if(!r.ok)throw Error((await r.json()).error||'Fel i ljudmotorn')
+  return path==='wet'||path==='dry'?r.blob():r.json()
+ }
+ const warn=e=>status(e instanceof TypeError?'Kontrollera att JUMP-Engine.py körs och att lokala anslutningar tillåts. '+e.message:e.message)
+ const opts=()=>({fx:$('nFx').value,drive:+$('nDrive').value,gain:+$('nGain').value,echo:+$('nEcho').value,listen:+$('nListen').value})
+ function ui(){
+  $('nFind').disabled=live||changing||!!armed
+  $('nOpen').disabled=changing||!!armed||!devices.length
+  $('nOpen').textContent=live?'Koppla från motor':'Anslut motor'
+  for(const id of ['nDevice','nCh','nRate','nSize'])$(id).disabled=changing||live
+  $('nMode').disabled=!!armed
+  $('connect').disabled=live||changing||!!armed
+  $('connect').parentElement.hidden=live
+  $('deviceInfo').hidden=live
+  $('inlevel').parentElement.hidden=live
+  button.textContent=live?'Ljudmotor · på':'Ljudmotor'
+  $('rec').disabled=changing||(!armed&&(loading||writing||!(live||mic)))
+  $('nListen').disabled=!live
+  $('nDrive').disabled=['vst','clean'].includes($('nFx').value)
+ }
+ function update(){
+  for(const [a,b,u] of [['nGain','nGv',' dB'],['nDrive','nDv',''],['nListen','nLv',' %'],['nEcho','nEv',' %']])$(b).textContent=$(a).value+u
+  $('nDrive').disabled=['vst','clean'].includes($('nFx').value)
+  clearTimeout(timer)
+  if(live)timer=setTimeout(()=>{if(live)api('set',opts()).catch(warn)},40)
+ }
+ for(const id of ['nGain','nDrive','nListen','nEcho','nFx'])$(id).oninput=update
+ $('nDevice').onchange=()=>{
+  const mono=devices.find(d=>d.id===+$('nDevice').value)?.channels===1
+  $('nCh').options[1].disabled=mono
+  if(mono)$('nCh').value='0'
+ }
+ $('nFind').onclick=async()=>{
+  if(armed||busy||writing||changing||live)return
+  const token=prompt('Kod från JUMP-Engine.py på din dator')
+  if(!token)return
+  code=token.trim().toLowerCase()
+  changing=true;ui()
+  try{
+   const r=await api('devices')
+   devices=r.devices
+   $('nDevice').replaceChildren(...devices.map(d=>new Option(d.label,d.id)))
+   $('nDevice').onchange()
+   $('nFx').options[3].disabled=!r.plugin
+   $('nFx').options[3].textContent=r.plugin?'VST3 · lokalt ljud':'VST3 · ej laddad'
+   if(r.plugin)$('nFx').value='vst'
+   else if($('nFx').value==='vst')$('nFx').value='crunch'
+   update()
+   status(devices.length?'Välj ljudkort och ingång. På Windows rekommenderas Focusrite USB ASIO.':'Inget ljudkort med in- och stereoutgång hittades.')
+  }catch(e){devices=[];warn(e)}finally{changing=false;ui()}
+ }
+ function close(){
+  epoch++;clearInterval(interval);clearTimeout(timer)
+  if(live)api('close',{},true).catch(()=>{})
+  live=false;$('nListen').value=0;update();ui()
+  $('nStats').textContent='';status('Ljudmotor frånkopplad.')
+ }
+ function meter(id,v){
+  const db=v?20*Math.log10(v):-Infinity
+  $(id).textContent=(v?db.toFixed(1):'−∞')+' dBFS'+(v>=.999?' · klipprisk':'')
+  $(id+'Bar').style.clipPath='inset(0 '+Math.min(100,Math.max(0,-db*100/60))+'% 0 0)'
+ }
+ async function poll(){
+  if(!live||meterBusy||changing||armed?.ending)return
+  const tag=epoch
+  meterBusy=true
+  try{
+   const r=await api('status')
+   if(tag!==epoch||!live)return
+   if(r.fault)throw Error(r.fault)
+   meter('nDry',r.peak);meter('nWet',r.wet)
+   $('nStats').textContent='Rapporterad in- och utlatens '+latency+' ms · Ljudavbrott '+r.drops+(r.drops?' · Prova större buffert':'')
+   if(r.done&&armed?.native)endRecord()
+  }catch(e){
+   if(tag===epoch&&live){
+    if(armed?.native)await finish()
+    close();warn(e)
+   }
+  }finally{meterBusy=false}
+ }
+ $('nOpen').onclick=async()=>{
+  if(changing||armed||writing||busy||loading)return
+  if(live)return close()
+  disconnectMic()
+  const tag=++epoch
+  changing=true;ui()
+  try{
+   const r=await api('open',{...opts(),listen:0,device:+$('nDevice').value,channel:+$('nCh').value,rate:+$('nRate').value,buffer:+$('nSize').value})
+   if(tag!==epoch||$('room').hidden){await api('close');return}
+   live=true;latency=r.latency;interval=setInterval(poll,230)
+   status('Ansluten. Höj medhörningen försiktigt. Starta med Spela in.')
+  }catch(e){warn(e)}finally{changing=false;ui()}
+ }
+ async function record(){
+  if(changing||loading||writing||busy||armed||!live||conflict)return
+  changing=true;ui()
+  const song=s
+  try{
+   await ctx.resume();stop();if(ready)player.pauseVideo()
+   if(!live||song!==s||$('room').hidden)throw Error('Öppna Studio igen.')
+   const wait=.35+4*beat()*Number($('countIn').value)
+   armed={native:true,offset:pos,song,who:uid,name:$('takeName').value.trim()||'Gitarr'}
+   lockRoom(true);ui()
+   await api('set',opts())
+   const before=ctx.currentTime
+   await api('start',{mode:$('nMode').value,wait:wait+Math.min(1,Math.max(0,+$('delay').value/1000))})
+   $('rec').textContent='■ Stoppa';$('rec').classList.add('running')
+   play((before+ctx.currentTime)/2+wait)
+   status('Spelar in · högst 8 minuter');logRoom('Lokal ljudmotor · tryck Stoppa när du är klar.')
+  }catch(e){
+   if(armed?.native){armed=null;lockRoom(false);close();stop();$('rec').textContent='● Spela in';$('rec').classList.remove('running')}
+   warn(e);logRoom(e.message)
+  }finally{changing=false;ui()}
+ }
+ async function finish(){
+  const r=armed
+  if(!r?.native||r.ending||changing)return
+  r.ending=true;changing=true;stop();ui()
+  let folder=''
+  try{
+   status('Sparar WAV på datorn…')
+   const info=await api('stop');folder=info.folder
+   const takes=[]
+   for(const key of info.keys){
+    const blob=await api(key)
+    const buf=await ctx.decodeAudioData(await blob.arrayBuffer())
+    const take={id:crypto.randomUUID(),label:r.name+(key==='wet'?' · Wet':' · Dry'),offset:r.offset,blob}
+    take.startMuted=key==='dry'&&info.keys.length===2
+    takes.push({take,buf,quiet:key==='dry'&&info.keys.length===2})
+   }
+   if(s!==r.song||uid!==r.who)throw Error('Låten eller användaren har ändrats.')
+   for(const {take,buf,quiet} of takes){
+    pending.set(s,[...pendingFor(),take]);addTake(take,buf,take.blob)
+    if(quiet)tracks.at(-1).mute=true
+   }
+   $('deck').hidden=false
+   status('Lokalt sparat i '+folder+'. Välj Spara tagningar i biblioteket för molnlagring.')
+   logRoom('Tagning klar.'+(takes.length===2?' Dry är tystat.':''))
+  }catch(e){warn(e);logRoom(e.message+' '+folder)}
+  finally{
+   pos=r.offset;armed=null;changing=false;screenPower.sync();lockRoom(false)
+   $('rec').textContent='● Spela in';$('rec').classList.remove('running')
+   updateMixer(false);redraw();ui()
+  }
+ }
+ window.addEventListener('pagehide',()=>{if(live)close()})
+ update();ui()
+ return {get live(){return live},close,record,finish,ui}
+}
+
+if(canPython&&canRecord)nativeAudio=initNative()
 // Studio 4 layout: move existing controls, preserving their handlers and IDs.
 const mk4=(tag,id,parent)=>{const n=document.createElement(tag);if(id)n.id=id;if(parent)parent.append(n);return n};
 const b4=(parent,label,fn)=>{const b=mk4('button','',parent);b.type='button';b.textContent=label;b.onclick=fn;return b};

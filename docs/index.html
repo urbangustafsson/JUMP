@@ -371,7 +371,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <li>Koppla gitarren till ingång 1, välj INST och anslut hörlurarna till Scarlett. Sänk hörlursvolymen. Stäng av Direct Monitor och webbläsarens medhörning när du lyssnar genom motorn.</li>
 <li>Välj Studio → Audio Engine → Scan Devices. Tillåt lokal anslutning för JUMP och ange koden. Välj exempelvis Focusrite USB ASIO, ingång 1, 48 000 Hz och 128 sampel. Välj Dry + Wet och Crunch. Tryck Connect och höj motorns medhörning försiktigt från noll.</li>
 <li>Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Prova först utan eko. Spela in tio sekunder och stoppa.</li></ol>
-<p>Input och Sample Rate har fjädrande knappar. Den lysande lampan och den understrukna texten visar vald ingång respektive samplingsfrekvens. Klicka på ett namn runt ett vred för att välja direkt. VST3 kan väljas när en plugin har laddats. Dra vreden uppåt eller nedåt. Stegvreden kan även styras med + och − eller piltangenterna. Koppla från motorn före byte av ljudkort, ingång, frekvens eller buffert.</p><p>Amp Model har kvar Clean, Crunch och Rock. Prova BTQ Clean eller Black 2×12 för rent komp, Tweed 4×10, AC15 eller AC30TB för lätt överstyrning, UK ’70s, UK ’80s eller UK ’90s för rock och Cali Metal eller US HiGain för tyngre dist. Line ger samma neutrala grundsignal som Clean. Det är egna ljud inspirerade av MINI3 G2. Drive styr överstyrningen utom vid Clean, Line och VST3. Tone går från mörk till ljus med 5 som neutralpunkt. Medhörning styr enbart lyssningen.</p><p>Effects ger Comp, Chorus, Flanger eller Tremolo. Delay / Reverb ger A.Delay, T.Echo, Spring eller Room. Höj Mix från noll för att höra effekten. VST3 ersätter förstärkare, Tone och Effekter. Delay / Reverb ligger sist även med VST3. Börja med låg medhörning när du byter ljud.</p><p><b>Dry</b> är ren mono för senare bearbetning. <b>Wet</b> är stereo med effekten inbakad. <b>Dry + Wet</b> ger båda och Dry är först tystat. Växla med M för att jämföra. Motorns WAV-filer hamnar i Music/JUMP i din användarmapp i en tidsstämplad mapp. Spara också i biblioteket för åtkomst i appen. Max åtta minuter per tagning. Koppla från motorn och avsluta med Ctrl+C.</p>
+<p>Audio Engine sparar dina senaste val per konto i den här webbläsaren. Efter Scan Devices väljs samma ljudkort om det finns kvar. VST3 kräver att pluginen laddas igen. Wet Monitor startar på 0 %. Sänk hörlursvolymen och välj Restore Wet Monitor för att återställa din sparade nivå efter anslutning.</p><p>Input och Sample Rate har fjädrande knappar. Den lysande lampan och den understrukna texten visar vald ingång respektive samplingsfrekvens. Klicka på ett namn runt ett vred för att välja direkt. VST3 kan väljas när en plugin har laddats. Dra vreden uppåt eller nedåt. Stegvreden kan även styras med + och − eller piltangenterna. Koppla från motorn före byte av ljudkort, ingång, frekvens eller buffert.</p><p>Amp Model har kvar Clean, Crunch och Rock. Prova BTQ Clean eller Black 2×12 för rent komp, Tweed 4×10, AC15 eller AC30TB för lätt överstyrning, UK ’70s, UK ’80s eller UK ’90s för rock och Cali Metal eller US HiGain för tyngre dist. Line ger samma neutrala grundsignal som Clean. Det är egna ljud inspirerade av MINI3 G2. Drive styr överstyrningen utom vid Clean, Line och VST3. Tone går från mörk till ljus med 5 som neutralpunkt. Medhörning styr enbart lyssningen.</p><p>Effects ger Comp, Chorus, Flanger eller Tremolo. Delay / Reverb ger A.Delay, T.Echo, Spring eller Room. Höj Mix från noll för att höra effekten. VST3 ersätter förstärkare, Tone och Effekter. Delay / Reverb ligger sist även med VST3. Börja med låg medhörning när du byter ljud.</p><p><b>Dry</b> är ren mono för senare bearbetning. <b>Wet</b> är stereo med effekten inbakad. <b>Dry + Wet</b> ger båda och Dry är först tystat. Växla med M för att jämföra. Motorns WAV-filer hamnar i Music/JUMP i din användarmapp i en tidsstämplad mapp. Spara också i biblioteket för åtkomst i appen. Max åtta minuter per tagning. Koppla från motorn och avsluta med Ctrl+C.</p>
 <p><b>Knaster?</b> Prova 256 eller 512 sampel och samma samplingsfrekvens i ljudkort och dator. Större buffert kan öka fördröjningen. <b>Dubbel gitarr?</b> Använd bara en medhörningsväg. <b>Bakgrunden tyst?</b> Prova WASAPI i Windows om ASIO låser kortet. <b>Ingen kontakt?</b> Kontrollera terminalen, aktuell kod och lokal behörighet. Använd en JUMP-flik.</p></details>
 <details id="vst504"><summary>VST3 – TONE3000 och andra gitarrplugin</summary><p><b>Vad är VST3?</b> Ett tillägg som bearbetar ljud inuti ett värdprogram. Installera leverantörens VST3-version. En fristående app, en NAM-modell, en IR-fil eller en AU-plugin kan inte väljas som VST3 i JUMP.</p>
 <p><b>Öva utan JUMP.</b> I den fristående TONE3000-appen loggar du in, väljer ljudkort och ingång under Settings → System Settings och aktiverar Hear Yourself. Välj en förstärkare via Add Tone och vid behov en högtalare (Cab). Se <a href="https://www.tone3000.com/guides/tone3000-plugin" target="_blank" rel="noopener">TONE3000:s guide</a>. I exempelvis Cakewalk väljer du i stället gitarringången på ett ljudspår, lägger VST3 i spårets FX och aktiverar ingångsmedhörning. Exportera med effekter som WAV och importera i Studio om du vill använda det ljudet där. JUMP tar inte automatiskt emot ljudet från andra program.</p>
@@ -403,7 +403,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 </style>
 <style>#accountActions445{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto}#accountActions445 #account{max-width:none;min-width:0;overflow:hidden}#accountActions445 #logout{display:inline-flex;align-items:center;gap:6px;flex:none;margin:0}#studio>header{position:sticky;top:0;z-index:19;background:#141619}@media(max-width:600px){#accountActions445 #logout span{display:none}#accountActions445 #account{max-width:120px}#accountActions445{gap:4px}}</style>
 <script>
-const APP_VERSION='5.1.1';
+const APP_VERSION='5.1.2';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
 document.getElementById('roomVersion').textContent=APP_VERSION;
@@ -789,7 +789,7 @@ async function startSession(restore){
  if(result.error)throw result.error
  user=result.data.user
  }
- uid=user.id;accountUser=user;window.initPrefs503(user);me=null;await getProfile();drawConnections();updateReviews()
+ uid=user.id;accountUser=user;window.initPrefs503(user);nativeAudio?.restore512(uid);me=null;await getProfile();drawConnections();updateReviews()
  const r=await db.from('jump_books').select().eq('owner',uid).maybeSingle()
  if(r.error)throw r.error
  rev=r.data?.rev??0;songs=r.data?.songs||[{title:'Ny låt',text:''}];await window.loadSets41()
@@ -2548,6 +2548,10 @@ function initNative(){
 @container(min-width:800px){#nativePanel .selectorBank .rotary:nth-child(-n+4){flex-basis:calc(25% - 8px)}
 #nativePanel .selectorBank [data-source=nFx]{flex-basis:40%}
 #nativePanel .selectorBank [data-source=nMod],#nativePanel .selectorBank [data-source=nSpace]{flex-basis:26%}}
+#nativePanel .switchDial{display:grid;place-items:center}
+#nativePanel .switchDial>.amp-dial-core{display:block;transition:transform .13s ease}
+#nativePanel .amp-dial-core{border-radius:50%;background:radial-gradient(circle at 30% 24%,#fff5dc,#e4cfaa 62%,#bc9e74)}
+#nativePanel .amp-dial-core:before{background:linear-gradient(90deg,#ac9169,#e5ceaa 28%,#fff4d8 51%,#ceaf82)}
  </style>
  <summary>Audio Engine · ASIO & FX Recording</summary>
  <div class=amp-head><div class=amp-brand>J.U.M.P<small>MINI  ·  STUDIO  5.1</small></div><div class=amp-power><span class=amp-led aria-hidden=true></span><span id=nPower>Disconnected</span></div></div>
@@ -2571,7 +2575,7 @@ function initNative(){
  </div>
  <div class=amp-how>Click a label or drag a knob up or down. Use − / + or the arrow keys to step through settings.</div>
  </div>
- <div id="engineLinks504"></div>
+ <div id="engineLinks504"></div><button type="button" id="recall512" hidden></button><small hidden id="prefWarning512">Browser storage unavailable. Settings could not be saved.</small>
  <div class=amp-controls><button id=nFind>Scan Devices</button><button id=nOpen disabled class=hot>Connect</button></div>
  <div class=amp-meters><div><div class=amp-meter-label>DRY <output id=nDry>−∞ dBFS</output></div><div class=nbar><i id=nDryBar></i></div></div>
  <div><div class=amp-meter-label>WET <output id=nWet>−∞ dBFS</output></div><div class=nbar><i id=nWetBar></i></div></div></div>
@@ -2586,7 +2590,7 @@ function initNative(){
   const sel=$(id),label=sel.parentElement,title=label.firstChild.textContent.trim()
   const box=document.createElement('div')
   box.className='rotary'
-  box.innerHTML='<strong></strong><div class="switchDial" role="slider" tabindex="0" aria-valuemin="1"><span class="ivory"><b></b></span></div><div class="stepRow"><button type="button">−</button><output></output><button type="button">+</button></div>'
+  box.innerHTML='<strong></strong><div class="switchDial" role="slider" tabindex="0" aria-valuemin="1"><span class="amp-dial-core" aria-hidden="true"></span></div><div class="stepRow"><button type="button">−</button><output></output><button type="button">+</button></div>'
   bank.append(box)
   label.style.display='none'
   box.querySelector('strong').textContent=title
@@ -2643,7 +2647,7 @@ function initNative(){
     tag.disabled=locked||sel.options[i].disabled
     tag.classList.toggle('active',active);tag.setAttribute('aria-pressed',String(active))
    })
-   dial.style.setProperty('--a',angle(sel.selectedIndex)+'deg')
+   dial.style.setProperty('--angle',angle(sel.selectedIndex)+'deg')
    box.dataset.locked=String(locked)
    minus.disabled=locked||k<=0;plus.disabled=locked||k>=list.length-1
    const text=id==='nRate'?(Number(sel.value)/1000).toLocaleString('en-US')+' kHz':id==='nFx'&&sel.value==='vst'?'VST3':sel.selectedOptions[0]?.textContent||'–'
@@ -2732,6 +2736,50 @@ function initNative(){
   return path==='wet'||path==='dry'?r.blob():r.json()
  }
  const warn=e=>status(e instanceof TypeError?'Check that JUMP-Engine.py is running and local connections are allowed. '+e.message:e.message)
+ const prefIds=['nCh','nRate','nSize','nMode','nFx','nMod','nSpace','nGain','nDrive','nTone','nEcho','nListen']
+ const initial512=Object.fromEntries(prefIds.map(id=>[id,$(id).value]))
+ let owner512='',prefs512={}
+ function save512(id){
+  if(!owner512)return
+  prefs512[id]=id==='nDevice'?$(id).selectedOptions[0]?.textContent:$(id).value
+  try{localStorage.setItem('jump.engine.1.'+owner512,JSON.stringify(prefs512))}
+  catch{$('prefWarning512').hidden=false}
+  if(id==='nListen')refresh512()
+ }
+ function refresh512(){
+  const recall=$('recall512'),level=Number(prefs512.nListen)
+  recall.hidden=!(level>0&&level<=80&&level!==+$('nListen').value)
+  recall.disabled=!live
+  recall.textContent='Restore Wet Monitor · '+level+'%'
+ }
+ function restore512(userId){
+  if(!userId||userId===owner512)return
+  if(owner512)close()
+  owner512=userId;prefs512={}
+  code='';devices=[]
+  $('nDevice').replaceChildren(new Option('Enter code via Scan Devices',''))
+  $('nCh').options[1].disabled=false
+  $('nFx').querySelector('[value=vst]').disabled=true
+  $('prefWarning512').hidden=true
+  try{
+   const data=JSON.parse(localStorage.getItem('jump.engine.1.'+userId)||'{}')
+   if(data&&typeof data==='object'&&!Array.isArray(data))prefs512=data
+  }catch{$('prefWarning512').hidden=false}
+  for(const id of prefIds){
+   const el=$(id),v=prefs512[id]
+   el.value=initial512[id]
+   if(id==='nListen'||typeof v!=='string')continue
+   if(el.options?Array.from(el.options).some(o=>!o.disabled&&o.value===v):Number.isFinite(+v)&&+v>=+el.min&&+v<=+el.max)el.value=v
+  }
+  update();ui()
+ }
+ for(const id of [...prefIds,'nDevice']){
+  $(id).addEventListener($(id).options?'change':'input',()=>save512(id))
+ }
+ $('recall512').onclick=()=>{
+  if(!live||!confirm('Lower your headphone volume first. Restore Wet Monitor to '+Number(prefs512.nListen)+'%?'))return
+  $('nListen').value=prefs512.nListen;update();refresh512()
+ }
  const opts=()=>({fx:$('nFx').value,tone:+$('nTone').value,mod:$('nMod').value,space:$('nSpace').value,drive:+$('nDrive').value,gain:+$('nGain').value,echo:+$('nEcho').value,listen:+$('nListen').value})
  function ui(){
   $('nFind').disabled=live||changing||!!armed
@@ -2747,7 +2795,7 @@ function initNative(){
   panel.dataset.live=String(live)
   $('nPower').textContent=changing?(live?'Processing':'Connecting…'):live?'Connected':'Disconnected'
   $('rec').disabled=changing||(!armed&&(loading||writing||!(live||mic)))
-  $('nListen').disabled=!live
+  $('nListen').disabled=!live;refresh512()
   $('nTone').disabled=$('nMod').disabled=$('nFx').value==='vst'
   $('nEcho').disabled=$('nSpace').value==='off'
   syncSwitches()
@@ -2785,10 +2833,13 @@ function initNative(){
    if(!r.retro){devices=[];throw Error('Update JUMP-Engine.py to 5.1.0 or later and restart it.')}
    devices=r.devices
    $('nDevice').replaceChildren(...devices.map(d=>new Option(d.label,d.id)))
+   const savedDevice=devices.find(d=>d.label===prefs512.nDevice)
+   if(savedDevice)$('nDevice').value=String(savedDevice.id)
+   if(prefs512.nCh==='1')$('nCh').value='1'
    $('nDevice').onchange()
    $('nFx').querySelector('[value=vst]').disabled=!r.plugin
    $('nFx').querySelector('[value=vst]').textContent=r.plugin?'VST3 · loaded':'VST3 · not loaded'
-   if(r.plugin)$('nFx').value='vst'
+   if(r.plugin&&(!prefs512.nFx||prefs512.nFx==='vst'))$('nFx').value='vst'
    else if($('nFx').value==='vst')$('nFx').value='crunch'
    syncSwitches()
    update()
@@ -2891,7 +2942,7 @@ function initNative(){
  }
  window.addEventListener('pagehide',()=>{if(live)close()})
  update();ui()
- return {get live(){return live},close,record,finish,ui}
+ return {get live(){return live},close,record,finish,ui,restore512}
 }
 
 if(canPython&&canRecord)nativeAudio=initNative()

@@ -1,4 +1,4 @@
-J.U.M.P Studio 5.1.1
+J.U.M.P Studio 5.1.2
 
 1. Kom igång – navigering och första låten
 Låtbibliotek är startsidan och visar dina låtar, Setlistor hanterar sparade listor, Spelaren används för repetition och uppspelning och Studio för ljudspår och inspelning. Bandet och Chatt har egna knappar. Profilknappen samlar konto, hjälp och verktyg samt administration för behöriga.
@@ -149,7 +149,9 @@ Förbered datorn. Installera Python (https://www.python.org/downloads/) 3.12 ell
 
 • Välj Studio → Audio Engine → Scan Devices. Tillåt lokal anslutning för JUMP och ange koden. Välj exempelvis Focusrite USB ASIO, ingång 1, 48 000 Hz och 128 sampel. Välj Dry + Wet och Crunch. Tryck Connect och höj motorns medhörning försiktigt från noll.
 
-• Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Input och Sample Rate har fjädrande knappar. Den lysande lampan och den understrukna texten visar vald ingång respektive samplingsfrekvens. Klicka på ett namn runt ett vred för att välja direkt. VST3 kan väljas när en plugin har laddats. Dra vreden uppåt eller nedåt. Stegvreden kan även styras med + och − eller piltangenterna. Koppla från motorn före byte av ljudkort, ingång, frekvens eller buffert.
+• Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Audio Engine sparar dina senaste val per konto i den här webbläsaren. Efter Scan Devices väljs samma ljudkort om det finns kvar. VST3 kräver att pluginen laddas igen. Wet Monitor startar på 0 %. Sänk hörlursvolymen och välj Restore Wet Monitor för att återställa din sparade nivå efter anslutning.
+
+Input och Sample Rate har fjädrande knappar. Den lysande lampan och den understrukna texten visar vald ingång respektive samplingsfrekvens. Klicka på ett namn runt ett vred för att välja direkt. VST3 kan väljas när en plugin har laddats. Dra vreden uppåt eller nedåt. Stegvreden kan även styras med + och − eller piltangenterna. Koppla från motorn före byte av ljudkort, ingång, frekvens eller buffert.
 
 Amp Model har kvar Clean, Crunch och Rock. Prova BTQ Clean eller Black 2×12 för rent komp, Tweed 4×10, AC15 eller AC30TB för lätt överstyrning, UK ’70s, UK ’80s eller UK ’90s för rock och Cali Metal eller US HiGain för tyngre dist. Line ger samma neutrala grundsignal som Clean. Det är egna ljud inspirerade av MINI3 G2. Drive styr överstyrningen utom vid Clean, Line och VST3. Tone går från mörk till ljus med 5 som neutralpunkt. Medhörning styr enbart lyssningen.
 

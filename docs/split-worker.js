@@ -1,6 +1,6 @@
 const root='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/'
 const status=(msg,percent)=>postMessage({msg,percent})
-onmessage=async({data:{left,right,extract}})=>{
+onmessage=async({data:{left,right,extract,gpu}})=>{
  try{
  status('Förbereder MP3…',2)
  importScripts('https://cdn.jsdelivr.net/npm/@breezystack/lamejs@1.2.7/dist/lamejs.iife.js')
@@ -10,13 +10,26 @@ onmessage=async({data:{left,right,extract}})=>{
  let session,tail
  if(!extract){
  status('Hämtar AI-modellen. Första gången kan det ta några minuter…',4)
- importScripts(root+'ort.wasm.min.js')
+ if(gpu && !navigator.gpu)throw Error('WebGPU saknas i bakgrundstråden')
+ importScripts(root+(gpu?'ort.all.min.js':'ort.wasm.min.js'))
  ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=root
- let resp=await fetch('https://huggingface.co/kramp/htdemucs-6s-webgpu-onnx/resolve/main/htdemucs_6s.onnx')
+ const url='https://huggingface.co/kramp/htdemucs-6s-webgpu-onnx/resolve/main/htdemucs_6s.onnx'
+ let cache,resp,cached
+ try{cache=await caches.open('jump-htdemucs-6s-v1');resp=await cache.match(url)}catch{}
+ cached=!!resp
+ if(!resp)resp=await fetch(url)
+ else status('Läser sparad AI-modell…',5)
  if(!resp.ok)throw Error('Modellen kunde inte hämtas ('+resp.status+').')
+ 
  let bytes=await resp.arrayBuffer()
  status('Startar Demucs…',7)
- session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm']})
+ try{
+ session=await ort.InferenceSession.create(bytes,{executionProviders:gpu?['webgpu']:['wasm']})
+ }catch(err){if(cached&&!gpu)await cache.delete(url).catch(()=>{});throw err}
+ if(cache&&!cached&&bytes.byteLength){
+ try{await cache.put(url,new Response(bytes))}catch{}
+ }
+ bytes=null
  }
  function encode(k,a,b,len){
  for(let j=0;j<len;j+=1152){
@@ -32,6 +45,11 @@ onmessage=async({data:{left,right,extract}})=>{
  const x=new Float32Array(N*2);x.set(left.subarray(p,p+N));x.set(right.subarray(p,p+N),N)
  const input=new ort.Tensor('float32',x,[1,2,N])
  const {stems}=await session.run({mix:input})
+ if(gpu){
+ const values=stems.data
+ if(values.length!==12*N)throw Error('Fel spårformat')
+ for(let j=0;j<values.length;j++)if(!Number.isFinite(values[j]))throw Error('Ogiltigt GPU-resultat')
+ }
  const tracks=Array.from({length:12},(_,i)=>stems.data.subarray(i*N,i*N+N))
  if(tail)tracks.forEach((v,k)=>{for(let i=0;i<O;i++)v[i]=tail[k][i]*(1-i/O)+v[i]*i/O})
  tail=tracks.map(v=>v.slice(H))

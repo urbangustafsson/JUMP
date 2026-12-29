@@ -260,6 +260,15 @@ body.perform{overflow:hidden}
 <label class=hot>Separera i webbläsaren<input hidden id=demix type=file accept="audio/*,video/*"></label>
 <p><label>Extrahera enbart MP3<input hidden id=extract type=file accept="audio/*,video/*"></label></p>
 <small>Välj din egen video eller ljudfil. Separation sker lokalt. Mix och spår sparas automatiskt i ditt privata molnbibliotek. AI-modellen är cirka 285 MB. Använd helst dator och håll fliken öppen.</small>
+<p id=gpuChoice><label><input id=useGPU type=checkbox checked> Prova WebGPU</label><br><small>Sex stämmor. Vid GPU-fel börjar separationen om på CPU. Avmarkera för att jämföra tider.</small></p>
+<small id=splitEngine role=status></small>
+<details id=pyPanel hidden><summary>Python · parallell CPU</summary>
+<p>Starta <a href="./JUMP-Parallel.py" download>JUMP-Parallel.py</a> en gång per arbetspass. Låt fönstret vara öppet. Ange koden när du startar första jobbet.</p>
+<nav><label>CPU-trådar <select id=pyThreads><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option></select></label>
+<button id=pyStored class=hot>Splitta sparad mix med Python</button>
+<button id=pyLocal>Välj fil och splitta</button><input id=pyInput hidden type=file accept="audio/*,video/*"></nav>
+<small>Högst 256 MB. Sex stämmor och mix sparas i ditt privata bibliotek. Vid första anslutningen kan webbläsaren fråga om åtkomst till det lokala nätverket.</small>
+<p role=status id=pyState></p></details>
 <p id=audioState role=status></p><button hidden id=zipAll>Hämta mix och spår · ZIP</button><p id=job role=status></p><progress hidden id=progress max=100 style="width:100%;accent-color:#baf563"></progress>
 <button hidden id=cancelJob>Avbryt</button>
 <div hidden id=preview><p>Lokalt resultat · hämta ZIP före omladdning om sparandet misslyckas. Klicka på ett spår i mixern för att hämta det.</p><button id=cloudParts class=hot>Spara ljud i biblioteket</button> <button id=discard>Stäng förhandslyssning</button></div>
@@ -366,7 +375,7 @@ body.perform{overflow:hidden}
 </style>
 <style>#accountActions445{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto}#accountActions445 #account{max-width:none;min-width:0;overflow:hidden}#accountActions445 #logout{display:inline-flex;align-items:center;gap:6px;flex:none;margin:0}#studio>header{position:sticky;top:0;z-index:19;background:#141619}@media(max-width:600px){#accountActions445 #logout span{display:none}#accountActions445 #account{max-width:120px}#accountActions445{gap:4px}}</style>
 <script>
-const APP_VERSION='4.4.11';
+const APP_VERSION='4.4.13';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
 document.getElementById('roomVersion').textContent=APP_VERSION;
@@ -810,7 +819,7 @@ const previews=new WeakMap()
 let activeWorker=null,jobNumber=0
 function controls(lock){
  $("desk").disabled=lock
- for(const id of ['add','remove','restore','list','logout','parts','file','demix','extract','cloudParts','discard'])$(id).disabled=lock
+ for(const id of ['add','remove','restore','list','logout','parts','file','pyLocal','pyStored','pyThreads','demix','useGPU','extract','cloudParts','discard'])$(id).disabled=lock
 }
 function doneJob(){
  activeWorker?.terminate();activeWorker=null
@@ -832,23 +841,44 @@ async function runSplit(e,extract,storedFile){
  const ac=new OfflineAudioContext(2,1,44100)
  const buffer=await ac.decodeAudioData(await f.arrayBuffer())
  if(id!==jobNumber)return
+ const engine=$('splitEngine'),started=performance.now()
+ engine.title='';engine.textContent=''
+ const attempt=async gpu=>{
+ began=undefined
+ const label=gpu?'WebGPU':'CPU'
+ if(!extract)engine.textContent=label+(engine.title?' · startar om efter WebGPU-fel…':' · startar…')
  const left=buffer.getChannelData(0).slice(),right=buffer.getChannelData(buffer.numberOfChannels>1?1:0).slice()
- const result=await new Promise((resolve,reject)=>{
- const worker=activeWorker=new Worker('./split-worker.js')
+ return new Promise((resolve,reject)=>{
+ const worker=activeWorker=new Worker('./split-worker.js?v=4.4.12')
  worker.onerror=ev=>reject(Error(ev.message||'Kunde inte starta split-worker.js. Kontrollera publiceringen.'))
  worker.onmessage=({data})=>{
+ if(id!==jobNumber||worker!==activeWorker)return
  if(data.error)reject(Error(data.error))
  else if(data.result)resolve(data.result)
  else{
  const p=data.percent
+ if(!extract&&p>=9)engine.textContent=label+' · '+Math.round((performance.now()-started)/1000)+' s' 
  if(p>=9)began??=performance.now()
  $('progress').value=p*.91
  $('job').textContent=data.msg+(p>=9?' · '+Math.floor((p-9)/.89)+' % · '+(p>9?estimate(began,p-9,89):'beräknar tid…'):'')
  }
  }
- worker.postMessage({left,right,extract},[left.buffer,right.buffer])
+ worker.postMessage({left,right,extract,gpu},[left.buffer,right.buffer])
  })
  if(id!==jobNumber)return
+ }
+ let result,reason='',gpu=!extract&&$('useGPU').checked&&!!navigator.gpu
+ if(!extract&&$('useGPU').checked&&!gpu)reason=' · WebGPU saknas'
+ try{result=await attempt(gpu)}
+ catch(err){
+ if(!gpu||id!==jobNumber)throw err
+ activeWorker?.terminate()
+ console.warn('WebGPU',err)
+ gpu=false;reason=' · WebGPU misslyckades';engine.title=err.message
+ result=await attempt(false)
+ }
+ if(id!==jobNumber)return
+ if(!extract)engine.textContent=(gpu?'WebGPU':'CPU')+reason+' · '+((performance.now()-started)/1000).toFixed(1)+' s inklusive modellstart och MP3, före uppladdning'
  activeWorker?.terminate();activeWorker=null
  previews.set(v,result);pendingAudio.delete(v);audioStatus()
  if(v.title==='Ny låt'||!v.title.trim()){v.title=f.name.replace(/\.[^.]+$/,'');$('title').value=v.title;persist()}
@@ -988,10 +1018,82 @@ $('platform').textContent='Studio '+APP_VERSION+'  ·  '+os+'  ·  '+ctx.sampleR
 const hasAudio=!!(window.OfflineAudioContext&&window.Worker)
 $('separator').hidden=!hasAudio
 $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))
-splitStored449.hidden=$('demix').parentElement.hidden;
+$('gpuChoice').hidden=splitStored449.hidden=$('demix').parentElement.hidden;
 if($('demix').parentElement.hidden)$('separator').querySelector('small').textContent='Extrahera ljud lokalt. Kör AI-separeringen på en dator och spara spåren för uppspelning här.'
 const canPython=!portable&&!navigator.userAgentData?.mobile&&!/CrOS|Mobile|Tablet|Windows Phone|SmartTV|Tizen|Xbox|PlayStation|webOS/i.test(ua)&&/Windows NT|Macintosh|Linux (x86_64|aarch64)/i.test(ua)
 $('toolBtn').hidden=!canPython
+;(()=>{
+ if(!canPython)return
+ $('pyPanel').hidden=false
+ let token='',controller
+ const state=$('pyState'),limit=256*1024*1024
+ $('cancelJob').addEventListener('click',()=>{if(controller){controller.abort();state.textContent='Avbrutet. Vänta några sekunder innan du försöker igen.'}})
+ async function run(file){
+  if(!s||!allowed()){state.textContent='Avsluta pågående arbete och spara eventuella ändringar först.';return}
+  const v=s,user=uid
+  if(!file&&!v.key){state.textContent='Ingen sparad mix. Välj en fil i stället.';return}
+  if(file?.size>limit){state.textContent='Filen är större än 256 MB.';return}
+  if(!confirm('Splitta '+(file?.name||'sparad mix')+' för ”'+v.title+'”? Mix och sex stämmor sparas i molnet och ersätter låtens nuvarande ljud.'))return
+  if(!token)token=(prompt('Ange anslutningskoden från JUMP-Parallel.py på den här datorn.')||'').trim().toLowerCase()
+  if(!token)return
+  const id=++jobNumber,ctl=controller=new AbortController(),start=performance.now()
+  const valid=()=>id===jobNumber&&v===s&&uid===user&&!conflict
+  busy=true;controls(true);stop();if(ready)player.pauseVideo()
+  $('cancelJob').hidden=false;$('job').textContent='';$('splitEngine').textContent=''
+  const threads=$('pyThreads').value
+  async function send(path,body){
+   const r=await fetch('http://127.0.0.1:47613/'+path,{method:'POST',headers:{'X-Jump-Code':token,'X-Jump-Threads':threads,'Content-Type':'application/octet-stream'},body,signal:ctl.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
+   if(r.status===401){token='';throw Error('Fel kod. Klicka igen och ange koden från Python-fönstret.')}
+   if(!r.ok)throw Error(r.status===409?'Python arbetar redan. Försök igen om en stund.':'Python svarade med '+r.status)
+   return r
+  }
+  try{
+   state.textContent='Ansluter till Python…'
+   await send('check')
+   if(!file){
+    state.textContent='Hämtar sparad mix…'
+    const r=await bucket().download(v.key)
+    if(r.error)throw r.error
+    file=r.data
+   }
+   if(!valid())throw Error('Låten har ändrats.')
+   if(!file?.size||file.size>limit)throw Error('Kontrollera filstorleken, högst 256 MB.')
+   state.textContent='Skickar till lokal Python…'
+   const r=await send('split',file)
+   const reader=r.body.pipeThrough(new TextDecoderStream()).getReader()
+   const chunks=new Map(['Mix','vocals','drums','bass','other','guitar','piano'].map(k=>[k,[]]))
+   let buf='',complete=false,msg='Bearbetar'
+   while(true){
+    const {value,done}=await reader.read()
+    if(done)break
+    buf+=value
+    const lines=buf.split('\n');buf=lines.pop()
+    for(const line of lines){
+     const m=JSON.parse(line)
+     if(m.error)throw Error(m.error)
+     if(m.status)msg=m.status
+     if(m.key){chunks.get(m.key).push(Uint8Array.from(atob(m.data),c=>c.charCodeAt(0)));msg='Tar emot '+names[m.key]}
+     if(m.done)complete=true
+    }
+    state.textContent=msg+' · '+Math.round((performance.now()-start)/1000)+' s'
+   }
+   if(!complete||[...chunks.values()].some(a=>!a.length))throw Error('Ofullständigt resultat från Python.')
+   if(!valid())throw Error('Låten har ändrats. Resultatet sparades inte.')
+   const result=Object.fromEntries([...chunks].map(([k,a])=>[k,new Blob(a,{type:'audio/mpeg'})]))
+   state.textContent='Python klar · '+Math.round((performance.now()-start)/1000)+' s'
+   previews.set(v,result);pendingAudio.delete(v);audioStatus()
+   if(file.name&&v.title==='Ny låt'){v.title=file.name.replace(/\.[^.]+$/,'');$('title').value=v.title}
+   await saveSplit(v)
+   if(valid())await load(undefined,result)
+  }catch(err){
+   if(id===jobNumber)state.textContent=err.name==='TypeError'?'Kontrollera att JUMP-Parallel.py körs och att Edge tillåter lokala anslutningar. '+err.message:err.message
+  }finally{if(controller===ctl)controller=null;if(id===jobNumber)doneJob()}
+ }
+ $('pyStored').onclick=()=>run(null)
+ $('pyLocal').onclick=()=>$('pyInput').click()
+ $('pyInput').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)run(f)}
+})()
+
 if(!document.fullscreenEnabled){$('big').hidden=true;$('full').hidden=true}
 const canRecord=!!(isSecureContext&&navigator.mediaDevices?.getUserMedia&&ctx.audioWorklet&&window.AudioWorkletNode)
 $('inputbox').hidden=$('rec').hidden=!canRecord
@@ -1954,6 +2056,9 @@ $('compose').onsubmit=async e=>{
 ;(()=>{
 if(!canPython)return
 const section=$('localPython')
+const helperLink=el('a','Hämta JUMP-Parallel.py')
+helperLink.href='./JUMP-Parallel.py';helperLink.download='JUMP-Parallel.py'
+section.append(el('h3','Parallell CPU från appen'),helperLink,el('p','Starta hjälparen och öppna Python · parallell CPU vid ljudimporten.'))
 let storage
 function files(){
  return storage??=new Promise((resolve,reject)=>{

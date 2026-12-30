@@ -111,7 +111,7 @@ body.perform{overflow:hidden}
 <div class=rack><button id=inventory>Visa lagring</button><small id=space></small></div><div id=storeList></div><p id=fileNote role=status></p></details>
 <details id=members><summary id=profileName>Bandet</summary>
 <p id=bandMsg role=status></p>
-<div id=bandBody hidden><label>Välj låt att dela <select id=sharePick56 style="width:100%;min-width:0"></select></label><p id=shareHint57></p><details><summary>Mina hämtade kopior</summary><div id=copies56></div></details><div class=rack><button id=publish class=hot>Dela med Bandet</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label><button id=refreshBand>Uppdatera</button></div>
+<div id=bandBody hidden><label>Välj låt att dela <select id=sharePick56 style="width:100%;min-width:0"></select></label><p id=shareHint57></p><details><summary>Mina hämtade kopior</summary><div id=copies56></div></details><div class=rack id=sharing58><button id=publish class=hot>Dela med Bandet</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label></div><div id=shareStatus58 role=status></div><div><button id=refreshBand>Hämta listan igen</button></div>
 <small>Delningen är en ögonblicksbild av titel, ackord, text, YouTube-länk, tempo och tidsmarkeringar för delade ljudkällor. Ljud delas i original, även bortklippta delar. Kopior som andra sparat finns kvar om du slutar dela.</small>
 <details><summary>Byt mitt lösenord</summary><form id="changePwd" class="rack"><input aria-label="Nytt lösenord" type=password required minlength=9 autocomplete=new-password placeholder="Minst 9 tecken"><input aria-label="Upprepa lösenord" type=password required minlength=9 autocomplete=new-password placeholder="Upprepa lösenord"><button>Spara lösenord</button></form></details>
 <h3>Mina delningar</h3><div id=mine57></div><h3>Övriga i Bandet</h3><div id=sharedRows></div>
@@ -320,7 +320,10 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <dialog id=manual aria-labelledby=helpTitle>
 <div class=helpTop><nav><h2 id=helpTitle>Hjälp i J.U.M.P</h2><button id=endHelp>Stäng ×</button></nav>
 <input id=helpQuery type=search aria-label="Sök i hjälpen" placeholder="Sök efter t.ex. ljud, tidsätt eller admin"></div>
-<div id=topics><details open><summary>5.7 · Spelare och Studio</summary>
+<div id=topics><details open><summary>5.8 · Dela, omnämna och rensa</summary>
+<p>Markera egna ljud och tryck Dela med Bandet. När samma original redan delas ändras knappen till Uppdatera delning. Den senaste delningen ersätts. Redan sparade kopior behåller sin version. Hämta listan igen läser om Bandet utan att spara. Om en ruta är grå saknas egna sparade ljud i kategorin. Lånade filer följer inte med.</p>
+<p>Skriv @ i början av ett ord. Välj ett namn, @alla eller @bandet med tryck eller piltangenter och Enter. Escape stänger förslagen. Du kan välja flera personer. Meddelandet är synligt för hela bandet. Ett @ vid klockans antal olästa och en markerad rad visar att du nämnts.</p>
+<p>Profil → Inställningar → Aktivera adminläge. Totalgränsen är en varning för summan av alla personliga gränser, även inaktiva konton. Standard är 1 000 MB. Spara totalgräns ändrar endast varningen. Rensa visar hämtade kopior, papperskorg och chattbilagor. Kontrollera datum och användare. Flytta en kopia till papperskorgen innan den raderas permanent. Detta tar bort låtposten och lämnar ljudfilerna kvar. Radering av en chattbilaga tar bort filen men behåller inlägget. Be berörda medlemmar spara och ladda om efter rensning.</p></details><details open><summary>5.7 · Spelare och Studio</summary>
 <p>Öppna en låt och välj Ljudfil eller YouTube. Dra i det långa reglaget ovanför texten för att spola. Det korta Output-reglaget styr lyssningen. På iPhone kan YouTube kräva telefonens volymknappar. Om videon blockeras, öppna Mixer → Visa video på mobilen och starta den där.</p>
 <p>Under texten finns Föregående, Spela/Pausa, Stopp och Nästa. Stopp går till början. I helskärm går det också att trycka på texten för att spela eller pausa. I vanlig vy spolar en tidsatt rad till sin tid.</p>
 <p>Följ text markerar tre rader i Spelaren, helskärm och Studions textvy. Markeringen glider mot nästa tidsatta rad. Saknas tider uppskattas läget efter låtens längd. För att återanvända YouTube-tider väljer du Ljudfil → Ändra tider → Hämta YouTube-tider. På mobilen finns Ändra tider under Aa · Mer. Knappen visas när sparade YouTube-tider matchar radantalet. Kontrollera intro och slut. Ändra tiderna vid behov och välj Spara tider. Återställ ångrar förslaget innan du sparar. YouTube-tiderna påverkas inte. I Spelaren ger manuell rullning en kort paus i automatisk rullning.</p>
@@ -390,7 +393,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <p>Kontrollera nivåmätare, solo och tystade spår. <b>Exportera WAV-mix</b> skapar en stereofil med mix och effekter. YouTube-ljud ingår inte.</p></details>
 <details><summary>Bandet, dela låtar och hämta kopior</summary>
 <p>Välj låt och öppna <b>Bandet</b>. Kryssa i mix och separata spår eller egna tagningar om de ska följa med. Kontrollera låtens namn på knappen Dela med Bandet och tryck på den. Ljudet delas i original, även bortklippta delar. Text, ackord, tempo, länk och tider för delade källor följer med.</p>
-<p>Visa text eller välj Kopiera till mitt bibliotek. Du redigerar din egen version. Ljudet ligger kvar hos filägaren. Senare ändringar kräver ny delning. Sluta dela tar bort bandets post. När du raderar originallåten avslutas kopplade delningar. Äldre delningar kan behöva tas bort manuellt.</p></details>
+<p>Visa text eller välj Kopiera till mitt bibliotek. Du redigerar din egen version. Ljudet ligger kvar hos filägaren. Använd Uppdatera delning för att ändra det som andra kan hämta. Befintliga kopior ändras inte. Sluta dela tar bort bandets post. När du raderar originallåten avslutas kopplade delningar. Äldre delningar kan behöva tas bort manuellt.</p></details>
 <details><summary>Chatt, olästa meddelanden och bilagor</summary>
 <p>Välj 😀 för att infoga en emoji vid markören. Datoraviseringar kan aktiveras i chatten när webbläsaren stöder det. Håll appen öppen. Bakgrundsflikar kan uppdateras långsammare. Den röda siffran visar andras olästa meddelanden. Öppna Chatt och rulla längst ned för att markera som läst. Chatten kontrolleras ungefär var fjärde sekund när sidan är synlig. Visa äldre meddelanden hämtar mer historik.</p>
 <p>Skriv ett meddelande eller välj Bifoga fil. Över 5 MB får du bekräfta. Tryck Skicka. Klockan vid profilen visar antalet olästa meddelanden och öppnar chatten. JPG, PNG, GIF och WebP upp till 5 MB visas i chatten när du rullar fram till dem. Tryck på filnamnet för att hämta originalet. Alla i bandet kan läsa. Du kan ta bort egna inlägg och tillhörande bilagor. Redan nedladdade kopior finns kvar.</p></details>
@@ -483,7 +486,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.7.0';
+const APP_VERSION='5.8.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -2208,7 +2211,27 @@ function wire(t){
 }
 
 let me=null
-const bandMsg=t=>$('bandMsg').textContent=t
+const bandMsg=t=>$('shareStatus58').textContent=t
+let shares58=[],seqBand58=0,loaded58=null
+function own58(path){return typeof path==='string'&&path.startsWith(uid+'/')}
+function selection58(){
+ const v=$('sharePick56').selectedOptions[0]?.song57
+ const old=v?.originId&&shares58.find(x=>x.owner===uid&&x.song.originId===v.originId)
+ return {v,old}
+}
+function options58(reset=true){
+ const {v,old}=selection58()
+ $('publish').textContent=v?(old?'Uppdatera delning · ':'Dela med Bandet · ')+label56(v):'Välj låt'
+ $('publish').disabled=!v||loaded58!==uid
+ const info=[]
+ for(const [id,title,paths] of [['withAudio','Mix och spår',[v?.key,...Object.values(v?.parts||{})]],['withTakes','Egna tagningar',(v?.takes||[]).map(t=>t.path)]]){
+  const c=$(id),owned=paths.filter(own58),borrowed=paths.filter(Boolean).length-owned.length
+  c.disabled=!owned.length
+  if(reset||c.disabled)c.checked=!c.disabled&&!!old&&owned.some(p=>old.paths.includes(p))
+  if(!owned.length||borrowed)info.push(title+' · '+(borrowed?owned.length+' egna, '+borrowed+' lånade. Bara ägda filer följer med.':'Inga sparade filer.'))
+ }
+ $('shareHint57').textContent=info.join(' ')||'Välj vilka ljud som ska följa med.'
+}
 async function getProfile(){
  const r=await db.from('jump_profiles').select('*').eq('id',uid).maybeSingle()
  if(['PGRST205','42P01'].includes(r.error?.code))throw Error('Bandprofiler saknas. Kontakta administratören.')
@@ -2222,11 +2245,15 @@ function button(label,fn){
 }
 async function refreshBand(){
  if(!me)return
+ const seq=++seqBand58,member=uid
  const members=await db.from('jump_profiles').select('*')
  if(members.error)throw members.error
  const shares=await db.from('jump_shares').select('*').order('created_at',{ascending:false})
  if(shares.error)throw shares.error
  const stats=await db.rpc('jump_stats57')
+ if(seq!==seqBand58||member!==uid)return
+ loaded58=member;const before=selection58().old
+ shares58=shares.data;options58(before?.created_at!==selection58().old?.created_at)
  $('mine57').replaceChildren()
  if(!shares.data.some(i=>i.owner===uid))$('mine57').textContent='Du delar inga låtar.'
  $('sharedRows').replaceChildren()
@@ -2257,26 +2284,40 @@ async function checkWithdrawals(){
  const result=await db.from('jump_shares').select('id').in('id',rows.map(r=>r.dataset.share))
  if(result.error||!result.data)return
  const ids=new Set(result.data.map(x=>x.id))
- for(const row of rows)if(!ids.has(row.dataset.share))row.remove()
+ for(const row of rows)if(!ids.has(row.dataset.share)){row.remove();shares58=shares58.filter(i=>i.id!==row.dataset.share);options58(false)}
  if(!$('sharedRows').childElementCount)$('sharedRows').textContent='Inga delade låtar än.'
  }catch{}
 }
 setInterval(checkWithdrawals,5000)
 $('members').ontoggle=()=>{if($('members').open)refreshBand().catch(e=>bandMsg(e.message))}
-$('refreshBand').onclick=()=>refreshBand().catch(e=>bandMsg(e.message))
+$('refreshBand').onclick=async()=>{
+ const b=$('refreshBand');b.disabled=true;b.textContent='Hämtar…';bandMsg('Läser Bandet…')
+ try{
+  await refreshBand()
+  options58(false)
+  bandMsg('Listan uppdaterad '+new Date().toLocaleTimeString('sv-SE')+' · '+shares58.length+' delningar. Spara valen med Dela med Bandet eller Uppdatera delning.')
+ }catch(e){bandMsg('Kunde inte uppdatera · '+e.message)}finally{b.disabled=false;b.textContent='Hämta listan igen'}
+}
 $('publish').onclick=async()=>{
  const pick=$('sharePick56'),s=pick.selectedOptions[0]?.song57
+ if(loaded58!==uid)return bandMsg('Hämta listan först.')
  if(!s||s.removed||!songs.includes(s))return bandMsg('Välj en låt.')
  if(!me||armed||busy||writing||conflict||previews.has(s)||pending.get(s)?.length)return bandMsg('Spara eller stäng pågående arbete först.')
  const original=s
 
  const song={name56:s.name56,artist56:s.artist56,album56:s.album56,version56:s.version56,title:s.title,text:s.text,url:s.url||'',tempo:s.tempo||{}}
- if($('withAudio').checked){Object.assign(song,audioOf(s))}
- if($('withTakes').checked)song.takes=s.takes||[]
+ const {old}=selection58()
+ if($('withAudio').checked){
+  Object.assign(song,audioOf(s))
+  if(!own58(song.key))delete song.key
+  if(song.parts)song.parts=Object.fromEntries(Object.entries(song.parts).filter(([,p])=>own58(p)))
+  if(!Object.keys(song.parts||{}).length)delete song.parts
+ }
+ if($('withTakes').checked)song.takes=(s.takes||[]).filter(t=>own58(t.path))
  copyCues(s,song)
  const paths=[song.key,...Object.values(song.parts||{}),...(song.takes||[]).map(t=>t.path)].filter(Boolean)
  if(paths.some(path=>!path.startsWith(uid+'/')))return bandMsg('Endast ägaren kan dela dessa ljudfiler.')
- if(!confirm('Dela ”'+label56(song)+'” med alla aktiva medlemmar? '+paths.length+' hela ljudfiler ingår.'))return
+ if(!confirm((old?'Uppdatera delningen av ”':'Dela ”')+label56(song)+'” med alla aktiva medlemmar? '+paths.length+' hela ljudfiler ingår.'+(old?' Ersätter delningen från '+new Date(old.created_at).toLocaleString('sv-SE')+'.':'')))return
  $('publish').disabled=true
  try{
  if(saving)return bandMsg('Vänta tills låten sparats och försök igen.')
@@ -2284,9 +2325,9 @@ $('publish').onclick=async()=>{
  await sync()
  if(conflict||dirty||saving||original.removed||original!==songs[+pick.value])return bandMsg('Delningen avbröts. Kontrollera att rätt låt är vald och sparad.')
  song.originId=original.originId
- let r=await db.from('jump_shares').insert({song,paths})
+ let r=old?await db.rpc('jump_share58',{target:old.id,snapshot:song,files:paths,previous:old.created_at}):await db.from('jump_shares').insert({song,paths})
  if(r.error)throw r.error
- $('withAudio').checked=$('withTakes').checked=false;bandMsg('Delat med bandet.');await refreshBand()
+ await refreshBand();bandMsg((old?'Delningen uppdaterad · ':'Delat med Bandet · ')+label56(song)+' · '+paths.length+' ljudfiler')
  }catch(err){bandMsg(err.message)}finally{$('publish').disabled=false}
 }
 async function importShared(item){
@@ -2413,6 +2454,7 @@ function panel(key){
  $(id).hidden=k!==key;$(k).setAttribute('aria-expanded',String(k===key))
  }
  $('menus').hidden=!key
+ if(key==='bandBtn')loaded58=null
  if(key==='bandBtn'&&$('members').open)refreshBand().catch(e=>bandMsg(e.message));$('members').open=key==='bandBtn'
  if(key!=='songsBtn')$('vault').open=false
  if(key==='toolBtn')$('localPython').dispatchEvent(new Event('toggle'))
@@ -2422,15 +2464,7 @@ function panel(key){
  if(key==='bandBtn'){
   const pick=$('sharePick56')
   pick.replaceChildren(...songs.filter(v=>!v.removed).map(v=>Object.assign(new Option(label56(v),songs.indexOf(v),false,v===s),{song57:v})))
-  pick.onchange=()=>{
-   const v=pick.selectedOptions[0]?.song57
-   $('publish').textContent=v?'Dela med Bandet · '+label56(v):'Välj låt'
-   $('publish').disabled=!v
-   for(const [id,paths] of [['withAudio',[v?.key,...Object.values(v?.parts||{})]],['withTakes',(v?.takes||[]).map(t=>t.path)]]){
-    const c=$(id);c.checked=false;c.disabled=!paths.some(Boolean)||paths.some(p=>p&&!p.startsWith(uid+'/'))
-   }
-   $('shareHint57').textContent=[$('withAudio'),$('withTakes')].some(c=>c.disabled)?'Du kan dela text och egna filer. Lånade ljud kan bara delas av filägaren.':'Välj vilka ljud som ska följa med.'
-  }
+  pick.onchange=()=>{bandMsg('');options58()}
   pick.onchange()
   $('group').scrollTop=0;$('menus').scrollTop=0
   $('copies56').replaceChildren()
@@ -2498,6 +2532,9 @@ function updateBell54(){
  badge.hidden=source.hidden||!count||count==='0'
  badge.textContent=+count>99?'99+':count
  bell54.title=badge.hidden?'Bandchatt':count==='!'?'Kontrollera chatten':count+' olästa meddelanden'
+ const n=Number(source.dataset.mentions)||0
+ bell54.classList.toggle('ping58',!badge.hidden&&n>0)
+ if(n&&!badge.hidden){bell54.title+=' · '+n+' omnämnanden';badge.textContent='@'+badge.textContent}
  bell54.setAttribute('aria-label',bell54.title)
  bell54.setAttribute('aria-expanded',String(!$('chatBox').hidden))
 }
@@ -2551,16 +2588,18 @@ async function unread(id=null){
  if(!me||quitting)return
  const seq=++badgeSeq
  try{
- const r=await db.rpc('jump_unread',{read_id:id})
+ const r=await db.rpc('jump_badge58',{read_id:id})
  if(r.error)throw r.error
  if(id)seenId=Math.max(seenId,id)
  if(seq!==badgeSeq)return
- notifyCount(Number(r.data));const badge=$('chatBadge')
- badge.hidden=!Number(r.data)
- badge.textContent=String(r.data)
- badge.setAttribute('aria-label',r.data+' olästa meddelanden')
- $('chatBtn').title=r.data+' olästa meddelanden'
- }catch{if(seq===badgeSeq){$('chatBtn').title='Kontrollera anslutningen och UPPGRADERA-3.4.sql';$('chatBadge').hidden=false;$('chatBadge').textContent='!'}}
+ const mentions=Number(r.data.mentions),total=Number(r.data.total)
+ notifyCount(total,mentions);const badge=$('chatBadge')
+ badge.dataset.mentions=String(mentions)
+ badge.hidden=!total
+ badge.textContent=String(total)
+ badge.setAttribute('aria-label',total+' olästa meddelanden')
+ $('chatBtn').title=total+' olästa meddelanden'
+ }catch{if(seq===badgeSeq){$('chatBtn').title='Kontrollera anslutningen och JUMP-5.8.0.sql';$('chatBadge').hidden=false;$('chatBadge').textContent='!'}}
 }
 function chatOpen(){return !document.hidden&&!$('menus').hidden&&!$('chatBox').hidden}
 function markVisible(){
@@ -2614,10 +2653,11 @@ async function readChat(force=false,older=false){
  const follow=force||(!older&&box.scrollHeight-box.scrollTop-box.clientHeight<10)
  const height=box.scrollHeight,top=box.scrollTop
  $('older').hidden=r.data.length<=chatLimit
- const sig=r.data.map(m=>m.id).join(',')+'|'+chatLimit+'|'+[...people.values()].join(',')
+ const sig=r.data.map(m=>m.id+':'+(m.attachment||'')).join(',')+'|'+chatLimit+'|'+[...people.values()].join(',')
  if(force||box.dataset.sig!==sig){
  const rows=r.data.slice(0,chatLimit).reverse().map(m=>{
  const line=el('article'),label=el('small',(people.get(m.author)||'Medlem')+' · '+new Date(m.sent).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'}))
+ if(m.mentions58?.includes(uid)){line.classList.add('mentioned58');label.textContent+=' · @ dig'}
  line.append(portrait(m.author),label,el('div',m.body))
  if(m.attachment)attach54(line,m)
  if(m.author===uid||admin56()){
@@ -2632,7 +2672,7 @@ async function readChat(force=false,older=false){
  }
  $('chatState').textContent=''
  markVisible()
- }catch{$('chatState').textContent='Kunde inte läsa chatten. Kontrollera anslutningen och UPPGRADERA-3.4.sql.'}
+ }catch{$('chatState').textContent='Kunde inte läsa chatten. Kontrollera anslutningen och JUMP-5.8.0.sql.'}
 }
 $('older').onclick=()=>{chatLimit+=100;readChat(false,true)}
 function pollChat(){
@@ -2641,6 +2681,62 @@ function pollChat(){
  unread()
 }
 document.addEventListener('visibilitychange',pollChat)
+const draft58=$('draft'),suggest58=el('div')
+suggest58.id='suggest58';suggest58.hidden=true;suggest58.setAttribute('aria-label','Omnämn en medlem')
+$('compose').before(suggest58)
+let index58=0
+function handles58(){
+ const list=[['alla',null,'Alla medlemmar'],['bandet',null,'Alla medlemmar']]
+ const used=new Set(['alla','bandet'])
+ for(const [id,name] of [...people].sort(([a],[b])=>a.localeCompare(b))){
+  const base=name.trim().replace(/[^\p{L}\p{M}\p{N}_-]+/gu,'_')||'Medlem'
+  let tag=base,i=1
+  while(used.has(tag.toLowerCase()))tag=base+'_'+(++i)
+  used.add(tag.toLowerCase());list.push([tag,id,name])
+ }
+ return list
+}
+function recipients58(body){
+ const out=new Set(),tags=handles58()
+ for(const m of body.matchAll(/(?:^|\s)@([\p{L}\p{M}\p{N}_-]+)/gu)){
+  const hit=tags.find(([name])=>name.toLowerCase()===m[1].toLowerCase())
+  if(!hit)continue
+  if(hit[1])out.add(hit[1]);else for(const id of people.keys())out.add(id)
+ }
+ out.delete(uid);return [...out]
+}
+function suggestMembers58(){
+ const pos=draft58.selectionStart,part=draft58.value.slice(0,pos).match(/(?:^|\s)@([\p{L}\p{M}\p{N}_-]*)$/u)
+ suggest58.replaceChildren();suggest58.hidden=true;index58=0
+ if(!part||pos!==draft58.selectionEnd)return
+ const end=pos+draft58.value.slice(pos).match(/^[\p{L}\p{M}\p{N}_-]*/u)[0].length
+ for(const [tag,id,name] of handles58()){
+  if(id===uid||!tag.toLowerCase().startsWith(part[1].toLowerCase()))continue
+  const b=el('button','@'+tag+(name===tag?'':' · '+name));b.type='button'
+  b.onmousedown=e=>e.preventDefault()
+  b.onclick=()=>{
+   const value='@'+tag+(/\s/.test(draft58.value[end]||'')?'':' ')
+   if(draft58.value.length+value.length-(end-pos+part[1].length+1)>1500)return
+   draft58.setRangeText(value,pos-part[1].length-1,end,'end');draft58.focus();suggest58.hidden=true
+  }
+  suggest58.append(b)
+ }
+ if(suggest58.firstChild){suggest58.hidden=false;suggest58.firstChild.classList.add('hot')}
+}
+for(const ev of ['input','click'])draft58.addEventListener(ev,suggestMembers58)
+document.addEventListener('pointerdown',e=>{if(e.target!==draft58&&!suggest58.contains(e.target))suggest58.hidden=true})
+draft58.addEventListener('keydown',e=>{
+ if(suggest58.hidden||e.isComposing)return
+ const list=suggest58.children
+ if(!['ArrowDown','ArrowUp','Escape','Tab','Enter'].includes(e.key))return
+ e.preventDefault();e.stopPropagation()
+ if(e.key==='Escape'){suggest58.hidden=true;return}
+ if(e.key==='Enter'||e.key==='Tab'){list[index58].click();return}
+ list[index58].classList.remove('hot')
+ index58=(index58+(e.key==='ArrowDown'?1:-1)+list.length)%list.length
+ list[index58].classList.add('hot');list[index58].scrollIntoView({block:'nearest'})
+})
+
 const uploadField=$('attachment')
 function showAttachment(){
  const file=uploadField.files[0]
@@ -2655,11 +2751,15 @@ $('compose').onsubmit=async e=>{
  if((!body&&!file)||$('sendMsg').disabled)return
  if(file&&!file.size){$('sendError').textContent='Filen är tom.';return}
  if(file&&file.size>5000000&&!confirm(file.name+' är större än 5 MB ('+sizeText(file.size)+'). Ladda upp ändå?'))return
- const data={body:body||'Bifogad fil'}
+ const data={body:body||'Bifogad fil',mentions58:[]};suggest58.hidden=true
  const lock=v=>{for(const n of $('compose').elements)n.disabled=v}
  lock(true)
  $('sendError').textContent=file?'Laddar upp…':'Skickar…'
  try{
+ if(/(?:^|\s)@/.test(body)){
+  try{await directory()}catch{throw Error('Kunde inte kontrollera bandmedlemmarna. Prova igen.')}
+  data.mentions58=recipients58(body)
+ }
  if(file){
  data.attachment=uid+'/'+crypto.randomUUID();data.filename=file.name;data.bytes=file.size
  const u=await chatFiles().upload(data.attachment,file,{contentType:'application/octet-stream',upsert:false})
@@ -2668,7 +2768,7 @@ $('compose').onsubmit=async e=>{
  const r=await db.from('jump_chat').insert(data)
  if(r.error){
  if(file&&r.status>=400&&r.status<500)await chatFiles().remove([data.attachment])
- throw Error('Meddelandet kunde inte sparas. Kontrollera UPPGRADERA-3.4.sql.')
+ throw Error('Meddelandet kunde inte sparas. Kontrollera JUMP-5.8.0.sql.')
  }
  $('draft').value='';uploadField.value='';showAttachment()
  $('sendError').textContent='';await readChat(true)
@@ -2894,6 +2994,10 @@ async function loadMembers(){
    const n=prompt('Ny gräns i MB för '+p.display_name+' (1–100 000)',String(limit.mb))
    if(n===null)return
    if(!/^[0-9]+$/.test(n)||+n<1||+n>100000)return adminNote('Ange ett heltal mellan 1 och 100 000.')
+   const cap58=await db.rpc('jump_budget58',{new_mb:null})
+   const sum58=quota57.data.reduce((a,x)=>a+Number(x.member===p.id?n:x.mb),0)
+   if(cap58.error)return adminNote(cap58.error.message)
+   if(sum58>cap58.data&&!confirm('⚠ Summan blir '+sum58+' MB av '+cap58.data+' MB. Spara ändå?'))return
    const res=await db.rpc('jump_limit56',{who:p.id,amount:+n,locked:limit.blocked})
    if(res.error)return adminNote(res.error.message)
    limit.mb=+n;change.textContent='Ändra gräns · '+limit.mb+' MB';adminNote('Sparat · '+p.display_name);window.reloadUsage57?.()
@@ -2958,12 +3062,12 @@ $('inviteForm').onsubmit=async e=>{
 adminAction($('adminRefresh'),async()=>{await loadMembers();adminNote('Uppdaterat.')})
 const baseTitle=document.title||'J.U.M.P'
 let previousCount=0,toastTimer
-function notifyCount(n){
+function notifyCount(n,mentions=0){
  document.title=(n?'('+n+') ':'')+baseTitle
  $('stageCount').hidden=!n;$('stageCount').textContent='Chatt · '+n
  if(!n||chatOpen())$('alertChat').hidden=true
  if(n>previousCount&&!chatOpen()){
- const text=n===1?'1 oläst meddelande':n+' olästa meddelanden'
+ const text=mentions?'Du har '+mentions+' olästa omnämnanden':n===1?'1 oläst meddelande':n+' olästa meddelanden'
  $('alertChat').textContent=text+' · Öppna chatt'
  $('alertChat').hidden=onstage||document.hidden
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('alertChat').hidden=true,7500)
@@ -3931,6 +4035,73 @@ function access56(){
 }
 setInterval(()=>{if(elevated56&&!admin56()){elevated56=0;access56();usage56()}},1000)
 const storage56=mk4('section','storage56',settings514)
+async function adminTools58(parent,users,seq){
+ const budget=await db.rpc('jump_budget58',{new_mb:null})
+ if(seq!==seq56||!admin56())return
+ if(budget.error){parent.textContent='Installera JUMP-5.8.0.sql för totalgräns och rensning.';return}
+ parent.dataset.cap=budget.data
+ const total=users.reduce((a,u)=>a+Number(u.mb),0)
+ const limit=mk4('strong','',parent),row=mk4('nav','',parent),field=mk4('input','',row)
+ field.type='number';field.min=1;field.max=100000000;field.required=true;field.value=budget.data;field.setAttribute('aria-label','Bandets totalgräns i MB')
+ row.append(' MB')
+ const show=()=>{
+  const delta=total-Number(field.value)
+  limit.textContent='Tilldelat · '+total+' MB av '+field.value+' MB'+(delta>0?' · ⚠ Över gränsen med '+delta+' MB':'')
+  limit.classList.toggle('over58',delta>0)
+ }
+ field.oninput=show;show()
+ b4(row,'Spara totalgräns',async()=>{
+  if(!field.reportValidity()||!admin56())return
+  const result=await db.rpc('jump_budget58',{new_mb:+field.value})
+  if(result.error)return alert(result.error.message)
+  field.value=result.data;parent.dataset.cap=result.data;show();status.textContent='Totalgränsen har sparats.'
+ })
+ const status=mk4('small','',parent);status.textContent='Varningsnivå för summan av personliga gränser. Ändrar inte abonnemanget.'
+ const tools=mk4('details','',parent);mk4('summary','',tools).textContent='Rensa kopior, papperskorg och chattbilagor'
+ const note=mk4('p','',tools);note.setAttribute('role','status')
+ const body=mk4('div','',tools)
+ let working=false
+ async function load58(message=''){
+  if(working||!admin56())return
+  working=true;note.textContent='Läser…';body.replaceChildren()
+  try{
+   const r=await db.rpc('jump_cleanup58')
+   if(r.error)throw r.error
+   if(!admin56()||seq!==seq56)return
+   note.textContent=message||'Kontrollera ägare och datum. Låtposter rensas utan att radera ljudfiler.'
+   for(const [key,title,items] of [['copies','Hämtade kopior',r.data.songs.filter(x=>!x.trash)],['trash','Papperskorg',r.data.songs.filter(x=>x.trash)],['files','Chattbilagor · störst först',r.data.files]]){
+    const files=key==='files',trash=key==='trash'
+    const d=mk4('details','',body);mk4('summary','',d).textContent=title+' ('+items.length+')'
+    if(!files)items.sort((a,b)=>(trash?Number(a.trash)-Number(b.trash):Date.parse(a.created)-Date.parse(b.created)))
+    for(const x of items){
+     const card=mk4('article','',d),date=new Date(files?x.sent:trash?Number(x.trash):x.created)
+     const label=[x.name||'Namnlös',x.version,x.person,isNaN(date)?'Datum saknas':date.toLocaleDateString('sv-SE'),files?(x.missing?'Filen saknas':sizeText(x.size)):''].filter(Boolean).join(' · ')
+     mk4('p','',card).textContent=label
+     const action=files?(x.missing?'Rensa saknad bilaga':'Radera bilaga'):trash?'Radera låtpost permanent':'Flytta till papperskorgen'
+     const btn=b4(card,action,async()=>{
+      if(working||!admin56())return
+      if(!files&&x.owner===uid&&(armed||busy||saving||writing||dirty||conflict||window.draft520?.()||$('draft').value||uploadField.files.length||songs.some(v=>previews.has(v)||pending.get(v)?.length)))return alert('Spara ditt arbete och avsluta pågående jobb först.')
+      if(!confirm(action+'?\n'+label+'\n'+(files?'Meddelandet finns kvar. Filen kan inte återställas.':'Ljudfiler lämnas kvar. '+(trash?'Låtposten kan inte återställas.':'Kopian kan återställas.'))+(!files&&x.owner===uid?' Sidan laddas om.':'')))return
+      working=true;btn.disabled=true
+      try{
+       if(files&&!x.missing){
+        const del=await chatFiles().remove([x.path]);if(del.error)throw del.error
+       }
+       const res=files?await db.rpc('jump_clear_file58',{message_id:x.id,object_path:x.path}):await db.rpc('jump_clean_song58',{person_id:x.owner,revision:x.rev,idx:x.idx,purge:trash})
+       if(res.error)throw res.error
+       if(!files&&x.owner===uid){location.reload();return}
+       delete $('history').dataset.sig
+       working=false;await load58('Klart · '+label)
+      }catch(e){alert(e.message+' Läs om listan innan du försöker igen.')}finally{working=false;btn.disabled=false}
+     })
+    }
+   }
+  }catch(e){note.textContent=e.message}finally{working=false}
+ }
+ b4(tools,'Läs om listan',()=>load58())
+ tools.ontoggle=()=>{if(tools.open)load58()}
+}
+
 let seq56=0
 async function usage56(){
  const seq=++seq56
@@ -3958,6 +4129,8 @@ async function usage56(){
  }
  mk4('small','',detail).textContent='Delade filer räknas en gång i totalen. Övriga filer · '+fmtBytes(Object.entries(mine.files).reduce((a,[k,n])=>a+(seen.has(k)?0:Number(n)),0))
  if(!admin56())return
+ const tools58=mk4('div','admin58',storage56)
+ adminTools58(tools58,users,seq)
  mk4('h3','',storage56).textContent='Lagringsgränser · ljud'
  for(const u of users){
   const row=mk4('article','',storage56)
@@ -3968,7 +4141,9 @@ async function usage56(){
   const l=mk4('label','',controls),lock=mk4('input','',l);lock.type='checkbox';lock.checked=u.blocked;l.append(' Lås nya låtar')
   b4(controls,'Spara',async()=>{
    if(!amount.reportValidity()||!admin56())return
-   if(!confirm('Spara '+amount.value+' MB för '+u.person+' och '+(lock.checked?'lås':'tillåt')+' nya låtar inom gränsen?'))return
+   const sum=users.reduce((a,x)=>a+Number(x.member===u.member?amount.value:x.mb),0)
+   const cap=Number(tools58.dataset.cap)
+   if(!confirm((sum>cap?'⚠ Summan blir '+sum+' MB av '+cap+' MB. ':'')+'Spara '+amount.value+' MB för '+u.person+' och '+(lock.checked?'lås':'tillåt')+' nya låtar inom gränsen?'))return
    const res=await db.rpc('jump_limit56',{who:u.member,amount:+amount.value,locked:lock.checked})
    if(res.error)alert(res.error.message);else {await usage56();mk4('p','',storage56).textContent='Sparat · '+u.person+' · '+amount.value+' MB'}
   })
@@ -5227,4 +5402,21 @@ body.mixing #studio #room .transport{top:var(--titleHeight57,42px)}
 body.theme56 #studio :is(#menus,#page41,#room,#layout431,.row41,.track,#group,#personal,#chatBox,#studio4lyrics,#studio4lines,#manual,#adminPanel,#settings503){color:var(--fg56)!important}
 body.theme56 #studio #layout431 :is(input,textarea,select),body.theme56 #studio :is(#page41,#menus,#manual,#room,#settingsDialog514) :is(input:not([type=color]),textarea,select,button){color:var(--fg56)!important;background-color:var(--panel56)!important}
 body.theme56 #studio :is(#page41,#menus,#manual,#room,#settingsDialog514) :is(button.hot,button[aria-pressed=true]){color:var(--ink56)!important;background-color:var(--accent56)!important}
+#studio #group #sharing58{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
+#studio #group #sharing58 label{display:flex;align-items:center;min-height:44px;gap:12px;cursor:pointer;white-space:normal;touch-action:manipulation}
+#studio #group #sharing58 input[type=checkbox]{appearance:auto!important;position:static!important;display:block!important;pointer-events:auto!important;width:23px!important;height:23px!important;flex:none;margin:0}
+#studio #sharing58 label:has(:disabled){opacity:.6}
+#studio #group #publish{order:3;min-height:44px}
+#studio #group #shareStatus58:not(:empty),#studio #admin58 .over58,#studio #history .mentioned58{display:block;border-left:4px solid var(--accent56,#baf563);background-color:color-mix(in srgb,var(--accent56,#baf563) 12%,transparent);padding:10px;margin:6px 0}
+#studio #admin58 .over58{border-color:#f6a34d;background:#e5902926}
+#studio #admin58{margin:14px 0}
+#studio #admin58 details{padding:4px}
+#studio #admin58 summary{white-space:normal}
+#studio #admin58 small{display:block}
+#studio #admin58 input[type=number]{width:118px}
+#studio #suggest58:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;max-height:24dvh;overflow:auto;padding:6px 0}
+#studio #suggest58 button{min-height:42px}
+#studio #bell54.ping58{box-shadow:inset 0 0 0 2px #f45555;border-radius:12px}
+#studio #bell54.ping58 span{width:auto;min-width:24px;padding:1px 4px}
+#studio #compose #draft{min-width:0;flex:1 1 150px;font-size:16px}
 </style></html>

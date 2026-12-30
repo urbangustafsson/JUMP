@@ -111,7 +111,7 @@ body.perform{overflow:hidden}
 <div class=rack><button id=inventory>Visa lagring</button><small id=space></small></div><div id=storeList></div><p id=fileNote role=status></p></details>
 <details id=members><summary id=profileName>Bandet</summary>
 <p id=bandMsg role=status></p>
-<div id=bandBody hidden><div class=rack><button id=publish class=hot>Dela aktuell låt</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label><button id=refreshBand>Uppdatera</button></div>
+<div id=bandBody hidden><label>Välj låt att dela <select id=sharePick56 style="width:100%;min-width:0"></select></label><details><summary>Mina hämtade kopior</summary><div id=copies56></div></details><div class=rack><button id=publish class=hot>Dela aktuell låt</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label><button id=refreshBand>Uppdatera</button></div>
 <small>Delningen är en ögonblicksbild av titel, ackord, text, YouTube-länk, tempo och tidsmarkeringar för delade ljudkällor. Ljud delas i original, även bortklippta delar. Kopior som andra sparat finns kvar om du slutar dela.</small>
 <details><summary>Byt mitt lösenord</summary><form id="changePwd" class="rack"><input aria-label="Nytt lösenord" type=password required minlength=9 autocomplete=new-password placeholder="Minst 9 tecken"><input aria-label="Upprepa lösenord" type=password required minlength=9 autocomplete=new-password placeholder="Upprepa lösenord"><button>Spara lösenord</button></form></details>
 <h3 style="margin-top:20px">Bandets delade låtar</h3><div id=sharedRows></div>
@@ -320,8 +320,23 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <dialog id=manual aria-labelledby=helpTitle>
 <div class=helpTop><nav><h2 id=helpTitle>Hjälp i J.U.M.P</h2><button id=endHelp>Stäng ×</button></nav>
 <input id=helpQuery type=search aria-label="Sök i hjälpen" placeholder="Sök efter t.ex. ljud, tidsätt eller admin"></div>
-<div id=topics><details><summary>Nyheter i 5.5.6 · låtstatus, laddning och FX</summary>
-<p>Gult visar ljudfilens tidsättning, blått antalet separata stämmor och rött YouTube med egen tidsättning. 12/34 betyder att 12 av 34 rader har tider. Öppna Ändra tider i Spelaren för att rätta dem.</p>
+<div id=topics><details open><summary>5.6 · Spelare och Studio</summary>
+<p>Öppna en låt och välj Ljudfil eller YouTube. Dra i det långa reglaget ovanför texten för att spola. Det korta Output-reglaget styr lyssningen. På iPhone kan YouTube kräva telefonens volymknappar. Om videon blockeras, öppna Mixer → Visa video på mobilen och starta den där.</p>
+<p>Under texten finns Föregående, Spela/Pausa, Stopp och Nästa. Stopp går till början. I helskärm går det också att trycka på texten för att spela eller pausa. I vanlig vy spolar en tidsatt rad till sin tid.</p>
+<p>Följ text markerar tre rader i Spelaren, helskärm och Studions textvy. Markeringen glider mot nästa tidsatta rad. Saknas tider uppskattas läget efter låtens längd. Använd Ändra tider för exakt följning. I Spelaren ger manuell rullning en kort paus i automatisk rullning.</p>
+<p>Välj låt via titeln. När du startat en setlista begränsas urvalet. Välj Alla låtar för att återgå. I Studio kan du använda listan Aktuell låt.</p></details>
+<details><summary>Låtinformation, versioner och sökning</summary>
+<p>Grönt visar ljud, blått stämmor och rött YouTube. Varje källa visar sin tidsättning. Välj Ny låt eller ⋮ → Låtinformation. Namn, artist, album och version är frivilliga. Namn och artist sparas som Låtnamn - Artist. Kontrollera ordningen i äldre titlar före sparande. Identiska uppgifter ger en varning. Du kan spara ändå.</p>
+<p>Sök efter titel, artist, album, version, skapare eller datum i formatet ÅÅÅÅ-MM-DD. Välj sortering vid sökfältet. För äldre låtar avser datumet övergången till 5.6.</p></details>
+<details><summary>Dela låtar och hantera Bandet</summary>
+<p>Välj ⋮ → Dela med bandet i biblioteket eller öppna Bandet och välj en låt. Kontrollera titel och kryssa i ljud och eventuella tagningar. Bekräfta först när du vill dela. Välj Kopiera till mitt bibliotek för en fristående kopia. Mina hämtade kopior visar kopior som sparats från och med 5.6.</p>
+<p>Den som delade låten kan sluta dela. En administratör i adminläge kan ta bort andras delningar. Privata kopior påverkas inte.</p></details>
+<details><summary>Färger, lagring och adminläge</summary>
+<p>Under Profil → Inställningar finns Mörkt, Ljust och egna färger. Återställ väljer standardtemat. Färgerna sparas per konto i den här webbläsaren.</p>
+<p>Min lagring visar ljudfiler per låt, även papperskorgen. En fil kan användas av flera låtar. Rensa oanvända filer under Hantera filer och papperskorg för att frigöra utrymme.</p>
+<p>Behöriga administratörer kan aktivera adminläge i tio minuter, ändra gränser i MB och låsa nya låtar och uppladdningar utan att hindra uppspelning. Avsluta adminläget när du är klar.</p></details>
+<details><summary>Låtstatus, laddning och FX</summary>
+<p>Grönt visar ljudfilens tidsättning, blått antalet separata stämmor och rött YouTube med egen tidsättning. 12/34 betyder att 12 av 34 rader har tider. Öppna Ändra tider i Spelaren för att rätta dem.</p>
 <p>Vid låtbyte visar Laddar ljud vilken fil som hämtas och avkodas. Stapeln räknar färdiga filer. Vänta tills den försvinner. För YouTube finns tidsreglage och Output ovanför texten. I helskärm kan du trycka på texten för att pausa eller fortsätta.</p>
 <p>Öppna Inställningar och tryck på Visa Studio för att fälla ut alternativen. Automatiskt döljer Studio på telefoner. Valet sparas per konto.</p>
 <p>Öppna FX på ett spår i Studio. Växla Effekter på medan låten spelas för att jämföra med originalet. Värdena finns kvar när effekterna är av. Avsluta inspelning innan du ändrar FX.</p>
@@ -468,7 +483,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.5.6';
+const APP_VERSION='5.6.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -497,10 +512,10 @@ function updateSearch(){
 }
 function fill520(){
  const pick=$('project')
- const ordered=songs.filter(v=>!v.removed).sort((a,b)=>(a.title||'').localeCompare(b.title||'','sv'))
+ const ordered=songs.filter(v=>scope56(v)||(v===s&&!v.removed)).sort((a,b)=>(a.title||'').localeCompare(b.title||'','sv'))
  const names=new Map()
  pick.replaceChildren(...ordered.map(v=>{
- const label=v.title||'Namnlös',n=1+(names.get(label)||0);names.set(label,n)
+ const label=label56(v),n=1+(names.get(label)||0);names.set(label,n)
  return new Option(label+(n>1?' · '+n:''),songs.indexOf(v),false,v===s)
  }))
 }
@@ -517,9 +532,75 @@ $('list').replaceChildren(...songs.flatMap((v,i)=>v.removed?[]:[new Option(v.tit
 function openSong(v){closeSpotify447();window.queueSong42?.(v);stop();logRoom("");s=v;rememberSong(v);clearAudio();selected="";ci=0;undoStack=[];tempoLoad();displayFiles();$('job').textContent="";for(let k of ['title','url'])$(k).value=s[k]||'';$('lyrics').value=s.text;refresh();render(!s.text);youtube();load()}
 $('add').onclick=async()=>{if(!await window.allow520())return;songs.push({title:'Ny låt',text:''});openSong(songs.at(-1));persist()}
 $('list').onchange=async e=>{const v=songs[e.target.value];e.target.value=songs.indexOf(s);if(v&&v!==s&&await window.allow520())openSong(v)}
+let elevated56=0,limit56=null,filterSet56=null,sort56='title'
+function admin56(){return !!me?.is_admin&&Date.now()<elevated56}
+function scope56(v){return !v.removed&&(!filterSet56||filterSet56.songs.some(x=>(typeof x==='string'?x:x.id)===v.uid41))}
+function tags56(v){return [v.title,v.artist56,v.album56,v.version56,v.createdName56,v.createdAt56].filter(Boolean).join(' ')}
+function label56(v){return [v.title||'Namnlös',v.version56].filter(Boolean).join(' · ')}
+function tag56(v){
+ v.uid41??=crypto.randomUUID()
+ if(!v.createdAt56)Object.assign(v,{createdAt56:new Date().toISOString(),createdBy56:uid,createdName56:me?.display_name||'Medlem'})
+}
+function parts56(v){
+ if(v.name56!==undefined)return [v.name56,v.artist56||'']
+ const a=String(v.title||'').split(' - ')
+ if(a.length<2)return [v.title==='Namnlös'?'':v.title||'','']
+ const artist=v.legacy56?a.shift():a.pop()
+ return [a.join(' - '),artist]
+}
+function conflict56(v,next){
+ const identity=x=>JSON.stringify([...parts56(x),x.album56,x.version56].map(norm446))
+ return songs.some(x=>x!==v&&!x.removed&&identity(x)===identity(next))
+}
+function newAllowed56(){
+ if(limit56&&(limit56.blocked||Number(limit56.used)>limit56.mb*1e6)){alert('Biblioteket är låst för nya låtar. Kontrollera Lagring under Inställningar.');return false}
+ return true
+}
+function editMeta56(v){
+ if(!v&&!newAllowed56())return
+ const d=document.createElement('dialog');d.id='edit56';$('studio').append(d)
+ const form=document.createElement('form');d.append(form)
+ const h=document.createElement('h2');h.textContent=v?'Låtinformation':'Ny låt';form.append(h)
+ const values=v?[...parts56(v),v.album56,v.version56]:[]
+ const fields=['Låtens namn','Artist','Album','Version eller kort kommentar'].map((name,i)=>{
+  const l=document.createElement('label'),input=document.createElement('input')
+  l.textContent=name;input.value=values[i]||'';input.maxLength=240;l.append(input);form.append(l);return input
+ })
+ const swap=document.createElement('button')
+ swap.type='button';swap.textContent='Byt plats på namn och artist'
+ swap.onclick=()=>{const a=fields[0].value;fields[0].value=fields[1].value;fields[1].value=a}
+ form.append(swap)
+ const save=document.createElement('button'),cancel=document.createElement('button')
+ save.className='hot';save.textContent='Spara';cancel.type='button';cancel.textContent='Avbryt';cancel.onclick=()=>d.close()
+ form.append(save,cancel)
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(armed||writing||busy||conflict)return alert('Avsluta pågående arbete först.')
+  const [name56,artist56,album56,version56]=fields.map(x=>x.value.trim())
+  const data={name56,artist56,album56,version56,title:[name56,artist56].filter(Boolean).join(' - ')||'Namnlös'}
+  if(conflict56(v,data)&&!confirm('Alla fyra uppgifter är identiska med en befintlig låt. Spara ändå?'))return
+  const obj=v||{text:''}
+  if(!v&&!await window.allow520())return
+  Object.assign(obj,data);tag56(obj);d.close()
+  if(!v){if(onstage)leave();filterSet56=null;songs.push(obj);openSong(obj);window.navigate41('edit');render(true)}
+  if(s===obj){$('title').value=obj.title;$('songname').textContent=label56(obj);window.sync53?.()}
+  persist();window.queueDraw42?.()
+ }
+ d.onclose=()=>d.remove();d.showModal()
+}
+async function share56(v){
+ if(!v||v.removed)return
+ if(s!==v){
+  if(armed||writing||busy||!await window.allow520())return
+  if(onstage)leave()
+  if(!$('room').hidden)showRoom(false)
+  openSong(v);window.navigate41('library')
+ }
+ panel('bandBtn')
+}
 function norm446(x){return String(x||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('sv-SE')}
 function duplicate446(v,name){return songs.some(x=>x!==v&&!x.removed&&norm446(x.title)===norm446(name))}
-function rename446(v,name){name=String(name||'').trim();if(!name||name===v.title)return false;if(duplicate446(v,name)&&!confirm('En låt med samma namn finns redan. Vill du ändå spara en separat version?'))return false;v.title=name;if(v===s)$('title').value=name;persist();return true}
+function rename446(v,name){name=String(name||'').trim();if(!name||name===v.title)return false;if(conflict56(v,{...v,title:name,name56:undefined,legacy56:false})&&!confirm('En låt med identiska uppgifter finns redan. Vill du ändå spara en separat version?'))return false;v.title=name;delete v.name56;delete v.artist56;v.legacy56=false;[v.name56,v.artist56]=parts56(v);if(v===s)$('title').value=name;persist();return true}
 $('title').oninput=()=>updateSearch();$('title').onchange=e=>{rename446(s,e.target.value);e.target.value=s.title;updateSearch()};
 let player,videoID='',ready=false,playing=false,gen=0
 function youtube(){
@@ -749,38 +830,36 @@ if(typeof ResizeObserver==='function')new ResizeObserver(()=>{last542=''}).obser
 reader542.addEventListener('touchstart',()=>{hold542=true},{passive:true})
 for(const event of ['touchend','touchcancel'])reader542.addEventListener(event,()=>{hold542=false},{passive:true})
 for(const event of ['wheel','touchmove'])reader542.addEventListener(event,()=>{manual542=Date.now()+3200;last542=''}, {passive:true})
+function glide56(box,list,rows,time,duration,scroll){
+ if(!rows.length||!box.clientHeight||!list.children.length)return
+ const dest=target542(rows,time,duration)
+ let f=dest.auto?dest.f*(rows.length-1):dest.lo+(dest.hi-dest.lo)*dest.f
+ if(!dest.auto&&dest.hi===dest.lo+1&&Number.isFinite(rows[dest.hi].t)&&Number.isFinite(rows[dest.lo].t)){
+  const end=rows[dest.hi].t,span=Math.min(.55,end-rows[dest.lo].t)
+  if(span>0){const u=Math.max(0,Math.min(1,1-(end-time)/span));f=dest.lo+u*u*(3-2*u)}
+ }
+ const origin=box.getBoundingClientRect().top+box.clientTop-box.scrollTop
+ const node=i=>list.children[Math.min(rows.length-1,Math.max(0,i))]
+ const top=i=>node(i).getBoundingClientRect().top-origin
+ const bottom=i=>node(i).getBoundingClientRect().bottom-origin
+ const mix=(fun,x)=>fun(Math.floor(x))+(fun(Math.ceil(x))-fun(Math.floor(x)))*(x%1)
+ const first=Math.max(0,Math.min(rows.length-3,f-1))
+ const a=mix(top,first),b=mix(bottom,first+2)
+ box.style.setProperty('--from56',a+'px');box.style.setProperty('--to56',b+'px')
+ box.classList.add('guide56')
+ if(scroll)box.scrollTop=Math.max(0,mix(top,f)-box.clientHeight*.31)
+ return Math.round(f)
+}
 function follow542(){
  if(!onstage)return
  const kind=mode(),t=current()||0
  $('state').textContent=$('status').textContent.split(' • ')[0]
  $('count').textContent=kind==='paper'?'':clock(t)
- if(!lines.length||!['file','yt'].includes(kind)||recording)return
- const h=reader542.clientHeight
- if(!h)return
+ if(!lines.length||!['file','yt'].includes(kind)||recording||!following){reader542.classList.remove('guide56');return}
  const duration=kind==='file'?lengthSec():(ready?player?.getDuration?.():0)
- const target=target542(lines,t,Number.isFinite(duration)?duration:0)
- const children=reader542.children
- if(target.active!==focusRow){
-  reader542.querySelector('.active')?.classList.remove('active')
-  children[target.active]?.classList.add('active')
-  last542='';focusRow=target.active
- }
- if(!following||hold542||Date.now()<manual542)return
- const max=Math.max(0,reader542.scrollHeight-h)
- const key=[t,h,max,duration,reader542.clientWidth].join('/')
- if(key===last542)return
- last542=key
- let y=target.f*max
- if(!target.auto){
-  const origin=reader542.getBoundingClientRect().top+reader542.clientTop-reader542.scrollTop
-  const offset=i=>children[i].getBoundingClientRect().top-origin
-  const a=offset(target.lo)
-  y=a+(target.f?target.f*(offset(target.hi)-a):0)-h*.31
- }
- const dest=Math.max(0,Math.min(max,y))
- if(Math.abs(reader542.scrollTop-dest)>=.5)reader542.scrollTop=dest
+ focusRow=glide56(reader542,reader542,lines,t,duration||0,!hold542&&Date.now()>=manual542)??-1
 }
-setInterval(follow542,100)
+setInterval(follow542,32)
 function enterStage(full){
  panel(null);if(!s.text.trim()&&!tracks.length&&!s.parts&&!s.key&&!s.takes?.length&&!previews.has(s)&&!videoID){render(true);$('lyrics').focus();$('lyrics').placeholder='Lägg in texten här innan du öppnar spelläget.';return}
  if($('url').value.trim()!== (s.url||''))$('show').click()
@@ -956,7 +1035,7 @@ async function startSession(restore){
  uid=user.id;accountUser=user;window.initPrefs503(user);nativeAudio?.restore512(uid);me=null;await getProfile();drawConnections();updateReviews()
  const r=await db.from('jump_books').select().eq('owner',uid).maybeSingle()
  if(r.error)throw r.error
- rev=r.data?.rev??0;songs=r.data?.songs||[{title:'Ny låt',text:''}];await window.loadSets41()
+ rev=r.data?.rev??0;songs=r.data?.songs||[{title:'Ny låt',text:''}];window.init56();await window.loadSets41()
  const first=await resumeSong()
  $('login').hidden=true;$('studio').hidden=false;openSong(first);window.queueRestore42?.();window.navigate41('library');window.scrollTo(0,0);requestAnimationFrame(()=>{if(document.body.classList.contains('page41'))window.scrollTo(0,0)});screenPower.init(uid);window.resume55?.();notice('Inloggad • ladda om för ändringar från andra enheter')
  }catch(err){$('problem').textContent=err.message||'Kunde inte logga in. Försök igen.'}
@@ -969,6 +1048,7 @@ $('logout').onclick=async()=>{
  quitting=true;invalidate543();screenPower.sync()
  try{
  await chain
+ if(admin56())await db.rpc('jump_elevate56',{turn_on:false})
  const r=await db.auth.signOut({scope:'local'})
  if(r.error)throw r.error
  window.forget55?.();location.reload()
@@ -980,7 +1060,7 @@ async function sync(){
  if(!dirty||saving||conflict)return
  saving=true;dirty=false;notice('Sparar…')
  try{
- let row={owner:uid,rev:rev+1,songs:structuredClone(songs)}
+ songs.forEach(tag56);let row={owner:uid,rev:rev+1,songs:structuredClone(songs)}
  let q=db.from('jump_books')
  let r=await (rev?q.update(row).eq('owner',uid).eq('rev',rev):q.insert(row)).select('rev')
  if(r.error&&r.error.code!=='23505')throw r.error
@@ -993,7 +1073,7 @@ async function sync(){
  previews.delete(v);pendingAudio.delete(v)
  }}
  notice('Sparat • '+new Date().toLocaleTimeString())
- }catch(e){dirty=true;notice('Kunde inte spara. Kontrollera nätet och försök igen.');return}
+ }catch(e){dirty=true;notice(e.message?.includes('Låtgräns')?e.message:'Kunde inte spara. Kontrollera nätet och försök igen.');return}
  finally{saving=false;audioStatus()}
  if(dirty)sync()
 }
@@ -1001,9 +1081,11 @@ window.onbeforeunload=e=>{if(window.draft520?.()||armed||writing||[...pending.va
 $('sync').onclick=sync
 const bucket=()=>db.storage.from('jump-private')
 async function upload(f){
+ if(limit56&&(limit56.blocked||Number(limit56.used)+f.size>limit56.mb*1e6))throw Error('Lagringsgräns nådd. Kontrollera Inställningar.')
  let path=uid+'/'+crypto.randomUUID()
  let {error}=await bucket().upload(path,f)
  if(error)throw error
+ if(limit56)limit56.used=Number(limit56.used)+f.size
  return path
 }
 $('file').onchange=e=>{let f=e.target.files[0];e.target.value='';if(f)replaceAudio(f)}
@@ -1717,7 +1799,12 @@ $('unlink').onclick=()=>{if(allowed()&&confirm('Koppla loss mix och separata sp�
 function transfer(copy){
  if(!allowed())return
  let fresh=$('targetSong').value==='new',v=fresh?{title:$('newTitle').value.trim(),text:''}:songs[+$('targetSong').value]
- if(!v?.title||v===s)return fmsg('Välj en annan låt eller ange en ny titel.')
+ if(fresh){
+ if(!newAllowed56())return
+ v.title||='Namnlös'
+ if(conflict56(null,v)&&!confirm('Alla uppgifter är identiska. Skapa en separat version?'))return
+ }
+ if(!v||v===s)return fmsg('Välj en annan låt.')
  if(v.key||v.parts||previews.has(v))return fmsg('Mållåten har redan ljud. Koppla loss det först eller välj en annan låt.')
  if(!confirm((copy?'Kopiera':'Flytta')+' ljudet från '+s.title+' till '+v.title+'?'))return
  if(fresh)songs.push(v)
@@ -2103,7 +2190,7 @@ async function getProfile(){
  if(r.error)throw r.error
  if(!r.data?.enabled){await db.auth.signOut({scope:'local'});throw Error(r.data?.pending_approval?'Din profil väntar på godkännande. Logga in igen när en administratör har godkänt dig.':'Profilen är inaktiv. Kontakta bandets admin.')}
  me=r.data;$('profileName').textContent='Dela låtar'
- $('bandBody').hidden=false;$('adminBtn').hidden=!me.is_admin
+ $('bandBody').hidden=false;$('adminBtn').hidden=true
 }
 function button(label,fn){
  const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(err){bandMsg(err.message)}finally{b.disabled=false}};return b
@@ -2120,12 +2207,12 @@ async function refreshBand(){
  const row=document.createElement('div');row.className='rack'
  row.dataset.share=item.id
  const song=item.song,owner=members.data.find(p=>p.id===item.owner)
- row.append(String(song.title)+' · '+(owner?.display_name||'Medlem')+' · '+new Date(item.created_at).toLocaleDateString('sv-SE')+' · '+item.paths.length+' ljudfiler')
+ row.append(label56(song)+' · '+(owner?.display_name||'Medlem')+' · '+new Date(item.created_at).toLocaleDateString('sv-SE')+' · '+item.paths.length+' ljudfiler')
  const details=document.createElement('details'),head=document.createElement('summary'),text=document.createElement('pre')
  head.textContent='Visa text';text.textContent=String(song.text||'');text.style.whiteSpace='pre-wrap';details.append(head,text);row.append(details)
  row.append(button('Kopiera till mitt bibliotek',()=>importShared(item)))
  if(!song.originId)row.append(el('small','Äldre delning'))
- if(item.owner===uid||me.is_admin)row.append(button(item.owner===uid?'Sluta dela':'Ta bort från bandet',async()=>{
+ if(item.owner===uid||admin56())row.append(button(item.owner===uid?'Sluta dela':'Ta bort från bandet',async()=>{
  if(!confirm('Ta bort ”'+song.title+'” från Bandet?\nDelad av '+(owner?.display_name||'Medlem')+' · '+item.paths.length+' ljudfiler. Privata kopior påverkas inte.'))return
  let r=await db.from('jump_shares').delete().eq('id',item.id).eq('owner',item.owner).select('id')
  if(r.error)throw r.error;await refreshBand();bandMsg(r.data?.length?'Delningen har tagits bort.':'Ingen delning togs bort. Kontrollera behörigheten och UPPGRADERA-3.4.sql.')
@@ -2151,7 +2238,9 @@ $('refreshBand').onclick=()=>refreshBand().catch(e=>bandMsg(e.message))
 $('publish').onclick=async()=>{
  if(!me||armed||busy||writing||conflict||previews.has(s)||pendingFor().length)return bandMsg('Spara eller stäng pågående arbete först.')
  const original=s
- const song={title:s.title,text:s.text,url:s.url||'',tempo:s.tempo||{}}
+ const chosen=songs[+$('sharePick56').value]
+ if(chosen!==s)return bandMsg('Välj aktuell låt igen.')
+ const song={name56:s.name56,artist56:s.artist56,album56:s.album56,version56:s.version56,title:s.title,text:s.text,url:s.url||'',tempo:s.tempo||{}}
  if($('withAudio').checked){Object.assign(song,audioOf(s))}
  if($('withTakes').checked)song.takes=s.takes||[]
  copyCues(s,song)
@@ -2170,10 +2259,12 @@ $('publish').onclick=async()=>{
  }catch(err){bandMsg(err.message)}finally{$('publish').disabled=false}
 }
 async function importShared(item){
+ if(!newAllowed56())return
  if(!await window.allow520())return
  if(!allowed())return bandMsg('Vänta tills pågående arbete är sparat.')
  if(!confirm('Skapa en självständig kopia med '+item.paths.length+' ljudfiler?'))return
- const x=item.song,v={title:String(x.title)+' (kopia)',text:String(x.text||''),url:String(x.url||'')}
+ const x=item.song,v={imported56:item.id,name56:x.name56,artist56:x.artist56,album56:x.album56,version56:x.version56||'Kopia',title:String(x.title),text:String(x.text||''),url:String(x.url||'')}
+ if(conflict56(null,v)&&!confirm('En identisk version finns redan. Kopiera ändå?'))return
  if(x.tempo)v.tempo={meter520:[24,34,44,54,68,78,128].includes(x.tempo.meter520)?x.tempo.meter520:44,bpm:Math.max(30,Math.min(300,+x.tempo.bpm||120))}
  async function copy(path){
  if(typeof path!=='string'||!item.paths.includes(path)||!path.startsWith(item.owner+'/')||!/^[-a-f0-9]+\/[-a-f0-9]+$/i.test(path))throw Error('Ogiltig ljudreferens')
@@ -2187,7 +2278,7 @@ async function importShared(item){
  if(x.parts){v.parts={};for(const k of Object.keys(names))if(k!=='Mix'&&x.parts[k])v.parts[k]=await copy(x.parts[k])}
  if(Array.isArray(x.takes)){v.takes=[];for(let t of x.takes.slice(0,100))v.takes.push({id:crypto.randomUUID(),path:await copy(t.path),label:String(t.label),offset:Math.max(0,Math.min(3600,+t.offset||0))})}
  copyCues(x,v)
- songs.push(v);openSong(v);persist();await sync();bandMsg(dirty?'Kontrollera sparstatus.':'Kopierad till ditt bibliotek.')
+ songs.push(v);openSong(v);persist();await sync();panel('bandBtn');bandMsg(dirty?'Kontrollera sparstatus.':'Kopierad till ditt bibliotek.')
  }finally{busy=false;controls(false)}
 }
 $('changePwd').onsubmit=async e=>{
@@ -2256,7 +2347,7 @@ tabs.after($('songbar'),$('status'),$('menus'))
 $('songbar').append($('list'),$('add'),$('sync'))
 $('list').setAttribute('aria-label','Aktuell låt')
 $('manage').append($('vault'),$('library'))
-$('group').append($('members'))
+$('group').prepend($('members'))
 $('personal').append($('changePwd').closest('details'));const accountActions=document.createElement('div');accountActions.id='accountActions445';head.append(accountActions);accountActions.append($('account'),$('logout'));$('logout').setAttribute('aria-label','Logga ut');$('logout').title='Logga ut';$('logout').innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5m5 5H3m11-9h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Logga ut</span>';
 const panels={adminBtn:"adminPanel",toolBtn:'toolPanel',songsBtn:'manage',bandBtn:'group',chatBtn:'chatBox',account:'personal'}
 let polling,people=new Map(),faces=new Map(),chain=Promise.resolve()
@@ -2290,8 +2381,19 @@ function panel(key){
  if(key!=='songsBtn')$('vault').open=false
  if(key==='toolBtn')$('localPython').dispatchEvent(new Event('toggle'))
  showEmoji(false)
- if(key==='adminBtn'&&me?.is_admin){adminNote('');loadMembers().catch(e=>adminNote(e.message))}
+ if(key==='adminBtn'&&admin56()){adminNote('');loadMembers().catch(e=>adminNote(e.message))}
  if(key==='chatBtn'){noteSetting();$('alertChat').hidden=true;chatLimit=100;readChat(true)}
+ if(key==='bandBtn'){
+  const pick=$('sharePick56')
+  pick.replaceChildren(...songs.filter(v=>!v.removed).map(v=>new Option(label56(v),songs.indexOf(v),false,v===s)))
+  pick.onchange=()=>{const v=songs[+pick.value];if(v)share56(v)}
+  $('group').scrollTop=0;$('menus').scrollTop=0
+  $('copies56').replaceChildren()
+  for(const copy of songs.filter(v=>v.imported56&&!v.removed)){
+   const row=el('div');row.className='rack';row.append(label56(copy),button('Öppna',()=>window.openCopy56(copy)),button('Ta bort min kopia',async()=>{await remove446(copy);panel('bandBtn')}));$('copies56').append(row)
+  }
+  if(!$('copies56').childElementCount)$('copies56').textContent='Inga märkta kopior ännu.'
+ }
  if(key==='bandBtn'||key==='chatBtn')directory().catch(()=>{})
 }
 for(let [k,id] of Object.entries(panels)){
@@ -2473,7 +2575,7 @@ async function readChat(force=false,older=false){
  const line=el('article'),label=el('small',(people.get(m.author)||'Medlem')+' · '+new Date(m.sent).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'}))
  line.append(portrait(m.author),label,el('div',m.body))
  if(m.attachment)attach54(line,m)
- if(m.author===uid||me?.is_admin){
+ if(m.author===uid||admin56()){
  const del=chatAction('Ta bort',()=>removeMessage(m));del.className='delChat';line.append(del)
  }
  return line
@@ -2701,7 +2803,7 @@ async function reviewList(){
  return new Set(q.data.map(p=>p.id))
 }
 async function updateReviews(){
- if(!me?.is_admin||document.hidden||quitting)return
+ if(!admin56()||document.hidden||quitting)return
  const seq=++reviewVersion
  try{
  const ids=await reviewList()
@@ -2723,7 +2825,7 @@ async function decideMember(p,yes,display){
 }
 
 async function loadMembers(){
- if(!me?.is_admin)return
+ if(!admin56())return
  const r=await db.rpc('jump_admin_members')
  if(r.error){$('adminRows').replaceChildren();throw Error('Kunde inte läsa medlemmar. Kontrollera adminrollen och UPPGRADERA-3.4.sql.')}
  const waiting=await reviewList().catch(()=>new Set())
@@ -3506,7 +3608,7 @@ $('project').onchange=async e=>{
  if(!songs.includes(v)||v.removed)return
  cancel42();openSong(v);active4=-2
 }
-menuGroup4('Låt',[['Byt låt…',()=>{const p=$('project');p.focus();try{p.showPicker?.()}catch{}}],['Spara låt och tagningar',()=>window.allow520(true)],['Importera ljud',()=>$('addAudio').click()],['Exportera WAV-mix',()=>$('bounce').click()]])
+menuGroup4('Låt',[['Visa alla låtar',()=>{filterSet56=null;setName42='';setPick44.value='';fill520()}],['Låtinformation',()=>editMeta56(s)],['Dela med bandet',()=>share56(s)],['Byt låt…',()=>{const p=$('project');p.focus();try{p.showPicker?.()}catch{}}],['Spara låt och tagningar',()=>window.allow520(true)],['Importera ljud',()=>$('addAudio').click()],['Exportera WAV-mix',()=>$('bounce').click()]])
 menuGroup4('Redigera',[['Klippredigering',()=>reveal4($('editor'))],['Ångra klipp',()=>$('undoEdit').click()],['Redigera text',()=>{setView4('split');if(text4.hidden)edit4.click();text4.focus()}],['Tidsätt i Spelaren',()=>navigate41('song')]])
 menuGroup4('Spår',[['Ordning och synlighet',trackDialog41],['Spårnamn',()=>$('nameTrack').click()],['Effekter',()=>reveal4($('fx'))]])
 menuGroup4('Inspelning',[['Click, Count-in och Loop',()=>reveal4(tempo4)],['Ljudingång',()=>reveal4(input4)],...(nativeAudio?[['Audio Engine',()=>{input4.open=true;reveal4($('nativePanel'))}]]:[])])
@@ -3548,17 +3650,15 @@ const lt4=mk4('nav','',lyr4);mk4('strong','',lt4).textContent='Text + ackord';co
 window.draft520=()=>!text4.hidden&&text4.value!==(s?.text||'');
 window.studio4Refresh=function studio4Refresh(){if(!s||!document.getElementById('studio4lines'))return;const key=JSON.stringify([s.title,s.text,s.timings?.[audioCueKey(s)]]);if(key!==lyricsKey4){if(!text4.hidden&&!window.draft520()){text4.hidden=true;lines4.hidden=false;edit4.textContent='Redigera'}lyricsKey4=key;rows4=readLines(s.text||'');const times=s.timings?.[audioCueKey(s)];if(times?.length===rows4.length)rows4.forEach((r,i)=>{r.t=Number.isFinite(times[i])?times[i]:null});lines4.replaceChildren();rows4.forEach(r=>{const n=lineNode(r.text);n.onclick=()=>{if(Number.isFinite(r.t))seekTo(r.t)};lines4.append(n)});if(!rows4.length)lines4.textContent='Inget ackordblad ännu.'
  const timed=rows4.some(r=>Number.isFinite(r.t))
- followButton4.disabled=!timed
- followButton4.title=timed?'Följ den tidsatta raden':'Tidsätt ljudfilen i Spelaren först'
- if(rows4.length&&!timed)lines4.prepend(el('small','För Följ text, välj Ljudfil → Tidsätt i Spelaren.'))
+ followButton4.disabled=!rows4.length
+ followButton4.title=timed?'Följ text':'Automatisk följning efter låtens längd'
  active4=-2;}const dur=lengthSec();ruler4.replaceChildren(...Array.from({length:6},(_,i)=>el('span',clock(dur*i/5))))}
 function updateFollow411(){
- if(room4.hidden||lyr4.hidden||!text4.hidden||!lyr4.clientHeight)return;
- const t=Math.max(0,now());let idx=-1,best=-1;
- rows4.forEach((r,i)=>{if(Number.isFinite(r.t)&&r.t<=t&&r.t>=best){best=r.t;idx=i}});
- if(idx!==active4){lines4.querySelector('.active')?.classList.remove('active');active4=idx;const n=lines4.children[idx];n?.classList.add('active');if(follow4)followScroll411(lyr4,n)}
+ if(room4.hidden||lyr4.hidden||!text4.hidden||!lyr4.clientHeight)return
+ if(!follow4||!rows4.length){lyr4.classList.remove('guide56');return}
+ active4=glide56(lyr4,lines4,rows4,Math.max(0,now()),lengthSec(),true)
 }
-setInterval(updateFollow411,120);
+setInterval(updateFollow411,32);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){active4=-2;hold542=false;resync542();follow542();updateFollow411()}});
 window.addEventListener('resize',()=>{active4=-2;focusRow=-2;requestAnimationFrame(updateFollow411)});
 
@@ -3726,7 +3826,97 @@ for(const option of select503.options){
 }
 settings514.append(prefBox503)
 settings514.addEventListener('close',()=>{prefBox503.open=false})
-const showSettings514=()=>{prefBox503.open=false;update553();settings514.showModal();settings514.querySelector('button').focus({preventScroll:true})}
+const palette56=mk4('section','palette56',settings514)
+mk4('strong','',palette56).textContent='Färger'
+const themes56={dark:['#101116','#242630','#f5f6fa','#baf563'],light:['#ffffff','#eef0f4','#101116','#b0e958']}
+const buttons56=mk4('nav','',palette56),custom56=mk4('details','',palette56)
+mk4('summary','',custom56).textContent='Avancerat · egna färger'
+const inputs56=['Bakgrund','Paneler','Text','Accent'].map(name=>{
+ const label=mk4('label','',custom56);label.textContent=name
+ const field=mk4('input','',label);field.type='color';field.oninput=()=>theme56(inputs56.map(i=>i.value),true);return field
+})
+function theme56(choice,save=false){
+ const colors=themes56[choice]||choice
+ if(!Array.isArray(colors)||colors.length!==4||!colors.every(x=>/^#[a-f0-9]{6}$/i.test(x)))return
+ document.body.classList.toggle('theme56',choice!=='dark')
+ for(const [i,n] of ['bg','panel','fg','accent'].entries()){
+  inputs56[i].value=colors[i];document.body.style.setProperty('--'+n+'56',choice==='dark'?'':colors[i])
+ }
+ const [r,g,b]=colors[3].slice(1).match(/../g).map(x=>parseInt(x,16))
+ document.body.style.setProperty('--ink56',r*.3+g*.59+b*.11>145?'#101116':'white')
+ if(save)localStorage.setItem('jump.theme56.'+uid,JSON.stringify(choice))
+}
+for(const [name,key] of [['Mörkt','dark'],['Ljust','light'],['Återställ','dark']])b4(buttons56,name,()=>theme56(key,true))
+const elevation56=mk4('section','elevation56',settings514)
+const toggle56=b4(elevation56,'Aktivera adminläge',async()=>{
+ if(!admin56()&&!confirm('Aktivera administration i tio minuter på den här inloggningen?'))return
+ toggle56.disabled=true
+ try{
+  const result=await db.rpc('jump_elevate56',{turn_on:!admin56()})
+  if(result.error)throw result.error
+  elevated56=result.data?Date.now()+599000:0
+  access56();usage56()
+ }catch(e){alert('Kontrollera SQL 5.6.0 och din behörighet. '+e.message)}finally{toggle56.disabled=false}
+})
+const manage56=b4(elevation56,'Administrera användare',()=>{settings514.close();panel('adminBtn')})
+function access56(){
+ const active=admin56()
+ elevation56.hidden=!me?.is_admin
+ toggle56.textContent=active?'Avsluta adminläge':'Aktivera adminläge · 10 min'
+ manage56.hidden=$('adminBtn').hidden=!active
+ if(!active&&!$('adminPanel').hidden)panel(null)
+ if(active)updateReviews()
+ if($('members').open)refreshBand().catch(()=>{})
+}
+setInterval(()=>{if(elevated56&&!admin56()){elevated56=0;access56();usage56()}},1000)
+const storage56=mk4('section','storage56',settings514)
+let seq56=0
+async function usage56(){
+ const seq=++seq56
+ storage56.textContent='Läser lagring…'
+ const result=await db.rpc('jump_usage56')
+ if(seq!==seq56)return
+ if(result.error){storage56.textContent='Lagring kräver JUMP-5.6.0.sql.';return}
+ const users=result.data||[],mine=users.find(x=>x.member===uid)
+ if(!mine){storage56.textContent='Kunde inte läsa lagring.';return}
+ limit56=mine
+ storage56.replaceChildren()
+ mk4('strong','',storage56).textContent='Min lagring · '+fmtBytes(mine.used)+' av '+mine.mb+' MB'
+ const meter=mk4('progress','',storage56);meter.max=mine.mb*1e6;meter.value=mine.used
+ if(mine.blocked||mine.used>meter.max)mk4('p','',storage56).textContent='Nya låtar är låsta.'
+ const detail=mk4('details','',storage56);mk4('summary','',detail).textContent='Visa filer per låt'
+ const seen=new Set()
+ for(const v of songs){
+  const paths=new Set([v.key,...Object.values(v.parts||{}),...(v.takes||[]).map(t=>t.path),...Object.values(v.fx||{}).map(f=>f.ir)].filter(Boolean))
+  let bytes=0
+  for(const path of paths){bytes+=Number(mine.files[path]||0);seen.add(path)}
+  mk4('p','',detail).textContent=(v.removed?'Papperskorg · ':'')+label56(v)+' · '+fmtBytes(bytes)
+ }
+ mk4('small','',detail).textContent='Delade filer räknas en gång i totalen. Övriga filer · '+fmtBytes(Object.entries(mine.files).reduce((a,[k,n])=>a+(seen.has(k)?0:Number(n)),0))
+ if(!admin56())return
+ mk4('h3','',storage56).textContent='Lagringsgränser · ljud'
+ for(const u of users){
+  const row=mk4('article','',storage56)
+  mk4('strong','',row).textContent=u.person+' · '+fmtBytes(u.used)
+  const controls=mk4('nav','',row),amount=mk4('input','',controls)
+  amount.type='number';amount.min=1;amount.max=100000;amount.required=true;amount.value=u.mb;amount.setAttribute('aria-label','Gräns i MB för '+u.person)
+  controls.append(' MB ')
+  const l=mk4('label','',controls),lock=mk4('input','',l);lock.type='checkbox';lock.checked=u.blocked;l.append(' Lås nya låtar')
+  b4(controls,'Spara',async()=>{
+   if(!amount.reportValidity()||!admin56())return
+   if(!confirm('Spara '+amount.value+' MB för '+u.person+' och '+(lock.checked?'lås':'tillåt')+' nya låtar inom gränsen?'))return
+   const res=await db.rpc('jump_limit56',{who:u.member,amount:+amount.value,locked:lock.checked})
+   if(res.error)alert(res.error.message);else usage56()
+  })
+ }
+}
+window.init56=()=>{
+ filterSet56=null
+ elevated56=0;limit56=null;access56()
+ try{theme56(JSON.parse(localStorage.getItem('jump.theme56.'+uid)||'"dark"'))}catch{theme56('dark')}
+ usage56()
+}
+const showSettings514=()=>{access56();usage56();prefBox503.open=false;update553();settings514.showModal();settings514.querySelector('button').focus({preventScroll:true})}
 const settingsButton514=b4(nav41,'Inställningar',showSettings514)
 settingsButton514.id='settingsBtn514'
 settingsButton514.setAttribute('aria-haspopup','dialog')
@@ -3758,14 +3948,18 @@ function navigate41(k){close53();closeMenus520();if(k==='studio'&&!isStudio503()
 async function edit449(v){if(!v||v!==s&&!await window.allow520())return;if(armed||busy||writing){alert('Avsluta pågående inspelning eller filarbete först.');return}cancel42();if(onstage)leave();if(s!==v)openSong(v);navigate41('edit');render(true);window.scrollTo(0,0)}
 async function open41(v,studio=false){if(armed||busy||writing)return;if(v!==s){if(!await window.allow520())return;openSong(v)}navigate41(studio?'studio':'song')}
 let filter41='',manage446=false;
+window.openCopy56=v=>open41(v)
 function drawPage41(){
  if(page41.hidden)return;page41.replaceChildren();mk4('h2','',page41).textContent=pageMode41==='sets'?'Setlistor':'Låtbibliotek';if(pageMode41==='sets'){drawSets41();return}
  const release=mk4('small','release556',page41.querySelector('h2'));release.textContent='v'+APP_VERSION
- b4(page41,'+ Ny låt',async()=>{if(armed||busy||writing)return;const name=prompt('Låtens namn');if(!name?.trim())return;const v={title:'',text:''};if(duplicate446(v,name)&&!confirm('En låt med samma namn finns redan. Skapa ändå en separat version?'))return;if(!await window.allow520())return;v.title=name.trim();songs.push(v);openSong(v);edit449(v);persist()});
- b4(page41,manage446?'Stäng filhantering och papperskorg':'Hantera filer och papperskorg',()=>{manage446=!manage446;drawPage41()});
+ b4(page41,'+ Ny låt',()=>editMeta56(null));
+  b4(page41,manage446?'Stäng filhantering och papperskorg':'Hantera filer och papperskorg',()=>{manage446=!manage446;drawPage41()});
  if(manage446){const area=mk4('section','manage446',page41);mk4('h3','',area).textContent='Papperskorg';const removed=songs.filter(v=>v.removed);if(!removed.length)mk4('p','',area).textContent='Papperskorgen är tom.';for(const v of removed){const row=mk4('div','',area);row.className='row41';mk4('span','',row).textContent=v.title+' · '+new Date(v.removed).toLocaleString('sv-SE');b4(row,'Återställ',async()=>{if(busy||saving||conflict||armed||writing)return alert('Vänta tills pågående arbete är klart.');if(duplicate446(v,v.title)&&!confirm('En låt med samma namn finns redan. Återställ ändå?'))return;delete v.removed;persist();await sync();if(dirty||conflict)alert('Återställningen är ännu inte sparad i molnet.')})}b4(area,'Hantera ljudfiler',()=>{navigate41('song');panel('songsBtn');$('vault').open=true; $('menus').scrollIntoView({block:'start'})})}
- const input=mk4('input','',page41);input.placeholder='Sök låt eller artist';input.value=filter41;const list=mk4('div','',page41);list.className='library446';
- function rows(){list.replaceChildren();for(const v of songs.filter(v=>!v.removed&&norm446(v.title).includes(norm446(filter41))).sort((a,b)=>String(a.title).localeCompare(String(b.title),'sv'))){const r=mk4('div','',list);r.className='row41';const label=mk4('div','',r);label.className='title446';label.onclick=()=>open41(v);label.tabIndex=0;label.setAttribute('role','button');label.onkeydown=e=>{if(e.key==='Enter')label.click()};mk4('span','',label).textContent=v.title||'Namnlös';markers551(label,v);if(duplicate446(v,v.title)){const hint=mk4('small','',label);hint.textContent='Version '+(songs.filter(x=>!x.removed&&norm446(x.title)===norm446(v.title)).indexOf(v)+1)+' · '+[v.url?'YouTube':'',v.key?'Ljudfil':'',v.text?'Text':''].filter(Boolean).join(' · ')}b4(r,'Redigera',()=>edit449(v));b4(r,'▶',()=>go42(entry42(songId41(v),'auto'),true)).setAttribute('aria-label','Spela '+v.title);const d=mk4('details','',r);d.className='actions446';const sum=mk4('summary','',d);sum.textContent='⋮';sum.setAttribute('aria-label','Alternativ för '+v.title);const menu=mk4('div','',d);for(const [name,fn] of [['Redigera låt',()=>edit449(v)],['Öppna',()=>open41(v)],...(isStudio503()?[['Studio',()=>open41(v,true)]]:[]),['Spela härnäst',()=>enqueue42(v,true)],['Lägg i kön',()=>enqueue42(v,false)],['Byt namn',()=>{const n=prompt('Låtens namn',v.title);if(n!==null)rename446(v,n)}],['Ta bort låt',()=>remove446(v)]])b4(menu,name,()=>{d.open=false;fn()});}}
+ const input=mk4('input','',page41);input.placeholder='Sök låt, artist, album, version, skapare eller datum';input.value=filter41;const order=mk4('select','order56',page41);order.setAttribute('aria-label','Sortering')
+ for(const [key,name] of [['title','Låtnamn'],['artist','Artist'],['album56','Album'],['createdAt56','Nyast först'],['createdName56','Skapare']])order.append(new Option(name,key))
+ order.value=sort56;order.onchange=()=>{sort56=order.value;rows()}
+ const list=mk4('div','',page41);list.className='library446';
+ function rows(){list.replaceChildren();for(const v of songs.filter(v=>!v.removed&&norm446(tags56(v)).includes(norm446(filter41))).sort((a,b)=>{const key=x=>sort56==='artist'?parts56(x)[1]:x[sort56]||'';return (sort56==='createdAt56'?-1:1)*key(a).localeCompare(key(b),'sv')})){const r=mk4('div','',list);r.className='row41';const label=mk4('div','',r);label.className='title446';label.onclick=()=>open41(v);label.tabIndex=0;label.setAttribute('role','button');label.onkeydown=e=>{if(e.key==='Enter')label.click()};mk4('span','',label).textContent=v.title||'Namnlös';markers551(label,v);if(v.album56||v.version56)mk4('small','',label).textContent=[v.album56,v.version56].filter(Boolean).join(' · ');if(duplicate446(v,v.title)){const hint=mk4('small','',label);hint.textContent='Version '+(songs.filter(x=>!x.removed&&norm446(x.title)===norm446(v.title)).indexOf(v)+1)+' · '+[v.url?'YouTube':'',v.key?'Ljudfil':'',v.text?'Text':''].filter(Boolean).join(' · ')}b4(r,'Redigera',()=>edit449(v));b4(r,'▶',()=>go42(entry42(songId41(v),'auto'),true)).setAttribute('aria-label','Spela '+v.title);const d=mk4('details','',r);d.className='actions446';const sum=mk4('summary','',d);sum.textContent='⋮';sum.setAttribute('aria-label','Alternativ för '+v.title);const menu=mk4('div','',d);for(const [name,fn] of [['Låtinformation',()=>editMeta56(v)],['Dela med bandet',()=>share56(v)],['Redigera låt',()=>edit449(v)],['Öppna',()=>open41(v)],...(isStudio503()?[['Studio',()=>open41(v,true)]]:[]),['Spela härnäst',()=>enqueue42(v,true)],['Lägg i kön',()=>enqueue42(v,false)],['Byt namn',()=>{const n=prompt('Låtens namn',v.title);if(n!==null)rename446(v,n)}],['Ta bort låt',()=>remove446(v)]])b4(menu,name,()=>{d.open=false;fn()});}}
  input.oninput=()=>{filter41=input.value;rows()};rows()
 }
 function drawSets41(){if(!setsReady41){mk4('p','',page41).textContent='Setlistor är inte tillgängliga. Installera SQL för 4.1 och logga in igen.';return}b4(page41,'+ Ny setlista',()=>{const name=prompt('Namn på setlista');if(name?.trim()){const id=crypto.randomUUID();selectedSet41=id;saveSets41([...sets41,{id,name:name.trim(),songs:[]}])}});for(const set of sets41)b4(page41,set.name+' ('+set.songs.length+')',()=>{selectedSet41=set.id;drawPage41()});const set=sets41.find(x=>x.id===selectedSet41);if(!set)return;mk4('h3','',page41).textContent=set.name;b4(page41,'▶ Spela setlista',()=>startSet42(set,0)).className='start53';const change=patch=>saveSets41(sets41.map(x=>x.id===set.id?{...x,...patch}:x));b4(page41,'Byt namn',()=>{const name=prompt('Namn',set.name);if(name?.trim())change({name:name.trim()})});b4(page41,'Ta bort setlista',()=>{if(confirm('Ta bort setlistan? Låtarna behålls.'))saveSets41(sets41.filter(x=>x.id!==set.id))});const pick=mk4('select','',page41);pick.append(new Option('Välj låt',''));songs.forEach((v,i)=>{if(!v.removed)pick.append(new Option(v.title,i))});b4(page41,'Lägg till',async()=>{if(pick.value==='')return;const id=songId41(songs[+pick.value]);await sync();if(dirty||conflict||saving){alert('Vänta tills låtbiblioteket sparats och försök igen.');return}change({songs:[...set.songs,id]})});function move(i,j){if(j<0||j>=set.songs.length||i===j)return;const a=[...set.songs];a.splice(j,0,a.splice(i,1)[0]);change({songs:a})}set.songs.forEach((id,i)=>{const v=songs.find(v=>v.uid41===id42(id)&&!v.removed),r=mk4('div','',page41);r.className='row41';r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();const n=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(n)&&n>=0&&n<set.songs.length)move(n,i)};mk4('strong','',r).textContent=(i+1)+'. '+(v?.title||'Låt saknas');if(v){sourcePicker42(r,id,entry=>change({songs:set.songs.map((x,j)=>j===i?entry:x)}));b4(r,'Öppna',()=>open41(v));if(isStudio503())b4(r,'Studio',()=>open41(v,true));b4(r,'Spela härifrån',()=>startSet42(set,i));b4(r,'Lägg i kön',()=>enqueue42(v,false,source42(id)))}b4(r,'↑',()=>move(i,i-1));b4(r,'↓',()=>move(i,i+1));b4(r,'Ta bort',()=>change({songs:set.songs.filter((_,j)=>j!==i)}))})}
@@ -3793,7 +3987,7 @@ function saveQueue42(){if(!uid||queueOwner42!==uid)return;try{localStorage.setIt
 window.queueRestore42=()=>{cancel42();queueOwner42=uid;original43=null;q42=[];past42=[];current42=null;setName42='';repeat42='off';delay42=0;auto42=true;try{const a=JSON.parse(localStorage.getItem('jump.queue42.'+uid)||'null');if(a){q42=(Array.isArray(a.q)?a.q:[]).filter(find42);past42=(Array.isArray(a.past)?a.past:[]).filter(find42);current42=find42(a.current)?a.current:null;setName42=String(a.name||'');repeat42=['off','one','all'].includes(a.repeat)?a.repeat:'off';delay42=[0,3,5,10].includes(a.delay)?a.delay:0;auto42=a.auto!==false}}catch{}drawQueue42()};
 window.queueSong42=v=>{if(internal42||queueOwner42!==uid)return;cancel42();if(id42(current42)!==v.uid41){const a=all43();const existing=a.find(x=>id42(x)===v.uid41);if(existing){partition43(a,existing);current42=existing}else{if(current42)past42.push(current42);current42=entry42(songId41(v),'auto')}}saveQueue42();drawQueue42()};
 function enqueue42(v,first,source='auto'){const id=entry42(songId41(v),source);qp42.open=true;if(first)q42.unshift(id);else q42.push(id);saveQueue42();drawQueue42();notice('Låten lades i spelkön')}
-async function startSet42(set,i){if(armed||busy||writing)return;const target=set.songs[i];const valid=set.songs.filter(find42);i=valid.indexOf(target);if(i<0)i=0;const a=valid.map(x=>entry42(x,source42(x)));if(!a.length)return alert('Setlistan saknar tillgängliga låtar.');if(find42(a[i])!==s&&!await window.allow520())return;cancel42();original43=null;past42=a.slice(0,i);q42=a.slice(i+1);current42=a[i];setName42=set.name;repeat42='off';auto42=true;qp42.open=true;queueVisible44=true;setPick44.value=set.id;go42(a[i],true,true)}
+async function startSet42(set,i){if(armed||busy||writing)return;const target=set.songs[i];const valid=set.songs.filter(find42);i=valid.indexOf(target);if(i<0)i=0;const a=valid.map(x=>entry42(x,source42(x)));if(!a.length)return alert('Setlistan saknar tillgängliga låtar.');if(find42(a[i])!==s&&!await window.allow520())return;cancel42();original43=null;past42=a.slice(0,i);q42=a.slice(i+1);current42=a[i];filterSet56=set;fill520();setName42=set.name;repeat42='off';auto42=true;qp42.open=true;queueVisible44=true;setPick44.value=set.id;go42(a[i],true,true)}
 async function go42(id,run,checked=false){const v=find42(id);if(!v||armed||busy||writing)return;if(!checked&&v!==s&&!await window.allow520())return;const token=++job42;queueStatus42='Läser '+v.title+'…';current42=id;saveQueue42();const resume=ctx.resume().catch(()=>{});internal42=true;try{if(ready)player.pauseVideo();stop();if(s!==v)openSong(v);else pos=0;navigate41('song');if(onstage){$('songname').textContent=v.title;changeSource()}}catch(e){queueStatus42='Kunde inte öppna låten: '+e.message;drawQueue42();return}finally{internal42=false}drawQueue42();if(!mobile543)await resume;else await Promise.race([resume,new Promise(done=>setTimeout(done,300))]);if(token!==job42||s!==v)return;const serial42=serial;while(loading&&token===job42&&serial===serial42)await new Promise(r=>setTimeout(r,100));if(token!==job42||s!==v||serial!==serial42)return;if(source42(id)==='yt'&&!videoID){queueStatus42='YouTube-länk saknas. Välj annan källa eller Nästa.';drawQueue42();return}if(videoID&&(source42(id)==='yt'||(source42(id)==='auto'&&(!tracks.length||$('deck').hidden)))){if(!onstage)enterStage(false);if(onstage){$('songname').textContent=s.title;$('source').options[0].disabled=false;$('source').value='yt';changeSource()}queueStatus42='YouTube laddas…';drawQueue42();for(let i=0;i<150&&!ready&&token===job42;i++)await new Promise(r=>setTimeout(r,100));if(token!==job42||s!==v)return;if(ready&&run){player.playVideo();queueStatus42='YouTube · tryck Spela om videon inte startar.'}else queueStatus42=ready?'YouTube redo':'YouTube kunde inte laddas. Tryck Nästa eller försök igen.';drawQueue42();return}if(!tracks.length||$('deck').hidden){if(phone53.matches&&onstage){$('source').value='paper';changeSource()}queueStatus42='Ljud saknas eller kunde inte läsas. Tryck Nästa för att fortsätta.';drawQueue42();return}if(onstage){$('songname').textContent=s.title;$('source').options[1].disabled=false;$('source').options[0].disabled=!videoID;$('source').value='file';changeSource()}queueStatus42='';if(run){if(ctx.state==='running'||mobile543){pos=0;$('repeat').checked=false;play()}else queueStatus42='Tryck Spela för att fortsätta.'}drawQueue42()}
 async function next42(run){if(armed||busy||writing)return;if((q42.length||repeat42==='all')&&!await window.allow520())return;cancel42();if(!q42.length&&repeat42==='all'){q42=[...past42,...(current42?[current42]:[])].filter(find42);past42=[];current42=null}while(q42.length&&!find42(q42[0]))q42.shift();if(!q42.length){queueStatus42='Slut på spelkön';drawQueue42();saveQueue42();return}if(current42)past42.push(current42);go42(q42.shift(),run,true)}
 function previous42(){if(armed||busy||writing)return;if(past42.length)choose43(past42.length-1);else if(repeat42==='all'&&q42.length)choose43(all43().length-1)}
@@ -3810,16 +4004,16 @@ function apply44(){const root=$('studio');root.dataset.view44=view44;root.classL
 for(const [k,l] of [['video','Video'],['split','Delad vy'],['lyrics','Text + ackord'],['mixer','Mixer']])viewBtns44[k]=b4(viewNav44,l,()=>{view44=k;apply44();focusRow=-2});
 b4(viewNav44,'Kö',()=>{queueVisible44=!queueVisible44;apply44()});
 const setPick44=mk4('select','setPick44',viewNav44);setPick44.setAttribute('aria-label','Välj setlista');
-setPick44.onchange=()=>{const set=sets41.find(x=>x.id===setPick44.value);if(set)startSet42(set,0)};
+setPick44.onchange=()=>{const set=sets41.find(x=>x.id===setPick44.value);if(set)startSet42(set,0);else{filterSet56=null;setName42='';fill520()}};
 const addPick44=mk4('select','addPick44',qb42);addPick44.setAttribute('aria-label','Lägg till låt i kön');
 b4(qb42,'+ Lägg till i kön',()=>{const v=songs.find(x=>x.uid41===addPick44.value);if(v)enqueue42(v,false)});
 b4(qb42,'Återställ från setlista',()=>{const set=sets41.find(x=>x.id===setPick44.value)||sets41.find(x=>x.name===setName42);if(set)startSet42(set,0)});
 const transport44=mk4('div','transport44',$('studio'));transport44.append(qnav42);const seek44=mk4('input','seek44',transport44);seek44.type='range';seek44.min=0;seek44.step=.1;seek44.max=1;seek44.value=0;seek44.setAttribute('aria-label','Uppspelningsposition');const time44=mk4('span','',transport44);seek44.oninput=()=>{const t=+seek44.value;if(mode()==='yt'&&ready)player.seekTo(t,true);else if(tracks.length){const run=start!==null;stop();pos=t;if(run)play()}};
 window.spotifySource447=()=>{if(current42&&s?.uid41===id42(current42)&&['spotify','yt','file'].includes(mode())){const old=current42;const a=all43();const i=a.indexOf(old);const e=entry42(old,mode());if(i>=0){a[i]=e;partition43(a,e);saveQueue42();drawQueue42()}}};
-const baseDraw44=drawQueue42;drawQueue42=function(){baseDraw44();const selected=setPick44.value;setPick44.replaceChildren(new Option('Välj setlista',''));for(const set of sets41)setPick44.append(new Option(set.name,set.id));setPick44.value=sets41.some(x=>x.id===selected)?selected:(sets41.find(x=>x.name===setName42)?.id||'');const a=addPick44.value;addPick44.replaceChildren(new Option('Välj låt',''));for(const v of songs)if(!v.removed)addPick44.append(new Option(v.title,songId41(v)));addPick44.value=a;transport44.hidden=!uid||(!onstage&&!current42);apply44()};
+const baseDraw44=drawQueue42;drawQueue42=function(){baseDraw44();const selected=setPick44.value;setPick44.replaceChildren(new Option('Alla låtar',''));for(const set of sets41)setPick44.append(new Option(set.name,set.id));setPick44.value=filterSet56?.id||'';const a=addPick44.value;addPick44.replaceChildren(new Option('Välj låt',''));for(const v of songs)if(!v.removed)addPick44.append(new Option(v.title,songId41(v)));addPick44.value=a;transport44.hidden=!uid||(!onstage&&!current42);apply44()};
 setInterval(()=>{if(transport44.hidden)return;const yt=mode()==='yt'&&ready;const duration=yt?player.getDuration():lengthSec();const t=yt?player.getCurrentTime():now();if(Number.isFinite(duration)&&duration>0){seek44.max=duration;if(document.activeElement!==seek44)seek44.value=Math.max(0,t);time44.textContent=clock(t)+' / '+clock(duration)}},250);
 $('stage').onclick=()=>{navigate41('song');view44='lyrics';apply44()};$('big').onclick=()=>{navigate41('song');view44='lyrics';apply44();toggleFull()};
-const editBar449=mk4('nav','editBar449');layout431.before(editBar449);b4(editBar449,'← Låtbibliotek',()=>navigate41('library'));b4(editBar449,'Spara ändringar',async()=>{if(!s||busy||writing)return;const raw=$('url').value.trim();if(raw&&!/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/.test(raw))return alert('Kontrollera YouTube-länken.');s.url=raw;persist();youtube();while(saving)await new Promise(r=>setTimeout(r,80));await sync();if(dirty||conflict)alert('Ändringarna är inte bekräftat sparade.');else notice('Ändringarna sparade')});b4(editBar449,'Spelaren',()=>navigate41('song'));const studioEdit503=b4(editBar449,'Studio',()=>navigate41('studio'));
+const editBar449=mk4('nav','editBar449');b4(editBar449,'Låtinformation',()=>editMeta56(s));b4(editBar449,'Dela med bandet',()=>share56(s));layout431.before(editBar449);b4(editBar449,'← Låtbibliotek',()=>navigate41('library'));b4(editBar449,'Spara ändringar',async()=>{if(!s||busy||writing)return;const raw=$('url').value.trim();if(raw&&!/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/.test(raw))return alert('Kontrollera YouTube-länken.');s.url=raw;persist();youtube();while(saving)await new Promise(r=>setTimeout(r,80));await sync();if(dirty||conflict)alert('Ändringarna är inte bekräftat sparade.');else notice('Ändringarna sparade')});b4(editBar449,'Spelaren',()=>navigate41('song'));const studioEdit503=b4(editBar449,'Studio',()=>navigate41('studio'));
 
 
 
@@ -3918,7 +4112,7 @@ for(const id of ['less','more'])b4(size53,$(id).textContent,()=>$(id).click())
 const mini53=mk4('div','phoneVolume',root53)
 mini53.append('Output ')
 const volume53=mk4('input','',mini53);volume53.type='range';volume53.setAttribute('aria-label','Output')
-volume53.oninput=()=>{if(mode()==='yt'){if(ready)player.setVolume(+volume53.value)}else volumeOut(volume53.value,true)}
+
 const note53=mk4('small','',mini53)
 const video53=b4(mini53,'Visa video',()=>drawer53('video',video53))
 function full552(){
@@ -3962,37 +4156,71 @@ const range554=(id,label)=>{
 }
 const seek554=range554('seek554','YouTube · uppspelningsposition')
 seek554.step=.1
-seek554.oninput=()=>{if(ready&&mode()==='yt')player.seekTo(+seek554.value,true)}
 const caption554=mk4('label','',yt554)
 caption554.htmlFor='volume554';caption554.textContent='Output'
-const volume554=range554('volume554','YouTube · Output')
+const volume554=range554('volume554','Output')
 volume554.max=100
 const level554=mk4('output','',yt554)
-volume554.oninput=()=>{
- if(!ready||mode()!=='yt')return
- if(+volume554.value>0&&player.isMuted())player.unMute()
- player.setVolume(+volume554.value)
- level554.textContent=volume554.value+'%'
+seek554.oninput=()=>{
+ if(mode()==='yt'){if(ready)player.seekTo(+seek554.value,true)}
+ else if(tracks.length)seekTo(+seek554.value)
 }
+seek554.setAttribute('aria-label','Position')
+volume554.setAttribute('aria-label','Output')
+const hint56=mk4('small','hint56',yt554)
+hint56.setAttribute('role','status')
+let verify56,lastMove56=0
+function volume56(value){
+ clearTimeout(verify56)
+ hint56.textContent=''
+ const n=+value
+ if(mode()==='file')volumeOut(n,true)
+ else if(ready&&mode()==='yt'){
+  const target=player
+  if(n>0)target.unMute()
+  target.setVolume(n)
+  if(!n)target.mute()
+  lastMove56=Date.now()
+  verify56=setTimeout(()=>{
+   if(target!==player||mode()!=='yt'||!ready)return
+   if(Math.abs((target.isMuted()?0:target.getVolume())-n)>2||/iPhone|iPad|iPod/.test(ua))hint56.textContent='Om ljudnivån inte ändras, använd enhetens volymknappar.'
+  },650)
+ }
+ level554.textContent=n+'%'
+}
+volume554.oninput=()=>volume56(volume554.value)
+volume53.oninput=()=>volume56(volume53.value)
 function update554(){
- if(!onstage||mode()!=='yt')return
- run554.disabled=volume554.disabled=!ready
- run554.textContent=playing?'Ⅱ Pausa':'▶ Spela'
- const duration=ready?player.getDuration()||0:0,t=ready?player.getCurrentTime()||0:0
+ const yt=mode()==='yt'
+ if(!onstage||(!yt&&mode()!=='file'))return
+ transport44.hidden=false
+ if(!yt)hint56.textContent=''
+ const ok=yt?ready:!loading&&tracks.length>0
+ volume554.disabled=!ok
+ const duration=ok?(yt?player.getDuration():lengthSec()):0
  seek554.disabled=!duration
- time554.textContent=clock(t)+' / '+clock(duration)
- if(!seek554.matches(':active')){seek554.max=duration;seek554.value=t}
- if(!volume554.matches(':active')){
-  volume554.value=ready&&!player.isMuted()?player.getVolume():0
-  level554.textContent=ready?volume554.value+'%':'–'
+ time554.textContent=clock(ok?current():0)+' / '+clock(duration||0)
+ if(!seek554.matches(':active')){seek554.max=duration||1;seek554.value=ok?current():0}
+ if(!volume554.matches(':active')&&(!yt||Date.now()-lastMove56>600)){
+  volume554.value=yt?(ready&&!player.isMuted()?player.getVolume():0):$('out1').value
+  level554.textContent=ok?volume554.value+'%':'–'
  }
 }
-setInterval(update554,250)
+setInterval(update554,200)
 const stop53=qnav42.children[2]
+const legacyPlay56=qplay42.onclick
+qplay42.onclick=()=>{
+ if(!onstage)return legacyPlay56()
+ cancel42()
+ if(mode()==='yt'){if(ready){if(playing)player.pauseVideo();else player.playVideo()}else hint56.textContent='Starta videon i YouTube först.'}
+ else if(mode()==='file'&&tracks.length&&!loading){if(start===null)play();else stop()}
+}
+stop53.onclick=()=>{cancel42();stop();pos=0;if(ready){player.seekTo(0,true);player.pauseVideo()}resync542();drawQueue42()}
+
 for(const [b,t] of [[qprev42,'Föregående'],[stop53,'Stopp'],[qnext42,'Nästa']])b.setAttribute('aria-label',t)
 function sync53(){
- name53.textContent=s?.title||'Välj låt'
- root53.dataset.source=mode()
+ name53.textContent=s?label56(s):'Välj låt'
+ root53.dataset.source=mode();if(onstage)transport44.hidden=false
  note53.textContent=mode()==='yt'?'YouTube har en gemensam volym.':tracks.length?'M tystar spåret. S spelar solo.':'Inga ljudspår laddade.'
  video53.hidden=mode()!=='yt'
  if(document.activeElement!==volume53)volume53.value=mode()==='yt'?(ready?player.getVolume?.()??100:100):$('out1').value
@@ -4019,10 +4247,12 @@ picker541.setAttribute('aria-labelledby','choose541')
 const pickerHead541=mk4('div','',picker541)
 mk4('h3','choose541',pickerHead541).textContent='Välj låt'
 b4(pickerHead541,'Stäng',()=>picker541.close())
+b4(pickerHead541,'Alla låtar',()=>{filterSet56=null;setName42='';setPick44.value='';fill520();list541()});
 const rename541=mk4('form','rename541',picker541)
+b4(pickerHead541,'Låtinfo',()=>{picker541.close();editMeta56(s)})
 const title541=mk4('input','',rename541)
 title541.setAttribute('aria-label','Namn på aktuell låt')
-title541.required=true
+title541.required=false
 const save541=mk4('button','',rename541)
 save541.type='submit';save541.textContent='Byt namn'
 const message541=mk4('small','',picker541)
@@ -4041,9 +4271,9 @@ function list541(){
   if(!groups.has(k))groups.set(k,[])
   groups.get(k).push(v)
  }
- const matches=songs.filter(v=>!v.removed&&norm446(v.title).includes(query)).sort((a,b)=>String(a.title).localeCompare(String(b.title),'sv'))
+ const matches=songs.filter(v=>scope56(v)&&norm446(tags56(v)).includes(query)).sort((a,b)=>filterSet56?filterSet56.songs.findIndex(x=>id42(x)===a.uid41)-filterSet56.songs.findIndex(x=>id42(x)===b.uid41):String(a.title).localeCompare(String(b.title),'sv'))
  for(const song of matches){
-  const button=b4(results541,song.title||'Namnlös',()=>select541(song))
+  const button=b4(results541,label56(song),()=>select541(song))
   const group=groups.get(norm446(song.title))
   if(group.length>1){
    const version=group.indexOf(song)+1
@@ -4055,7 +4285,7 @@ function list541(){
 }
 function saveTitle541(){
  if(original541!==s||conflict||writing||busy){message541.textContent='Kontrollera låten och sparstatus innan du byter namn.';return false}
- const name=title541.value.trim()
+ const name=title541.value.trim()||'Namnlös'
  if(!name){message541.textContent='Ange ett låtnamn.';title541.focus();return false}
  if(name===s.title)return true
  if(!rename446(s,name))return false
@@ -4292,6 +4522,7 @@ listenBtn532.id='listenBtn532'
     const {Mix,...parts}=paths
     if(!j.target||copies.has(j.id)){
      v={uid41:j.id,title:j.title,text:'',sound:{name:'Mix.mp3'},key:Mix,parts}
+     if(conflict56(null,v)&&!confirm('Identisk låt i biblioteket. Spara '+v.title+' som separat version?'))throw Error('Dubblett. Välj Försök igen eller Avbryt.')
      songs.push(v)
     }else{
      v=target(j)
@@ -4344,7 +4575,7 @@ listenBtn532.id='listenBtn532'
  }
  code.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();connect.click()}}
  async function enqueue(files,existing){
-  if(!online||sending||!active())return
+  if(!online||sending||!active()||!newAllowed56())return
   const v=existing?s:null
   if(v&&!v.key){state.textContent='Låten har ingen sparad mix. Välj filer för att skapa nya låtar.';return}
   if(v&&previews.has(v)){state.textContent='Spara förhandslyssningen först.';return}
@@ -4795,4 +5026,61 @@ body.perform #studio.movie #transport44 :is(#seek44,#seek44+span){display:none!i
 #waiting556:not([hidden]){position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;display:grid!important;gap:7px;width:min(290px,84vw);padding:11px 15px;border-radius:12px;background:#20212a;color:#eee;border:1px solid #494b58;box-shadow:0 6px 24px #0007;font:14px system-ui}
 #waiting556 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #waiting556 progress{width:100%;height:8px;accent-color:#baf563}
+</style><style>#page41 .markers551 .audio556{background:#193e2f;color:#a6f2bc}
+#reader.guide56,#studio #studio4lyrics.guide56,.guide56{background-image:linear-gradient(to bottom,transparent calc(var(--from56) - 5px),color-mix(in srgb,var(--accent56,#baf563) 13%,transparent) var(--from56),color-mix(in srgb,var(--accent56,#baf563) 13%,transparent) var(--to56),transparent calc(var(--to56) + 5px))!important;background-attachment:local!important;background-repeat:no-repeat!important;scroll-behavior:auto!important}
+body.perform #studio #group:not([hidden]) #members{display:block!important}
+#group #members{padding:9px;margin:6px 0}
+#sharedRows>.rack{padding:12px 0;border-top:1px solid #62647166;overflow-wrap:anywhere}
+#studio #group #sharedRows button{white-space:normal;max-width:100%}
+body.perform #studio:is([data-source=file],[data-source=yt]) #yt554{display:flex!important;flex-wrap:wrap;gap:7px;align-items:center;flex:none;padding:5px 8px;border-radius:9px;background:var(--panel56,#191a22);font:13px system-ui}
+#hint56:not(:empty){width:100%;font-size:11px}
+#hint56:empty,#yt554 button,body.perform #studio #transport44 #seek44,body.perform #studio #transport44 #seek44+span,body.perform #studio #deck :is(#play,#seek,#time,.monitorOut),body.perform #studio #phoneVolume :is(input,small){display:none!important}
+body.perform #studio:is([data-source=yt],[data-source=file]) #transport44:not([hidden]){display:flex!important;flex:none;width:100%;position:sticky;bottom:0;padding:4px 0;background:var(--bg56,#101116);z-index:5}
+body.perform #studio:is([data-source=yt],[data-source=file]) #transport44 nav{width:100%;justify-content:center;align-items:center}
+body.perform #studio #transport44 nav button{min-height:44px}
+body.perform #studio #transport44 nav button:nth-child(2){background:var(--accent56,#baf563);color:var(--ink56,#141619)}
+#studio #project,#studio #songname,#studio #phoneTitle{font:650 18px/1.3 system-ui}
+#studio #project option{font:400 15px system-ui}
+#studio #project option:checked,#picker541 [aria-current=true]{font-weight:700}
+#room .roomtop{position:sticky;top:0;background:var(--panel56,#171820);z-index:6}
+#storage56,#palette56,#elevation56{border-top:1px solid #72798866;padding:12px 0}
+#storage56 article,#storage56 p{font-size:14px;overflow-wrap:anywhere}
+#storage56 article{padding:8px 0}
+#storage56 input{width:86px}
+#edit56{width:min(440px,93vw);box-sizing:border-box;background:var(--panel56,#1b1e26);color:var(--fg56,#eee);border:1px solid #575966;border-radius:16px}
+#edit56 label,#edit56 input{display:block;width:100%;box-sizing:border-box;margin-bottom:8px}
+#edit56::backdrop{background:#000a}
+body.theme56,body.theme56 #studio,body.theme56 #studio #reader,body.theme56 #studio #layout431 main,body.theme56 #studio #page41,body.theme56 #studio #room,body.theme56 #studio #studio4lyrics,body.theme56 #studio #menus,body.theme56 #studio dialog,body.theme56 #studio #menus :is(section,article,details),body.theme56 #studio #caption{background-color:var(--bg56)!important;color:var(--fg56)!important}
+body.theme56 #studio :is(header,#bar,#tools,#phoneDock,#view44,#transport44,#yt554,.rack,.roomtop,nav,summary,input:not([type=range],[type=color]),textarea,select,button,.card,pre,#mixer,.track,#members,.line,#studio4lines>div,.title446,small,h2,h3,label,a,output,strong){color:var(--fg56)!important;border-color:color-mix(in srgb,var(--fg56) 24%,transparent)!important}
+body.theme56 #studio :is(header,#bar,#tools,#phoneDock,#view44,#yt554,.rack,.roomtop,nav,summary,input:not([type=range],[type=color]),textarea,select,button,.card,pre,#mixer,.track,#members){background-color:var(--panel56)!important}
+body.theme56 #studio :is(.line,#songname,#phoneTitle,#studio4lines>div){background-color:transparent!important}
+body.theme56 #studio :is(.line b,#reader i,#studio4lines b){color:var(--fg56)!important;font-weight:bold}
+body.theme56 #studio :is(button.hot,button[aria-current=page],button[aria-pressed=true]),body.theme56 #studio #transport44 nav button:nth-child(2){background:var(--accent56)!important;color:var(--ink56)!important}
+body.theme56 #studio input{accent-color:var(--accent56)!important}
+body.theme56 #studio #page41,body.theme56 #studio #layout431 main,body.theme56 #studio:not(.mixing){background-image:none!important}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+ body.perform #studio #yt554{font-size:11px!important;gap:4px!important}
+ body.perform #studio.wide53 #phoneTitle{display:block!important}
+ body.perform #studio.wide53 #phoneSize{display:none!important}
+ body.perform #studio #phoneTitle{font-size:16px!important;font-weight:650!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ body.perform #studio #transport44 nav{display:grid!important;grid-template-columns:1fr 2fr 1fr 1fr!important}
+ #studio #phoneVolume{font-size:0}
+ #studio #phoneVolume button{font-size:14px}
+}
+body.perform #studio #menus:not([hidden]){display:block!important;overflow-y:auto}
+body.perform #studio #group:not([hidden]) #bandBody:not([hidden]){display:block!important}
+#studio #group #members[open]>summary{margin-bottom:10px}
+#studio #group #sharePick56{display:block;margin:6px 0}
+#studio #phoneTop #phoneTitle{font-weight:650!important}
+#studio #yt554 input{touch-action:pan-y}
+body.perform #studio:not(.movie) #deck:not([hidden]){grid-template-columns:1fr auto!important;grid-template-rows:auto auto}
+body.perform #studio:not(.movie) #deck #split:not([hidden]){grid-column:2}
+body.perform #studio:not(.movie) #deck #mixer{grid-column:1/-1}
+body.perform #studio #transport44:not([hidden]) nav{flex-shrink:0}
+#picker541 #pickerHead541{flex-wrap:wrap}
+body.theme56 #studio #reader:not(.guide56){background-image:none!important}
+body.theme56 #studio #reader.guide56{background-color:var(--bg56)!important}
+body.theme56 #studio :is(#menus,#page41,#room,#layout431,.row41,.track,#group,#personal,#chatBox,#studio4lyrics,#studio4lines,#manual,#adminPanel,#settings503){color:var(--fg56)!important}
+body.theme56 #studio #layout431 :is(input,textarea,select),body.theme56 #studio :is(#page41,#menus,#manual,#room,#settingsDialog514) :is(input:not([type=color]),textarea,select,button){color:var(--fg56)!important;background-color:var(--panel56)!important}
+body.theme56 #studio :is(#page41,#menus,#manual,#room,#settingsDialog514) :is(button.hot,button[aria-pressed=true]){color:var(--ink56)!important;background-color:var(--accent56)!important}
 </style></html>

@@ -289,7 +289,7 @@ body.perform{overflow:hidden}
 <p><b>Import utan separation</b></p><small>Välj en fil för vanlig uppspelning eller läs in en mix med redan separerade spår.</small><label class=hot>Importera ljud eller video<input hidden id=file type=file accept="audio/*,video/*"></label>
 <p><label>Importera mix och spår<input type=file hidden multiple id=parts accept="audio/*"></label></p><p id=msg>Välj exempelvis MP3, WAV eller MP4.</p>
 <div id=deck hidden><input type=range id=seek value=0 step=.01><nav><button id=play>▶ Spela</button><small id=time></small></nav><div class=monitorOut title="Lyssningsvolym · påverkar inte WAV-exporten"><label for=out1>Output</label><input id=out1 type=range min=0 max=100 value=100 step=1><output for=out1>100%</output></div><div id=mixer></div><button id=split hidden type=button role=switch aria-label="Separata spår" aria-checked="false"><span>Mix</span><span>Spår</span></button></div>
-<hr><h3>YouTube • referens</h3><nav id=ytTools style="margin-bottom:12px"><a id=ytSearch target="_blank" rel="noopener noreferrer"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect y="1" width="26" height="18" rx="5" fill="#f00"/><path d="M10 5.5V14.5L18 10Z" fill="white"/></svg>Sök på YouTube</a></nav><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">YouTube: öppna YouTube för att kontrollera din inloggning. Ladda sedan om med Visa.</small><div id=video></div></section></aside>
+<hr><h3>YouTube • referens</h3><nav id=ytTools style="margin-bottom:12px"><a id=ytSearch target="_blank" rel="noopener noreferrer"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect y="1" width="26" height="18" rx="5" fill="#f00"/><path d="M10 5.5V14.5L18 10Z" fill="white"/></svg>Sök på YouTube</a></nav><nav><input id=url placeholder="Klistra in videolänk" style="width:68%"><button id=show>Visa</button></nav><button type=button id=engineFromSong60>Local Engine · ny MP3-låt</button><a id=ytlink href="https://www.youtube.com/" target="_blank" rel="noopener">Öppna YouTube för inloggning ↗</a><small style="display:block">YouTube: öppna YouTube för att kontrollera din inloggning. Ladda sedan om med Visa.</small><div id=video></div></section></aside>
 <section><input id=title placeholder="Låtens namn"><nav id=findChords aria-label="Sök ackord i ny flik"><small>Sök ackord</small><a id="ugSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACoUlEQVR4AcWXPWzTUBDH79lNmiBQk60ZEsHQDaSENRVsDK2YkEBFDEgslToxgYCBgSUjEpW6FBAMqAtCRWQmUVlppWQiDNAMdMMhSKXKh7m/E1fx17PjuslPshL72b7/u7t35yeISaVS54UQr/hvHqd0umh8fNZ1/b6maT/E0PjuBAw7hLCIgppMJl/TYOaTJsETz4t0Ov2bJj97E02ZonGQmqGQXFzo09xZnVp/BdUbimUM11dvdY3fR8/j0vdIBawsdWn/l6Avu6rlxas3OzR3Tj++D/eUNuNUrqqW8TsPE+SHrwc+rv8zDGxsxfnlHcpl+o57chmd1p8cOa7bPeMGklD3GsSM994fGr9g56tK78ozhiDMcPlKz/CSG7VvCl29myQ/pB5AfOFWGCltxgw3j1KuDsQ8uNdxPFv/7j97gDrwVHbDn7ZgPxEn06zrOPIDIbi0YA0NxDZ+njAEJjCAmXqxWOjRNufKKBeunTE8GImAIGQz1tc0kSfDVVPjZEQo3QhdB+w0RzwEw8gLczmuPZv1fC4yAaZhtzohQyrAL/YmqIowenu5S+MiFZCd77MA1XO8yMkHVy9e7lFYpOskl5G7sXmg8DJUWGSwNR+5ALMH5G8k6fpagj5Vx08pqYBiIXhMUZBabRobqYB6Y9DdgpCb1x1JCK+YvcMLqc9QPN6WjqhcUWn/QEiN2yshDMMrZiv3QuqBHX4YVazy5tCz6xWHZXi0TbfawtG4vPAtxUjE7RcDA3BljcOCPp/lczQgexMC+Ara2IpRJALsImQYM38ZC2w8sABTxMpSh4+eQwgMI1yPeeZBKmcoAaOYH6QQhRxpcoJCRBgia8dhwSrQaHoYG5M9mhK8N6xMfXOqYIuMP3x8oMmEA4axPS/A9n9i2izUKS8lGAAAAABJRU5ErkJggg==">Ultimate Guitar</a><a id="chSearch" target="_blank" rel="noopener noreferrer"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAALVBMVEVHcEwKgoIKgoIKgoIKgoIJgoL///8AfHwOiYk2kZHd7e2419d3srKWw8NlqKh4Od4lAAAABXRSTlMAi8ww/XzM4P0AAAE2SURBVFiF1ZfbEoMgDEQFCeGm//+5La2VTEcoZp+6z+6ZXACTZXlrNdbRtJw16yK12nnzR1YgzH17lQH9J0HtPwir3k9U66CoX5MFA6ghABWoMlgGNYcb5+9KbsH8RH8AYGaiGLUA5pKTfyqoAByzP6QBMJ12FYBj8hAgeg8BgscAnDAAF2FOW9l7/i5A2Hd+HaZbABFAGpgHEbQKhLG/A2gt3H74rwEig271x4DcKqADpOkMrgEBBIhrtOsiaE3QARgFiAgKGgHchawDiKugPEh5vgjXgM1Ph/DrNuLvgU+FFC+SyKH2Iue7EZD/EvQqawCykzrAN0Hzc91AgJwO1ANGOOYTLaCOOBRiVfeLmSmNaXCa8TEPHnXhYRse9+GFA1558KULqIJDF0dwdXWnH1++kfX/AVsfUTpTg+rQAAAAAElFTkSuQmCC">Chordify</a></nav><nav style="margin-bottom:20px"><button class=hot id=stage>▶ Spela med</button><button id=big>⛶ Helskärm</button></nav><nav><h3 style="margin-right:auto">02 / Ackordblad</h3><label>Öppna text / LRC<input id=txt hidden type=file accept=".txt,.lrc,.cho,.pro"></label><button onclick="print()">Skriv ut</button></nav>
 <textarea id=lyrics placeholder="Klistra in sångtexten här. Du kan också skriva [Am]före ett ord."></textarea>
 <nav><button class=hot id=edit>Visa ackordblad</button><button id=save>Hämta text med ackord</button></nav>
@@ -329,7 +329,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <p>Aktivera adminläge i Inställningar och välj Lagringsrensning → Analysera lagring. Analysen räknar varje ljudfil en gång. Gränsen avser den inställda ljudbudgeten. Chatt och övrigt projektutrymme ingår inte. Nya och ändrade filer skyddas i minst 24 timmar.</p>
 <p>Be alla spara, avsluta filjobb och stänga JUMP före rensning. Säkerhetskopiera ljudet separat. Under Visa oanvända filer väljer du filer och bekräftar raderingen. I papperskorgen ser du antal skyddade filer och möjlig besparing. Ljud raderas bara om du aktivt väljer det. Misslyckade raderingar kontrolleras med ny analys. En reserverad fil får bara raderas, aldrig återanvändas.</p>
 <p>Hitta dubbletter jämför innehållet i äldre filer med samma storlek på servern. Det kan ta tid och använda trafik. Välj vilken fil som ska behållas. När två filer slås samman behåller berörda användare läsrätt. Endast den kvarvarande filens ägare får dela ljudet vidare. En aktiv delning får inte flyttas till en annan ägare. Avsluta delningen först eller byt plats på filerna. Krockar avbryter åtgärden. Ladda om berörda enheter efter sammanslagning.</p></details>
-<details open><summary>5.10 · Kontrollera databasen</summary><p>Öppna Inställningar → Kontrollera databas för att testa chatt, notiser och introduktion. I adminläge testas även totalgräns och lagringsanalys. Kontrollera serverfunktionen jump-storage separat. Vid saknad funktion kan administratören köra KONTROLL-5.10.0.sql i Supabase. Vanliga meddelanden fungerar även med 5.7. Om kolumnen för omnämnanden saknas kan du välja att skicka texten utan särskild @-avisering.</p></details><details open><summary>5.8 · Dela, omnämna och rensa</summary>
+<details><summary>6.0 · Local Engine</summary><p>Starta Local Engine på en dator med samma JUMP-konto. Välj Local Engine · MP3 i Låtbiblioteket, ange titel och en egen eller tillåten videolänk. Jobb köas även när motorn är avstängd. Resultatet sparas som en ny låt; läs in biblioteket igen när jobbet är klart. Ingen installation behövs på telefonen. Endast egna jobb.</p></details><details><summary>5.10 · Kontrollera databasen</summary><p>Öppna Inställningar → Kontrollera databas för att testa chatt, notiser och introduktion. I adminläge testas även totalgräns och lagringsanalys. Kontrollera serverfunktionen jump-storage separat. Vid saknad funktion kan administratören köra KONTROLL-5.10.0.sql i Supabase. Vanliga meddelanden fungerar även med 5.7. Om kolumnen för omnämnanden saknas kan du välja att skicka texten utan särskild @-avisering.</p></details><details open><summary>5.8 · Dela, omnämna och rensa</summary>
 <p>Markera egna ljud och tryck Dela med Bandet. När samma original redan delas ändras knappen till Uppdatera delning. Den senaste delningen ersätts. Redan sparade kopior behåller sin version. Hämta listan igen läser om Bandet utan att spara. Om en ruta är grå saknas egna sparade ljud i kategorin. Lånade filer följer inte med.</p>
 <p>Skriv @ i början av ett ord. Välj ett namn, @alla eller @bandet med tryck eller piltangenter och Enter. Escape stänger förslagen. Du kan välja flera personer. Meddelandet är synligt för hela bandet. Ett @ vid klockans antal olästa och en markerad rad visar att du nämnts.</p>
 <p>Profil → Inställningar → Aktivera adminläge. Totalgränsen är en varning för summan av alla personliga gränser, även inaktiva konton. Standard är 1 000 MB. Spara totalgräns ändrar endast varningen. Rensa visar hämtade kopior, papperskorg och chattbilagor. Kontrollera datum och användare. Flytta en kopia till papperskorgen innan den raderas permanent. Som standard behålls ljudet. Vid permanent radering kan du även välja oanvända filer. Radering av en chattbilaga tar bort filen men behåller inlägget. Be berörda medlemmar spara och ladda om efter rensning.</p></details><details open><summary>5.7 · Spelare och Studio</summary>
@@ -495,7 +495,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.10.0';
+const APP_VERSION='6.0.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -4357,7 +4357,7 @@ async function adminTools58(parent,users,seq){
 }
 
 const check581=mk4('details','check581',settings514)
-mk4('summary','',check581).textContent='Kontrollera databas · 5.10.0'
+mk4('summary','',check581).textContent='Kontrollera databas · 6.0.0'
 const note581=mk4('p','',check581);note581.setAttribute('role','status')
 const run581=b4(check581,'Kontrollera igen',async()=>{
  run581.disabled=true;note581.textContent='Kontrollerar…'
@@ -4365,10 +4365,11 @@ const run581=b4(check581,'Kontrollera igen',async()=>{
   const list=[['Chatt',db.from('jump_chat').select('mentions58').limit(0)],['Notiser',db.rpc('jump_badge58',{read_id:null})]]
   list.push(['Introduktion',db.rpc('jump_intro59',{person:uid,hide:null})])
   list.push(['Reaktioner',db.rpc('jump_feed510',{ids:[]})],['Reaktionsnotiser',db.rpc('jump_badge510',{read_id:null})])
+  list.push(['Local Engine',db.from('jump_engine_jobs60').select('id').limit(0)])
   if(admin56())list.push(['Översikt',db.rpc('jump_space510')],['Lagringsanalys',db.rpc('jump_inventory59',{})],['Totalgräns',db.rpc('jump_budget58',{new_mb:null})])
   const results=await Promise.all(list.map(i=>i[1]))
   if(!results[1].error)legacyUntil581=0
-  note581.textContent=list.map(([name],i)=>name+' · '+(results[i].error?(['Reaktioner','Reaktionsnotiser','Översikt'].includes(name)?'Kontrollera JUMP-5.10.0.sql.':['Introduktion','Lagringsanalys'].includes(name)?'Kontrollera JUMP-5.9.0.sql och behörighet.':explain581(results[i].error)):'OK')).join('\n')+(list.length===5?'\nAktivera adminläge för att testa totalgränsen.':'')
+  note581.textContent=list.map(([name],i)=>name+' · '+(results[i].error?(name==='Local Engine'?'Kontrollera JUMP-6.0.0.sql.':['Reaktioner','Reaktionsnotiser','Översikt'].includes(name)?'Kontrollera JUMP-5.10.0.sql.':['Introduktion','Lagringsanalys'].includes(name)?'Kontrollera JUMP-5.9.0.sql och behörighet.':explain581(results[i].error)):'OK')).join('\n')+(list.length===6?'\nAktivera adminläge för att testa totalgränsen.':'')
  }catch(e){note581.textContent=explain581(e)}finally{run581.disabled=false}
 })
 check581.ontoggle=()=>{if(check581.open)run581.click()}
@@ -4491,6 +4492,7 @@ function drawPage41(){
  if(page41.hidden)return;page41.replaceChildren();mk4('h2','',page41).textContent=pageMode41==='sets'?'Setlistor':'Låtbibliotek';if(pageMode41==='sets'){drawSets41();return}
  const release=mk4('small','release556',page41.querySelector('h2'));release.textContent='v'+APP_VERSION
  b4(page41,'+ Ny låt',()=>editMeta56(null));
+ b4(page41,'Local Engine · MP3',()=>engineDialog60());
  const get59=b4(page41,'Hämta från Bandet',fetchBand59);get59.id='get59';get59.className='hot'
 
   b4(page41,manage446?'Stäng filhantering och papperskorg':'Hantera filer och papperskorg',()=>{manage446=!manage446;drawPage41()});
@@ -5177,6 +5179,82 @@ listenBtn532.id='listenBtn532'
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)poll()})
 })()
 
+// J.U.M.P 6.0 Local Engine – independent owner-scoped conversion queue.
+function engineVideo60(raw){
+ const u=new URL(raw.trim());
+ if(u.protocol!=='https:'||u.username||u.password||u.port||!['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname))throw Error('Ange en HTTPS-länk till en enskild YouTube-video.');
+ let id=u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'&&u.searchParams.getAll('v').length===1?u.searchParams.get('v'):/^\/(shorts|embed)\//.test(u.pathname)?u.pathname.split('/')[2]:'';
+ if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))throw Error('Ogiltigt video-ID. Spellistor och live stöds inte.');
+ return id;
+}
+function engineDialog60(preset=false){
+ if(!uid||$('studio').hidden)return;
+ if($('engine60')?.open)return;
+ const owner=uid,d=document.createElement('dialog');d.id='engine60';$('studio').append(d);
+ const h=document.createElement('h2');h.textContent='Local Engine';d.append(h);
+ const form=document.createElement('form');d.append(form);
+ const p=document.createElement('p');p.textContent='Skicka ett jobb till en dator där du har startat JUMP Local Engine med samma konto. Resultatet blir en ny privat låt med MP3 (192 kbit/s). Befintliga låtar ändras inte.';form.append(p);
+ function field(label,type,value){const l=document.createElement('label'),i=document.createElement('input');i.type=type;i.value=value||'';i.required=true;l.append(label,i);form.append(l);return i}
+ const title=field('Namn på nya låten','text',preset?$('title').value:'');title.maxLength=240;
+ const url=field('YouTube-länk (egen eller tillåten media)','url',preset?$('url').value:'');url.maxLength=2048;
+ const rights=document.createElement('label');rights.className='engineRights60';
+ const check=document.createElement('input');check.type='checkbox';check.required=true;rights.append(check,document.createTextNode(' Jag äger materialet eller har rätt att hämta och konvertera det.'));form.append(rights);
+ const submit=document.createElement('button');submit.type='submit';submit.className='hot';submit.textContent='Lägg i kö';form.append(submit);
+ const state=document.createElement('p');state.setAttribute('role','status');d.append(state);
+ const presence=document.createElement('p');d.append(presence);
+ const jobs=document.createElement('div');jobs.className='engineJobs60';d.append(jobs);
+ const nav=document.createElement('nav');d.append(nav);
+ function btn(parent,caption,fn){const b=document.createElement('button');b.type='button';b.textContent=caption;b.onclick=fn;parent.append(b);return b}
+ btn(nav,'Uppdatera',()=>refreshJobs());btn(nav,'Läs in låtbibliotek igen',()=>{
+  if(pending59()||loading){state.textContent='Avsluta pågående arbete och spara innan du läser in biblioteket igen.';return}
+  location.reload();
+ });btn(nav,'Stäng',()=>d.close());
+ let reading=false;
+ const labels={queued:'I kö',running:'Bearbetas',done:'Sparad',failed:'Misslyckades',cancelled:'Avbruten'};
+ async function refreshJobs(){
+  if(!d.open||uid!==owner||reading)return;reading=true;
+  try{
+   const [q,e]=await Promise.all([
+    db.from('jump_engine_jobs60').select('id,title,status,detail,created_at,started_at,finished_at').eq('owner',owner).order('created_at',{ascending:false}).limit(25),
+    db.from('jump_engine_presence60').select('seen_at').eq('owner',owner).maybeSingle()
+   ]);
+   if(!d.open||uid!==owner)return;
+   if(q.error||e.error)throw Error('Kön är inte tillgänglig. Kontrollera SQL 6.0.0 och anslutning.');
+   const seen=e.data?.seen_at?new Date(e.data.seen_at).getTime():0;
+   const active=q.data.some(j=>j.status==='running'&&Date.now()-new Date(j.started_at).getTime()<1200000);
+   presence.textContent=active?'Ett jobb bearbetas. Motorn skickar nästa livstecken när den blir ledig.':Date.now()-seen<30000?'Motor har kontakt.':'Ingen aktuell kontakt med motorn. Jobb väntar tills den startas.';
+   jobs.replaceChildren();
+   if(!q.data.length)jobs.textContent='Inga jobb ännu.';
+   for(const j of q.data){
+    const row=document.createElement('article');jobs.append(row);
+    const name=document.createElement('strong');name.textContent=j.title;row.append(name);
+    const detail=document.createElement('small');detail.textContent=(labels[j.status]||j.status)+' · '+new Date(j.created_at).toLocaleString('sv-SE')+' · '+j.detail;row.append(detail);
+    if(j.status==='running'&&Date.now()-new Date(j.started_at).getTime()>=1200000)detail.textContent+=' · Tidsgräns passerad; status uppdateras vid nästa motorkontakt.';
+    if(j.status==='queued')btn(row,'Avbryt',async()=>{
+     try{const r=await db.rpc('jump_engine_cancel60',{job_id:j.id});if(r.error)throw r.error;state.textContent=r.data?'Jobbet avbröts.':'Jobbet har redan startat eller avslutats.';await refreshJobs()}catch{state.textContent='Avbrott misslyckades.'}
+    });
+    if(j.status==='done'&&!songs.some(v=>v.uid41===j.id)){const hint=document.createElement('small');hint.textContent='Läs in låtbiblioteket igen för att se den sparade låten.';row.append(hint)}
+   }
+  }catch(err){presence.textContent=err.message||'Kunde inte läsa kön.'}finally{reading=false}
+ }
+ form.onsubmit=async ev=>{
+  ev.preventDefault();if(uid!==owner)return;
+  submit.disabled=true;
+  try{
+   const id=engineVideo60(url.value);
+   if(!title.value.trim()||!check.checked)throw Error('Ange titel och bekräfta rättigheten.');
+   if(!newAllowed56())throw Error('Lagringsgränsen är nådd.');
+   if(dirty||saving||conflict||window.draft520?.())throw Error('Spara ditt arbete först. Jobbet skapar en ny låt i biblioteket.');
+   const r=await db.rpc('jump_engine_enqueue60',{vid:id,song_title:title.value.trim(),authorized_media:check.checked});
+   if(r.error)throw Error(r.error.message||'Köningen misslyckades.');
+   state.textContent='Jobbet är köat. Du kan stänga denna ruta.';check.checked=false;await refreshJobs();
+  }catch(err){state.textContent=err.message}finally{submit.disabled=false}
+ };
+ d.showModal();const timer60=setInterval(refreshJobs,5000);d.addEventListener('close',()=>{clearInterval(timer60);d.remove()},{once:true});refreshJobs();
+}
+$('engineFromSong60').onclick=()=>engineDialog60(true);
+
+
 if(!specialLink){
  $('providerLogin').hidden=false
  $('googleLogin').onclick=()=>goProvider('google')
@@ -5757,4 +5835,9 @@ body.theme56 #studio :is(#page41,#menus,#manual,#room,#settingsDialog514) :is(bu
 #studio #overview510 .sum510{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums;margin:6px 0}
 #studio #overview510 .warn510{border-left:3px solid #efbd44;padding:8px;background:#efbd441a}
 #studio #overview510 button{max-width:100%;white-space:normal;margin:3px}
+#engine60{box-sizing:border-box;width:min(560px,94vw);max-height:88dvh;overflow:auto;padding:20px;border:1px solid #83879777;border-radius:16px;background:var(--panel56,#1c1e26);color:var(--fg56,#f7f8fb)}
+#engine60::backdrop{background:#000a}#engine60 form{display:grid;gap:12px}#engine60 label{display:grid;gap:5px;white-space:normal}#engine60 label input:not([type=checkbox]){width:100%;box-sizing:border-box}
+#engine60 .engineRights60{display:flex;align-items:center;gap:10px}#engine60 .engineRights60 input{appearance:auto;width:22px;height:22px;flex:none}
+#engine60 .engineJobs60{display:grid;gap:8px}#engine60 article{border:1px solid #81879777;border-radius:8px;padding:10px;overflow-wrap:anywhere}#engine60 article small{display:block;margin:6px 0}
+#engine60 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#engine60 button{min-height:44px;white-space:normal}#engine60 p{overflow-wrap:anywhere}
 </style></html>

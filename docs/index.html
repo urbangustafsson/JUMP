@@ -111,10 +111,10 @@ body.perform{overflow:hidden}
 <div class=rack><button id=inventory>Visa lagring</button><small id=space></small></div><div id=storeList></div><p id=fileNote role=status></p></details>
 <details id=members><summary id=profileName>Bandet</summary>
 <p id=bandMsg role=status></p>
-<div id=bandBody hidden><label>Välj låt att dela <select id=sharePick56 style="width:100%;min-width:0"></select></label><details><summary>Mina hämtade kopior</summary><div id=copies56></div></details><div class=rack><button id=publish class=hot>Dela aktuell låt</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label><button id=refreshBand>Uppdatera</button></div>
+<div id=bandBody hidden><label>Välj låt att dela <select id=sharePick56 style="width:100%;min-width:0"></select></label><p id=shareHint57></p><details><summary>Mina hämtade kopior</summary><div id=copies56></div></details><div class=rack><button id=publish class=hot>Dela med Bandet</button><label><input id=withAudio type=checkbox>Ta med mix och separata spår</label><label><input id=withTakes type=checkbox>Ta med egna tagningar</label><button id=refreshBand>Uppdatera</button></div>
 <small>Delningen är en ögonblicksbild av titel, ackord, text, YouTube-länk, tempo och tidsmarkeringar för delade ljudkällor. Ljud delas i original, även bortklippta delar. Kopior som andra sparat finns kvar om du slutar dela.</small>
 <details><summary>Byt mitt lösenord</summary><form id="changePwd" class="rack"><input aria-label="Nytt lösenord" type=password required minlength=9 autocomplete=new-password placeholder="Minst 9 tecken"><input aria-label="Upprepa lösenord" type=password required minlength=9 autocomplete=new-password placeholder="Upprepa lösenord"><button>Spara lösenord</button></form></details>
-<h3 style="margin-top:20px">Bandets delade låtar</h3><div id=sharedRows></div>
+<h3>Mina delningar</h3><div id=mine57></div><h3>Övriga i Bandet</h3><div id=sharedRows></div>
 </div></details>
 <style>
 #account,#who,#roster span{display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere}
@@ -216,8 +216,8 @@ body.perform{overflow:hidden}
 <div id=adminRows></div></div>
 <div id=manage hidden><h2>Mina låtar</h2></div>
 <div id=group hidden><h2>Bandet</h2><div id=roster></div></div>
-<div id=personal hidden><h2>Min profil</h2><div id=who></div><p id=profileEmail></p><h3>Kopplade konton</h3><div id=connections></div><p id=linkNote role=status></p><small>Koppla bara ett konto som du själv kontrollerar. Det kan användas för att logga in på hela profilen. Separata bibliotek slås inte ihop.</small><h3>Profilbild</h3><p>Profilbilden visas för bandet och beskärs till en kvadrat.</p>
-<nav><label>Välj bild <input type=file id=pic accept="image/jpeg,image/png,image/webp"></label><button id=noPic>Ta bort bild</button></nav><p role=status id=photoMsg></p><p id=lastMsg></p><p role=status id=pwdMsg></p></div>
+<div id=personal hidden><h2>Min profil</h2><div id=who></div><h3>Profilbild</h3><p>Profilbilden visas för bandet och beskärs till en kvadrat.</p>
+<nav><label>Välj bild <input type=file id=pic accept="image/jpeg,image/png,image/webp"></label><button id=noPic>Ta bort bild</button></nav><p role=status id=photoMsg></p><p id=profileEmail></p><h3>Kopplade konton</h3><div id=connections></div><p id=linkNote role=status></p><small>Koppla bara ett konto som du själv kontrollerar. Det kan användas för att logga in på hela profilen. Separata bibliotek slås inte ihop.</small><p id=lastMsg></p><p role=status id=pwdMsg></p></div>
 <div id=chatBox hidden><h2>Bandchatt</h2><button id=desktopNotes hidden>Datoraviseringar</button><small>Synligt för hela bandet · öppna bara filer du litar på.</small><button id=older hidden>Visa äldre meddelanden</button><div id=history></div><div id=emojis hidden></div><form id=compose><button type=button id=pickEmoji aria-expanded=false aria-controls=emojis aria-label="Välj emoji">😀</button><input type=file hidden id=attachment><button type=button onclick="document.getElementById('attachment').click()">Bifoga fil</button><input id=draft maxlength=1500 placeholder="Skriv till bandet…" aria-label="Meddelande"><button class=hot id=sendMsg>Skicka</button><small id=fileDesc role=status></small><button type=button hidden id=clearFile>Ta bort bilaga</button></form><small id=chatError role=status></small><small role=status id=chatState></small><small role=status id=sendError></small></div></div>
 <nav id=tabs><button id=rehearse aria-pressed=true>Spelaren</button><button id=desk aria-pressed=false>Studio</button><small id=platform></small></nav>
 <section id=room hidden>
@@ -320,21 +320,21 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <dialog id=manual aria-labelledby=helpTitle>
 <div class=helpTop><nav><h2 id=helpTitle>Hjälp i J.U.M.P</h2><button id=endHelp>Stäng ×</button></nav>
 <input id=helpQuery type=search aria-label="Sök i hjälpen" placeholder="Sök efter t.ex. ljud, tidsätt eller admin"></div>
-<div id=topics><details open><summary>5.6 · Spelare och Studio</summary>
+<div id=topics><details open><summary>5.7 · Spelare och Studio</summary>
 <p>Öppna en låt och välj Ljudfil eller YouTube. Dra i det långa reglaget ovanför texten för att spola. Det korta Output-reglaget styr lyssningen. På iPhone kan YouTube kräva telefonens volymknappar. Om videon blockeras, öppna Mixer → Visa video på mobilen och starta den där.</p>
 <p>Under texten finns Föregående, Spela/Pausa, Stopp och Nästa. Stopp går till början. I helskärm går det också att trycka på texten för att spela eller pausa. I vanlig vy spolar en tidsatt rad till sin tid.</p>
-<p>Följ text markerar tre rader i Spelaren, helskärm och Studions textvy. Markeringen glider mot nästa tidsatta rad. Saknas tider uppskattas läget efter låtens längd. Använd Ändra tider för exakt följning. I Spelaren ger manuell rullning en kort paus i automatisk rullning.</p>
-<p>Välj låt via titeln. När du startat en setlista begränsas urvalet. Välj Alla låtar för att återgå. I Studio kan du använda listan Aktuell låt.</p></details>
+<p>Följ text markerar tre rader i Spelaren, helskärm och Studions textvy. Markeringen glider mot nästa tidsatta rad. Saknas tider uppskattas läget efter låtens längd. För att återanvända YouTube-tider väljer du Ljudfil → Ändra tider → Hämta YouTube-tider. På mobilen finns Ändra tider under Aa · Mer. Knappen visas när sparade YouTube-tider matchar radantalet. Kontrollera intro och slut. Ändra tiderna vid behov och välj Spara tider. Återställ ångrar förslaget innan du sparar. YouTube-tiderna påverkas inte. I Spelaren ger manuell rullning en kort paus i automatisk rullning.</p>
+<p>Låtrubriken ligger kvar när texten rullar. Tryck på rubriken i Spelaren för att byta låt. När du startat en setlista begränsas urvalet. Välj Alla låtar för att återgå. I Studio kan du använda listan Aktuell låt.</p></details>
 <details><summary>Låtinformation, versioner och sökning</summary>
 <p>Grönt visar ljud, blått stämmor och rött YouTube. Varje källa visar sin tidsättning. Välj Ny låt eller ⋮ → Låtinformation. Namn, artist, album och version är frivilliga. Namn och artist sparas som Låtnamn - Artist. Kontrollera ordningen i äldre titlar före sparande. Identiska uppgifter ger en varning. Du kan spara ändå.</p>
 <p>Sök efter titel, artist, album, version, skapare eller datum i formatet ÅÅÅÅ-MM-DD. Välj sortering vid sökfältet. För äldre låtar avser datumet övergången till 5.6.</p></details>
 <details><summary>Dela låtar och hantera Bandet</summary>
-<p>Välj ⋮ → Dela med bandet i biblioteket eller öppna Bandet och välj en låt. Kontrollera titel och kryssa i ljud och eventuella tagningar. Bekräfta först när du vill dela. Välj Kopiera till mitt bibliotek för en fristående kopia. Mina hämtade kopior visar kopior som sparats från och med 5.6.</p>
+<p>Välj ⋮ → Dela med Bandet i biblioteket eller öppna Bandet och välj en låt. Kontrollera titel och kryssa i ljud och eventuella tagningar. Bekräfta först när du vill dela. Välj Kopiera till mitt bibliotek för en egen version. Text och tider sparas separat. Ljudet återanvänds från originalet och tar ingen extra plats i din kvot. Endast ljudets ägare kan dela det vidare. Tryck på en annan profilbild i Bandet för att öppna den gemensamma chatten. Mina hämtade kopior visar kopior som sparats från och med 5.6.</p>
 <p>Den som delade låten kan sluta dela. En administratör i adminläge kan ta bort andras delningar. Privata kopior påverkas inte.</p></details>
 <details><summary>Färger, lagring och adminläge</summary>
-<p>Under Profil → Inställningar finns Mörkt, Ljust och egna färger. Återställ väljer standardtemat. Färgerna sparas per konto i den här webbläsaren.</p>
-<p>Min lagring visar ljudfiler per låt, även papperskorgen. En fil kan användas av flera låtar. Rensa oanvända filer under Hantera filer och papperskorg för att frigöra utrymme.</p>
-<p>Behöriga administratörer kan aktivera adminläge i tio minuter, ändra gränser i MB och låsa nya låtar och uppladdningar utan att hindra uppspelning. Avsluta adminläget när du är klar.</p></details>
+<p>Välj bild finns direkt under profilbilden i Min profil. Under Profil → Inställningar finns Mörkt, Ljust och egna färger. Återställ väljer standardtemat. Färgerna sparas per konto i den här webbläsaren.</p>
+<p>Min lagring visar ljudfiler per låt, även papperskorgen. En fil kan användas av flera låtar. Varje låt visar storleken på alla sina ljud. Totalen räknar dina egna filer en gång. Öppna Bandet → Mina delningar för att se MB och välja Sluta dela. Redan sparade kopior behåller åtkomsten så länge filen används. Ta inte bort filer manuellt i Storage.</p>
+<p>Behöriga administratörer kan aktivera adminläge i tio minuter, ändra gränser i MB och låsa nya låtar och uppladdningar utan att hindra uppspelning. Antalet skapade låtar räknar aktiva original efter registrerad skapare. Papperskorgen och märkta importer från Bandet räknas bort. Välj Spara vid respektive MB-gräns eller Ändra gräns i Administrera användare. Avsluta adminläget när du är klar.</p></details>
 <details><summary>Låtstatus, laddning och FX</summary>
 <p>Grönt visar ljudfilens tidsättning, blått antalet separata stämmor och rött YouTube med egen tidsättning. 12/34 betyder att 12 av 34 rader har tider. Öppna Ändra tider i Spelaren för att rätta dem.</p>
 <p>Vid låtbyte visar Laddar ljud vilken fil som hämtas och avkodas. Stapeln räknar färdiga filer. Vänta tills den försvinner. För YouTube finns tidsreglage och Output ovanför texten. I helskärm kan du trycka på texten för att pausa eller fortsätta.</p>
@@ -389,14 +389,14 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <p>Dra det runda Pan-vredet åt vänster eller höger. L och R visar sidan, C är mitten. Dubbeltryck för att centrera. Stoppa uppspelningen, välj + FX på spåret och slå på Effekter. En färgad FX-knapp visar att effekterna är aktiva. Klicka på BPM ovanför spåren för Click, Count-in och Loop. Välj förstärkare, justera tonkontroller, gate, kompression, distorsion, reverb och eko. En IR-fil i WAV-format kan ge en högtalarkaraktär. Pan placerar ljudet mellan vänster och höger.</p>
 <p>Kontrollera nivåmätare, solo och tystade spår. <b>Exportera WAV-mix</b> skapar en stereofil med mix och effekter. YouTube-ljud ingår inte.</p></details>
 <details><summary>Bandet, dela låtar och hämta kopior</summary>
-<p>Välj låt och öppna <b>Bandet</b>. Kryssa i mix och separata spår eller egna tagningar om de ska följa med. Välj Dela aktuell låt. Ljudet delas i original, även bortklippta delar. Text, ackord, tempo, länk och tider för delade källor följer med.</p>
-<p>Visa text eller välj Kopiera till mitt bibliotek. Kopian är självständig. Senare ändringar kräver ny delning. Sluta dela tar bort bandets post. När du raderar originallåten avslutas kopplade delningar. Äldre delningar kan behöva tas bort manuellt.</p></details>
+<p>Välj låt och öppna <b>Bandet</b>. Kryssa i mix och separata spår eller egna tagningar om de ska följa med. Kontrollera låtens namn på knappen Dela med Bandet och tryck på den. Ljudet delas i original, även bortklippta delar. Text, ackord, tempo, länk och tider för delade källor följer med.</p>
+<p>Visa text eller välj Kopiera till mitt bibliotek. Du redigerar din egen version. Ljudet ligger kvar hos filägaren. Senare ändringar kräver ny delning. Sluta dela tar bort bandets post. När du raderar originallåten avslutas kopplade delningar. Äldre delningar kan behöva tas bort manuellt.</p></details>
 <details><summary>Chatt, olästa meddelanden och bilagor</summary>
 <p>Välj 😀 för att infoga en emoji vid markören. Datoraviseringar kan aktiveras i chatten när webbläsaren stöder det. Håll appen öppen. Bakgrundsflikar kan uppdateras långsammare. Den röda siffran visar andras olästa meddelanden. Öppna Chatt och rulla längst ned för att markera som läst. Chatten kontrolleras ungefär var fjärde sekund när sidan är synlig. Visa äldre meddelanden hämtar mer historik.</p>
 <p>Skriv ett meddelande eller välj Bifoga fil. Över 5 MB får du bekräfta. Tryck Skicka. Klockan vid profilen visar antalet olästa meddelanden och öppnar chatten. JPG, PNG, GIF och WebP upp till 5 MB visas i chatten när du rullar fram till dem. Tryck på filnamnet för att hämta originalet. Alla i bandet kan läsa. Du kan ta bort egna inlägg och tillhörande bilagor. Redan nedladdade kopior finns kvar.</p></details>
 <details><summary>Admin, medlemmar och behörigheter</summary>
 <p>Öppna profilmenyn och välj <b>Administration</b> (endast administratörer). Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
-<p>Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess J.U.M.P-data. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details>
+<p>Om andra bibliotek använder kontots ljud spärras kontoborttagning. Inaktivera i stället medlemmen. Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess J.U.M.P-data. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details>
 <details><summary>Håll skärmen vaken och undvik skärmsläckaren</summary><p>Välj <b>Skärm</b> i menyn eller vid låtnamnet i spelläget. Automatiskt håller skärmen vaken under Spela med, helskärm, uppspelning och inspelning. På mobilen är Alltid på standard. Alltid på gäller även när du läser eller redigerar i en synlig flik. Av följer enhetens inställningar.</p><p>Grönt visar att webbläsaren håller skärmen vaken. Grått betyder vänteläge eller avstängt. Vid orange punkt, öppna Skärm för mer information. Appen försöker aktivera funktionen igen när du kommer tillbaka. Strömsparläge eller enhetens regler kan hindra den. Valet sparas per konto i webbläsaren.</p></details>
 <details id="engine504"><summary>Ljudmotor – Python, Scarlett och medhörning på PC/Mac</summary><p><b>Förbered datorn.</b> Installera <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.12 eller 3.11 i 64 bitar med Tkinter. Enbart 3.14 räcker inte för motorn. På Windows använder du ljudkortstillverkarens ASIO-drivrutin, på Mac Core Audio. Inbyggda gitarrljud fungerar utan extra plugin.</p>
 <ol><li>Hämta JUMP-Engine.py under Verktyg. Starta filen på samma dator som webbläsaren. I filens mapp kan du köra <code>py -3.12 JUMP-Engine.py</code> i PowerShell eller <code>python3.12 JUMP-Engine.py</code> i Terminal på Mac. För 3.11 byter du versionsnumret. Första starten behöver internet för att installera NumPy och sounddevice i en separat miljö.</li>
@@ -483,7 +483,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='5.6.0';
+const APP_VERSION='5.7.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -520,6 +520,7 @@ function fill520(){
  }))
 }
 function refresh(){
+ window.titles57?.()
 
  displayFiles()
  fill520()
@@ -588,15 +589,20 @@ function editMeta56(v){
  }
  d.onclose=()=>d.remove();d.showModal()
 }
-async function share56(v){
+function share56(v){
  if(!v||v.removed)return
- if(s!==v){
-  if(armed||writing||busy||!await window.allow520())return
-  if(onstage)leave()
-  if(!$('room').hidden)showRoom(false)
-  openSong(v);window.navigate41('library')
- }
  panel('bandBtn')
+ $('sharePick56').value=String(songs.indexOf(v))
+ $('sharePick56').onchange()
+ $('sharePick56').scrollIntoView({block:'nearest'})
+}
+function size57(paths,files){
+ let n=0
+ for(const p of new Set(paths.filter(Boolean))){
+  if(files?.[p]==null)return 'storlek okänd'
+  n+=Number(files[p])
+ }
+ return (n/1e6).toLocaleString('sv-SE',{maximumFractionDigits:2})+' MB'
 }
 function norm446(x){return String(x||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('sv-SE')}
 function duplicate446(v,name){return songs.some(x=>x!==v&&!x.removed&&norm446(x.title)===norm446(name))}
@@ -684,7 +690,7 @@ function paint(){
  $('follow').setAttribute('aria-pressed',String(enabled&&following))
  resync542()
  $('edit551').hidden=!enabled
- $('edit551').textContent='Ändra tider · '+marked+'/'+lines.length
+ $('edit551').textContent='Ändra tider · '+marked+'/'+lines.length+(mode()==='file'&&s?.timings?.[videoCueKey(s)]?.some(Number.isFinite)?' · YouTube → ljud':'')
  $('record').disabled=!lines.length
  $('record').textContent=recording?'Avsluta tidsättning':'Tidsätt'
  $('tap').textContent=next>=lines.length?'Alla markerade':'Markera rad '+(next+1)
@@ -735,6 +741,14 @@ $('edit551').onclick=()=>{
   row.append(text,field);d.querySelector('.rows551').append(row)
   return field
  })
+ const yt57=song.timings?.[videoCueKey(song)]
+ if(source==='Ljudfil'&&yt57?.length===inputs.length&&yt57.some(Number.isFinite)){
+  const use=button('Hämta YouTube-tider',()=>{
+   inputs.forEach((field,i)=>field.value=Number.isFinite(yt57[i])?stamp551(yt57[i]):'')
+   error.textContent='Förslag från YouTube. Justera raderna och välj Spara tider. Återställ ångrar förslaget.'
+  })
+  d.querySelector('p').append(' ',use)
+ }
  cancel.onclick=()=>d.close()
  d.onclose=()=>d.remove()
  clear.onclick=()=>{inputs.forEach(n=>n.value='');error.textContent='Tryck Spara tider för att rensa tidsättningen för '+source+'.'}
@@ -832,6 +846,7 @@ for(const event of ['touchend','touchcancel'])reader542.addEventListener(event,(
 for(const event of ['wheel','touchmove'])reader542.addEventListener(event,()=>{manual542=Date.now()+3200;last542=''}, {passive:true})
 function glide56(box,list,rows,time,duration,scroll){
  if(!rows.length||!box.clientHeight||!list.children.length)return
+ if(!Number.isFinite(time))return
  const dest=target542(rows,time,duration)
  let f=dest.auto?dest.f*(rows.length-1):dest.lo+(dest.hi-dest.lo)*dest.f
  if(!dest.auto&&dest.hi===dest.lo+1&&Number.isFinite(rows[dest.hi].t)&&Number.isFinite(rows[dest.lo].t)){
@@ -847,19 +862,29 @@ function glide56(box,list,rows,time,duration,scroll){
  const a=mix(top,first),b=mix(bottom,first+2)
  box.style.setProperty('--from56',a+'px');box.style.setProperty('--to56',b+'px')
  box.classList.add('guide56')
- if(scroll)box.scrollTop=Math.max(0,mix(top,f)-box.clientHeight*.31)
+ if(scroll){
+  const y=Math.max(0,mix(top,f)-box.clientHeight*.31)
+  if(Math.abs(box.scrollTop-y)>.5)box.scrollTop=y
+ }
  return Math.round(f)
 }
 function follow542(){
  if(!onstage)return
  const kind=mode(),t=current()||0
- $('state').textContent=$('status').textContent.split(' • ')[0]
- $('count').textContent=kind==='paper'?'':clock(t)
+ const state=$('status').textContent.split(' • ')[0],count=kind==='paper'?'':clock(t)
+ if($('state').textContent!==state)$('state').textContent=state
+ if($('count').textContent!==count)$('count').textContent=count
  if(!lines.length||!['file','yt'].includes(kind)||recording||!following){reader542.classList.remove('guide56');return}
  const duration=kind==='file'?lengthSec():(ready?player?.getDuration?.():0)
  focusRow=glide56(reader542,reader542,lines,t,duration||0,!hold542&&Date.now()>=manual542)??-1
 }
-setInterval(follow542,32)
+function frame57(){
+ requestAnimationFrame(frame57)
+ if(onstage&&!document.hidden&&(!ready||mode()!=='yt'||typeof player?.getCurrentTime==='function'))follow542()
+}
+requestAnimationFrame(frame57)
+window.addEventListener('pageshow',()=>{hold542=false;resync542()})
+window.addEventListener('touchend',e=>{if(!e.touches.length)hold542=false},{passive:true})
 function enterStage(full){
  panel(null);if(!s.text.trim()&&!tracks.length&&!s.parts&&!s.key&&!s.takes?.length&&!previews.has(s)&&!videoID){render(true);$('lyrics').focus();$('lyrics').placeholder='Lägg in texten här innan du öppnar spelläget.';return}
  if($('url').value.trim()!== (s.url||''))$('show').click()
@@ -1340,7 +1365,7 @@ function showRoom(enabled){
  if(!enabled)disconnectMic()
  document.body.classList.toggle('mixing',enabled)
  $('room').hidden=!enabled;$('desk').setAttribute('aria-pressed',enabled);$('rehearse').setAttribute('aria-pressed',!enabled)
- if(enabled){redraw();if(typeof studio4Refresh==='function')studio4Refresh()}
+ if(enabled){window.titles57?.();redraw();if(typeof studio4Refresh==='function')studio4Refresh()}
 }
 $('desk').onclick=()=>showRoom(true);$('rehearse').onclick=()=>showRoom(false)
 function connectTrack(t){
@@ -1824,7 +1849,7 @@ $('inventory').onclick=async()=>{
  const path=uid+'/'+file.name,n=+file.metadata?.size||0;total+=n
  const refs=songs.filter(v=>[v.key,...Object.values(v.parts||{}),...(v.takes||[]).map(t=>t.path),...Object.values(v.fx||{}).map(f=>f.ir)].includes(path))
  const row=document.createElement('div'),listen=document.createElement('button')
- listen.textContent='Lyssna';row.append(listen,(refs.map(v=>v.title+(v.removed?' (papperskorg)':'')).join(', ')||'Utan koppling')+' · '+mb(n)+' · '+file.name.slice(0,8))
+ listen.textContent='Lyssna';row.append(listen,(refs.map(v=>v.title+(v.removed?' (papperskorg)':'')).join(', ')||'Ingen egen låtkoppling · kan användas av andra')+' · '+mb(n)+' · '+file.name.slice(0,8))
  const get=async()=>{let r=await bucket().download(path);if(r.error)throw r.error;return r.data}
  listen.onclick=()=>get().then(previewAudio).catch(e=>fmsg(e.message))
  if(!refs.length){let link=document.createElement('button');link.textContent='Använd som mix';link.onclick=()=>get().then(b=>replaceAudio(b,path)).catch(e=>fmsg(e.message));row.append(' ',link)}
@@ -2201,8 +2226,11 @@ async function refreshBand(){
  if(members.error)throw members.error
  const shares=await db.from('jump_shares').select('*').order('created_at',{ascending:false})
  if(shares.error)throw shares.error
+ const stats=await db.rpc('jump_stats57')
+ $('mine57').replaceChildren()
+ if(!shares.data.some(i=>i.owner===uid))$('mine57').textContent='Du delar inga låtar.'
  $('sharedRows').replaceChildren()
- if(!shares.data.length)$('sharedRows').textContent='Inga delade låtar än.'
+ if(!shares.data.some(i=>i.owner!==uid))$('sharedRows').textContent='Inga delade låtar än.'
  for(const item of shares.data){
  const row=document.createElement('div');row.className='rack'
  row.dataset.share=item.id
@@ -2217,13 +2245,14 @@ async function refreshBand(){
  let r=await db.from('jump_shares').delete().eq('id',item.id).eq('owner',item.owner).select('id')
  if(r.error)throw r.error;await refreshBand();bandMsg(r.data?.length?'Delningen har tagits bort.':'Ingen delning togs bort. Kontrollera behörigheten och UPPGRADERA-3.4.sql.')
  }))
- $('sharedRows').append(row)
+ if(item.owner===uid)row.prepend(el('strong',size57(item.paths,stats.data?.files)+' · '))
+ $(item.owner===uid?'mine57':'sharedRows').append(row)
  }
 }
 async function checkWithdrawals(){
  if(!me||document.hidden||!$('members').open)return
  try{
- const rows=[...$('sharedRows').querySelectorAll('[data-share]')]
+ const rows=[...document.querySelectorAll('#sharedRows [data-share],#mine57 [data-share]')]
  if(!rows.length)return
  const result=await db.from('jump_shares').select('id').in('id',rows.map(r=>r.dataset.share))
  if(result.error||!result.data)return
@@ -2236,22 +2265,24 @@ setInterval(checkWithdrawals,5000)
 $('members').ontoggle=()=>{if($('members').open)refreshBand().catch(e=>bandMsg(e.message))}
 $('refreshBand').onclick=()=>refreshBand().catch(e=>bandMsg(e.message))
 $('publish').onclick=async()=>{
- if(!me||armed||busy||writing||conflict||previews.has(s)||pendingFor().length)return bandMsg('Spara eller stäng pågående arbete först.')
+ const pick=$('sharePick56'),s=pick.selectedOptions[0]?.song57
+ if(!s||s.removed||!songs.includes(s))return bandMsg('Välj en låt.')
+ if(!me||armed||busy||writing||conflict||previews.has(s)||pending.get(s)?.length)return bandMsg('Spara eller stäng pågående arbete först.')
  const original=s
- const chosen=songs[+$('sharePick56').value]
- if(chosen!==s)return bandMsg('Välj aktuell låt igen.')
+
  const song={name56:s.name56,artist56:s.artist56,album56:s.album56,version56:s.version56,title:s.title,text:s.text,url:s.url||'',tempo:s.tempo||{}}
  if($('withAudio').checked){Object.assign(song,audioOf(s))}
  if($('withTakes').checked)song.takes=s.takes||[]
  copyCues(s,song)
  const paths=[song.key,...Object.values(song.parts||{}),...(song.takes||[]).map(t=>t.path)].filter(Boolean)
- if(!confirm('Dela ”'+song.title+'” med alla aktiva medlemmar? '+paths.length+' hela ljudfiler ingår.'))return
+ if(paths.some(path=>!path.startsWith(uid+'/')))return bandMsg('Endast ägaren kan dela dessa ljudfiler.')
+ if(!confirm('Dela ”'+label56(song)+'” med alla aktiva medlemmar? '+paths.length+' hela ljudfiler ingår.'))return
  $('publish').disabled=true
  try{
  if(saving)return bandMsg('Vänta tills låten sparats och försök igen.')
- if(!original.originId){original.originId=crypto.randomUUID();persist()}
+ if(!original.originId){original.originId=crypto.randomUUID();scheduleSave556()}
  await sync()
- if(conflict||dirty||saving||original.removed||original!==s)return bandMsg('Delningen avbröts. Kontrollera att rätt låt är vald och sparad.')
+ if(conflict||dirty||saving||original.removed||original!==songs[+pick.value])return bandMsg('Delningen avbröts. Kontrollera att rätt låt är vald och sparad.')
  song.originId=original.originId
  let r=await db.from('jump_shares').insert({song,paths})
  if(r.error)throw r.error
@@ -2262,14 +2293,14 @@ async function importShared(item){
  if(!newAllowed56())return
  if(!await window.allow520())return
  if(!allowed())return bandMsg('Vänta tills pågående arbete är sparat.')
- if(!confirm('Skapa en självständig kopia med '+item.paths.length+' ljudfiler?'))return
+ if(!confirm('Spara ”'+label56(item.song)+'” i ditt bibliotek? Text och tider blir dina egna. '+item.paths.length+' ljudfiler återanvänds.'))return
+ if((await db.rpc('jump_stats57')).error)return bandMsg('Installera SQL för 5.7.0 innan du hämtar låtar.')
  const x=item.song,v={imported56:item.id,name56:x.name56,artist56:x.artist56,album56:x.album56,version56:x.version56||'Kopia',title:String(x.title),text:String(x.text||''),url:String(x.url||'')}
  if(conflict56(null,v)&&!confirm('En identisk version finns redan. Kopiera ändå?'))return
  if(x.tempo)v.tempo={meter520:[24,34,44,54,68,78,128].includes(x.tempo.meter520)?x.tempo.meter520:44,bpm:Math.max(30,Math.min(300,+x.tempo.bpm||120))}
  async function copy(path){
  if(typeof path!=='string'||!item.paths.includes(path)||!path.startsWith(item.owner+'/')||!/^[-a-f0-9]+\/[-a-f0-9]+$/i.test(path))throw Error('Ogiltig ljudreferens')
- const r=await bucket().download(path);if(r.error)throw r.error
- return upload(r.data)
+ return path
  }
  busy=true;controls(true)
  try{
@@ -2278,7 +2309,12 @@ async function importShared(item){
  if(x.parts){v.parts={};for(const k of Object.keys(names))if(k!=='Mix'&&x.parts[k])v.parts[k]=await copy(x.parts[k])}
  if(Array.isArray(x.takes)){v.takes=[];for(let t of x.takes.slice(0,100))v.takes.push({id:crypto.randomUUID(),path:await copy(t.path),label:String(t.label),offset:Math.max(0,Math.min(3600,+t.offset||0))})}
  copyCues(x,v)
- songs.push(v);openSong(v);persist();await sync();panel('bandBtn');bandMsg(dirty?'Kontrollera sparstatus.':'Kopierad till ditt bibliotek.')
+ if(saving||dirty||conflict)return bandMsg('Spara dina ändringar först.')
+ tag56(v)
+ const result=await (rev?db.from('jump_books').update({songs:[...songs,v],rev:rev+1}).eq('owner',uid).eq('rev',rev):db.from('jump_books').insert({owner:uid,rev:1,songs:[...songs,v]})).select('rev')
+ if(result.error)throw result.error
+ if(!result.data?.length)throw Error('Biblioteket ändrades. Ladda om och försök igen.')
+ rev++;songs.push(v);refresh();panel('bandBtn');bandMsg('Sparad · '+label56(v))
  }finally{busy=false;controls(false)}
 }
 $('changePwd').onsubmit=async e=>{
@@ -2347,7 +2383,7 @@ tabs.after($('songbar'),$('status'),$('menus'))
 $('songbar').append($('list'),$('add'),$('sync'))
 $('list').setAttribute('aria-label','Aktuell låt')
 $('manage').append($('vault'),$('library'))
-$('group').prepend($('members'))
+$('group').append($('members'))
 $('personal').append($('changePwd').closest('details'));const accountActions=document.createElement('div');accountActions.id='accountActions445';head.append(accountActions);accountActions.append($('account'),$('logout'));$('logout').setAttribute('aria-label','Logga ut');$('logout').title='Logga ut';$('logout').innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5m5 5H3m11-9h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Logga ut</span>';
 const panels={adminBtn:"adminPanel",toolBtn:'toolPanel',songsBtn:'manage',bandBtn:'group',chatBtn:'chatBox',account:'personal'}
 let polling,people=new Map(),faces=new Map(),chain=Promise.resolve()
@@ -2361,7 +2397,7 @@ function identity(){
  $('account').replaceChildren(portrait(uid),el('span',me?.display_name||'Min profil'))
  const photoButton=el('button');photoButton.type='button';photoButton.className='photo4';photoButton.title='Ändra profilbild';photoButton.setAttribute('aria-label','Ändra profilbild');photoButton.append(portrait(uid));photoButton.onclick=()=>$('pic').click();$('who').replaceChildren(photoButton,me?.display_name||'Min profil')
  $('roster').replaceChildren()
- for(let [id,name] of people){let item=el('span');item.append(portrait(id),name);$('roster').append(item)}
+ for(let [id,name] of people){let item=el('button');item.type='button';item.title=id===uid?'Min profil':'Öppna bandchatten';item.onclick=id===uid?()=>panel('account'):openBandChat;item.append(portrait(id),name);$('roster').append(item)}
 }
 async function directory(){
  let [p,f]=await Promise.all([db.from('jump_profiles').select('id,display_name,enabled'),db.from('jump_faces').select('*')])
@@ -2377,7 +2413,7 @@ function panel(key){
  $(id).hidden=k!==key;$(k).setAttribute('aria-expanded',String(k===key))
  }
  $('menus').hidden=!key
- $('members').open=key==='bandBtn'
+ if(key==='bandBtn'&&$('members').open)refreshBand().catch(e=>bandMsg(e.message));$('members').open=key==='bandBtn'
  if(key!=='songsBtn')$('vault').open=false
  if(key==='toolBtn')$('localPython').dispatchEvent(new Event('toggle'))
  showEmoji(false)
@@ -2385,8 +2421,17 @@ function panel(key){
  if(key==='chatBtn'){noteSetting();$('alertChat').hidden=true;chatLimit=100;readChat(true)}
  if(key==='bandBtn'){
   const pick=$('sharePick56')
-  pick.replaceChildren(...songs.filter(v=>!v.removed).map(v=>new Option(label56(v),songs.indexOf(v),false,v===s)))
-  pick.onchange=()=>{const v=songs[+pick.value];if(v)share56(v)}
+  pick.replaceChildren(...songs.filter(v=>!v.removed).map(v=>Object.assign(new Option(label56(v),songs.indexOf(v),false,v===s),{song57:v})))
+  pick.onchange=()=>{
+   const v=pick.selectedOptions[0]?.song57
+   $('publish').textContent=v?'Dela med Bandet · '+label56(v):'Välj låt'
+   $('publish').disabled=!v
+   for(const [id,paths] of [['withAudio',[v?.key,...Object.values(v?.parts||{})]],['withTakes',(v?.takes||[]).map(t=>t.path)]]){
+    const c=$(id);c.checked=false;c.disabled=!paths.some(Boolean)||paths.some(p=>p&&!p.startsWith(uid+'/'))
+   }
+   $('shareHint57').textContent=[$('withAudio'),$('withTakes')].some(c=>c.disabled)?'Du kan dela text och egna filer. Lånade ljud kan bara delas av filägaren.':'Välj vilka ljud som ska följa med.'
+  }
+  pick.onchange()
   $('group').scrollTop=0;$('menus').scrollTop=0
   $('copies56').replaceChildren()
   for(const copy of songs.filter(v=>v.imported56&&!v.removed)){
@@ -2826,7 +2871,7 @@ async function decideMember(p,yes,display){
 
 async function loadMembers(){
  if(!admin56())return
- const r=await db.rpc('jump_admin_members')
+ const [stats57,quota57,r]=await Promise.all([db.rpc('jump_stats57'),db.rpc('jump_usage56'),db.rpc('jump_admin_members')])
  if(r.error){$('adminRows').replaceChildren();throw Error('Kunde inte läsa medlemmar. Kontrollera adminrollen och UPPGRADERA-3.4.sql.')}
  const waiting=await reviewList().catch(()=>new Set())
  updateReviews()
@@ -2839,7 +2884,22 @@ async function loadMembers(){
  status.style.color=p.enabled?'#baf563':'#ffce87'
  info.append(tag,status,el('small',p.email||'Ingen e-postadress'))
  const usage=el('div')
- usage.append(el('small','Senaste inloggning · '+last),el('b',fmtBytes(total)),el('small','Ljud '+fmtBytes(p.audio_bytes)+' · Chatt '+fmtBytes(p.chat_bytes)))
+ usage.append(el('b',(stats57.data?.counts?.[p.id]??'–')+' skapade låtar'),el('small','Senaste inloggning · '+last),el('b',fmtBytes(total)),el('small','Ljud '+fmtBytes(p.audio_bytes)+' · Chatt '+fmtBytes(p.chat_bytes)))
+ const limit=quota57.data?.find(u=>u.member===p.id)
+ if(limit){
+  const change=el('button','Ändra gräns · '+limit.mb+' MB')
+  change.type='button'
+  change.onclick=async()=>{
+   if(!admin56())return adminNote('Aktivera adminläge.')
+   const n=prompt('Ny gräns i MB för '+p.display_name+' (1–100 000)',String(limit.mb))
+   if(n===null)return
+   if(!/^[0-9]+$/.test(n)||+n<1||+n>100000)return adminNote('Ange ett heltal mellan 1 och 100 000.')
+   const res=await db.rpc('jump_limit56',{who:p.id,amount:+n,locked:limit.blocked})
+   if(res.error)return adminNote(res.error.message)
+   limit.mb=+n;change.textContent='Ändra gräns · '+limit.mb+' MB';adminNote('Sparat · '+p.display_name);window.reloadUsage57?.()
+  }
+  usage.append(change)
+ }
  const name=el('input')
  name.value=p.display_name;name.maxLength=64;name.setAttribute('aria-label','Visningsnamn för '+p.display_name)
  const check=(text,value)=>{
@@ -2866,7 +2926,7 @@ async function loadMembers(){
  }))
  if(!own&&!p.is_admin&&p.email){
  const del=adminAction(el('button','Ta bort användare'),async()=>{
- const entered=prompt('Ta bort '+p.display_name+' ('+p.email+') permanent från J.U.M.P? Detta raderar kontot i Supabase-projektet, privata låtar, profil, delningar, chattinlägg och filer ('+fmtBytes(total)+'). Åtgärden kan inte ångras. Andras sparade kopior finns kvar.\\n\\nSkriv hela e-postadressen för att bekräfta.')
+ const entered=prompt('Om andra bibliotek använder ljud från kontot stoppas borttagningen. Inaktivera då kontot i stället. Ta bort '+p.display_name+' ('+p.email+') permanent från J.U.M.P? Detta raderar kontot i Supabase-projektet, privata låtar, profil, delningar, chattinlägg och filer ('+fmtBytes(total)+'). Åtgärden kan inte ångras. Andras sparade kopior finns kvar.\\n\\nSkriv hela e-postadressen för att bekräfta.')
  if(entered===null)return adminNote('Borttagningen avbröts.')
  if(entered.trim().toLowerCase()!==p.email.toLowerCase())return adminNote('Adressen stämmer inte. Ingen användare togs bort.')
  if(!confirm('Radera '+p.email+' och tillhörande data permanent?'))return adminNote('Borttagningen avbröts.')
@@ -3608,7 +3668,7 @@ $('project').onchange=async e=>{
  if(!songs.includes(v)||v.removed)return
  cancel42();openSong(v);active4=-2
 }
-menuGroup4('Låt',[['Visa alla låtar',()=>{filterSet56=null;setName42='';setPick44.value='';fill520()}],['Låtinformation',()=>editMeta56(s)],['Dela med bandet',()=>share56(s)],['Byt låt…',()=>{const p=$('project');p.focus();try{p.showPicker?.()}catch{}}],['Spara låt och tagningar',()=>window.allow520(true)],['Importera ljud',()=>$('addAudio').click()],['Exportera WAV-mix',()=>$('bounce').click()]])
+menuGroup4('Låt',[['Visa alla låtar',()=>{filterSet56=null;setName42='';setPick44.value='';fill520()}],['Låtinformation',()=>editMeta56(s)],['Dela med Bandet',()=>share56(s)],['Byt låt…',()=>{const p=$('project');p.focus();try{p.showPicker?.()}catch{}}],['Spara låt och tagningar',()=>window.allow520(true)],['Importera ljud',()=>$('addAudio').click()],['Exportera WAV-mix',()=>$('bounce').click()]])
 menuGroup4('Redigera',[['Klippredigering',()=>reveal4($('editor'))],['Ångra klipp',()=>$('undoEdit').click()],['Redigera text',()=>{setView4('split');if(text4.hidden)edit4.click();text4.focus()}],['Tidsätt i Spelaren',()=>navigate41('song')]])
 menuGroup4('Spår',[['Ordning och synlighet',trackDialog41],['Spårnamn',()=>$('nameTrack').click()],['Effekter',()=>reveal4($('fx'))]])
 menuGroup4('Inspelning',[['Click, Count-in och Loop',()=>reveal4(tempo4)],['Ljudingång',()=>reveal4(input4)],...(nativeAudio?[['Audio Engine',()=>{input4.open=true;reveal4($('nativePanel'))}]]:[])])
@@ -3662,7 +3722,7 @@ setInterval(updateFollow411,32);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){active4=-2;hold542=false;resync542();follow542();updateFollow411()}});
 window.addEventListener('resize',()=>{active4=-2;focusRow=-2;requestAnimationFrame(updateFollow411)});
 
-const profileLinks4=mk4('nav','profile4links');$('who').after(profileLinks4);profileLinks4.append($('wakeNav'),$('toolBtn'),$('adminBtn'),$('helpBtn'));for(const id of ['adminPanel']){const back=b4($(id),'← Min profil',()=>panel('account'));$(id).prepend(back)};$('adminBtn').firstChild.textContent='Administration ';$('songsBtn').textContent='Låtbibliotek';$('account').title='Profil och inställningar';
+const profileLinks4=mk4('nav','profile4links');$('photoMsg').after(profileLinks4);profileLinks4.append($('wakeNav'),$('toolBtn'),$('adminBtn'),$('helpBtn'));for(const id of ['adminPanel']){const back=b4($(id),'← Min profil',()=>panel('account'));$(id).prepend(back)};$('adminBtn').firstChild.textContent='Administration ';$('songsBtn').textContent='Låtbibliotek';$('account').title='Profil och inställningar';
 // Admin and tools remain gated by the existing account permissions.
 setView4(view4);mix4.hidden=true;
 document.addEventListener('keydown',e=>{if(room4.hidden||e.target.closest('summary')||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;if(e.code==='Space'){e.preventDefault();$('go').click()}else if(e.key==='Home'){e.preventDefault();$('rewind').click()}});
@@ -3831,8 +3891,9 @@ mk4('strong','',palette56).textContent='Färger'
 const themes56={dark:['#101116','#242630','#f5f6fa','#baf563'],light:['#ffffff','#eef0f4','#101116','#b0e958']}
 const buttons56=mk4('nav','',palette56),custom56=mk4('details','',palette56)
 mk4('summary','',custom56).textContent='Avancerat · egna färger'
+const grid57=mk4('div','grid57',custom56)
 const inputs56=['Bakgrund','Paneler','Text','Accent'].map(name=>{
- const label=mk4('label','',custom56);label.textContent=name
+ const label=mk4('label','',grid57);label.textContent=name
  const field=mk4('input','',label);field.type='color';field.oninput=()=>theme56(inputs56.map(i=>i.value),true);return field
 })
 function theme56(choice,save=false){
@@ -3874,13 +3935,17 @@ let seq56=0
 async function usage56(){
  const seq=++seq56
  storage56.textContent='Läser lagring…'
- const result=await db.rpc('jump_usage56')
+ const [result,stats]=await Promise.all([db.rpc('jump_usage56'),db.rpc('jump_stats57')])
  if(seq!==seq56)return
  if(result.error){storage56.textContent='Lagring kräver JUMP-5.6.0.sql.';return}
  const users=result.data||[],mine=users.find(x=>x.member===uid)
  if(!mine){storage56.textContent='Kunde inte läsa lagring.';return}
  limit56=mine
  storage56.replaceChildren()
+ if(stats.error)mk4('p','',storage56).textContent='Installera JUMP-5.7.0.sql för låtantal och lånade filer.'
+ const counts=stats.data?.counts||{}
+ mk4('p','',storage56).textContent='Skapade låtar · '+(counts[uid]??'–')
+ b4(storage56,'Mina delningar',()=>{settings514.close();panel('bandBtn');$('mine57').scrollIntoView({block:'center'})})
  mk4('strong','',storage56).textContent='Min lagring · '+fmtBytes(mine.used)+' av '+mine.mb+' MB'
  const meter=mk4('progress','',storage56);meter.max=mine.mb*1e6;meter.value=mine.used
  if(mine.blocked||mine.used>meter.max)mk4('p','',storage56).textContent='Nya låtar är låsta.'
@@ -3888,35 +3953,36 @@ async function usage56(){
  const seen=new Set()
  for(const v of songs){
   const paths=new Set([v.key,...Object.values(v.parts||{}),...(v.takes||[]).map(t=>t.path),...Object.values(v.fx||{}).map(f=>f.ir)].filter(Boolean))
-  let bytes=0
-  for(const path of paths){bytes+=Number(mine.files[path]||0);seen.add(path)}
-  mk4('p','',detail).textContent=(v.removed?'Papperskorg · ':'')+label56(v)+' · '+fmtBytes(bytes)
+  for(const path of paths)seen.add(path)
+  mk4('p','',detail).textContent=(v.removed?'Papperskorg · ':'')+label56(v)+' · '+size57([...paths],stats.data?.files||mine.files)+([...paths].some(p=>!p.startsWith(uid+'/'))?' (inkl. lånat ljud)':'')
  }
  mk4('small','',detail).textContent='Delade filer räknas en gång i totalen. Övriga filer · '+fmtBytes(Object.entries(mine.files).reduce((a,[k,n])=>a+(seen.has(k)?0:Number(n)),0))
  if(!admin56())return
  mk4('h3','',storage56).textContent='Lagringsgränser · ljud'
  for(const u of users){
   const row=mk4('article','',storage56)
-  mk4('strong','',row).textContent=u.person+' · '+fmtBytes(u.used)
+  mk4('strong','',row).textContent=u.person+' · '+(counts[u.member]??'–')+' skapade · '+fmtBytes(u.used)+' av '+u.mb+' MB'
   const controls=mk4('nav','',row),amount=mk4('input','',controls)
-  amount.type='number';amount.min=1;amount.max=100000;amount.required=true;amount.value=u.mb;amount.setAttribute('aria-label','Gräns i MB för '+u.person)
+  amount.inputMode='numeric';amount.type='number';amount.min=1;amount.max=100000;amount.required=true;amount.value=u.mb;amount.setAttribute('aria-label','Gräns i MB för '+u.person)
   controls.append(' MB ')
   const l=mk4('label','',controls),lock=mk4('input','',l);lock.type='checkbox';lock.checked=u.blocked;l.append(' Lås nya låtar')
   b4(controls,'Spara',async()=>{
    if(!amount.reportValidity()||!admin56())return
    if(!confirm('Spara '+amount.value+' MB för '+u.person+' och '+(lock.checked?'lås':'tillåt')+' nya låtar inom gränsen?'))return
    const res=await db.rpc('jump_limit56',{who:u.member,amount:+amount.value,locked:lock.checked})
-   if(res.error)alert(res.error.message);else usage56()
+   if(res.error)alert(res.error.message);else {await usage56();mk4('p','',storage56).textContent='Sparat · '+u.person+' · '+amount.value+' MB'}
   })
  }
 }
+window.reloadUsage57=usage56
 window.init56=()=>{
  filterSet56=null
  elevated56=0;limit56=null;access56()
  try{theme56(JSON.parse(localStorage.getItem('jump.theme56.'+uid)||'"dark"'))}catch{theme56('dark')}
  usage56()
 }
-const showSettings514=()=>{access56();usage56();prefBox503.open=false;update553();settings514.showModal();settings514.querySelector('button').focus({preventScroll:true})}
+const showSettings514=()=>{custom56.open=false;access56();usage56();prefBox503.open=false;update553();settings514.showModal();settings514.scrollTop=0;settings514.querySelector('button').focus({preventScroll:true})}
+b4(settings514,'Stäng inställningar',()=>settings514.close())
 const settingsButton514=b4(nav41,'Inställningar',showSettings514)
 settingsButton514.id='settingsBtn514'
 settingsButton514.setAttribute('aria-haspopup','dialog')
@@ -3959,7 +4025,7 @@ function drawPage41(){
  for(const [key,name] of [['title','Låtnamn'],['artist','Artist'],['album56','Album'],['createdAt56','Nyast först'],['createdName56','Skapare']])order.append(new Option(name,key))
  order.value=sort56;order.onchange=()=>{sort56=order.value;rows()}
  const list=mk4('div','',page41);list.className='library446';
- function rows(){list.replaceChildren();for(const v of songs.filter(v=>!v.removed&&norm446(tags56(v)).includes(norm446(filter41))).sort((a,b)=>{const key=x=>sort56==='artist'?parts56(x)[1]:x[sort56]||'';return (sort56==='createdAt56'?-1:1)*key(a).localeCompare(key(b),'sv')})){const r=mk4('div','',list);r.className='row41';const label=mk4('div','',r);label.className='title446';label.onclick=()=>open41(v);label.tabIndex=0;label.setAttribute('role','button');label.onkeydown=e=>{if(e.key==='Enter')label.click()};mk4('span','',label).textContent=v.title||'Namnlös';markers551(label,v);if(v.album56||v.version56)mk4('small','',label).textContent=[v.album56,v.version56].filter(Boolean).join(' · ');if(duplicate446(v,v.title)){const hint=mk4('small','',label);hint.textContent='Version '+(songs.filter(x=>!x.removed&&norm446(x.title)===norm446(v.title)).indexOf(v)+1)+' · '+[v.url?'YouTube':'',v.key?'Ljudfil':'',v.text?'Text':''].filter(Boolean).join(' · ')}b4(r,'Redigera',()=>edit449(v));b4(r,'▶',()=>go42(entry42(songId41(v),'auto'),true)).setAttribute('aria-label','Spela '+v.title);const d=mk4('details','',r);d.className='actions446';const sum=mk4('summary','',d);sum.textContent='⋮';sum.setAttribute('aria-label','Alternativ för '+v.title);const menu=mk4('div','',d);for(const [name,fn] of [['Låtinformation',()=>editMeta56(v)],['Dela med bandet',()=>share56(v)],['Redigera låt',()=>edit449(v)],['Öppna',()=>open41(v)],...(isStudio503()?[['Studio',()=>open41(v,true)]]:[]),['Spela härnäst',()=>enqueue42(v,true)],['Lägg i kön',()=>enqueue42(v,false)],['Byt namn',()=>{const n=prompt('Låtens namn',v.title);if(n!==null)rename446(v,n)}],['Ta bort låt',()=>remove446(v)]])b4(menu,name,()=>{d.open=false;fn()});}}
+ function rows(){list.replaceChildren();for(const v of songs.filter(v=>!v.removed&&norm446(tags56(v)).includes(norm446(filter41))).sort((a,b)=>{const key=x=>sort56==='artist'?parts56(x)[1]:x[sort56]||'';return (sort56==='createdAt56'?-1:1)*key(a).localeCompare(key(b),'sv')})){const r=mk4('div','',list);r.className='row41';const label=mk4('div','',r);label.className='title446';label.onclick=()=>open41(v);label.tabIndex=0;label.setAttribute('role','button');label.onkeydown=e=>{if(e.key==='Enter')label.click()};mk4('span','',label).textContent=v.title||'Namnlös';markers551(label,v);if(v.album56||v.version56)mk4('small','',label).textContent=[v.album56,v.version56].filter(Boolean).join(' · ');if(duplicate446(v,v.title)){const hint=mk4('small','',label);hint.textContent='Version '+(songs.filter(x=>!x.removed&&norm446(x.title)===norm446(v.title)).indexOf(v)+1)+' · '+[v.url?'YouTube':'',v.key?'Ljudfil':'',v.text?'Text':''].filter(Boolean).join(' · ')}b4(r,'Redigera',()=>edit449(v));b4(r,'▶',()=>go42(entry42(songId41(v),'auto'),true)).setAttribute('aria-label','Spela '+v.title);const d=mk4('details','',r);d.className='actions446';const sum=mk4('summary','',d);sum.textContent='⋮';sum.setAttribute('aria-label','Alternativ för '+v.title);const menu=mk4('div','',d);for(const [name,fn] of [['Låtinformation',()=>editMeta56(v)],['Dela med Bandet',()=>share56(v)],['Redigera låt',()=>edit449(v)],['Öppna',()=>open41(v)],...(isStudio503()?[['Studio',()=>open41(v,true)]]:[]),['Spela härnäst',()=>enqueue42(v,true)],['Lägg i kön',()=>enqueue42(v,false)],['Byt namn',()=>{const n=prompt('Låtens namn',v.title);if(n!==null)rename446(v,n)}],['Ta bort låt',()=>remove446(v)]])b4(menu,name,()=>{d.open=false;fn()});}}
  input.oninput=()=>{filter41=input.value;rows()};rows()
 }
 function drawSets41(){if(!setsReady41){mk4('p','',page41).textContent='Setlistor är inte tillgängliga. Installera SQL för 4.1 och logga in igen.';return}b4(page41,'+ Ny setlista',()=>{const name=prompt('Namn på setlista');if(name?.trim()){const id=crypto.randomUUID();selectedSet41=id;saveSets41([...sets41,{id,name:name.trim(),songs:[]}])}});for(const set of sets41)b4(page41,set.name+' ('+set.songs.length+')',()=>{selectedSet41=set.id;drawPage41()});const set=sets41.find(x=>x.id===selectedSet41);if(!set)return;mk4('h3','',page41).textContent=set.name;b4(page41,'▶ Spela setlista',()=>startSet42(set,0)).className='start53';const change=patch=>saveSets41(sets41.map(x=>x.id===set.id?{...x,...patch}:x));b4(page41,'Byt namn',()=>{const name=prompt('Namn',set.name);if(name?.trim())change({name:name.trim()})});b4(page41,'Ta bort setlista',()=>{if(confirm('Ta bort setlistan? Låtarna behålls.'))saveSets41(sets41.filter(x=>x.id!==set.id))});const pick=mk4('select','',page41);pick.append(new Option('Välj låt',''));songs.forEach((v,i)=>{if(!v.removed)pick.append(new Option(v.title,i))});b4(page41,'Lägg till',async()=>{if(pick.value==='')return;const id=songId41(songs[+pick.value]);await sync();if(dirty||conflict||saving){alert('Vänta tills låtbiblioteket sparats och försök igen.');return}change({songs:[...set.songs,id]})});function move(i,j){if(j<0||j>=set.songs.length||i===j)return;const a=[...set.songs];a.splice(j,0,a.splice(i,1)[0]);change({songs:a})}set.songs.forEach((id,i)=>{const v=songs.find(v=>v.uid41===id42(id)&&!v.removed),r=mk4('div','',page41);r.className='row41';r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();const n=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(n)&&n>=0&&n<set.songs.length)move(n,i)};mk4('strong','',r).textContent=(i+1)+'. '+(v?.title||'Låt saknas');if(v){sourcePicker42(r,id,entry=>change({songs:set.songs.map((x,j)=>j===i?entry:x)}));b4(r,'Öppna',()=>open41(v));if(isStudio503())b4(r,'Studio',()=>open41(v,true));b4(r,'Spela härifrån',()=>startSet42(set,i));b4(r,'Lägg i kön',()=>enqueue42(v,false,source42(id)))}b4(r,'↑',()=>move(i,i-1));b4(r,'↓',()=>move(i,i+1));b4(r,'Ta bort',()=>change({songs:set.songs.filter((_,j)=>j!==i)}))})}
@@ -4013,7 +4079,7 @@ window.spotifySource447=()=>{if(current42&&s?.uid41===id42(current42)&&['spotify
 const baseDraw44=drawQueue42;drawQueue42=function(){baseDraw44();const selected=setPick44.value;setPick44.replaceChildren(new Option('Alla låtar',''));for(const set of sets41)setPick44.append(new Option(set.name,set.id));setPick44.value=filterSet56?.id||'';const a=addPick44.value;addPick44.replaceChildren(new Option('Välj låt',''));for(const v of songs)if(!v.removed)addPick44.append(new Option(v.title,songId41(v)));addPick44.value=a;transport44.hidden=!uid||(!onstage&&!current42);apply44()};
 setInterval(()=>{if(transport44.hidden)return;const yt=mode()==='yt'&&ready;const duration=yt?player.getDuration():lengthSec();const t=yt?player.getCurrentTime():now();if(Number.isFinite(duration)&&duration>0){seek44.max=duration;if(document.activeElement!==seek44)seek44.value=Math.max(0,t);time44.textContent=clock(t)+' / '+clock(duration)}},250);
 $('stage').onclick=()=>{navigate41('song');view44='lyrics';apply44()};$('big').onclick=()=>{navigate41('song');view44='lyrics';apply44();toggleFull()};
-const editBar449=mk4('nav','editBar449');b4(editBar449,'Låtinformation',()=>editMeta56(s));b4(editBar449,'Dela med bandet',()=>share56(s));layout431.before(editBar449);b4(editBar449,'← Låtbibliotek',()=>navigate41('library'));b4(editBar449,'Spara ändringar',async()=>{if(!s||busy||writing)return;const raw=$('url').value.trim();if(raw&&!/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/.test(raw))return alert('Kontrollera YouTube-länken.');s.url=raw;persist();youtube();while(saving)await new Promise(r=>setTimeout(r,80));await sync();if(dirty||conflict)alert('Ändringarna är inte bekräftat sparade.');else notice('Ändringarna sparade')});b4(editBar449,'Spelaren',()=>navigate41('song'));const studioEdit503=b4(editBar449,'Studio',()=>navigate41('studio'));
+const editBar449=mk4('nav','editBar449');b4(editBar449,'Låtinformation',()=>editMeta56(s));b4(editBar449,'Dela med Bandet',()=>share56(s));layout431.before(editBar449);b4(editBar449,'← Låtbibliotek',()=>navigate41('library'));b4(editBar449,'Spara ändringar',async()=>{if(!s||busy||writing)return;const raw=$('url').value.trim();if(raw&&!/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/.test(raw))return alert('Kontrollera YouTube-länken.');s.url=raw;persist();youtube();while(saving)await new Promise(r=>setTimeout(r,80));await sync();if(dirty||conflict)alert('Ändringarna är inte bekräftat sparade.');else notice('Ändringarna sparade')});b4(editBar449,'Spelaren',()=>navigate41('song'));const studioEdit503=b4(editBar449,'Studio',()=>navigate41('studio'));
 
 
 
@@ -4057,6 +4123,17 @@ link504($('editor'),'tempo504','Klippredigering')
 link504($('fx'),'fx504','Effekter och export')
 link504($('pyPanel'),'deskGuide','Python och split')
 const phone53=matchMedia('(max-width:760px), (max-height:520px) and (pointer:coarse)')
+const title57=mk4('button','title57'),roomTitle57=mk4('h2','roomTitle57')
+title57.onclick=()=>show541()
+$('bar').before(title57)
+$('room').prepend(roomTitle57)
+function titles57(){
+ const t=s?label56(s):'Välj låt'
+ for(const n of [title57,roomTitle57])if(n.textContent!==t){n.textContent=t;n.title=t}
+}
+new ResizeObserver(()=>room4.style.setProperty('--titleHeight57',roomTitle57.offsetHeight+'px')).observe(roomTitle57)
+window.titles57=titles57
+setInterval(titles57,300)
 const root53=$('studio'),top53=mk4('div','phoneTop'),dock53=mk4('div','phoneDock')
 $('bar').before(top53);transport44.after(dock53)
 const menu53=b4($('studio').querySelector('header'),'☰ Meny',()=>{
@@ -4218,7 +4295,7 @@ qplay42.onclick=()=>{
 stop53.onclick=()=>{cancel42();stop();pos=0;if(ready){player.seekTo(0,true);player.pauseVideo()}resync542();drawQueue42()}
 
 for(const [b,t] of [[qprev42,'Föregående'],[stop53,'Stopp'],[qnext42,'Nästa']])b.setAttribute('aria-label',t)
-function sync53(){
+function sync53(){titles57();
  name53.textContent=s?label56(s):'Välj låt'
  root53.dataset.source=mode();if(onstage)transport44.hidden=false
  note53.textContent=mode()==='yt'?'YouTube har en gemensam volym.':tracks.length?'M tystar spåret. S spelar solo.':'Inga ljudspår laddade.'
@@ -5079,7 +5156,74 @@ body.perform #studio:not(.movie) #deck #mixer{grid-column:1/-1}
 body.perform #studio #transport44:not([hidden]) nav{flex-shrink:0}
 #picker541 #pickerHead541{flex-wrap:wrap}
 body.theme56 #studio #reader:not(.guide56){background-image:none!important}
-body.theme56 #studio #reader.guide56{background-color:var(--bg56)!important}
+#studio #title57{display:none!important}
+body.perform #studio #title57,#studio #room #roomTitle57{display:block!important;position:sticky;top:0;z-index:7;flex:none;width:100%;margin:0;padding:7px 10px;text-align:left;overflow-wrap:anywhere;white-space:normal;line-height:1.24;font-size:clamp(17px,2vw,22px);font-weight:750;color:var(--fg56,#fff)!important;background:var(--bg56,#101116)!important;border-bottom:1px solid #83889455;letter-spacing:0;text-transform:none}
+body.perform #studio #title57:after{content:' ▾';color:var(--accent56,#baf563)}
+body.perform #studio #caption #songname,body.perform #studio>header #phoneTop #phoneTitle{display:none!important}
+#studio #room .roomtop{position:static}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+ body.perform #studio #title57{top:48px;min-height:0!important;padding:5px 6px}
+ body.perform #studio>header #phoneTop:before{content:'J.U.M.P';font:bold italic 16px system-ui;color:var(--accent56,#baf563);margin-right:auto}
+ body.perform #studio>header #phoneTop{justify-content:flex-end}
+}
+@media(max-width:360px){body.perform #studio>header #phoneTop:before{display:none}}
+#studio #layout431 #reader.guide56,#studio #room #studio4lyrics.guide56{position:relative;isolation:isolate;background-image:none!important;overflow-anchor:none;scroll-behavior:auto!important}
+#studio #layout431 #reader.guide56::before,#studio #room #studio4lyrics.guide56::before{content:'';position:absolute;pointer-events:none;z-index:-1;left:0;right:0;top:var(--from56);height:calc(var(--to56) - var(--from56));border-radius:8px;box-shadow:inset 3px 0 var(--accent56,#baf563);background:color-mix(in srgb,var(--accent56,#baf563) 16%,transparent)}
+#studio #settingsDialog514{width:min(94vw,560px);max-height:90dvh;overflow:auto;padding:16px;box-sizing:border-box}
+#studio #settingsDialog514 :is(section,nav,article,details,label,button,input){box-sizing:border-box;min-width:0;max-width:100%;height:auto;position:static;overflow-wrap:anywhere;white-space:normal}
+#studio #settingsDialog514 section{clear:both;padding:14px 0;margin:0;display:block}
+#studio #settingsDialog514 [hidden]{display:none!important}
+#studio #settingsDialog514 :is(nav,#elevation56:not([hidden])){display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:6px 0}
+#studio #settingsDialog514 button{min-height:40px;padding:8px 11px}
+#studio #settingsDialog514 details{margin-top:8px;max-height:none;overflow:visible}
+#studio #settingsDialog514 summary{padding:10px 0;cursor:pointer}
+#studio #settingsDialog514 #grid57{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0}
+#studio #settingsDialog514 #grid57 label{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:14px;padding:6px}
+#studio #settingsDialog514 #grid57 input{width:44px;height:36px;padding:2px;cursor:pointer}
+#studio #settingsDialog514 #storage56 progress{width:100%;display:block;margin:10px 0;accent-color:var(--accent56,#baf563)}
+#studio #settingsDialog514 #storage56 article{border-top:1px solid #8886;padding:10px 0}
+#studio #settingsDialog514 #storage56 input[type=number]{width:104px;min-height:44px;font:16px system-ui}
+#studio #settingsDialog514 #storage56 input[type=checkbox]{width:20px;height:20px}
+#studio #settingsDialog514 #storage56 nav label{display:flex;align-items:center;gap:5px}
+#studio #settingsDialog514 #storage56 nav button{margin-left:auto}
+#studio #group #publish{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#studio #group #mine57 .rack{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:10px;border:1px solid #8886;border-radius:12px;overflow-wrap:anywhere}
+#studio #roster button{display:inline-flex;align-items:center;gap:6px;padding:6px}
+body.theme56 #studio#studio :is(button,summary,label,#current553,#settingsDialog514 p,#times551 p,#roster button,.rack button,dialog button,#phoneDock button,#transport44 button){background:var(--panel56)!important;color:var(--fg56)!important;border-color:color-mix(in srgb,var(--fg56) 24%,transparent)!important}
+body.theme56 #studio#studio :is(button.hot,button[aria-pressed=true],button[aria-current=true],button:hover,button:focus-visible,#transport44 button.hot){background:var(--accent56)!important;color:var(--ink56)!important}
+body.theme56 #studio#studio :is(#settingsDialog514 section,#settingsDialog514 details,#settingsDialog514 article,#settingsDialog514 nav,#times551,#times551 header,#times551 footer,#personal,#group,#reader,.line){background-color:var(--bg56)!important;color:var(--fg56)!important}
+body.theme56 #studio#studio #reader .line{background:transparent!important}
+#studio #settingsDialog514 :is(#palette56,#storage56,#elevation56){padding:12px;border:1px solid #878a9544;border-radius:12px;margin:10px 0}
+#studio #settingsDialog514 #storage56>strong{display:block;margin:10px 0}
+#studio #settingsDialog514 #storage56>p{margin:6px 0}
+#studio #settingsDialog514 #storage56 article nav{display:grid;grid-template-columns:104px 1fr auto}
+#studio #settingsDialog514 #storage56 article nav label{grid-row:2;grid-column:1/3}
+#studio #settingsDialog514 #storage56 article nav button{grid-row:2;grid-column:3}
+#studio #settingsDialog514 #grid57 label{padding:6px;gap:4px}
+#studio #settingsDialog514>button:first-child{position:static}
+#studio #bandBody>label{display:block;width:100%;box-sizing:border-box}
+#studio #group #sharePick56{width:100%;max-width:100%;font-size:16px}
+#studio #group #roster{margin:6px 0 16px}
+#studio #personal #pic{width:100%;max-width:100%;min-width:0}
+#studio #personal nav label{max-width:100%;flex-wrap:wrap}
+body.theme56 #studio#studio :is(#group p,#personal p,#settingsDialog514 p,#current553,#room h3,#roomTitle57,#layout431 .line b){color:var(--fg56)!important;background:transparent!important}
+body.theme56 #studio#studio #phoneTop:before{color:var(--fg56)}
+body.theme56 #studio#studio #settingsDialog514 input[type=color]{background:var(--bg56);border:1px solid #8889}
+body.mixing #studio #room{max-height:calc(100dvh - 155px);overflow-y:auto;scroll-padding-top:120px}
+body.mixing #studio #room .transport{top:var(--titleHeight57,42px)}
+#studio #settingsDialog514 #storage56 article nav{display:grid!important;grid-template-columns:minmax(74px,104px) 1fr auto;gap:6px}
+#studio #settingsDialog514 #storage56 article nav label{padding:5px;font-size:14px}
+#studio #settingsDialog514 #storage56 article nav input[type=number]{border:1px solid #878a95;padding:8px}
+#studio #settingsDialog514 #storage56 article nav button{border:1px solid var(--accent56,#baf563)}
+#studio #settingsDialog514 #storage56 article nav button:focus-visible{outline:2px solid currentColor}
+@media(max-width:370px){#studio #settingsDialog514{padding:10px}#studio #settingsDialog514 #grid57 label{flex-direction:column}}
+#studio #settingsDialog514 #storage56 nav{scroll-margin-block:80px}
+#studio #settingsDialog514 #storage56 nav input{scroll-margin-block:100px}
+#studio #settingsDialog514 #storage56 article nav label{font-size:13px}
+#studio #settingsDialog514 #storage56 article nav button{min-width:64px}
+#studio #settingsDialog514 #storage56 article nav label input[type=checkbox]{flex-shrink:0}
+#studio #settingsDialog514 #storage56>strong{font-size:16px;line-height:1.35}
+
 body.theme56 #studio :is(#menus,#page41,#room,#layout431,.row41,.track,#group,#personal,#chatBox,#studio4lyrics,#studio4lines,#manual,#adminPanel,#settings503){color:var(--fg56)!important}
 body.theme56 #studio #layout431 :is(input,textarea,select),body.theme56 #studio :is(#page41,#menus,#manual,#room,#settingsDialog514) :is(input:not([type=color]),textarea,select,button){color:var(--fg56)!important;background-color:var(--panel56)!important}
 body.theme56 #studio :is(#page41,#menus,#manual,#room,#settingsDialog514) :is(button.hot,button[aria-pressed=true]){color:var(--ink56)!important;background-color:var(--accent56)!important}

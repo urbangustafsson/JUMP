@@ -320,117 +320,70 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <dialog id=manual aria-labelledby=helpTitle>
 <div class=helpTop><nav><h2 id=helpTitle>Hjälp i J.U.M.P</h2><button id=endHelp>Stäng ×</button></nav>
 <input id=helpQuery type=search aria-label="Sök i hjälpen" placeholder="Sök efter t.ex. ljud, tidsätt eller admin"></div>
-<div id=topics><details open><summary>5.10 · Reagera i bandchatten</summary><p>Tryck på 👍 för ett snabbt svar på ett eget eller någon annans inlägg. Välj ☺ + för fler symboler. Tryck igen för att ta bort din reaktion. Markerade symboler är dina. Visa vem listar namnen. Klockan räknar olästa meddelanden och andras reaktioner på dina inlägg. Öppna chatten och gå till slutet för att kvittera.</p></details>
-<details open><summary>5.10 · Hela bandets lagring</summary><p>Aktivera adminläge i Inställningar. Hela bandet visar alla filer i projektets Storage, även papperskorgen. En tagning som också används som ljudfil räknas en gång under tagningar. Databas och trafik ingår inte. Mätaren är grön under 70 %, gul från 70 % och röd från 90 % av den egna totalgränsen.</p><p>Granska oanvända filer öppnar en ny kontroll av ljudfiler. Välj filer manuellt och bekräfta. Nya och osäkra filer skyddas. För chattbilagor, öppna Rensa kopior, papperskorg och chattbilagor. Uppdatera översikt efter ändringar. Kontrollera databas testar även reaktioner och i adminläge översikten.</p></details><details open><summary>5.9 · Kom igång och hämta från Bandet</summary>
-<p>Öppna Låtbibliotek → Hämta från Bandet och välj Kopiera till mitt bibliotek. Din text och dina tider sparas separat. Ljud som ingick i delningen återanvänds.</p>
-<p>Välj + Ny låt och fyll i valfri titel. Den används för sökningar på Ultimate Guitar (UG), YouTube och Chordify. Klistra in text och ackord från UG och videolänken från YouTube → Dela → Kopiera länk. En egen MP3 kan importeras och separeras i stämmor.</p>
-<p>Visa inte igen sparas i profilen. Välj Visa introduktion för att ångra. I adminläge kan du öppna Administrera användare och välja Visa introduktion igen för en viss medlem. Ladda om sidan hos medlemmen.</p></details>
-<details><summary>Lagringsrensning och identiska ljud</summary>
-<p>Aktivera adminläge i Inställningar och välj Lagringsrensning → Analysera lagring. Analysen räknar varje ljudfil en gång. Gränsen avser den inställda ljudbudgeten. Chatt och övrigt projektutrymme ingår inte. Nya och ändrade filer skyddas i minst 24 timmar.</p>
-<p>Be alla spara, avsluta filjobb och stänga JUMP före rensning. Säkerhetskopiera ljudet separat. Under Visa oanvända filer väljer du filer och bekräftar raderingen. I papperskorgen ser du antal skyddade filer och möjlig besparing. Ljud raderas bara om du aktivt väljer det. Misslyckade raderingar kontrolleras med ny analys. En reserverad fil får bara raderas, aldrig återanvändas.</p>
-<p>Hitta dubbletter jämför innehållet i äldre filer med samma storlek på servern. Det kan ta tid och använda trafik. Välj vilken fil som ska behållas. När två filer slås samman behåller berörda användare läsrätt. Endast den kvarvarande filens ägare får dela ljudet vidare. En aktiv delning får inte flyttas till en annan ägare. Avsluta delningen först eller byt plats på filerna. Krockar avbryter åtgärden. Ladda om berörda enheter efter sammanslagning.</p></details>
-<details open><summary>6.1 · Local Engine – MP3 och stämmor</summary><p>Välj Local Engine · ljudjobb i Låtbiblioteket. Sök på YouTube från bibliotekets separata sökruta eller dialogens söklänk, välj Dela → Kopiera länk för eget/tillåtet material. Du kan också välja en befintlig låt med egen sparad originalmix i JUMP; för en ny lokal fil, importera originalet i JUMP först. Välj Endast MP3 eller 2, 4 respektive 6 stämmor och 128, 192 eller 320 kbit/s. Två stämmor visas som Sång och Övrigt (instrumental) i mixern. Fyra stämmor omfattar sång, bas, trummor och övrigt. Sex innehåller även gitarr och piano.</p><p>Välj spara lokalt på motorns dator, spara i JUMP eller båda. Lokal lagring använder den målmapp som valts på motorns dator, inte telefonens lagring. En ny privat låt med originalmix och stämmor skapas vid JUMP-lagring; befintliga låtar ändras inte. Läs in biblioteket igen när jobbet är klart. Ingen installation behövs på telefonen. Endast egna jobb. Jobb som kräver separering väntar tills en motor med kompatibel separat AI-modul ansluter. Autostart och ikon i meddelandefältet ingår ännu inte.</p><p>På Windows förbereds den portabla motorn en gång med PREPARE-PORTABLE.cmd och körs sedan med STARTA-MOTOR.cmd. Python behöver inte installeras. Se leveransens README för den separat granskade Demucs-modulen, modellfiler, lokal filsparning utan JUMP och macOS. Äldre motor 1.0 måste ersättas efter databasuppdatering 6.1.0.</p></details><details><summary>5.10 · Kontrollera databasen</summary><p>Öppna Inställningar → Kontrollera databas för att testa chatt, notiser och introduktion. I adminläge testas även totalgräns och lagringsanalys. Kontrollera serverfunktionen jump-storage separat. Vid saknad funktion kan administratören köra KONTROLL-5.10.0.sql i Supabase. Vanliga meddelanden fungerar även med 5.7. Om kolumnen för omnämnanden saknas kan du välja att skicka texten utan särskild @-avisering.</p></details><details open><summary>5.8 · Dela, omnämna och rensa</summary>
-<p>Markera egna ljud och tryck Dela med Bandet. När samma original redan delas ändras knappen till Uppdatera delning. Den senaste delningen ersätts. Redan sparade kopior behåller sin version. Hämta listan igen läser om Bandet utan att spara. Om en ruta är grå saknas egna sparade ljud i kategorin. Lånade filer följer inte med.</p>
-<p>Skriv @ i början av ett ord. Välj ett namn, @alla eller @bandet med tryck eller piltangenter och Enter. Escape stänger förslagen. Du kan välja flera personer. Meddelandet är synligt för hela bandet. Ett @ vid klockans antal olästa och en markerad rad visar att du nämnts.</p>
-<p>Profil → Inställningar → Aktivera adminläge. Totalgränsen är en varning för summan av alla personliga gränser, även inaktiva konton. Standard är 1 000 MB. Spara totalgräns ändrar endast varningen. Rensa visar hämtade kopior, papperskorg och chattbilagor. Kontrollera datum och användare. Flytta en kopia till papperskorgen innan den raderas permanent. Som standard behålls ljudet. Vid permanent radering kan du även välja oanvända filer. Radering av en chattbilaga tar bort filen men behåller inlägget. Be berörda medlemmar spara och ladda om efter rensning.</p></details><details open><summary>5.7 · Spelare och Studio</summary>
-<p>Öppna en låt och välj Ljudfil eller YouTube. Dra i det långa reglaget ovanför texten för att spola. Det korta Output-reglaget styr lyssningen. På iPhone kan YouTube kräva telefonens volymknappar. Om videon blockeras, öppna Mixer → Visa video på mobilen och starta den där.</p>
-<p>Under texten finns Föregående, Spela/Pausa, Stopp och Nästa. Stopp går till början. I helskärm går det också att trycka på texten för att spela eller pausa. I vanlig vy spolar en tidsatt rad till sin tid.</p>
-<p>Följ text markerar tre rader i Spelaren, helskärm och Studions textvy. Markeringen glider mot nästa tidsatta rad. Saknas tider uppskattas läget efter låtens längd. För att återanvända YouTube-tider väljer du Ljudfil → Ändra tider → Hämta YouTube-tider. På mobilen finns Ändra tider under Aa · Mer. Knappen visas när sparade YouTube-tider matchar radantalet. Kontrollera intro och slut. Ändra tiderna vid behov och välj Spara tider. Återställ ångrar förslaget innan du sparar. YouTube-tiderna påverkas inte. I Spelaren ger manuell rullning en kort paus i automatisk rullning.</p>
-<p>Låtrubriken ligger kvar när texten rullar. Tryck på rubriken i Spelaren för att byta låt. När du startat en setlista begränsas urvalet. Välj Alla låtar för att återgå. I Studio kan du använda listan Aktuell låt.</p></details>
-<details><summary>Låtinformation, versioner och sökning</summary>
-<p>Grönt visar ljud, blått stämmor och rött YouTube. Varje källa visar sin tidsättning. Välj Ny låt eller ⋮ → Låtinformation. Namn, artist, album och version är frivilliga. Namn och artist sparas som Låtnamn - Artist. Kontrollera ordningen i äldre titlar före sparande. Identiska uppgifter ger en varning. Du kan spara ändå.</p>
-<p>Sök efter titel, artist, album, version, skapare eller datum i formatet ÅÅÅÅ-MM-DD. Välj sortering vid sökfältet. För äldre låtar avser datumet övergången till 5.6.</p></details>
-<details><summary>Dela låtar och hantera Bandet</summary>
+<div id=topics><details id="start62"><summary>Kom igång</summary><p><b>Ditt låtbibliotek är personligt.</b> För att få en annan medlems låt i din lista behöver medlemmen först dela den. Välj <b>Hämta från Bandet → Kopiera till mitt bibliotek</b>. Du kan ändra din version själv. Du behåller den även när delningen avslutas.</p><p><b>Skapa själv.</b> Välj + Ny låt och skriv valfri titel. Titeln används för sökningar på Ultimate Guitar (UG), YouTube och Chordify. Hämta text och ackord från UG och klistra in videolänken från YouTube → Dela → Kopiera länk.</p><p>Du kan också importera en egen MP3 och dela upp den i stämmor. Fler tips finns i Hjälp → Kom igång.</p></details>
+<details><summary>Låtbibliotek · sök och markera flera</summary><p>Sök på titel, artist, album, version, skapare eller datum. Antalet träffar visas vid sökfältet. Välj × eller Visa alla låtar för att rensa filtret. Välj Markera flera, kryssa i låtar och flytta dem till papperskorgen. Markera alla gäller de synliga träffarna. Ny sökning eller sortering nollställer markeringen. Återställ via Hantera filer och papperskorg.</p></details><details><summary>Spelaren · Spelaren på mobilen</summary><p>Tryck på en låttitel för text och ackord eller på ▶ för att spela. Öppna Kö för setlistor. Mixer styr ljudet och visar M och S för separata spår. För YouTube finns videon under Mixer. Aa · Mer innehåller textstorlek, ljudkälla och tidsättning. Helskärm fyller appytan med text. Tryck Avsluta för att få tillbaka kontrollerna.</p></details><details><summary>Spelaren · Välj låt och byt namn i Spelaren</summary><p>Tryck på låtrubriken. Överst kan du ändra namnet på den aktuella låten med Byt namn. Sök på låt eller artist och välj en rad för att öppna låten. Uppspelningen startar när du trycker på Spela. Tryck på klockan vid profilen för att öppna bandchatten.</p></details><details><summary>Spelaren · YouTube, Spela med och helskärm</summary>
+<p>Välj <b>Sök på YouTube</b> vid videon, kopiera videolänken och klistra in den i appen. Tryck Visa. Om en video inte tillåter inbäddning, välj en annan. Länken används för uppspelning.</p>
+<p>I spelläget väljer du YouTube, Ljudfil eller Endast text. A− och A+ ändrar textstorlek. Använd Helskärm där det stöds och välj Låtbibliotek i huvudmenyn för att redigera en låt. Välj Ljudfil för att visa mixern och stämmorna.</p></details><details><summary>Spelaren · Volym, Output, M och S</summary>
+<p>Använd Mix / Spår när båda finns. På mobilen öppnar du Mixer för Output och Mix / Spår. Dra reglagen för balans. <b>M</b> tystar spåret. <b>S</b> spelar bara valda solospår. Klicka på spårnamnet i Spelaren för att hämta originalfilen.</p>
+<p><b>Output</b> i Spelaren och <b>Master Out</b> i Studio styr lyssningen för alla appens ljudspår och sparas på enheten. YouTube har egen volym. Studions <b>Master</b> påverkar även WAV-exporten. Vid tystnad, kontrollera båda reglagen, M och S samt datorns ljudutgång.</p></details><details><summary>Spelaren · Spelkö – nästa, föregående, autoplay och repeat</summary><p>Öppna Spelaren och fäll ut Spelkö högst upp. Hela kön visas, även tidigare spelade låtar. Klicka på en låt för att spela den direkt. Den aktuella låten markeras. Slumpa växlar mellan slumpad och ursprunglig ordning under sessionen. Knappen ↻ 1 vid en låt spelar och upprepar den. Starta en setlista eller lägg till låtar från biblioteket. Använd Spela, Stopp, Nästa och Föregående. Autoplay startar nästa låt när aktuell låt tar slut. Välj paus mellan låtar och repeat för en låt eller hela kön.</p><p>Ändra ordning med pilarna eller dra och släpp. Kryss tar bort en köpost. Rensa kö tar bort kommande låtar. Spara som setlista sparar kön som en lista. Källval kan ändras även i kön utan att ändra ursprunglig setlista. Efter byte av aktuell källa kan du behöva trycka Spela. Kön sparas lokalt per konto och enhet.</p><p>Om vald källa saknas, välj annan källa eller Nästa. YouTube kan blockera inbäddning eller automatisk uppspelning, särskilt på iPhone. tryck Spela vid behov.</p></details><details><summary>Spelaren · Bakgrundsljud på mobilen</summary><p>På mobil förbereds bakgrundsljud automatiskt när du spelar en ljudfil i Spelaren. Vänta tills förberedelsen är klar. Om mobilen kräver ett extra tryck, följ meddelandet i Spelaren. Vid behov finns även Aa · Mer → Bakgrundsljud. Automatiken gäller låtar upp till 15 minuter utan Click, loop eller aktiv ljudingång. Du kan nu prova att låsa skärmen eller byta app. Telefonen avgör om ljudet fortsätter. Läget spelar den aktuella låten en gång och använder en tillfällig stereofil på enheten. Setlistan fortsätter inte automatiskt. Gå tillbaka till Spelaren för att ändra mixen. YouTube styr sin egen uppspelning.</p></details><details><summary>Spelaren · Håll skärmen vaken och undvik skärmsläckaren</summary><p>Välj <b>Skärm</b> i menyn eller vid låtnamnet i spelläget. Automatiskt håller skärmen vaken under Spela med, helskärm, uppspelning och inspelning. På mobilen är Alltid på standard. Alltid på gäller även när du läser eller redigerar i en synlig flik. Av följer enhetens inställningar.</p><p>Grönt visar att webbläsaren håller skärmen vaken. Grått betyder vänteläge eller avstängt. Vid orange punkt, öppna Skärm för mer information. Appen försöker aktivera funktionen igen när du kommer tillbaka. Strömsparläge eller enhetens regler kan hindra den. Valet sparas per konto i webbläsaren.</p></details><details><summary>Text och ackord · Ackord, text, Ultimate Guitar och Chordify</summary>
+<p>Ange låttiteln och välj söktjänst. Sökningen öppnas i en ny flik. Klistra in text eller välj <b>Öppna text / LRC</b>. En LRC-fil kan innehålla färdiga tider. Import ersätter den aktuella texten och manuella tider.</p>
+<p>Skriv exempelvis [Am]före ett ord. I ackordbladet klickar du på bokstaven för att lägga till eller ändra ackordet. Töm rutan för att ta bort det. <b>Redigera text</b> återgår till textfältet. Använd Skriv ut eller Hämta text med ackord för en egen kopia.</p></details><details><summary>Text och ackord · Tidsätt och Följ text</summary><p>I Spelarens helskärmsläge kan du trycka på texten eller ackorden för att spela, pausa och fortsätta. Dra för att bläddra. Stopp går tillbaka till början. Lämna helskärm för att spola genom att trycka på en tidsatt rad. Vid tidsättning väljer ett tryck fortfarande rad.</p><p>Låtbiblioteket visar mix, stämmor och länkade källor. Varje källa visar hur många textrader som har tider. Automatisk följning räknas inte som tidsättning.</p><p>Välj Ljudfil eller YouTube i Spelaren och öppna Ändra tider. Skriv rätt tid eller töm ett fält. Rensa alla tar bort tiderna för vald källa först när du sparar och bekräftar. Återställ ångrar ändringar före sparandet. Mix och stämmor delar tidsättning.</p>
+<p>Välj rätt ljudkälla och vänta tills den laddats. Tryck <b>Tidsätt</b> för att starta. Tryck mellanslag eller Markera rad när den inramade raden börjar. Ångra tar tillbaka en markering. Klicka på en rad för att välja var du vill fortsätta. Avsluta med Klar.</p>
+<p><b>Följ text</b> använder sparade radtider i Spelaren och Helskärm. Auto rullar efter låtens längd när tider saknas. På + Auto uppskattar mellanrummen vid delvis tidsatt text. Uppskattningarna sparas inte. På mobilen finns reglaget under Aa · Mer. Rulla själv för att pausa följningen i drygt tre sekunder under uppspelning. Klicka på en tidsatt rad för att spola. Videon och ljudfilen har separata tider. Ändrat antal textrader kan nollställa tiderna. Äldre delningar kan behöva delas på nytt.</p></details><details><summary>Text och ackord · iPhone och surfplatta – textföljning</summary><p>Öppna Spela med eller Studions textvy. Välj rätt ljudkälla och aktivera Följ text där kontrollen finns. Texten behöver vara tidsatt för just den källan. YouTube och ljudfil har separata tider. Om uppspelning blockeras efter låtbyte, tryck Spela. Vid problem med scrollning, kontrollera först att aktuell rad markeras och att rätt källa är vald.</p></details><details><summary>Setlistor · Setlistor – skapa, ordna och välj ljudkälla</summary><ol><li>Öppna Setlistor och välj Ny setlista. Ange namn.</li><li>Välj en låt och tryck Lägg till. Ändra ordning med pilarna eller dra och släpp.</li><li>Välj Auto, Ljudfil eller YouTube för varje låt. Auto prioriterar importerade ljudspår och använder annars YouTube. Valet sparas i setlistan.</li><li>Välj Spela setlista eller Spela härifrån för att starta vid en viss låt.</li></ol><p>Setlistor sparas per konto i molnet. Att ta bort en låt ur listan raderar inte låten ur biblioteket.</p></details><details id="queue504"><summary>Setlistor · Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details><details><summary>Bandet · Bandet, dela låtar och hämta kopior</summary><p>Medlemmar ser sina egna bibliotek. Delningar visas under Bandet och hamnar i din lista först när du kopierar låten.</p>
+<p>Välj låt och öppna <b>Bandet</b>. Kryssa i mix och separata spår eller egna tagningar om de ska följa med. Kontrollera låtens namn på knappen Dela med Bandet och tryck på den. Ljudet delas i original, även bortklippta delar. Text, ackord, tempo, länk och tider för delade källor följer med.</p>
+<p>Visa text eller välj Kopiera till mitt bibliotek. Du redigerar din egen version. Ljudet ligger kvar hos filägaren. Använd Uppdatera delning för att ändra det som andra kan hämta. Befintliga kopior ändras inte. Sluta dela tar bort bandets post. När du raderar originallåten avslutas kopplade delningar. Äldre delningar kan behöva tas bort manuellt.</p></details><details><summary>Bandet · Dela låtar och hantera Bandet</summary>
 <p>Välj ⋮ → Dela med Bandet i biblioteket eller öppna Bandet och välj en låt. Kontrollera titel och kryssa i ljud och eventuella tagningar. Bekräfta först när du vill dela. Välj Kopiera till mitt bibliotek för en egen version. Text och tider sparas separat. Ljudet återanvänds från originalet och tar ingen extra plats i din kvot. Endast ljudets ägare kan dela det vidare. Tryck på en annan profilbild i Bandet för att öppna den gemensamma chatten. Mina hämtade kopior visar kopior som sparats från och med 5.6.</p>
-<p>Den som delade låten kan sluta dela. En administratör i adminläge kan ta bort andras delningar. Privata kopior påverkas inte.</p></details>
-<details><summary>Färger, lagring och adminläge</summary>
-<p>Välj bild finns direkt under profilbilden i Min profil. Under Profil → Inställningar finns Mörkt, Ljust och egna färger. Återställ väljer standardtemat. Färgerna sparas per konto i den här webbläsaren.</p>
-<p>Min lagring visar ljudfiler per låt, även papperskorgen. En fil kan användas av flera låtar. Varje låt visar storleken på alla sina ljud. Totalen räknar dina egna filer en gång. Öppna Bandet → Mina delningar för att se MB och välja Sluta dela. Redan sparade kopior behåller åtkomsten så länge filen används. Rensa via Lagringsrensning i adminläge. Ta inte bort filer manuellt i Storage.</p>
-<p>Behöriga administratörer kan aktivera adminläge i tio minuter, ändra gränser i MB och låsa nya låtar och uppladdningar utan att hindra uppspelning. Antalet skapade låtar räknar aktiva original efter registrerad skapare. Papperskorgen och märkta importer från Bandet räknas bort. Välj Spara vid respektive MB-gräns eller Ändra gräns i Administrera användare. Avsluta adminläget när du är klar.</p></details>
-<details><summary>Låtstatus, laddning och FX</summary>
+<p>Den som delade låten kan sluta dela. En administratör i adminläge kan ta bort andras delningar. Privata kopior påverkas inte.</p></details><details><summary>Chatt · Reagera i bandchatten</summary><p>Tryck på 👍 för ett snabbt svar på ett eget eller någon annans inlägg. Välj ☺ + för fler symboler. Tryck igen för att ta bort din reaktion. Markerade symboler är dina. Visa vem listar namnen. Klockan räknar olästa meddelanden och andras reaktioner på dina inlägg. Öppna chatten och gå till slutet för att kvittera.</p></details><details><summary>Chatt · Chatt, olästa meddelanden och bilagor</summary>
+<p>Välj 😀 för att infoga en emoji vid markören. Datoraviseringar kan aktiveras i chatten när webbläsaren stöder det. Håll appen öppen. Bakgrundsflikar kan uppdateras långsammare. Den röda siffran visar andras olästa meddelanden. Öppna Chatt och rulla längst ned för att markera som läst. Chatten kontrolleras ungefär var fjärde sekund när sidan är synlig. Visa äldre meddelanden hämtar mer historik.</p>
+<p>Skriv ett meddelande eller välj Bifoga fil. Över 5 MB får du bekräfta. Tryck Skicka. Klockan vid profilen visar antalet olästa meddelanden och öppnar chatten. JPG, PNG, GIF och WebP upp till 5 MB visas i chatten när du rullar fram till dem. Tryck på filnamnet för att hämta originalet. Alla i bandet kan läsa. Du kan ta bort egna inlägg och tillhörande bilagor. Redan nedladdade kopior finns kvar.</p></details><details><summary>Låtbibliotek · Låtinformation, versioner och sökning</summary>
+<p>Grönt visar ljud, blått stämmor och rött YouTube. Varje källa visar sin tidsättning. Välj Ny låt eller ⋮ → Låtinformation. Namn, artist, album och version är frivilliga. Namn och artist sparas som Låtnamn - Artist. Kontrollera ordningen i äldre titlar före sparande. Identiska uppgifter ger en varning. Du kan spara ändå.</p>
+<p>Sök efter titel, artist, album, version, skapare eller datum i formatet ÅÅÅÅ-MM-DD. Välj sortering vid sökfältet. För äldre låtar avser datumet övergången till 5.6.</p></details><details><summary>Låtbibliotek · Låtstatus, laddning och FX</summary>
 <p>Grönt visar ljudfilens tidsättning, blått antalet separata stämmor och rött YouTube med egen tidsättning. Ljudfil och YouTube visar tidsatt när minst en rad har en tid för respektive källa. Annars visas ej tidsatt. Antalet rader finns i tidsättningsverktyget. Öppna Ändra tider i Spelaren för att rätta dem.</p>
 <p>Vid låtbyte visar Laddar ljud vilken fil som hämtas och avkodas. Stapeln räknar färdiga filer. Vänta tills den försvinner. För YouTube finns tidsreglage och Output ovanför texten. I helskärm kan du trycka på texten för att pausa eller fortsätta.</p>
 <p>Öppna Inställningar och tryck på Visa Studio för att fälla ut alternativen. Automatiskt döljer Studio på telefoner. Valet sparas per konto.</p>
 <p>Öppna FX på ett spår i Studio. Växla Effekter på medan låten spelas för att jämföra med originalet. Värdena finns kvar när effekterna är av. Avsluta inspelning innan du ändrar FX.</p>
-<p>Ta bort låt flyttar låten till papperskorgen och tar bort den ur spelkön. Återställ den via Hantera filer och papperskorg.</p></details><details open><summary>Kom igång – navigering och första låten</summary><p><b>Låtbibliotek</b> är startsidan och visar dina låtar, <b>Setlistor</b> hanterar sparade listor, <b>Spelaren</b> används för repetition och uppspelning och <b>Studio</b> för ljudspår och inspelning. Bandet och Chatt har egna knappar. Hjälp och Inställningar finns i huvudmenyn. På dator finns även Verktyg. Administration finns under profilen för behöriga.</p><ol><li>Välj Ny låt i biblioteket och ange artist och titel.</li><li>Importera ljud eller ange en YouTube-länk och tryck Visa.</li><li>Lägg in text och ackord. Använd Spela med och Tidsätt för att synkronisera.</li><li>Vänta tills ändringarna sparats.</li></ol></details><details id="studio504"><summary>Studio – från första spåret till färdig mix</summary><p><b>Varje låt är en egen arbetsyta med ljudspår, tagningar, mix, text och ackord. Välj låt i rubriken. Låt → Spara låt och tagningar sparar även lokala inspelningar. Vid osparat arbete kan du spara eller avbryta låtbytet. Import lägger till ett spår vid markören. Export skapar en separat WAV-mix. I Delad vy eller Text + ackord följer Följ text radtiderna för ljudfilen eller en tidsatt LRC-fil. Ackorden följer respektive textrad. Tider från YouTube gäller inte automatiskt för ljudfilen. Studio är främst avsedd för PC och Mac.</b> Under Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.</p>
+<p>Ta bort låt flyttar låten till papperskorgen och tar bort den ur spelkön. Återställ den via Hantera filer och papperskorg.</p></details><details><summary>Låtbibliotek · Låtbibliotek och papperskorg</summary><p>Öppna trepunktsmenyn på en låtrad för att byta namn, öppna Studio, lägga i kön eller ta bort låten. Borttagning kräver bekräftelse. Hantera filer och papperskorg visar borttagna låtar och återställning. Ljudfiler raderas inte när låten flyttas till papperskorgen. Vid samma låtnamn får du välja om en separat version ska sparas. Setlistor behåller sina referenser så att återställda låtar kan återkomma.</p>
+<p>Spelaren öppnar din senaste låt. Ändringar sparas automatiskt. <b>Spara nu</b> startar sparandet direkt. Vänta på Sparat innan du laddar om. Lokala tagningar och förhandslyssningar kan försvinna vid F5.</p>
+<p>Återställning delar inte låten igen. Vid konflikt mellan enheter, hämta först text och ljud du vill behålla. Ladda sedan om för att öppna den sparade versionen.</p></details><details id="studio504"><summary>Studio · Studio – från första spåret till färdig mix</summary><p><b>Varje låt är en egen arbetsyta med ljudspår, tagningar, mix, text och ackord. Välj låt i rubriken. Låt → Spara låt och tagningar sparar även lokala inspelningar. Vid osparat arbete kan du spara eller avbryta låtbytet. Import lägger till ett spår vid markören. Export skapar en separat WAV-mix. I Delad vy eller Text + ackord följer Följ text radtiderna för ljudfilen eller en tidsatt LRC-fil. Ackorden följer respektive textrad. Tider från YouTube gäller inte automatiskt för ljudfilen. Studio är främst avsedd för PC och Mac.</b> Under Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.</p>
 <ol><li>Välj en låt med ljud i Låtbibliotek och öppna Studio. Saknas ljud kan du använda Låt → Importera ljud. En YouTube-länk ger inga redigerbara spår.</li>
 <li>Välj Ljudspår för att se vågformer eller Delad vy för att följa texten samtidigt. Klicka i vågformen där du vill börja. Prova att spela upp och tysta originalgitarren med M om du har separata stämmor.</li>
 <li>Öppna Inspelning → Ljudingång. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.</li>
 <li>Spela in en kort tagning, stoppa och lyssna. Välj <b>Spara tagningar i biblioteket</b> innan du byter låt eller laddar om. Kontrollera att sparandet är klart.</li>
-<li>Justera volym och panorering i Mixer. Välj Spår → Effekter för efterbearbetning. Växla Effekter på under uppspelning för att jämföra ljudet. Reglagen aktiverar effekterna när du släpper dem. VST3 i Audio Engine gäller ljudingången. Befintliga spår använder Studions inbyggda effekter. Exportera WAV-mix ger en färdig stereofil. Spara även tagningarna om du vill fortsätta redigera.</li></ol><p>Sök i hjälpen efter <b>medhörning</b>, <b>loop</b>, <b>VST3</b> eller <b>ordna</b> för mer information.</p></details>
-<details><summary>Bakgrundsljud på mobilen</summary><p>På mobil förbereds bakgrundsljud automatiskt när du spelar en ljudfil i Spelaren. Vänta tills förberedelsen är klar. Om mobilen kräver ett extra tryck, följ meddelandet i Spelaren. Vid behov finns även Aa · Mer → Bakgrundsljud. Automatiken gäller låtar upp till 15 minuter utan Click, loop eller aktiv ljudingång. Du kan nu prova att låsa skärmen eller byta app. Telefonen avgör om ljudet fortsätter. Läget spelar den aktuella låten en gång och använder en tillfällig stereofil på enheten. Setlistan fortsätter inte automatiskt. Gå tillbaka till Spelaren för att ändra mixen. YouTube styr sin egen uppspelning.</p></details><details><summary>Spelaren på mobilen</summary><p>Tryck på en låttitel för text och ackord eller på ▶ för att spela. Öppna Kö för setlistor. Mixer styr ljudet och visar M och S för separata spår. För YouTube finns videon under Mixer. Aa · Mer innehåller textstorlek, ljudkälla och tidsättning. Helskärm fyller appytan med text. Tryck Avsluta för att få tillbaka kontrollerna.</p></details><details><summary>Välj låt och byt namn i Spelaren</summary><p>Tryck på låtrubriken. Överst kan du ändra namnet på den aktuella låten med Byt namn. Sök på låt eller artist och välj en rad för att öppna låten. Uppspelningen startar när du trycker på Spela. Tryck på klockan vid profilen för att öppna bandchatten.</p></details><details id="queue504"><summary>Spelaren – starta en setlista och redigera låten</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details>
-
-<details id="youtubeHelp4410"><summary>YouTube – problem med uppspelning</summary><p>Tryck Spela i videon. Vid krav på inloggning, öppna YouTube i samma webbläsarprofil, logga in och ladda om videon i JUMP. Om inbäddning blockeras, öppna videon på YouTube eller välj en annan källa. Extern uppspelning följer inte JUMP:s tidsmarkeringar.</p></details>
-
-<details><summary>Setlistor – skapa, ordna och välj ljudkälla</summary><ol><li>Öppna Setlistor och välj Ny setlista. Ange namn.</li><li>Välj en låt och tryck Lägg till. Ändra ordning med pilarna eller dra och släpp.</li><li>Välj Auto, Ljudfil eller YouTube för varje låt. Auto prioriterar importerade ljudspår och använder annars YouTube. Valet sparas i setlistan.</li><li>Välj Spela setlista eller Spela härifrån för att starta vid en viss låt.</li></ol><p>Setlistor sparas per konto i molnet. Att ta bort en låt ur listan raderar inte låten ur biblioteket.</p></details>
-<details><summary>Gemensamt sidhuvud och navigering</summary><p>Klicka på J.U.M.P-loggan för att gå till Låtbibliotek. Samma meny visas i Spelaren. Gå till din profil → Inställningar → Visa Studio för att välja Automatiskt, Visa alltid eller Dölj alltid. Hela spelkön ligger bredvid texten på större skärmar och kan fällas ihop på mobilen.</p></details><details><summary>Spelkö – nästa, föregående, autoplay och repeat</summary><p>Öppna Spelaren och fäll ut Spelkö högst upp. Hela kön visas, även tidigare spelade låtar. Klicka på en låt för att spela den direkt. Den aktuella låten markeras. Slumpa växlar mellan slumpad och ursprunglig ordning under sessionen. Knappen ↻ 1 vid en låt spelar och upprepar den. Starta en setlista eller lägg till låtar från biblioteket. Använd Spela, Stopp, Nästa och Föregående. Autoplay startar nästa låt när aktuell låt tar slut. Välj paus mellan låtar och repeat för en låt eller hela kön.</p><p>Ändra ordning med pilarna eller dra och släpp. Kryss tar bort en köpost. Rensa kö tar bort kommande låtar. Spara som setlista sparar kön som en lista. Källval kan ändras även i kön utan att ändra ursprunglig setlista. Efter byte av aktuell källa kan du behöva trycka Spela. Kön sparas lokalt per konto och enhet.</p><p>Om vald källa saknas, välj annan källa eller Nästa. YouTube kan blockera inbäddning eller automatisk uppspelning, särskilt på iPhone; tryck Spela vid behov.</p></details>
-<details id="mix504"><summary>Studio – ordna och dölj spår</summary><p>Standardordningen är Sång, Gitarr, Bas, Trummor, Piano och Övrigt. Egna tagningar följer efter stämmorna. I Ordna och dölj spår sparas dina val per låt. Standardordning behåller dolda spår. Visa alla behåller ordningen.</p><p>Öppna Studio för aktuell låt. Välj Ljudspår, Delad vy eller Text + ackord. Mixer visar eller döljer mixkontrollerna. Zoom ändrar tidslinjen. Under Ordna och dölj spår väljer du vilka spår som syns. Du kan även dölja mutade spår och visa alla igen. Att dölja ett spår ändrar inte ljudet; använd M för att tysta eller S för solo. Spårval sparas i ditt låtbibliotek.</p><p>Master Out styr lyssningsvolymen och påverkar inte WAV-exporten. Studions Master styr mixnivån. Använd menyerna Låt, Redigera, Spår, Inspelning och Visa för ytterligare funktioner.</p></details>
-<details><summary>iPhone och surfplatta – textföljning</summary><p>Öppna Spela med eller Studions textvy. Välj rätt ljudkälla och aktivera Följ text där kontrollen finns. Texten behöver vara tidsatt för just den källan. YouTube och ljudfil har separata tider. Om uppspelning blockeras efter låtbyte, tryck Spela. Vid problem med scrollning, kontrollera först att aktuell rad markeras och att rätt källa är vald.</p></details>
-<details><summary>Google, Microsoft och kopplade konton</summary><p>Välj Google eller ett privat Microsoft-konto vid inloggningen. Använd samma e-postadress som på din befintliga profil. Ett helt nytt konto måste godkännas av en administratör innan du kan öppna bandet. Försök igen efter godkännandet.</p><p>För att lägga till en annan inloggning, logga först in på rätt profil och öppna Min profil → Kopplade konton. Välj Koppla och slutför i samma flik. Kontrollera att profilen och låtarna stämmer. En metod som hör till någon annans konto kan inte flyttas här.</p><p>Admin ser en röd siffra för nya profiler. Kontrollera att adressen tillhör en bandmedlem innan du godkänner. Godkända börjar som vanliga medlemmar.</p></details>
-<details><summary>Inloggning, profil och lösenord</summary>
-<p>Öppna din inbjudan och ange ett eget lösenord. En administratör måste aktivera profilen. Du är kvar i sessionen efter F5. Med <b>Kom ihåg mig</b> kan du även återvända när du stängt webbläsaren. Avmarkera på delad dator och logga alltid ut där. Knappen Logga ut finns bredvid profilbilden högst upp i alla vyer.</p>
-<p>Klicka på ditt namn för att byta lösenord, välja profilbild eller ändra inställningar. Logga ut finns vid profilen. Bilden beskärs till en kvadrat och visas för bandet. Om sessionen löper ut kan du behöva logga in igen.</p></details>
-<details><summary>Låtbibliotek och papperskorg</summary><p>Öppna trepunktsmenyn på en låtrad för att byta namn, öppna Studio, lägga i kön eller ta bort låten. Borttagning kräver bekräftelse. Hantera filer och papperskorg visar borttagna låtar och återställning. Ljudfiler raderas inte när låten flyttas till papperskorgen. Vid samma låtnamn får du välja om en separat version ska sparas. Setlistor behåller sina referenser så att återställda låtar kan återkomma.</p>
-<p>Spelaren öppnar din senaste låt. Ändringar sparas automatiskt. <b>Spara nu</b> startar sparandet direkt. Vänta på Sparat innan du laddar om. Lokala tagningar och förhandslyssningar kan försvinna vid F5.</p>
-<p>Återställning delar inte låten igen. Vid konflikt mellan enheter, hämta först text och ljud du vill behålla. Ladda sedan om för att öppna den sparade versionen.</p></details>
-<details><summary>Importera, separera och hämta ljud</summary>
-<p><b>Importera ljud eller video</b> för en vanlig mix. <b>Separera i webbläsaren</b> delar upp ljudet i sång, gitarr, bas, trummor, piano och övrigt. Första gången hämtas en modell på cirka 285 MB. Håll fliken öppen tills alla filer sparats.</p>
-<p><b>Extrahera enbart MP3</b> hämtar ljudet ur en lokal fil. Välj Spara ljud i biblioteket om resultatet är en förhandslyssning. Vid fel, hämta ZIP innan du stänger. Packa upp ZIP och markera mixen och spåren tillsammans i <b>Importera mix och spår</b>. ZIP innehåller originalspåren utan egna tagningar och effekter.</p></details>
-<details><summary>Ljudfiler, lagring och flytt mellan låtar</summary>
-<p>Öppna <b>Låtbibliotek → Hantera filer och papperskorg → Hantera ljudfiler</b> för att provlyssna, ändra visningsnamn eller välja en ersättningsfil. Välj mållåt innan du flyttar eller kopierar ljud. Mix och stämmor följs åt. Text och tagningar stannar kvar.</p>
-<p><b>Koppla loss</b> lämnar filerna i lagringen. Använd Ångra om den är tillgänglig. <b>Visa lagring</b> visar storlek och låtkopplingar. En fil utan koppling kan användas som mix.</p></details>
-<details><summary>Ackord, text, Ultimate Guitar och Chordify</summary>
-<p>Ange låttiteln och välj söktjänst. Sökningen öppnas i en ny flik. Klistra in text eller välj <b>Öppna text / LRC</b>. En LRC-fil kan innehålla färdiga tider. Import ersätter den aktuella texten och manuella tider.</p>
-<p>Skriv exempelvis [Am]före ett ord. I ackordbladet klickar du på bokstaven för att lägga till eller ändra ackordet. Töm rutan för att ta bort det. <b>Redigera text</b> återgår till textfältet. Använd Skriv ut eller Hämta text med ackord för en egen kopia.</p></details>
-<details><summary>YouTube, Spela med och helskärm</summary>
-<p>Välj <b>Sök på YouTube</b> vid videon, kopiera videolänken och klistra in den i appen. Tryck Visa. Om en video inte tillåter inbäddning, välj en annan. Länken används för uppspelning.</p>
-<p>I spelläget väljer du YouTube, Ljudfil eller Endast text. A− och A+ ändrar textstorlek. Använd Helskärm där det stöds och välj Låtbibliotek i huvudmenyn för att redigera en låt. Välj Ljudfil för att visa mixern och stämmorna.</p></details>
-<details><summary>Tidsätt och Följ text</summary><p>I Spelarens helskärmsläge kan du trycka på texten eller ackorden för att spela, pausa och fortsätta. Dra för att bläddra. Stopp går tillbaka till början. Lämna helskärm för att spola genom att trycka på en tidsatt rad. Vid tidsättning väljer ett tryck fortfarande rad.</p><p>Låtbiblioteket visar mix, stämmor och länkade källor. Varje källa visar hur många textrader som har tider. Automatisk följning räknas inte som tidsättning.</p><p>Välj Ljudfil eller YouTube i Spelaren och öppna Ändra tider. Skriv rätt tid eller töm ett fält. Rensa alla tar bort tiderna för vald källa först när du sparar och bekräftar. Återställ ångrar ändringar före sparandet. Mix och stämmor delar tidsättning.</p>
-<p>Välj rätt ljudkälla och vänta tills den laddats. Tryck <b>Tidsätt</b> för att starta. Tryck mellanslag eller Markera rad när den inramade raden börjar. Ångra tar tillbaka en markering. Klicka på en rad för att välja var du vill fortsätta. Avsluta med Klar.</p>
-<p><b>Följ text</b> använder sparade radtider i Spelaren och Helskärm. Auto rullar efter låtens längd när tider saknas. På + Auto uppskattar mellanrummen vid delvis tidsatt text. Uppskattningarna sparas inte. På mobilen finns reglaget under Aa · Mer. Rulla själv för att pausa följningen i drygt tre sekunder under uppspelning. Klicka på en tidsatt rad för att spola. Videon och ljudfilen har separata tider. Ändrat antal textrader kan nollställa tiderna. Äldre delningar kan behöva delas på nytt.</p></details>
-<details><summary>Volym, Output, M och S</summary>
-<p>Använd Mix / Spår när båda finns. På mobilen öppnar du Mixer för Output och Mix / Spår. Dra reglagen för balans. <b>M</b> tystar spåret. <b>S</b> spelar bara valda solospår. Klicka på spårnamnet i Spelaren för att hämta originalfilen.</p>
-<p><b>Output</b> i Spelaren och <b>Master Out</b> i Studio styr lyssningen för alla appens ljudspår och sparas på enheten. YouTube har egen volym. Studions <b>Master</b> påverkar även WAV-exporten. Vid tystnad, kontrollera båda reglagen, M och S samt datorns ljudutgång.</p></details>
-<details id="record504"><summary>Studio, inspelning och medhörning</summary>
+<li>Justera volym och panorering i Mixer. Välj Spår → Effekter för efterbearbetning. Växla Effekter på under uppspelning för att jämföra ljudet. Reglagen aktiverar effekterna när du släpper dem. VST3 i Audio Engine gäller ljudingången. Befintliga spår använder Studions inbyggda effekter. Exportera WAV-mix ger en färdig stereofil. Spara även tagningarna om du vill fortsätta redigera.</li></ol><p>Sök i hjälpen efter <b>medhörning</b>, <b>loop</b>, <b>VST3</b> eller <b>ordna</b> för mer information.</p></details><details id="mix504"><summary>Studio · Studio – ordna och dölj spår</summary><p>Standardordningen är Sång, Gitarr, Bas, Trummor, Piano och Övrigt. Egna tagningar följer efter stämmorna. I Ordna och dölj spår sparas dina val per låt. Standardordning behåller dolda spår. Visa alla behåller ordningen.</p><p>Öppna Studio för aktuell låt. Välj Ljudspår, Delad vy eller Text + ackord. Mixer visar eller döljer mixkontrollerna. Zoom ändrar tidslinjen. Under Ordna och dölj spår väljer du vilka spår som syns. Du kan även dölja mutade spår och visa alla igen. Att dölja ett spår ändrar inte ljudet. använd M för att tysta eller S för solo. Spårval sparas i ditt låtbibliotek.</p><p>Master Out styr lyssningsvolymen och påverkar inte WAV-exporten. Studions Master styr mixnivån. Använd menyerna Låt, Redigera, Spår, Inspelning och Visa för ytterligare funktioner.</p></details><details id="record504"><summary>Studio · Studio, inspelning och medhörning</summary>
 <p>Anslut ditt ljudkort och välj <b>Anslut ljudingång</b>. Tillåt mikrofonen och välj enhet samt ingångskanal. Använd hörlurar vid medhörning. Om du redan hör ljudet direkt genom ljudkortet kan du lämna appens medhörning avstängd.</p>
-<p>Namnge spåret, placera markören och välj Spela in. Kompensation flyttar en fördröjd inspelning tidigare med angivet antal millisekunder. Kompensation minskar inte fördröjningen i hörlurarna. Med Scarlett kan du slå på Direct Monitor och stänga av medhörning i JUMP för att höra den rena gitarren direkt. Webbinspelning ger ett monospår åt gången. <b>Spara tagningar i biblioteket</b> innan du lämnar sidan. Importerad WAV eller tagning placeras vid markören.</p></details>
-<details id="tempo504"><summary>Tempo, loop och klippredigering</summary>
+<p>Namnge spåret, placera markören och välj Spela in. Kompensation flyttar en fördröjd inspelning tidigare med angivet antal millisekunder. Kompensation minskar inte fördröjningen i hörlurarna. Med Scarlett kan du slå på Direct Monitor och stänga av medhörning i JUMP för att höra den rena gitarren direkt. Webbinspelning ger ett monospår åt gången. <b>Spara tagningar i biblioteket</b> innan du lämnar sidan. Importerad WAV eller tagning placeras vid markören.</p></details><details id="tempo504"><summary>Studio · Tempo, loop och klippredigering</summary>
 <p>Under Inspelning → Click, Count-in och Loop väljer du Time Signature. Click markerar första slaget. Count-in ger en eller två hela takter före inspelningen. BPM räknas i fjärdedelar. I 6/8 hörs sex åttondelar per takt. A är starttid och B är sluttid i sekunder. A = 30 och B = 45 upprepar 15 sekunder. För att öva ett avsnitt anger du A och B i sekunder och aktiverar Loop vid uppspelning.</p>
-<p>Klicka i vågformen, välj spår och klipp vid markören. Kopiera, ta bort eller använd Placera vid för startpositionen. Från och Till väljer delen av originalfilen. Bekräfta med Flytta / trimma. Ångra backar ett steg och Original återställer klippet till utgångsläget.</p></details>
-<details id="fx504"><summary>Effekter, panorering och WAV-export</summary>
+<p>Klicka i vågformen, välj spår och klipp vid markören. Kopiera, ta bort eller använd Placera vid för startpositionen. Från och Till väljer delen av originalfilen. Bekräfta med Flytta / trimma. Ångra backar ett steg och Original återställer klippet till utgångsläget.</p></details><details id="fx504"><summary>Studio · Effekter, panorering och WAV-export</summary>
 <p>Dra det runda Pan-vredet åt vänster eller höger. L och R visar sidan, C är mitten. Dubbeltryck för att centrera. Stoppa uppspelningen, välj + FX på spåret och slå på Effekter. En färgad FX-knapp visar att effekterna är aktiva. Klicka på BPM ovanför spåren för Click, Count-in och Loop. Välj förstärkare, justera tonkontroller, gate, kompression, distorsion, reverb och eko. En IR-fil i WAV-format kan ge en högtalarkaraktär. Pan placerar ljudet mellan vänster och höger.</p>
-<p>Kontrollera nivåmätare, solo och tystade spår. <b>Exportera WAV-mix</b> skapar en stereofil med mix och effekter. YouTube-ljud ingår inte.</p></details>
-<details><summary>Bandet, dela låtar och hämta kopior</summary>
-<p>Välj låt och öppna <b>Bandet</b>. Kryssa i mix och separata spår eller egna tagningar om de ska följa med. Kontrollera låtens namn på knappen Dela med Bandet och tryck på den. Ljudet delas i original, även bortklippta delar. Text, ackord, tempo, länk och tider för delade källor följer med.</p>
-<p>Visa text eller välj Kopiera till mitt bibliotek. Du redigerar din egen version. Ljudet ligger kvar hos filägaren. Använd Uppdatera delning för att ändra det som andra kan hämta. Befintliga kopior ändras inte. Sluta dela tar bort bandets post. När du raderar originallåten avslutas kopplade delningar. Äldre delningar kan behöva tas bort manuellt.</p></details>
-<details><summary>Chatt, olästa meddelanden och bilagor</summary>
-<p>Välj 😀 för att infoga en emoji vid markören. Datoraviseringar kan aktiveras i chatten när webbläsaren stöder det. Håll appen öppen. Bakgrundsflikar kan uppdateras långsammare. Den röda siffran visar andras olästa meddelanden. Öppna Chatt och rulla längst ned för att markera som läst. Chatten kontrolleras ungefär var fjärde sekund när sidan är synlig. Visa äldre meddelanden hämtar mer historik.</p>
-<p>Skriv ett meddelande eller välj Bifoga fil. Över 5 MB får du bekräfta. Tryck Skicka. Klockan vid profilen visar antalet olästa meddelanden och öppnar chatten. JPG, PNG, GIF och WebP upp till 5 MB visas i chatten när du rullar fram till dem. Tryck på filnamnet för att hämta originalet. Alla i bandet kan läsa. Du kan ta bort egna inlägg och tillhörande bilagor. Redan nedladdade kopior finns kvar.</p></details>
-<details><summary>Admin, medlemmar och behörigheter</summary>
-<p>Öppna profilmenyn och välj <b>Administration</b> (endast administratörer). Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
-<p>Om andra bibliotek använder kontots ljud spärras kontoborttagning. Inaktivera i stället medlemmen. Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess J.U.M.P-data. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details>
-<details><summary>Håll skärmen vaken och undvik skärmsläckaren</summary><p>Välj <b>Skärm</b> i menyn eller vid låtnamnet i spelläget. Automatiskt håller skärmen vaken under Spela med, helskärm, uppspelning och inspelning. På mobilen är Alltid på standard. Alltid på gäller även när du läser eller redigerar i en synlig flik. Av följer enhetens inställningar.</p><p>Grönt visar att webbläsaren håller skärmen vaken. Grått betyder vänteläge eller avstängt. Vid orange punkt, öppna Skärm för mer information. Appen försöker aktivera funktionen igen när du kommer tillbaka. Strömsparläge eller enhetens regler kan hindra den. Valet sparas per konto i webbläsaren.</p></details>
-<details id="engine504"><summary>Ljudmotor – Python, Scarlett och medhörning på PC/Mac</summary><p><b>Förbered datorn.</b> Installera <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.12 eller 3.11 i 64 bitar med Tkinter. Enbart 3.14 räcker inte för motorn. På Windows använder du ljudkortstillverkarens ASIO-drivrutin, på Mac Core Audio. Inbyggda gitarrljud fungerar utan extra plugin.</p>
+<p>Kontrollera nivåmätare, solo och tystade spår. <b>Exportera WAV-mix</b> skapar en stereofil med mix och effekter. YouTube-ljud ingår inte.</p></details><details><summary>JUMP Engine · status och jobbkö</summary><p>Tryck på motorindikatorn upptill för att se din kö. Grönt betyder online, blått bearbetning, gult väntande jobb och orange enbart MP3. Rött betyder att aktuell kontakt saknas. Ett frågetecken betyder att status inte gick att läsa.</p><p>Starta motorn på en dator med samma konto. Grundvalet är 128 kbit/s och sex stämmor. Admin kan ändra standarden. Utan rätt AI-modul väntar separering. Avbryt ett väntande jobb och välj Endast MP3 om du vill fortsätta utan stämmor. Köplats följer beställningstid. Motorn kan gå förbi jobb som kräver annan utrustning.</p><p>En grön siffra vid klockan öppnar avslutade eller misslyckade jobb. Öppna kön för att kvittera på enheten. Försök igen fyller i formuläret. Kontrollera källan och skicka på nytt. Rensa historik döljer avslutade jobb utan att ta bort ljud.</p></details><details><summary>Ljud · Local Engine – MP3 och stämmor</summary><p>Välj Local Engine · ljudjobb i Låtbiblioteket. Sök på YouTube från bibliotekets separata sökruta eller dialogens söklänk, välj Dela → Kopiera länk för eget/tillåtet material. Du kan också välja en befintlig låt med egen sparad originalmix i JUMP. för en ny lokal fil, importera originalet i JUMP först. Välj Endast MP3 eller 2, 4 respektive 6 stämmor och 128, 192 eller 320 kbit/s. Två stämmor visas som Sång och Övrigt (instrumental) i mixern. Fyra stämmor omfattar sång, bas, trummor och övrigt. Sex innehåller även gitarr och piano.</p><p>Välj spara lokalt på motorns dator, spara i JUMP eller båda. Lokal lagring använder den målmapp som valts på motorns dator, inte telefonens lagring. En ny privat låt med originalmix och stämmor skapas vid JUMP-lagring. befintliga låtar ändras inte. Läs in biblioteket igen när jobbet är klart. Ingen installation behövs på telefonen. Endast egna jobb. Jobb som kräver separering väntar tills en motor med kompatibel separat AI-modul ansluter. Autostart och ikon i meddelandefältet ingår ännu inte.</p><p>På Windows förbereds den portabla motorn en gång med PREPARE-PORTABLE.cmd och körs sedan med STARTA-MOTOR.cmd. Python behöver inte installeras. Se leveransens README för den separat granskade Demucs-modulen, modellfiler, lokal filsparning utan JUMP och macOS. Använd Local Engine 1.2 för jobb i JUMP.</p></details><details><summary>Ljud · Importera, separera och hämta ljud</summary>
+<p><b>Importera ljud eller video</b> för en vanlig mix. <b>Separera i webbläsaren</b> delar upp ljudet i sång, gitarr, bas, trummor, piano och övrigt. Första gången hämtas en modell på cirka 285 MB. Håll fliken öppen tills alla filer sparats.</p>
+<p><b>Extrahera enbart MP3</b> hämtar ljudet ur en lokal fil. Välj Spara ljud i biblioteket om resultatet är en förhandslyssning. Vid fel, hämta ZIP innan du stänger. Packa upp ZIP och markera mixen och spåren tillsammans i <b>Importera mix och spår</b>. ZIP innehåller originalspåren utan egna tagningar och effekter.</p></details><details><summary>Ljud · Ljudfiler, lagring och flytt mellan låtar</summary>
+<p>Öppna <b>Låtbibliotek → Hantera filer och papperskorg → Hantera ljudfiler</b> för att provlyssna, ändra visningsnamn eller välja en ersättningsfil. Välj mållåt innan du flyttar eller kopierar ljud. Mix och stämmor följs åt. Text och tagningar stannar kvar.</p>
+<p><b>Koppla loss</b> lämnar filerna i lagringen. Använd Ångra om den är tillgänglig. <b>Visa lagring</b> visar storlek och låtkopplingar. En fil utan koppling kan användas som mix.</p></details><details id="engine504"><summary>Ljud · Ljudmotor – Python, Scarlett och medhörning på PC/Mac</summary><p><b>Förbered datorn.</b> Installera <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.12 eller 3.11 i 64 bitar med Tkinter. Enbart 3.14 räcker inte för motorn. På Windows använder du ljudkortstillverkarens ASIO-drivrutin, på Mac Core Audio. Inbyggda gitarrljud fungerar utan extra plugin.</p>
 <ol><li>Hämta JUMP-Engine.py under Verktyg. Starta filen på samma dator som webbläsaren. I filens mapp kan du köra <code>py -3.12 JUMP-Engine.py</code> i PowerShell eller <code>python3.12 JUMP-Engine.py</code> i Terminal på Mac. För 3.11 byter du versionsnumret. Första starten behöver internet för att installera NumPy och sounddevice i en separat miljö.</li>
 <li>Välj Nej till VST3 första gången. Låt terminalen vara öppen och håll anslutningskoden privat. Stäng andra program som använder ASIO.</li>
 <li>Koppla gitarren till ingång 1, välj INST och anslut hörlurarna till Scarlett. Sänk hörlursvolymen. Stäng av Direct Monitor och webbläsarens medhörning när du lyssnar genom motorn.</li>
 <li>Välj Studio → Audio Engine → Scan Devices. Tillåt lokal anslutning för JUMP och ange koden. Välj exempelvis Focusrite USB ASIO, ingång 1, 48 000 Hz och 128 sampel. Välj Dry + Wet och Crunch. Tryck Connect och höj motorns medhörning försiktigt från noll.</li>
 <li>Ställ ingångsnivån på ljudkortet. Sikta på toppar kring −12 till −6 dBFS. Gain · Wet påverkar effektljudet. Prova först utan eko. Spela in tio sekunder och stoppa.</li></ol>
 <p>Audio Engine sparar dina senaste val per konto i den här webbläsaren. Efter Scan Devices väljs samma ljudkort om det finns kvar. VST3 kräver att pluginen laddas igen. Wet Monitor startar på 0 %. Sänk hörlursvolymen och välj Restore Wet Monitor för att återställa din sparade nivå efter anslutning.</p><p>Clean och Line har samma neutrala grundsignal. BTQ Clean färgar tonen med filter och mjuk mättnad. Drive påverkar BTQ Clean. Prova lågt Drive för renare ljud. Båda lägena kan påverkas av Tone och effekterna. Via Studio → Verktyg → Audio Engine når du anslutningen direkt. Input, Sample Rate, Buffer och Recording sparas per ljudkort och konto i webbläsaren. Vanlig webbinspelning minns separat enhet och kanal. Kontrollera vald enhet efter återanslutning.</p><p>Input och Sample Rate har fjädrande knappar. Den lysande lampan och den understrukna texten visar vald ingång respektive samplingsfrekvens. Klicka på ett namn runt ett vred för att välja direkt. VST3 kan väljas när en plugin har laddats. Dra vreden uppåt eller nedåt. Stegvreden kan även styras med + och − eller piltangenterna. Koppla från motorn före byte av ljudkort, ingång, frekvens eller buffert.</p><p>Amp Model har kvar Clean, Crunch och Rock. Prova BTQ Clean eller Black 2×12 för rent komp, Tweed 4×10, AC15 eller AC30TB för lätt överstyrning, UK ’70s, UK ’80s eller UK ’90s för rock och Cali Metal eller US HiGain för tyngre dist. Line ger samma neutrala grundsignal som Clean. Det är egna ljud inspirerade av MINI3 G2. Drive styr överstyrningen utom vid Clean, Line och VST3. Tone går från mörk till ljus med 5 som neutralpunkt. Medhörning styr enbart lyssningen.</p><p>Effects ger Comp, Chorus, Flanger eller Tremolo. Delay / Reverb ger A.Delay, T.Echo, Spring eller Room. Höj Mix från noll för att höra effekten. VST3 ersätter förstärkare, Tone och Effekter. Delay / Reverb ligger sist även med VST3. Börja med låg medhörning när du byter ljud.</p><p><b>Dry</b> är ren mono för senare bearbetning. <b>Wet</b> är stereo med effekten inbakad. <b>Dry + Wet</b> ger båda och Dry är först tystat. Växla med M för att jämföra. Motorns WAV-filer hamnar i Music/JUMP i din användarmapp i en tidsstämplad mapp. Spara också i biblioteket för åtkomst i appen. Max åtta minuter per tagning. Koppla från motorn och avsluta med Ctrl+C.</p>
-<p><b>Knaster?</b> Prova 256 eller 512 sampel och samma samplingsfrekvens i ljudkort och dator. Större buffert kan öka fördröjningen. <b>Dubbel gitarr?</b> Använd bara en medhörningsväg. <b>Bakgrunden tyst?</b> Prova WASAPI i Windows om ASIO låser kortet. <b>Ingen kontakt?</b> Kontrollera terminalen, aktuell kod och lokal behörighet. Använd en JUMP-flik.</p></details>
-<details id="vst504"><summary>VST3 – TONE3000 och andra gitarrplugin</summary><p><b>Vad är VST3?</b> Ett tillägg som bearbetar ljud inuti ett värdprogram. Installera leverantörens VST3-version. En fristående app, en NAM-modell, en IR-fil eller en AU-plugin kan inte väljas som VST3 i JUMP.</p>
+<p><b>Knaster?</b> Prova 256 eller 512 sampel och samma samplingsfrekvens i ljudkort och dator. Större buffert kan öka fördröjningen. <b>Dubbel gitarr?</b> Använd bara en medhörningsväg. <b>Bakgrunden tyst?</b> Prova WASAPI i Windows om ASIO låser kortet. <b>Ingen kontakt?</b> Kontrollera terminalen, aktuell kod och lokal behörighet. Använd en JUMP-flik.</p></details><details id="vst504"><summary>Ljud · VST3 – TONE3000 och andra gitarrplugin</summary><p><b>Vad är VST3?</b> Ett tillägg som bearbetar ljud inuti ett värdprogram. Installera leverantörens VST3-version. En fristående app, en NAM-modell, en IR-fil eller en AU-plugin kan inte väljas som VST3 i JUMP.</p>
 <p><b>Öva utan JUMP.</b> I den fristående TONE3000-appen loggar du in, väljer ljudkort och ingång under Settings → System Settings och aktiverar Hear Yourself. Välj en förstärkare via Add Tone och vid behov en högtalare (Cab). Se <a href="https://www.tone3000.com/guides/tone3000-plugin" target="_blank" rel="noopener">TONE3000:s guide</a>. I exempelvis Cakewalk väljer du i stället gitarringången på ett ljudspår, lägger VST3 i spårets FX och aktiverar ingångsmedhörning. Exportera med effekter som WAV och importera i Studio om du vill använda det ljudet där. JUMP tar inte automatiskt emot ljudet från andra program.</p>
 <p><b>Spela in direkt i JUMP med VST3 (experimentellt).</b></p>
 <ol><li>Testa först ljudmotorn utan plugin. Stoppa, koppla från och avsluta hjälparen med Ctrl+C. Stäng andra ljudprogram.</li>
 <li>Starta JUMP-Engine.py igen och välj Ja. Välj Ja för en .vst3-mapp eller Nej för en enskild .vst3-fil. Ladda endast betrodda effekter. I Windows finns den ofta i <code>C:\Program Files\Common Files\VST3</code>. Om den visas som mapp, leta under Contents → x86_64-win. På Mac kan filväljaren ha svårt att öppna VST3-paket. Använd då ett kompatibelt musikprogram och WAV-import.</li>
 <li>Hjälparen installerar pedalboard vid första användningen. Öppna redigeraren, välj ljud och stäng fönstret. Om redigeraren inte fungerar kan du prova standardljudet utan redigerare. Låt terminalen vara öppen.</li>
 <li>Efter Scan Devices visas pluginens namn eller ett fel under förstärkaren. En laddad plugin väljs automatiskt. Om du växlat till en inbyggd modell kan du välja Use VST3. Lyssna via Wet Monitor och välj Wet eller Dry + Wet för inspelning med effekt. Välj VST3 under Amp Model och Dry + Wet. Anslut motorn, höj medhörningen försiktigt och spela in. Pluginen ersätter motorns inbyggda gitarrljud. Studions spåreffekter kan lägga ytterligare effekt på Wet.</li></ol>
-<p>Hjälparen laddar en plugin åt gången. Starta om den för att byta plugin eller förinställning. Välj en effekt som tar emot stereo. Mono- och stereoutgång stöds. Om pluginen inte öppnas eller ljudet hackar, starta om med Nej och använd de inbyggda ljuden. Ingen VST3 ingår i paketet.</p></details>
-<details id=deskGuide><summary>Datorverktyg, Python, Split och MP3</summary>
+<p>Hjälparen laddar en plugin åt gången. Starta om den för att byta plugin eller förinställning. Välj en effekt som tar emot stereo. Mono- och stereoutgång stöds. Om pluginen inte öppnas eller ljudet hackar, starta om med Nej och använd de inbyggda ljuden. Ingen VST3 ingår i paketet.</p></details><details id=deskGuide><summary>Ljud · Datorverktyg, Python, Split och MP3</summary>
 <p><b>Bakgrundskö på dator</b> · Avsluta tidigare hjälpare när deras jobb är klara. Starta JUMP-Parallel.py 5.5.0 och ange dess kod under Ljudkälla. Välj filer för nya låtar eller använd låtens sparade mix. Upp till 24 jobb kan vänta eller bearbetas. När Python har tagit emot filerna kan du byta vy och spela andra låtar. Öppna jobbknappen vid klockan för status och avbrott.</p><p>Om du stänger fliken fortsätter Python så länge datorn är vaken. Öppna JUMP igen med samma konto och anslut med samma kod för att spara resultatet i ditt privata bibliotek. Stäng Python först när allt är sparat. Lokala jobb försvinner när Python avslutas. Om mållåten spelas eller är öppen i Studio, stoppa och lämna Studio för att slutföra sparandet.</p><p><b>Utan Python</b> · Webbläsaren separerar en låt åt gången i den öppna vyn. Vanlig import och MP3-extraktion skapar inga stämmor.</p><p><b>Fristående verktyg</b></p><p>Under <b>Verktyg</b> hämtar du skripten en gång. Använd Python 3.11 eller 3.12 med Tkinter. Starta skriptet på datorn. Välj sedan din lokala video eller ljudfil i dialogrutan. Första starten kan kräva internet och flera GB ledigt för separation.</p>
 <p>Split ger originalmix och sex stämmor när du svarar Ja. Välj NVIDIA om du har ett kompatibelt kort eller använd CPU. Importera de sju MP3-filerna från den nya JUMP-mappen. MP3-konverteraren sparar en fil bredvid originalet. För egna videor kan du först hämta MP4 från YouTube Studio.</p>
-<p>Koppla befintlig fil i Edge eller Chrome om du vill att appen ska minnas filen. Kontrollera testar läsåtkomst. Glöm tar bort kopplingen. Starta alltid skriptet själv på datorn.</p></details>
-</div><p id=noHelp hidden>Inga träffar. Prova ett kortare sökord.</p></dialog>
+<p>Koppla befintlig fil i Edge eller Chrome om du vill att appen ska minnas filen. Kontrollera testar läsåtkomst. Glöm tar bort kopplingen. Starta alltid skriptet själv på datorn.</p></details><details><summary>Profil · Google, Microsoft och kopplade konton</summary><p>Välj Google eller ett privat Microsoft-konto vid inloggningen. Använd samma e-postadress som på din befintliga profil. Ett helt nytt konto måste godkännas av en administratör innan du kan öppna bandet. Försök igen efter godkännandet.</p><p>För att lägga till en annan inloggning, logga först in på rätt profil och öppna Min profil → Kopplade konton. Välj Koppla och slutför i samma flik. Kontrollera att profilen och låtarna stämmer. En metod som hör till någon annans konto kan inte flyttas här.</p><p>Admin ser en röd siffra för nya profiler. Kontrollera att adressen tillhör en bandmedlem innan du godkänner. Godkända börjar som vanliga medlemmar.</p></details><details><summary>Profil · Inloggning, profil och lösenord</summary>
+<p>Öppna din inbjudan och ange ett eget lösenord. En administratör måste aktivera profilen. Du är kvar i sessionen efter F5. Med <b>Kom ihåg mig</b> kan du även återvända när du stängt webbläsaren. Avmarkera på delad dator och logga alltid ut där. Knappen Logga ut finns bredvid profilbilden högst upp i alla vyer.</p>
+<p>Klicka på ditt namn för att byta lösenord, välja profilbild eller ändra inställningar. Logga ut finns vid profilen. Bilden beskärs till en kvadrat och visas för bandet. Om sessionen löper ut kan du behöva logga in igen.</p></details><details><summary>Profil · Gemensamt sidhuvud och navigering</summary><p>Klicka på J.U.M.P-loggan för att gå till Låtbibliotek. Samma meny visas i Spelaren. Gå till din profil → Inställningar → Visa Studio för att välja Automatiskt, Visa alltid eller Dölj alltid. Hela spelkön ligger bredvid texten på större skärmar och kan fällas ihop på mobilen.</p></details><details id="youtubeHelp4410"><summary>Felsökning · YouTube – problem med uppspelning</summary><p>Tryck Spela i videon. Vid krav på inloggning, öppna YouTube i samma webbläsarprofil, logga in och ladda om videon i JUMP. Om inbäddning blockeras, öppna videon på YouTube eller välj en annan källa. Extern uppspelning följer inte JUMP:s tidsmarkeringar.</p></details><details data-admin><summary>Administration · medlemmar, rensning och motorval</summary><p>Aktivera adminläge i Inställningar och öppna Administrera användare. Standardinställningar för Engine gäller alla nya jobb. Välj Återställ förslag och spara för att återgå till 128 kbit/s, sex stämmor, automatiskt enhetsval och lagring i JUMP.</p><p>På medlemskortet kan du granska låtar, ljudfiler och papperskorg. Filtrera och sortera innan du markerar. Be medlemmen spara och stänga appen. Avsluta delningar först. Vid permanent radering väljer du separat om oanvänt ljud också ska tas bort. Se över säkerhetskopian först. Åtgärdsloggen visar de senaste 100 posterna. Reservation betyder att en fil spärrats för radering. Kontrollera med ny analys att den faktiskt försvann.</p></details><details data-admin><summary>Administration · Hela bandets lagring</summary><p>Aktivera adminläge i Inställningar. Hela bandet visar alla filer i projektets Storage, även papperskorgen. En tagning som också används som ljudfil räknas en gång under tagningar. Databas och trafik ingår inte. Mätaren är grön under 70 %, gul från 70 % och röd från 90 % av den egna totalgränsen.</p><p>Granska oanvända filer öppnar en ny kontroll av ljudfiler. Välj filer manuellt och bekräfta. Nya och osäkra filer skyddas. För chattbilagor, öppna Rensa kopior, papperskorg och chattbilagor. Uppdatera översikt efter ändringar. Kontrollera databas testar även reaktioner och i adminläge översikten.</p></details><details data-admin><summary>Administration · Lagringsrensning och identiska ljud</summary>
+<p>Aktivera adminläge i Inställningar och välj Lagringsrensning → Analysera lagring. Analysen räknar varje ljudfil en gång. Gränsen avser den inställda ljudbudgeten. Chatt och övrigt projektutrymme ingår inte. Nya och ändrade filer skyddas i minst 24 timmar.</p>
+<p>Be alla spara, avsluta filjobb och stänga JUMP före rensning. Säkerhetskopiera ljudet separat. Under Visa oanvända filer väljer du filer och bekräftar raderingen. I papperskorgen ser du antal skyddade filer och möjlig besparing. Ljud raderas bara om du aktivt väljer det. Misslyckade raderingar kontrolleras med ny analys. En reserverad fil får bara raderas, aldrig återanvändas.</p>
+<p>Hitta dubbletter jämför innehållet i äldre filer med samma storlek på servern. Det kan ta tid och använda trafik. Välj vilken fil som ska behållas. När två filer slås samman behåller berörda användare läsrätt. Endast den kvarvarande filens ägare får dela ljudet vidare. En aktiv delning får inte flyttas till en annan ägare. Avsluta delningen först eller byt plats på filerna. Krockar avbryter åtgärden. Ladda om berörda enheter efter sammanslagning.</p></details><details data-admin><summary>Administration · Admin, medlemmar och behörigheter</summary>
+<p>Öppna profilmenyn och välj <b>Administration</b> (endast administratörer). Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
+<p>Om andra bibliotek använder kontots ljud spärras kontoborttagning. Inaktivera i stället medlemmen. Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess J.U.M.P-data. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details><details id="history62"><summary>Versionshistorik</summary><p>Dokumenterade utgåvor, senaste först. Äldre paket saknar ibland datum och fullständiga ändringsnoteringar.</p><p><b>6.2.0</b> · Motorstatus, jobbnotiser, gemensamma standardval, flermarkering, ny hjälp och välkomstvy. Kräver databas 6.2.0.</p><p><b>6.1.0</b> · Local Engine 1.2 med val av stämmor, kvalitet, beräkningsenhet och lagringsplats.</p><p><b>6.0.0</b> · Personlig jobbkö för Local Engine i Supabase.</p><p><b>5.10.0</b> · Chattreaktioner, total lagring och installationsskript.</p><p><b>5.9.0</b> · Introduktion, hämtning från Bandet, granskning av oanvända filer och identiska ljud.</p><p><b>5.8.1</b> · Databaskontroll, tydligare chattfel och förenklade tidsmarkeringar.</p><p><b>5.8.0</b> · Omnämnanden, uppdaterade delningar, totalgräns och rensning.</p><p><b>5.7.0</b> · Återanvändning av delat ljud, YouTube-tider för ljudfiler och lagring per låt.</p><p><b>5.6.0</b> · Personliga färger, låtinformation, lagringsgränser och tillfälligt adminläge.</p><p><b>5.5.6</b> · Laddningsindikator och växling av effekter under uppspelning.</p><p><b>5.5.5</b> · Redigering av tidsmarkeringar.</p><p><b>5.5.4</b> · Reglage för uppspelning och Output.</p><p><b>5.5.3</b> · Studioinställningar och källmarkeringar.</p><p><b>5.5.2</b> · Tryck i helskärm för uppspelning.</p><p><b>5.5.1</b> · Källor och tidsstatus i låtbiblioteket.</p><p><b>5.5.0</b> · Parallella ljudjobb med lokal hjälpare.</p><p><b>5.4.4</b> · Förlopp vid ljudseparering.</p><p><b>5.4.3</b> · Bakgrundsljud på mobilen.</p><p><b>5.4.2</b> · Textföljning och omsynkronisering.</p><p><b>5.4.1</b> · Låtväljare och namnbyte i Spelaren.</p><p><b>5.4.0</b> · Chattklocka, förhandsvisning av bilder och spårreglage.</p><p><b>5.3.2</b> · Mobil mixer och lyssningsläge.</p><p><b>5.3.1</b> · Mobilmeny och utloggning.</p><p><b>5.3.0</b> · Menypanel och låttitel på telefon.</p><p><b>5.2.0</b> · Ljudinställningar och arbete med tagningar.</p><p><b>5.1.4</b> · Pluginval och inställningsdialog.</p><p><b>5.1.3</b> · Sparade ljudingångar i webbläsaren.</p><p><b>5.1.2</b> · Återkalla sparade motorinställningar.</p><p><b>5.1.1</b> · Uppdaterad kontrollpanel för ljudmotorn.</p><p><b>5.1.0</b> · Ton, modulation och rumseffekter.</p><p><b>5.0.4</b> · Hjälplänkar vid respektive funktion.</p><p><b>5.0.3</b> · Visning av Studio och spårordning.</p><p><b>5.0.2</b> · Underhåll av Studio och ljudpanelen.</p><p><b>5.0.1</b> · Kontrollpanel för den lokala ljudmotorn.</p><p><b>5.0.1 beta</b> · Reglage för förstärkning, distorsion och eko.</p><p><b>5.0.0 beta</b> · Lokal ljudmotor med enhetsval och nivåmätare.</p><p><b>4.4.13</b> · Lokal bearbetning med val av trådar.</p><p><b>4.4.12</b> · Spelkö, vyer och spårval.</p><p><b>4.4.11</b> · Äldre underlag för webbspelaren.</p><p><b>3.7</b> · Val av GPU vid separation.</p><p><b>3.6.1</b> · Kontokoppling och inloggning.</p><p><b>3.6 beta</b> · Externa inloggningsalternativ.</p><p><b>3.5</b> · Håll skärmen vaken.</p><p><b>3.4 beta</b> · Medlemsadministration och aviseringar.</p><p><b>3.3</b> · Sökbar hjälp och sparad inloggning.</p><p><b>3.2.6</b> · Chattbilagor och olästa meddelanden.</p><p><b>3.2.5</b> · Kontroll av avslutade delningar.</p><p><b>3.2.4</b> · Utgångsvolym och senast vald låt.</p><p><b>3.2.3</b> · Lokala Python-verktyg.</p><p><b>3.2.2</b> · YouTube-sökning.</p><p><b>3.2.1</b> · Tidsmarkeringar per källa.</p><p><b>3.2 beta</b> · Bandet, profiler och chatt.</p><p><b>3.1 beta</b> · Tagningar och arbete med ljudspår.</p><p><b>2.0</b> · Första dokumenterade testversionen av Studio.</p></details></div><p id=noHelp hidden>Inga träffar. Prova ett kortare sökord.</p></dialog>
 <style>#queue42{background:#20242a;border:1px solid #41464e;border-radius:8px;padding:10px;margin:10px 0}#queue42 summary{cursor:pointer;color:#b5ef65}#queue42 nav,#queue42 #queue42opts{display:flex;flex-wrap:wrap;gap:5px}#queue42 select{max-width:100%;margin:4px}#queue42 .row41{flex-wrap:wrap}#queue42 .row41 strong{flex:1;min-width:100px}.mixing #queue42,#queue42[hidden]{display:none!important}#queue42 .row41{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #383b42}#queue42 #queue42opts{align-items:center}#queue42 input[type=checkbox]{width:auto}#queue42 details{margin:4px 0}.perform #queue42{flex:none;max-height:34vh;overflow:auto;margin:0}.perform #queue42[open]{max-height:34vh}</style><style id="queue43style">#queue42 .song43{flex:1;text-align:left;font-size:14px;white-space:normal}#queue42 .active43{background:#35432b}#queue42 .active43 .song43{color:#b5ef65}</style><style id="fix411">#room > .monitorOut{margin:5px 0 8px;max-width:420px;padding:6px 10px}#studio4lyrics{position:relative;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-behavior:auto;overflow-anchor:none}#studio4lines::after{content:'';display:block;height:45vh;pointer-events:none}#reader{scroll-behavior:auto;overflow-anchor:none;min-height:0}@media(max-width:700px){#studio4lyrics{flex:none;height:55vh;height:55dvh;max-height:55vh;max-height:55dvh;min-width:0}#studio4lyrics.full4{height:65vh;height:65dvh;max-height:65vh;max-height:65dvh}.perform #reader{height:0;flex:1 1 0;overflow-y:auto}.perform #studio{height:100vh;height:100dvh;bottom:auto}}</style>
 <style>.ytLogin448{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center}.ytLogin448 a{display:inline-block;padding:8px 10px;border:1px solid #444753;border-radius:8px;color:#baf563;background:#252730;text-decoration:none;font-size:14px}.ytLogin448 button{font-size:13px}.perform aside section:has(#video) > #ytlink + small{display:none!important}@media(max-width:720px) and (orientation:portrait){.perform .movie main{grid-template-rows:minmax(245px,auto) minmax(0,1fr)}} </style><style>#spotify447{padding:12px;border:1px solid #444753;border-radius:12px;margin:8px 0;flex:none}#spotify447 iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}#spotify447 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#spotify447[hidden]{display:none!important}.spotify447 #layout431 main,.spotify447 #view44 button:not(:last-of-type),.spotify447 #follow,.spotify447 #record,.spotify447 #guide,.spotify447 #transport44,.spotify447 #less,.spotify447 #more{display:none!important}.spotify447 #layout431{display:block!important}.spotify447 #queue42{width:100%;max-height:40vh}.spotify447 #studio{overflow:auto}</style><style>#editBar449{display:none}.editing449 #editBar449{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.editing449 #transport44{display:none!important}.editing449 #layout431 main{display:grid}.editing449 #nav41 button[aria-current=page]{background:#baf563;color:#141619}@media(max-width:780px){.editing449 #layout431 main{grid-template-columns:minmax(0,1fr)}}</style><style id="layout431style">
 #studio>header{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:8px}#home431{display:flex;align-items:center;gap:10px;background:transparent;padding:0;min-width:0}#home431 strong{margin:0}#home431 .badge{flex:none}#account{flex:none;max-width:48%;overflow:hidden} .perform #studio>header{display:flex!important;flex:none}.perform #menus:not([hidden]){display:block!important;position:absolute;top:76px;right:12px;width:min(460px,calc(100% - 24px));max-height:75vh;overflow:auto;z-index:20;box-shadow:0 8px 30px #0009}.perform #studio>#nav41{display:flex!important;flex:none;margin:0;gap:5px}
@@ -495,7 +448,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='6.1.0';
+const APP_VERSION='6.2.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -1088,7 +1041,7 @@ async function startSession(restore){
  introHidden59=(await db.rpc('jump_intro59',{person:uid,hide:null})).data===true
  window.init56();await window.loadSets41()
  const first=await resumeSong()
- $('login').hidden=true;$('studio').hidden=false;openSong(first);window.queueRestore42?.();window.navigate41('library');window.scrollTo(0,0);requestAnimationFrame(()=>{if(document.body.classList.contains('page41'))window.scrollTo(0,0)});screenPower.init(uid);window.resume55?.();notice('Inloggad • ladda om för ändringar från andra enheter')
+ $('login').hidden=true;$('studio').hidden=false;openSong(first);window.queueRestore42?.();window.navigate41('library');window.scrollTo(0,0);requestAnimationFrame(()=>{if(document.body.classList.contains('page41'))window.scrollTo(0,0)});screenPower.init(uid);window.resume55?.();window.start62();notice('Inloggad • ladda om för ändringar från andra enheter')
  }catch(err){$('problem').textContent=err.message||'Kunde inte logga in. Försök igen.'}
  finally{oauthBusy(false)}
 }
@@ -2561,7 +2514,7 @@ const bell54=el('button')
 bell54.id='bell54';bell54.type='button'
 bell54.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8M10 20q2 2 4 0M12 2v1"/></svg><span hidden></span>'
 accountActions.prepend(bell54)
-bell54.onclick=()=>panel($('chatBox').hidden?'chatBtn':null);bell54.setAttribute('aria-controls','chatBox')
+bell54.onclick=()=>{if(bell54.classList.contains('hasJobs62')){engineDialog60(false,true);return}panel($('chatBox').hidden?'chatBtn':null)};bell54.setAttribute('aria-controls','chatBox')
 function updateBell54(){
  const source=$('chatBadge'),badge=bell54.querySelector('span'),count=source.textContent
  badge.hidden=source.hidden||!count||count==='0'
@@ -3089,6 +3042,9 @@ async function loadMembers(){
  const introReset=el('button','Visa introduktion igen')
  introReset.type='button';introReset.onclick=async()=>{if(admin56()&&await setIntro59(false,p.id))adminNote('Introduktionen visas för '+p.display_name+' vid nästa sidladdning.')}
  info.append(introReset)
+ for(const [k,v] of [['active','Hantera låtar'],['files','Hantera filer'],['trash','Papperskorg']]){
+ const b=el('button',v);b.type='button';b.onclick=()=>window.manage62(k,p.id);info.append(b)
+ }
  const usage=el('div')
  usage.append(el('b',(stats57.data?.counts?.[p.id]??'–')+' skapade låtar'),el('small','Senaste inloggning · '+last),el('b',fmtBytes(total)),el('small','Ljud '+fmtBytes(p.audio_bytes)+' · Chatt '+fmtBytes(p.chat_bytes)))
  const limit=quota57.data?.find(u=>u.member===p.id)
@@ -3152,7 +3108,7 @@ async function loadMembers(){
  card.append(info,usage,form)
  return card
  })
- $('adminRows').replaceChildren(...rows)
+ $('adminRows').replaceChildren(...rows);window.adminHome62()
  $('adminStats').textContent=rows.length+' konton · '+fmtBytes(r.data.reduce((n,p)=>n+Number(p.audio_bytes)+Number(p.chat_bytes),0))+' i fillagring'
 }
 $('inviteForm').onsubmit=async e=>{
@@ -3220,7 +3176,7 @@ search.oninput=()=>{
  const terms=search.value.trim().toLocaleLowerCase('sv').split(/\s+/)
  for(const d of topics){
  const t=d.textContent.toLocaleLowerCase('sv')
- d.hidden=!terms.every(term=>t.includes(term))
+ d.hidden=(d.hasAttribute('data-admin')&&!me?.is_admin)||!terms.every(term=>t.includes(term))
  d.open=!!terms[0]&&!d.hidden
  }
  $('noHelp').hidden=topics.some(d=>!d.hidden)
@@ -4132,6 +4088,7 @@ const toggle56=b4(elevation56,'Aktivera adminläge',async()=>{
 const manage56=b4(elevation56,'Administrera användare',()=>{settings514.close();panel('adminBtn')})
 function access56(){
  const active=admin56()
+ if(!active){$('home62')?.remove();$('adminRows').replaceChildren();if(!$('adminPanel').hidden)panel(null)}
  elevation56.hidden=!me?.is_admin
  toggle56.textContent=active?'Avsluta adminläge':'Aktivera adminläge · 10 min'
  manage56.hidden=$('adminBtn').hidden=!active
@@ -4172,10 +4129,10 @@ async function delete59(items,log){
 function preview59(x,data){
  return new Promise(resolve=>{
   const d=mk4('dialog','purge59',$('studio'))
-  mk4('h2','',d).textContent='Radera låtpost permanent?'
+  mk4('h2','',d).textContent='Radera permanent?'
   mk4('strong','',d).textContent=[x.name,x.version,x.person].filter(Boolean).join(' · ')
   const files=free59(data.items)
-  mk4('p','',d).textContent='Kopplade filer · '+data.links+' · '+(data.items.length-files.length)+' skyddade · '+(data.links-data.items.length)+' saknas i lagringen.'
+  mk4('p','',d).textContent='Kopplade filer · '+data.links+' · '+(data.items.length-files.length)+' skyddade · '+(data.links-data.items.length)+' övriga skyddade eller saknade.'
   mk4('p','',d).textContent='Raderbara filer · '+files.length+'. Möjligt att frigöra · '+space59(bytes59(files))+'.'
   const l=mk4('label','',d),c=mk4('input','',l);c.type='checkbox';c.disabled=!files.length
   l.append(' Radera även oanvända ljudfiler')
@@ -4317,6 +4274,7 @@ async function adminTools58(parent,users,seq){
    for(const [key,title,items] of [['copies','Hämtade kopior',r.data.songs.filter(x=>!x.trash)],['trash','Papperskorg',r.data.songs.filter(x=>x.trash)],['files','Chattbilagor · störst först',r.data.files]]){
     const files=key==='files',trash=key==='trash'
     const d=mk4('details','',body);mk4('summary','',d).textContent=title+' ('+items.length+')'
+    b4(d,'Markera flera och hantera',()=>window.manage62(files?'chat':key))
     if(!files)items.sort((a,b)=>(trash?Number(a.trash)-Number(b.trash):Date.parse(a.created)-Date.parse(b.created)))
     for(const x of items){
      const card=mk4('article','',d),date=new Date(files?x.sent:trash?Number(x.trash):x.created)
@@ -4336,7 +4294,7 @@ async function adminTools58(parent,users,seq){
        if(files&&!x.missing){
         const del=await chatFiles().remove([x.path]);if(del.error)throw del.error
        }
-       const res=files?await db.rpc('jump_clear_file58',{message_id:x.id,object_path:x.path}):await db.rpc('jump_clean_song58',{person_id:x.owner,revision:x.rev,idx:x.idx,purge:trash})
+       const res=files?await db.rpc('jump_clear_file58',{message_id:x.id,object_path:x.path}):await db.rpc('jump_batch62',{picks:[{owner:x.owner,rev:x.rev,idx:x.idx}],op:trash?'purge':'trash',preview:false})
        if(res.error)throw res.error
        if(choice.length){
         const msg=await delete59(choice,note)
@@ -4357,7 +4315,7 @@ async function adminTools58(parent,users,seq){
 }
 
 const check581=mk4('details','check581',settings514)
-mk4('summary','',check581).textContent='Kontrollera databas · 6.1.0'
+mk4('summary','',check581).textContent='Kontrollera databas · 6.2.0'
 const note581=mk4('p','',check581);note581.setAttribute('role','status')
 const run581=b4(check581,'Kontrollera igen',async()=>{
  run581.disabled=true;note581.textContent='Kontrollerar…'
@@ -4365,11 +4323,11 @@ const run581=b4(check581,'Kontrollera igen',async()=>{
   const list=[['Chatt',db.from('jump_chat').select('mentions58').limit(0)],['Notiser',db.rpc('jump_badge58',{read_id:null})]]
   list.push(['Introduktion',db.rpc('jump_intro59',{person:uid,hide:null})])
   list.push(['Reaktioner',db.rpc('jump_feed510',{ids:[]})],['Reaktionsnotiser',db.rpc('jump_badge510',{read_id:null})])
-  list.push(['Local Engine',db.from('jump_engine_jobs60').select('id,stem_count').limit(0)])
+  list.push(['Motorval',db.rpc('jump_defaults62')],['Jobbkö',db.rpc('jump_jobs62')]);list.push(['Local Engine',db.from('jump_engine_jobs60').select('id,stem_count').limit(0)])
   if(admin56())list.push(['Översikt',db.rpc('jump_space510')],['Lagringsanalys',db.rpc('jump_inventory59',{})],['Totalgräns',db.rpc('jump_budget58',{new_mb:null})])
   const results=await Promise.all(list.map(i=>i[1]))
   if(!results[1].error)legacyUntil581=0
-  note581.textContent=list.map(([name],i)=>name+' · '+(results[i].error?(name==='Local Engine'?'Kontrollera JUMP-6.1.0.sql.':['Reaktioner','Reaktionsnotiser','Översikt'].includes(name)?'Kontrollera JUMP-5.10.0.sql.':['Introduktion','Lagringsanalys'].includes(name)?'Kontrollera JUMP-5.9.0.sql och behörighet.':explain581(results[i].error)):'OK')).join('\n')+(list.length===6?'\nAktivera adminläge för att testa totalgränsen.':'')
+  note581.textContent=list.map(([name],i)=>name+' · '+(results[i].error?(['Motorval','Jobbkö'].includes(name)?'Kontrollera JUMP-6.2.0.sql.':name==='Local Engine'?'Kontrollera JUMP-6.1.0.sql.':['Reaktioner','Reaktionsnotiser','Översikt'].includes(name)?'Kontrollera JUMP-5.10.0.sql.':['Introduktion','Lagringsanalys'].includes(name)?'Kontrollera JUMP-5.9.0.sql och behörighet.':explain581(results[i].error)):'OK')).join('\n')+(list.length===8?'\nAktivera adminläge för att testa totalgränsen.':'')
  }catch(e){note581.textContent=explain581(e)}finally{run581.disabled=false}
 })
 check581.ontoggle=()=>{if(check581.open)run581.click()}
@@ -4427,7 +4385,7 @@ async function usage56(){
  mk4('small','',detail).textContent='Delade filer räknas en gång i totalen. Övriga filer · '+fmtBytes(Object.entries(mine.files).reduce((a,[k,n])=>a+(seen.has(k)?0:Number(n)),0))
  if(!admin56())return
  overview510(seq)
- const tools58=mk4('div','admin58',storage56)
+ defaults62(storage56);const tools58=mk4('div','admin58',storage56)
  adminTools58(tools58,users,seq);storageTools59(storage56)
  mk4('h3','',storage56).textContent='Lagringsgränser · ljud'
  for(const u of users){
@@ -4448,7 +4406,7 @@ async function usage56(){
  }
 }
 window.reloadUsage57=usage56
-window.init56=()=>{
+window.init56=()=>{filter41='';manage446=false;
  filterSet56=null
  elevated56=0;limit56=null;access56()
  try{theme56(JSON.parse(localStorage.getItem('jump.theme56.'+uid)||'"dark"'))}catch{theme56('dark')}
@@ -4510,19 +4468,55 @@ function drawPage41(){
  const get59=b4(page41,'Hämta från Bandet',fetchBand59);get59.id='get59';get59.className='hot'
 
   b4(page41,manage446?'Stäng filhantering och papperskorg':'Hantera filer och papperskorg',()=>{manage446=!manage446;drawPage41()});
- if(manage446){const area=mk4('section','manage446',page41);mk4('h3','',area).textContent='Papperskorg';const removed=songs.filter(v=>v.removed);if(!removed.length)mk4('p','',area).textContent='Papperskorgen är tom.';for(const v of removed){const row=mk4('div','',area);row.className='row41';mk4('span','',row).textContent=v.title+' · '+new Date(v.removed).toLocaleString('sv-SE');b4(row,'Återställ',async()=>{if(busy||saving||conflict||armed||writing)return alert('Vänta tills pågående arbete är klart.');if(duplicate446(v,v.title)&&!confirm('En låt med samma namn finns redan. Återställ ändå?'))return;delete v.removed;persist();await sync();if(dirty||conflict)alert('Återställningen är ännu inte sparad i molnet.')})}b4(area,'Hantera ljudfiler',()=>{navigate41('song');panel('songsBtn');$('vault').open=true; $('menus').scrollIntoView({block:'start'})})}
+ if(manage446){const area=mk4('section','manage446',page41);mk4('h3','',area).textContent='Papperskorg';const removed=songs.filter(v=>v.removed);if(!removed.length)mk4('p','',area).textContent='Papperskorgen är tom.';
+ const restoration=new Set(),controls=mk4('nav','',area);controls.className='bulk62'
+ const restore=b4(controls,'Återställ valda',async()=>{
+ if(!restoration.size||pending59())return alert('Välj låtar och spara först.')
+ if(!confirm('Återställ '+restoration.size+' låtar med deras tidigare namn?'))return
+ for(const x of restoration)delete x.removed
+ persist();await sync();if(dirty||conflict)alert('Återställningen är ännu inte sparad i molnet.');window.refresh41()
+ })
+ const toggle=b4(controls,'Markera alla',()=>{const on=restoration.size!==removed.length;for(const c of area.querySelectorAll('.restore62')){c.checked=on;c.onchange()}})
+ controls.hidden=!removed.length;restore.disabled=true
+ for(const v of removed){const row=mk4('div','',area);row.className='row41 picking62';const mark=mk4('input','',row);mark.type='checkbox';mark.className='restore62';mark.setAttribute('aria-label','Återställ '+v.title);mark.onchange=()=>{if(mark.checked)restoration.add(v);else restoration.delete(v);restore.disabled=!restoration.size;restore.textContent='Återställ valda · '+restoration.size;toggle.textContent=restoration.size===removed.length?'Avmarkera alla':'Markera alla'};mk4('span','',row).textContent=v.title+' · '+new Date(v.removed).toLocaleString('sv-SE');b4(row,'Återställ',async()=>{if(busy||saving||conflict||armed||writing)return alert('Vänta tills pågående arbete är klart.');if(duplicate446(v,v.title)&&!confirm('En låt med samma namn finns redan. Återställ ändå?'))return;delete v.removed;persist();await sync();if(dirty||conflict)alert('Återställningen är ännu inte sparad i molnet.')})}b4(area,'Hantera ljudfiler',()=>{navigate41('song');panel('songsBtn');$('vault').open=true; $('menus').scrollIntoView({block:'start'})})}
  const input=mk4('input','',page41);input.placeholder='Sök låt, artist, album, version, skapare eller datum';input.value=filter41;const order=mk4('select','order56',page41);order.setAttribute('aria-label','Sortering')
  for(const [key,name] of [['title','Låtnamn'],['artist','Artist'],['album56','Album'],['createdAt56','Nyast först'],['createdName56','Skapare']])order.append(new Option(name,key))
  order.value=sort56;order.onchange=()=>{sort56=order.value;rows()}
- if(!introHidden59){
-  const card=mk4('section','intro59',page41)
-  card.innerHTML='<h3>Kom igång med J.U.M.P</h3><p>Öva med text och ackord, spela en setlista eller tysta ett instrument och spela själv.</p><ol><li><strong>Hämta från Bandet.</strong> Det kan finnas färdiga låtar. Välj Kopiera till mitt bibliotek för att få en egen version.</li><li><strong>Skapa en egen låt.</strong> Välj + Ny låt och skriv valfri titel. Titeln används när du söker på Ultimate Guitar (UG), YouTube och Chordify.</li><li><strong>Lägg till text och musik.</strong> Hämta gärna text och ackord från UG. Börja med YouTube för ljudet. Välj Dela → Kopiera länk vid videon och klistra in webbadressen i J.U.M.P.</li><li><strong>Spela med stämmor.</strong> Skapa en MP3 av ljud du har rätt att använda. Importera filen och dela upp den i exempelvis sång, gitarr, bas och trummor.</li></ol><label><input type="checkbox"> Visa inte igen</label>'
-  const hide=card.querySelector('input')
-  hide.onchange=async()=>{hide.disabled=true;if(!await setIntro59(true)){hide.checked=false;hide.disabled=false}}
- }else b4(page41,'Visa introduktion',()=>setIntro59(false)).id='showIntro59'
+ input.type='search';input.autocomplete='off';input.name='jump-song-search';input.setAttribute('aria-label','Sök i låtbiblioteket');input.setAttribute('data-lpignore','true');input.setAttribute('data-1p-ignore','true')
+ const bar=mk4('nav','',page41);bar.className='bulk62'
+ const tally=mk4('span','',bar);tally.setAttribute('role','status')
+ const reset=()=>{filter41=input.value='';rows();input.focus()}
+ const clear=b4(bar,'×',reset);clear.setAttribute('aria-label','Rensa sökning')
+ const all=b4(bar,'Visa alla låtar',reset)
+ const selected=new Set();let choosing=false
+ const select=b4(bar,'Markera flera',()=>{choosing=!choosing;rows()})
+ const mark=b4(bar,'Markera alla',()=>{for(const c of list.querySelectorAll('.pick62'))c.checked=true;count()})
+ const none=b4(bar,'Avmarkera alla',()=>{for(const c of list.querySelectorAll('.pick62'))c.checked=false;count()})
+ const remove=b4(bar,'Flytta till papperskorgen',async()=>{
+  if(pending59()||$('publish').disabled)return alert('Spara ditt arbete först.')
+  const items=[...selected]
+  if(!items.length||!confirm('Flytta '+items.length+' låtar till papperskorgen? Ljudet behålls. Delningar kan försvinna.'))return
+  if(items.includes(s)&&!await window.allow520())return
+  const active=items.includes(s)
+  for(const v of items)v.removed=Date.now()
+  if(active){cancel42();if(ready)player.pauseVideo();stop();let next=songs.find(x=>!x.removed);if(!next){blank59=next={title:'Ny låt',text:''};songs.push(next)}internal42=true;try{openSong(next)}finally{internal42=false}}
+  q42=q42.filter(find42);past42=past42.filter(find42);if(!find42(current42))current42=null;original43=null
+  persist();saveQueue42();drawQueue42();await sync();if(dirty||conflict)alert('Ändringen är ännu inte sparad i molnet.');window.refresh41()
+ })
+ function count(){
+  selected.clear()
+  for(const c of list.querySelectorAll('.pick62:checked'))selected.add(c.song)
+  const n=list.querySelectorAll('.row41').length,total=songs.filter(v=>!v.removed&&!initial59(v)).length
+  tally.textContent=n+' av '+total+' låtar'+(choosing?' · '+selected.size+' markerade':'')
+  all.hidden=clear.hidden=!input.value
+  select.textContent=choosing?'Klar':'Markera flera'
+  for(const b of [mark,none,remove])b.hidden=!choosing
+  remove.disabled=!selected.size
+  if(!n&&!list.children.length)mk4('p','',list).textContent=total?'Inga låtar matchar din sökning.':'Biblioteket är tomt. Skapa en låt eller hämta från Bandet.'
+ }
  const list=mk4('div','',page41);list.className='library446';
- function rows(){list.replaceChildren();for(const v of songs.filter(v=>!initial59(v)&&!v.removed&&norm446(tags56(v)).includes(norm446(filter41))).sort((a,b)=>{const key=x=>sort56==='artist'?parts56(x)[1]:x[sort56]||'';return (sort56==='createdAt56'?-1:1)*key(a).localeCompare(key(b),'sv')})){const r=mk4('div','',list);r.className='row41';const label=mk4('div','',r);label.className='title446';label.onclick=()=>open41(v);label.tabIndex=0;label.setAttribute('role','button');label.onkeydown=e=>{if(e.key==='Enter')label.click()};mk4('span','',label).textContent=v.title||'Namnlös';markers551(label,v);if(v.album56||v.version56)mk4('small','',label).textContent=[v.album56,v.version56].filter(Boolean).join(' · ');if(duplicate446(v,v.title)){const hint=mk4('small','',label);hint.textContent='Version '+(songs.filter(x=>!x.removed&&norm446(x.title)===norm446(v.title)).indexOf(v)+1)+' · '+[v.url?'YouTube':'',v.key?'Ljudfil':'',v.text?'Text':''].filter(Boolean).join(' · ')}b4(r,'Redigera',()=>edit449(v));b4(r,'▶',()=>go42(entry42(songId41(v),'auto'),true)).setAttribute('aria-label','Spela '+v.title);const d=mk4('details','',r);d.className='actions446';const sum=mk4('summary','',d);sum.textContent='⋮';sum.setAttribute('aria-label','Alternativ för '+v.title);const menu=mk4('div','',d);for(const [name,fn] of [['Låtinformation',()=>editMeta56(v)],['Sök på YouTube ↗',()=>window.open(ytSearchUrl601(v.title),'_blank','noopener,noreferrer')],['Dela med Bandet',()=>share56(v)],['Redigera låt',()=>edit449(v)],['Öppna',()=>open41(v)],...(isStudio503()?[['Studio',()=>open41(v,true)]]:[]),['Spela härnäst',()=>enqueue42(v,true)],['Lägg i kön',()=>enqueue42(v,false)],['Byt namn',()=>{const n=prompt('Låtens namn',v.title);if(n!==null)rename446(v,n)}],['Ta bort låt',()=>remove446(v)]])b4(menu,name,()=>{d.open=false;fn()});}}
- input.oninput=()=>{filter41=input.value;rows()};rows()
+ function rows(){list.replaceChildren();for(const v of songs.filter(v=>!initial59(v)&&!v.removed&&norm446(tags56(v)).includes(norm446(filter41))).sort((a,b)=>{const key=x=>sort56==='artist'?parts56(x)[1]:x[sort56]||'';return (sort56==='createdAt56'?-1:1)*key(a).localeCompare(key(b),'sv')})){const r=mk4('div','',list);r.className='row41';if(choosing){r.classList.add('picking62');const c=mk4('input','',r);c.className='pick62';c.type='checkbox';c.song=v;c.setAttribute('aria-label','Markera '+v.title);c.onchange=count}const label=mk4('div','',r);label.className='title446';label.onclick=()=>choosing?r.querySelector('.pick62').click():open41(v);label.tabIndex=0;label.setAttribute('role','button');label.onkeydown=e=>{if(e.key==='Enter')label.click()};mk4('span','',label).textContent=v.title||'Namnlös';markers551(label,v);if(v.album56||v.version56)mk4('small','',label).textContent=[v.album56,v.version56].filter(Boolean).join(' · ');if(duplicate446(v,v.title)){const hint=mk4('small','',label);hint.textContent='Version '+(songs.filter(x=>!x.removed&&norm446(x.title)===norm446(v.title)).indexOf(v)+1)+' · '+[v.url?'YouTube':'',v.key?'Ljudfil':'',v.text?'Text':''].filter(Boolean).join(' · ')}b4(r,'Redigera',()=>edit449(v));b4(r,'▶',()=>go42(entry42(songId41(v),'auto'),true)).setAttribute('aria-label','Spela '+v.title);const d=mk4('details','',r);d.className='actions446';const sum=mk4('summary','',d);sum.textContent='⋮';sum.setAttribute('aria-label','Alternativ för '+v.title);const menu=mk4('div','',d);for(const [name,fn] of [['Låtinformation',()=>editMeta56(v)],['Sök på YouTube ↗',()=>window.open(ytSearchUrl601(v.title),'_blank','noopener,noreferrer')],['Dela med Bandet',()=>share56(v)],['Redigera låt',()=>edit449(v)],['Öppna',()=>open41(v)],...(isStudio503()?[['Studio',()=>open41(v,true)]]:[]),['Spela härnäst',()=>enqueue42(v,true)],['Lägg i kön',()=>enqueue42(v,false)],['Byt namn',()=>{const n=prompt('Låtens namn',v.title);if(n!==null)rename446(v,n)}],['Ta bort låt',()=>remove446(v)]])b4(menu,name,()=>{d.open=false;fn()});}count()}
+ input.oninput=e=>{if(input.value.includes('@')&&input.value.toLowerCase()===accountUser?.email?.toLowerCase()&&e.inputType!=='insertText')input.value='';filter41=input.value;rows()};rows()
 }
 function drawSets41(){if(!setsReady41){mk4('p','',page41).textContent='Setlistor är inte tillgängliga. Installera SQL för 4.1 och logga in igen.';return}b4(page41,'+ Ny setlista',()=>{const name=prompt('Namn på setlista');if(name?.trim()){const id=crypto.randomUUID();selectedSet41=id;saveSets41([...sets41,{id,name:name.trim(),songs:[]}])}});for(const set of sets41)b4(page41,set.name+' ('+set.songs.length+')',()=>{selectedSet41=set.id;drawPage41()});const set=sets41.find(x=>x.id===selectedSet41);if(!set)return;mk4('h3','',page41).textContent=set.name;b4(page41,'▶ Spela setlista',()=>startSet42(set,0)).className='start53';const change=patch=>saveSets41(sets41.map(x=>x.id===set.id?{...x,...patch}:x));b4(page41,'Byt namn',()=>{const name=prompt('Namn',set.name);if(name?.trim())change({name:name.trim()})});b4(page41,'Ta bort setlista',()=>{if(confirm('Ta bort setlistan? Låtarna behålls.'))saveSets41(sets41.filter(x=>x.id!==set.id))});const pick=mk4('select','',page41);pick.append(new Option('Välj låt',''));songs.forEach((v,i)=>{if(!v.removed)pick.append(new Option(v.title,i))});b4(page41,'Lägg till',async()=>{if(pick.value==='')return;const id=songId41(songs[+pick.value]);await sync();if(dirty||conflict||saving){alert('Vänta tills låtbiblioteket sparats och försök igen.');return}change({songs:[...set.songs,id]})});function move(i,j){if(j<0||j>=set.songs.length||i===j)return;const a=[...set.songs];a.splice(j,0,a.splice(i,1)[0]);change({songs:a})}set.songs.forEach((id,i)=>{const v=songs.find(v=>v.uid41===id42(id)&&!v.removed),r=mk4('div','',page41);r.className='row41';r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();const n=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(n)&&n>=0&&n<set.songs.length)move(n,i)};mk4('strong','',r).textContent=(i+1)+'. '+(v?.title||'Låt saknas');if(v){sourcePicker42(r,id,entry=>change({songs:set.songs.map((x,j)=>j===i?entry:x)}));b4(r,'Öppna',()=>open41(v));if(isStudio503())b4(r,'Studio',()=>open41(v,true));b4(r,'Spela härifrån',()=>startSet42(set,i));b4(r,'Lägg i kön',()=>enqueue42(v,false,source42(id)))}b4(r,'↑',()=>move(i,i-1));b4(r,'↓',()=>move(i,i+1));b4(r,'Ta bort',()=>change({songs:set.songs.filter((_,j)=>j!==i)}))})}
 
@@ -5201,11 +5195,195 @@ function engineVideo60(raw){
  if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))throw Error('Ogiltigt video-ID. Spellistor och live stöds inte.');
  return id;
 }
-function engineDialog60(preset=false){
+const rpc62=async(n,a={})=>{const r=await db.rpc('jump_'+n+'62',a);if(r.error)throw Error(r.error.message);return r.data}
+function choose62(parent,label,entries){
+ const l=mk4('label','',parent);l.append(label+' ')
+ const input=mk4('select','',l);for(const [v,t] of entries)input.append(new Option(t,v))
+ return input
+}
+function defaults62(parent){
+ const wrap=mk4('details','',parent);wrap.className='box62'
+ mk4('summary','',wrap).textContent='Standardinställningar · JUMP Engine'
+ const form=mk4('div','',wrap);form.className='fields62'
+ const picks={
+ kbps:choose62(form,'MP3-kvalitet',[128,192,320].map(n=>[n,n+' kbit/s'])),
+ stems:choose62(form,'Bearbetning',[[6,'6 stämmor'],[4,'4 stämmor'],[2,'2 stämmor'],[0,'Endast MP3']]),
+ device:choose62(form,'Enhet',[['auto','Automatiskt'],['cpu','CPU'],['gpu','NVIDIA GPU']]),
+ save:choose62(form,'Spara i',[['jump','JUMP Studio'],['local','Lokalt'],['both','Båda']])}
+ const state=mk4('p','',wrap)
+ function set(o){for(const k in picks)picks[k].value=o[k]}
+ const save=b4(wrap,'Spara för hela bandet',async()=>{
+  save.disabled=true
+  try{set(await rpc62('defaults',{settings:Object.fromEntries(Object.entries(picks).map(([k,i])=>[k,i.value]))}));state.textContent='Sparat för nya jobb.'}catch(e){state.textContent=e.message}finally{save.disabled=false}
+ })
+ b4(wrap,'Återställ förslag',()=>{set({kbps:128,stems:6,device:'auto',save:'jump'});state.textContent='Tryck Spara för hela bandet för att bekräfta.'})
+ save.disabled=true;rpc62('defaults').then(o=>{set(o);save.disabled=false}).catch(e=>state.textContent=e.message)
+}
+window.manage62=async function(mode='active',owner=''){
+ if(!admin56())return alert('Aktivera adminläge.')
+ const d=mk4('dialog','manage62',$('studio')),head=mk4('nav','',d)
+ mk4('strong','',head).textContent='Administration'
+ const close=b4(head,'Stäng ×',()=>d.close())
+ const state=mk4('p','',d);state.setAttribute('role','status')
+ const body=mk4('div','',d)
+ let working=false
+ d.oncancel=e=>{if(working)e.preventDefault()};d.onclose=()=>d.remove();d.showModal()
+ const watch=setInterval(()=>{if(!d.open)clearInterval(watch);else if(!admin56()&&!working)d.close()},1000)
+ const members=new Map([...people]);members.set(uid,me.display_name)
+ const person=id=>members.get(id)||id||'–'
+ async function load(msg=''){
+  body.replaceChildren();state.textContent=msg+' Läser…'
+  try{
+   const [data,clean,alljobs]=await Promise.all([rpc62('manage'),db.rpc('jump_cleanup58'),rpc62('jobs',{all_users:true})])
+   if(!admin56()||!d.open)return
+   if(clean.error)throw Error(clean.error.message)
+   state.textContent=msg
+   data.songs.forEach(x=>members.set(x.owner,x.person))
+   for(const i of data.items)if(i.who)members.set(i.path.split('/')[0],i.who)
+   const byPath=new Map(data.items.map(x=>[x.path,x]))
+   const groups={active:'Aktiva låtar',copies:'Hämtade kopior',trash:'Papperskorg',files:'Ljudfiler',free:'Oanvända filer',chat:'Chattbilagor',jobs:'Motorjobb',log:'Åtgärdslogg'}
+   const filters=mk4('div','',body);filters.className='fields62'
+   const category=choose62(filters,'Visa',Object.entries(groups));category.value=mode
+   const user=choose62(filters,'Medlem',[['','Alla'],...[...members]]);user.value=owner
+   const order=choose62(filters,'Sortera',[['date','Nyast först'],['name','Namn'],['size','Störst först']])
+   const list=mk4('div','',body)
+   category.onchange=()=>{mode=category.value;draw()};user.onchange=()=>{owner=user.value;draw()};order.onchange=draw
+   function draw(){
+    list.replaceChildren()
+    const audio=['free','files'].includes(mode),chat=mode==='chat',trash=mode==='trash'
+    const status={active:'Aktiv eller delad',trash:'Papperskorg',free:'Oanvänd',protected:'Skyddad'}
+    const selected=new Set()
+    let rows=audio?data.items.filter(i=>mode==='files'||i.kind==='free'&&!i.reserved).map(i=>({...i,owner:i.path.split('/')[0],name:i.path.split('/').pop(),date:i.created_at,size:i.bytes,locked:i.reserved||i.kind!=='free',desc:i.reserved?'Motorjobb':status[i.kind]})):
+    chat?clean.data.files.map(i=>({...i,owner:i.path.split('/')[0],date:i.sent,desc:i.missing?'Saknas i Storage':'Bilaga'})):
+    mode==='jobs'?alljobs.map(i=>({owner:i.owner,name:i.title,desc:i.display_name+' · '+i.status+' · '+i.detail,date:i.created_at,locked:true})):
+    mode==='log'?(data.log||[]).map(i=>({owner:i.member,name:i.label,desc:({trash:'Flyttad',purge:'Raderad låtpost',restore:'Återställd',reserverad:'Fil reserverad för radering',bilaga:'Bilaga borttagen'}[i.action]||i.action)+' · av '+person(i.actor),date:i.at_time,locked:true})):
+    data.songs.filter(i=>i.trash===trash&&(mode!=='copies'||i.copy)).map(i=>({...i,date:trash?Number(i.removed):i.created,size:bytes59(i.paths.map(p=>byPath.get(p)||{})),desc:[i.version,i.shared?'Delad':i.copy?'Kopia':'Privat',i.paths.length+' ljudfiler'].filter(Boolean).join(' · ')}))
+    rows=rows.filter(i=>!owner||i.owner===owner).sort((a,b)=>order.value==='size'?b.size-a.size:order.value==='name'?String(a.name).localeCompare(String(b.name),'sv'):(+new Date(b.date)||0)-(+new Date(a.date)||0))
+    const actions=mk4('nav','',list),count=mk4('strong','',actions),checks=[]
+    const update=()=>{count.textContent=selected.size+' av '+rows.length+' valda';for(const b of actions.querySelectorAll('.do62'))b.disabled=!selected.size}
+    const view=['jobs','log'].includes(mode)
+    if(!view){
+     for(const [text,checked] of [['Markera alla',true],['Avmarkera alla',false]])b4(actions,text,()=>{for(const c of checks){c.checked=checked;c.onchange()}})
+     if(trash)b4(actions,'Återställ valda',()=>run('restore')).className='do62'
+     b4(actions,trash?'Radera permanent':audio||chat?'Radera valda filer':'Flytta till papperskorgen',()=>run(trash?'purge':'trash')).className='do62'
+    }
+    for(const i of rows){
+     const card=mk4('article','',list),l=mk4('label','',card)
+     if(!view){const c=mk4('input','',l);c.type='checkbox';c.disabled=!!i.locked;c.onchange=()=>{if(c.checked)selected.add(i);else selected.delete(i);update()};if(!i.locked)checks.push(c)}
+     l.append(i.name||'Namnlös')
+     mk4('small','',card).textContent=[i.owner?person(i.owner):'',i.desc,i.date?new Date(i.date).toLocaleString('sv-SE'):'',i.size!=null?space59(i.size):'',audio?'Bibliotek · '+i.users:''].filter(Boolean).join(' · ')
+     if(i.paths?.length){const files=mk4('details','',card);mk4('summary','',files).textContent='Visa kopplingar'
+      for(const path of i.paths){const file=byPath.get(path);mk4('p','',files).textContent=path.split('/').pop()+' · '+(file?space59(file.bytes):'Saknas')+' · '+data.songs.filter(j=>j.paths.includes(path)).map(j=>j.person+' / '+j.name).join(', ')}
+     }
+    }
+    update();if(view)count.textContent=rows.length+' poster';if(!rows.length)mk4('p','',list).textContent='Inga träffar.'
+    async function run(op){
+     if(working||!selected.size||!admin56())return
+     if(pending59())return alert('Spara ditt arbete först.')
+     const items=[...selected],own=items.some(i=>i.owner===uid)
+     working=true;close.disabled=true;body.inert=true
+     let changed=false
+     try{
+      let message=''
+      if(audio||chat){
+       if(!confirm('Radera '+items.length+' filer permanent? '+space59(items.reduce((a,i)=>a+(Number(i.size)||0),0))+(chat?' Meddelandena behålls.':'')))return
+       if(audio)message=await delete59(items,state)
+       else{
+        let done=0
+        for(const i of items){if(!admin56())break
+         if(!i.missing){const r=await chatFiles().remove([i.path]);if(r.error)continue}
+         const r=await db.rpc('jump_clear_file58',{message_id:i.id,object_path:i.path});if(!r.error)done++
+        }
+        message='Rensade '+done+' av '+items.length+' bilagor.'
+       }
+      }else{
+       const picks=items.map(({owner,idx,rev})=>({owner,idx,rev}))
+       let files=[]
+       if(op==='purge'){
+        const pre=await rpc62('batch',{picks,op,preview:true})
+        files=await preview59({name:items.length+' låtposter · '+[...new Set(items.map(i=>i.person))].join(', ')},pre)
+        if(files===null)return
+       }else if(!confirm((op==='restore'?'Återställ ':'Flytta till papperskorgen · ')+items.length+' låtar? '+[...new Set(items.map(i=>i.person))].join(', ')))return
+       const res=await rpc62('batch',{picks,op,preview:false})
+       changed=true;message='Klart · '+res.n+' låtposter.'
+       if(files.length){const ok=res.items.filter(i=>files.some(f=>f.id===i.id&&f.path===i.path&&f.stamp===i.stamp));message+=' '+await delete59(ok,state)}
+      }
+      if(changed&&own){alert(message+' Biblioteket laddas om.');location.reload();return}
+      await load(message);usage56();if(!$('adminPanel').hidden)loadMembers().catch(()=>{})
+     }catch(e){state.textContent=e.message+' Öppna listan på nytt för kontroll.'}
+     finally{working=false;close.disabled=false;body.inert=false}
+    }
+   }
+   draw()
+  }catch(e){state.textContent=e.message}
+ }
+ await load()
+}
+window.adminHome62=async function(){if(!admin56())return;
+ $('home62')?.remove()
+ const box=mk4('section','home62');$('adminRows').before(box);box.className='box62'
+ const line=mk4('p','',box)
+ for(const [k,v] of [['active','Hantera låtar'],['trash','Papperskorg'],['free','Granska oanvända filer'],['chat','Chattbilagor'],['jobs','Motorjobb'],['log','Åtgärdslogg']])b4(box,v,()=>window.manage62(k))
+ b4(box,'Analys och dubbletter',()=>{panel(null);showSettings514();const wait=setInterval(()=>{if(!settings514.open||!admin56()||$('storage59')){clearInterval(wait);if($('storage59')){$('storage59').open=true;$('storage59').querySelector('button').click();$('storage59').scrollIntoView()}}},200);setTimeout(()=>clearInterval(wait),8000)})
+ defaults62(box)
+ const r=await db.rpc('jump_space510')
+ if(!admin56()){box.remove();return}
+ if(!r.error){const x=r.data;line.textContent='Hela bandet · '+space59(x.used)+' av '+x.cap+' MB · kvar '+space59(Math.max(0,x.cap*1e6-x.used))+(x.free?' · ⚠ '+x.free+' möjliga ljudfiler att rensa · '+space59(x.bytes)+'. Jobb kontrolleras vid granskning.':' · Inga rensningsklara ljudfiler.')}
+}
+const motor62=mk4('button','motor62');motor62.type='button';motor62.textContent='● Motor';motor62.onclick=()=>engineDialog60(false,true)
+accountActions.prepend(motor62)
+const date62=t=>new Date(t).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'})
+let latest62=[],alerts62=[]
+function status62(jobs,info){
+ const running=jobs.find(j=>j.status==='running'),queue=jobs.filter(j=>j.status==='queued')
+ const age=Math.max(0,Math.floor((Date.now()-Math.max(+new Date(info?.seen_at)||0,Date.parse(running?.engine_heartbeat||running?.started_at)||0))/1000))
+ const modes=(info?.stem_modes||[]).filter(n=>n>0),devices=info?.device_modes||[]
+ const active=running&&Date.now()-Date.parse(running.engine_heartbeat||running.started_at)<180000
+ const online=active||age<90
+ const [name,color]=active?['Arbetar','#65afff']:!online?['Offline','#fb7878']:queue.length?['Väntar','#f6cc5a']:!modes.length?['Endast MP3','#ffa966']:['Online','#80d974']
+ motor62.style.setProperty('--led',color);motor62.textContent=name+(queue.length?' · '+queue.length:'')
+ motor62.title='JUMP Engine · '+name+' · '+queue.length+' i kö';motor62.setAttribute('aria-label',motor62.title)
+ latest62=jobs.filter(j=>['done','failed'].includes(j.status))
+ let seen=[]
+ try{seen=JSON.parse(localStorage.getItem('jump.read62.'+uid)||'[]')}catch{}
+ alerts62=latest62.filter(j=>!seen.includes(j.id))
+ bell54.dataset.jobs=alerts62.length||'';bell54.classList.toggle('hasJobs62',!!alerts62.length)
+ return {age,online,modes,devices,name,queue}
+}
+function ack62(){
+ try{localStorage.setItem('jump.read62.'+uid,JSON.stringify(latest62.map(j=>j.id)))}catch{}
+ alerts62=[];bell54.classList.remove('hasJobs62');bell54.dataset.jobs=''
+}
+async function readMotor62(){
+ if(!uid||!me||quitting||document.hidden||$('studio').hidden||$('engine60')?.open)return
+ const who=uid
+ try{
+ const [jobs,e]=await Promise.all([rpc62('jobs'),db.from('jump_engine_presence60').select('seen_at,stem_modes,device_modes').eq('owner',who).maybeSingle()])
+ if(uid!==who)return
+ if(e.error)throw e.error
+ status62(jobs,e.data)
+ }catch{motor62.textContent='Motor ?';motor62.title='Status okänd';motor62.style.setProperty('--led','#999')}
+}
+setInterval(readMotor62,15000)
+document.addEventListener('visibilitychange',readMotor62)
+window.start62=()=>{
+ filter41='';manage446=false;latest62=[];alerts62=[];motor62.textContent='Motor …';readMotor62()
+ if(introHidden59||$('welcome62'))return
+ const d=mk4('dialog','welcome62',$('studio'))
+ d.innerHTML=$('start62').innerHTML.replace(/<summary>.*?<\/summary>/,'<h2>Välkommen till J.U.M.P</h2>')
+ const l=mk4('label','',d),c=mk4('input','',l);c.type='checkbox';l.append(' Visa inte nästa gång')
+ const nav=mk4('nav','',d)
+ const finish=async fn=>{if(c.checked&&!await setIntro59(true))return;d.close();fn()}
+ b4(nav,'Hämta från Bandet',()=>finish(fetchBand59)).className='hot'
+ b4(nav,'Skapa ny låt',()=>finish(()=>editMeta56(null)))
+ b4(nav,'Till biblioteket',()=>finish(()=>{}))
+ d.oncancel=e=>{e.preventDefault();finish(()=>{})};d.onclose=()=>d.remove();d.showModal()
+}
+function engineDialog60(preset=false,queueOnly=false){
  if(!uid||$('studio').hidden)return;
  if($('engine60')?.open)return;
  const owner=uid,d=document.createElement('dialog');d.id='engine60';$('studio').append(d);
- const h=document.createElement('h2');h.textContent='Local Engine';d.append(h);
+ const h=document.createElement('h2');h.textContent='JUMP Engine';d.append(h);
  const form=document.createElement('form');d.append(form);
  const p=document.createElement('p');p.textContent='Skicka jobb till din motor med samma JUMP-konto. Välj konvertering, stämmor och lagring. Om du sparar i JUMP skapas en ny privat låt.';form.append(p);
  function selectField(label,options){const l=document.createElement('label'),i=document.createElement('select');l.textContent=label;for(const [v,t] of options)i.append(new Option(t,v));l.append(i);form.append(l);return i}
@@ -5218,12 +5396,19 @@ function engineDialog60(preset=false){
  const ytEngine=ytSearchLink601(form,()=>title.value);title.addEventListener('input',ytEngine);
  const url=field('YouTube-länk (egen eller tillåten media)','url',preset?$('url').value:'');url.maxLength=2048;
  const stem=selectField('Bearbetning',[['0','Endast MP3 (ingen separation)'],['2','2 stämmor – sång och instrumental'],['4','4 stämmor – sång, bas, trummor, övrigt'],['6','6 stämmor – sång, gitarr, bas, trummor, piano, övrigt']]);
- const bitrate=selectField('MP3-kvalitet',[['128','128 kbit/s'],['192','192 kbit/s'],['320','320 kbit/s']]);bitrate.value='192';
+ const bitrate=selectField('MP3-kvalitet',[['128','128 kbit/s'],['192','192 kbit/s'],['320','320 kbit/s']]);bitrate.value='128';stem.value='6';
  const device=selectField('Beräkningsenhet för separation',[['auto','Automatiskt'],['cpu','CPU'],['gpu','NVIDIA GPU (kräver kompatibel AI-modul)']]);
- device.disabled=true;stem.onchange=()=>{device.disabled=stem.value==='0'};
+ device.disabled=false;stem.onchange=()=>{device.disabled=stem.value==='0';warn()};
  const makeCheck=(label,checked)=>{const l=document.createElement('label');l.className='engineRights60';const i=document.createElement('input');i.type='checkbox';i.checked=checked;l.append(i,document.createTextNode(' '+label));form.append(l);return i};
  const saveLocal=makeCheck('Spara MP3-filer lokalt på motorns dator',false);
  const saveJump=makeCheck('Spara en ny låt i JUMP Studio',true);
+ let touched=false,live=null
+ const hint=mk4('small','',form)
+ function warn(){
+ hint.textContent=!live?'Kontrollerar motorn…':!live.online?'Motorn är offline. Jobbet väntar i kön.':+stem.value&&(!live.modes.includes(+stem.value)||!live.devices.includes(device.value))?'⚠ Saknar kompatibel AI-modul eller enhet. Jobbet väntar. Välj Endast MP3 för att hoppa över separering.':''
+ }
+ for(const i of [bitrate,stem,device,saveLocal,saveJump])i.addEventListener('change',()=>{touched=true;warn()})
+ const defaults=rpc62('defaults').then(x=>{if(touched)return;stem.value=x.stems;bitrate.value=x.kbps;device.value=x.device;device.disabled=!+stem.value;saveJump.checked=x.save!=='local';saveLocal.checked=x.save!=='jump';warn()}).catch(()=>{hint.textContent='Kunde inte läsa standardvalen.'})
  const switchSource=()=>{
   const existing=source.value==='jump';sourceSong.parentElement.hidden=!existing;sourceSong.disabled=!existing;sourceSong.required=existing;
   url.parentElement.hidden=existing;url.disabled=existing;url.required=!existing;sourceHelp.hidden=!existing;
@@ -5244,29 +5429,40 @@ function engineDialog60(preset=false){
   if(pending59()||loading){state.textContent='Avsluta pågående arbete och spara innan du läser in biblioteket igen.';return}
   location.reload();
  });btn(nav,'Stäng',()=>d.close());
+ presence.className='status62';h.after(presence);presence.after(nav)
+ const newJob=btn(nav,queueOnly?'Nytt jobb':'Visa kön',()=>{form.hidden=!form.hidden;if(form.hidden){ack62();refreshJobs()}newJob.textContent=form.hidden?'Nytt jobb':'Visa kön'})
+ form.hidden=queueOnly
+ btn(nav,'Rensa historik',async()=>{if(!confirm('Dölj dina avslutade jobb? Sparade låtar och filer finns kvar.'))return;try{await rpc62('jobs',{clear_history:true});refreshJobs()}catch(e){state.textContent=e.message}})
  let reading=false;
  const labels={queued:'I kö',running:'Bearbetas',done:'Sparad',failed:'Misslyckades',cancelled:'Avbruten'};
  async function refreshJobs(){
   if(!d.open||uid!==owner||reading)return;reading=true;
   try{
    const [q,e]=await Promise.all([
-    db.from('jump_engine_jobs60').select('id,title,status,detail,created_at,started_at,finished_at,engine_heartbeat,stem_count,bitrate,save_local,save_jump,device,source_kind').eq('owner',owner).order('created_at',{ascending:false}).limit(25),
+    db.rpc('jump_jobs62'),
     db.from('jump_engine_presence60').select('seen_at,stem_modes,device_modes').eq('owner',owner).maybeSingle()
    ]);
    if(!d.open||uid!==owner)return;
-   if(q.error||e.error)throw Error('Kön är inte tillgänglig. Kontrollera SQL 6.1.0 och anslutning.');
-   const seen=e.data?.seen_at?new Date(e.data.seen_at).getTime():0;
-   const active=q.data.some(j=>j.status==='running'&&Date.now()-new Date(j.engine_heartbeat||j.started_at).getTime()<180000);
-   const online=Date.now()-seen<90000;
-   const modes=(e.data?.stem_modes||[]).filter(n=>n>0);
-   presence.textContent=active?'Ett jobb bearbetas. Motor har kontakt.':online?'Motor har kontakt.':'Ingen aktuell kontakt med motorn. Jobb väntar tills den startas.';
-   if(online)presence.textContent+=' · '+(modes.length?'AI: '+modes.join(', ')+' stämmor':'Endast MP3 – ingen AI-modul ansluten');
-   jobs.replaceChildren();
-   if(!q.data.length)jobs.textContent='Inga jobb ännu.';
+   if(q.error||e.error)throw Error('Kön är inte tillgänglig. Kontrollera SQL 6.2.0 och anslutning.');
+   live=status62(q.data,e.data);warn()
+   const {modes,online}=live
+   presence.textContent=live.name+' · '+live.queue.length+' väntande'+(live.age<1e8?' · senaste kontakt för '+live.age+' s sedan':' · ingen registrerad kontakt')+'\n'+(online?'MP3 · '+(modes.length?'AI · '+modes.join(', ')+' stämmor':'Ingen AI-modul')+' · '+live.devices.join(', ').toUpperCase():'Starta motorn med samma konto. Jobb kan vänta i upp till ett dygn.')
+   const unseen=new Set(alerts62.map(j=>j.id))
+   if(form.hidden)ack62()
+   jobs.replaceChildren()
+   if(!q.data.length)jobs.textContent='Inga jobb ännu.'
+   let place=0
    for(const j of q.data){
     const row=document.createElement('article');jobs.append(row);
-    const name=document.createElement('strong');name.textContent=j.title;row.append(name);
-    const detail=document.createElement('small');detail.textContent=(labels[j.status]||j.status)+' · '+(j.stem_count?j.stem_count+' stämmor':'MP3')+' · '+j.bitrate+' kbit/s · '+[j.save_local?'Lokalt':'',j.save_jump?'JUMP':''].filter(Boolean).join(' + ')+' · '+j.detail+' · '+new Date(j.created_at).toLocaleString('sv-SE');row.append(detail);
+    const name=document.createElement('strong');name.textContent=(unseen.has(j.id)?'Ny · ':'')+(j.status==='queued'?'Köplats '+(++place)+' · ':'')+j.title;row.append(name);
+    const detail=document.createElement('small');detail.textContent=(labels[j.status]||j.status)+' · '+(j.stem_count?j.stem_count+' stämmor':'MP3')+' · '+j.bitrate+' kbit/s · '+[j.save_local?'Lokalt':'',j.save_jump?'JUMP':''].filter(Boolean).join(' + ')+' · '+(j.detail||'Väntar')+' · '+new Date(j.created_at).toLocaleString('sv-SE');row.append(detail);
+    if(j.started_at)detail.textContent+=' · Start '+date62(j.started_at)
+    if(j.finished_at)detail.textContent+=' · Slut '+date62(j.finished_at)
+    if(j.status==='running'&&live.online)mk4('progress','',row).setAttribute('aria-label','Bearbetning pågår')
+    if(j.status==='failed'||j.status==='cancelled')btn(row,'Försök igen',()=>{
+     touched=true;form.hidden=false;newJob.textContent='Visa kön';source.value=j.source_kind;switchSource();sourceSong.value=eligible.find(v=>v.key===j.source_key)?.uid41||''
+     title.value=j.title;url.value=j.video_id?'https://youtu.be/'+j.video_id:'';stem.value=j.stem_count;device.value=j.device;device.disabled=!j.stem_count;bitrate.value=j.bitrate;saveJump.checked=j.save_jump;saveLocal.checked=j.save_local;check.checked=false;warn();ytEngine();title.focus()
+    })
     if(j.status==='running'&&Date.now()-new Date(j.engine_heartbeat||j.started_at).getTime()>=180000)detail.textContent+=' · Väntar på nytt livstecken.';
     if(j.status==='queued'&&online&&j.stem_count&&(!modes.includes(j.stem_count)||!(e.data?.device_modes||[]).includes(j.device)))detail.textContent+=' · Väntar på kompatibel AI-modul.';
     if(j.status==='queued')btn(row,'Avbryt',async()=>{
@@ -5280,7 +5476,7 @@ function engineDialog60(preset=false){
   ev.preventDefault();if(uid!==owner)return;
   submit.disabled=true;
   try{
-   const id=source.value==='youtube'?engineVideo60(url.value):null;
+   await defaults;const id=source.value==='youtube'?engineVideo60(url.value):null;
    if(!title.value.trim()||!check.checked)throw Error('Ange titel och bekräfta rättigheten.');
    if(!saveLocal.checked&&!saveJump.checked)throw Error('Välj minst en lagringsplats.');
    if(source.value==='jump'&&!sourceSong.value)throw Error('Välj en egen sparad mix.');
@@ -5889,4 +6085,36 @@ body.theme56 #studio :is(#page41,#menus,#manual,#room,#settingsDialog514) :is(bu
 #engine60 form select{max-width:100%;width:100%;font-size:16px}
 @media(max-width:540px){#ytLibrary601{align-items:stretch}#ytLibrary601 input,#ytLibrary601 .ytLink601{flex:1 1 100%;width:100%}}
 #engine60 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#engine60 button{min-height:44px;white-space:normal}#engine60 p{overflow-wrap:anywhere}
+#studio :is(#manage62,#welcome62){box-sizing:border-box;width:min(680px,95vw);max-height:88dvh;overflow:auto;background:var(--panel56,#1e2029);color:var(--fg56,#eee);border:1px solid #87899a77;border-radius:16px;padding:18px;line-height:1.55}
+#studio :is(#manage62,#welcome62)::backdrop{background:#000a}
+#studio :is(#manage62,#welcome62,.box62,.bulk62) :is(button,select){min-height:38px;white-space:normal;margin:3px;max-width:100%}
+#studio :is(#manage62,#welcome62,.bulk62) label{display:flex;align-items:center;gap:8px;white-space:normal;overflow-wrap:anywhere;min-height:42px}
+#studio :is(#manage62,#welcome62,.bulk62,.row41) input[type=checkbox]{appearance:auto;width:20px!important;height:20px;flex:none;accent-color:var(--accent56,#baf563)}
+#studio :is(#manage62,#welcome62) nav,#studio .bulk62{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#studio #manage62 nav:first-child{justify-content:space-between}
+#studio #manage62 article{padding:10px 0;border-top:1px solid #8886;overflow-wrap:anywhere}
+#studio #manage62 small{display:block;opacity:.85}
+#studio .fields62{display:flex;flex-wrap:wrap;gap:8px}
+#studio .fields62 label{display:grid;min-width:0;max-width:100%;font-size:14px}
+#studio .box62{border:1px solid #8886;padding:12px;border-radius:12px;margin:12px 0}
+#studio #motor62{display:flex;align-items:center;gap:6px;padding:5px 8px;min-height:34px;width:auto;white-space:nowrap;font-size:12px}
+#studio #motor62:before{content:'';border-radius:50%;width:9px;height:9px;background:var(--led,#aaa)}
+#studio #bell54.hasJobs62:after{content:attr(data-jobs);position:absolute;bottom:-3px;left:-3px;border-radius:15px;background:#aee85d;color:#181922;padding:1px 5px;font:bold 11px system-ui}
+#studio .bulk62 [hidden],#studio #page41 [hidden].pick62{display:none!important}
+#studio #page41 .row41.picking62{display:flex;flex-wrap:wrap;align-items:center}
+#studio #page41 .picking62 .title446{flex:1;min-width:120px}
+#studio #engine60 .status62{padding:12px;border-left:3px solid var(--accent56,#baf563);background:#8881;white-space:pre-line}
+#studio #engine60 progress{display:block;width:100%}
+#manual #topics details[hidden]{display:none!important}
+#manual #topics summary{line-height:1.5;padding:8px 0}
+#manual #topics p{line-height:1.6}
+@media(max-width:540px){#studio #motor62{padding:3px 4px;gap:4px;font-size:10px}#studio #accountActions445{gap:4px}#studio .fields62 label{width:100%}#studio #page41 .bulk62 button{width:auto}#studio #page41 .picking62 .title446{flex:1}}
+#studio #welcome62 b,#manual #topics b{position:static!important;display:inline!important;float:none!important;font:inherit;font-weight:700;color:inherit;white-space:normal;overflow-wrap:normal}
+#studio #welcome62 h2{font-size:clamp(20px,4vw,25px);margin:0 0 12px}
+#studio #welcome62 p{margin:12px 0;line-height:1.5}
+#studio #welcome62 nav button{flex:auto}
+@media(max-width:420px){#studio>header #home431 strong{font-size:14px}#studio #motor62{font-size:10px}#studio #accountActions445{min-width:0}#studio #welcome62{padding:16px;font-size:15px}}
+
+#studio .bulk62[hidden]{display:none!important}
+#studio #engine60 form[hidden]{display:none!important}
 </style></html>

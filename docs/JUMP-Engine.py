@@ -45,11 +45,37 @@ PORT=47614
 CODE=secrets.token_hex(8)
 ORIGIN='https://urbangustafsson.github.io'
 AMPS={'btq': (1.1, 0.18, 0.12, 0.02), 'black': (1.55, 0.41, -0.24, 0.04), 'tweed': (2.4, -0.23, 0.42, 0.18), 'ac15': (2.85, 0.22, 0.38, 0.12), 'ac30': (3.5, 0.57, 0.21, 0.08), 'uk70': (4.4, -0.07, 0.59, 0.14), 'uk80': (6.6, 0.26, 0.48, 0.06), 'uk90': (9, 0.12, 0.19, 0.09), 'cali': (12, 0.31, -0.48, 0.01), 'us': (16, -0.09, -0.22, 0.04), 'line': (0, 0, 0, 0)}
+# Fixed application allowlist; no paths or arguments accepted from the browser.
+def tone_path():
+    name='BOSS TONE STUDIO for ME-80'
+    if sys.platform=='win32':
+        for base in (os.environ.get('ProgramFiles'),os.environ.get('ProgramFiles(x86)')):
+            if not base:continue
+            for folder in (Path(base)/'BOSS'/name,Path(base)/'Roland'/name,Path(base)/name):
+                p=folder/(name+'.exe')
+                if p.is_file():return p
+    elif sys.platform=='darwin':
+        for base in (Path('/Applications'),Path.home()/'Applications'):
+            for p in (base/(name+'.app'),base/'BOSS'/(name+'.app'),base/name/(name+'.app')):
+                if p.is_dir():return p
+    return None
+
+def tone_status():
+    import re
+    detected=any(re.search(r'\bME[- ]?80\b',d['name'],re.I) for d in sd.query_devices())
+    return dict(detected=detected,installed=tone_path() is not None)
+
+def tone_open():
+    p=tone_path()
+    if not p or not tone_status()['detected']:raise ValueError('ME-80 eller Tone Studio hittades inte.')
+    if sys.platform=='win32':subprocess.Popen([str(p)],cwd=str(p.parent),shell=False)
+    elif sys.platform=='darwin':subprocess.run(['/usr/bin/open',str(p)],check=True,timeout=10)
+    else:raise ValueError('Operativsystemet stöds inte.')
+    return dict(opened=True)
+
 class Engine:
     def __init__(self,plugin=None):
         self.plugin=plugin
-        self.plugin_error=''
-        self.plugin_name=str(getattr(plugin,'name','VST3')) if plugin is not None else '' 
         self.stream=None
         self.lock=threading.Lock()
         self.blocks=None
@@ -58,8 +84,6 @@ class Engine:
         self.fault=''
         self.init(48000,0)
     def init(self,sr,ch):
-        self.vst_pending=np.zeros((0,2),np.float32)
-        self.vst_warmup=0
         self.sr=sr
         self.ch=ch
         self.prev=np.zeros(8,np.float32)
@@ -87,30 +111,11 @@ class Engine:
                    num('tone',5,0,10),a.get('mod','off'),a.get('space','echo'))
     def process(self,x):
         mode,gain,mix,vol,drive,tone,mod,space=self.opts
-        if mode!='vst' and (self.vst_warmup or len(self.vst_pending)):
-            self.vst_warmup=0
-            self.vst_pending=np.zeros((0,2),np.float32)
         y=x*gain
         if mode=='vst':
-            try:
-                z=np.asarray(self.plugin.process(np.stack((y,y)),self.sr,buffer_size=len(x),reset=False),dtype=np.float32)
-                if z.ndim==1:z=z[None,:]
-                if z.ndim!=2 or z.shape[0] not in (1,2):
-                    raise ValueError('Expected mono or stereo output.')
-                if z.shape[0]==1:z=np.repeat(z,2,axis=0)
-                data=np.concatenate((self.vst_pending,z.T))
-                if len(data)<len(x):
-                    self.vst_warmup+=len(x)
-                    if self.vst_warmup>self.sr:raise ValueError('No complete block after one second.')
-                    wet=np.zeros((len(x),2),np.float32)
-                    self.vst_pending=data
-                else:
-                    if len(data)>self.sr+len(x):raise ValueError('Unsupported output buffering.')
-                    wet=data[:len(x)].copy()
-                    self.vst_pending=data[len(x):].copy()
-                    self.vst_warmup=0
-            except Exception as exc:
-                raise ValueError('VST3 '+self.plugin_name+': '+str(exc)[:180]) from exc
+            z=self.plugin.process(np.stack((y,y)),self.sr,buffer_size=len(x),reset=False)
+            if z.shape!=(2,len(x)):raise ValueError('VST3 ger fel blockstorlek. Välj inbyggd effekt.')
+            wet=z.T.copy()
         else:
             pre=np.concatenate((self.history,y))
             self.history=pre[-40:].copy()
@@ -250,7 +255,12 @@ class Engine:
                 else:self.blocks=None
     def call(self,path,a):
         self.last=time.monotonic()
-        if path=='/devices':return dict(retro=True,devices=self.devices(),plugin=self.plugin is not None,pluginName=self.plugin_name,pluginError=self.plugin_error)
+        if path=='/devices':return dict(retro=True,devices=self.devices(),plugin=bool(self.plugin is not None),tone=tone_status())
+        if path in ('/tone-status','/tone-open'):
+            if a!={}:raise ValueError('Inga argument tillåtna.')
+            if path=='/tone-status':return tone_status()
+            if self.stream:raise ValueError('Koppla från ljudkortet först.')
+            return tone_open()
         if path=='/open':return self.connect(a)
         if path=='/close':
             self.close()
@@ -308,14 +318,7 @@ def pick_plugin():
     try:
         if not messagebox.askyesno('JUMP Engine','Vill du ladda en betrodd VST3, exempelvis TONE3000? Välj Nej för inbyggda ljud.'):
             return None
-        initial=Path(os.environ.get('CommonProgramFiles',''))/'VST3' if os.name=='nt' else Path('/Library/Audio/Plug-Ins/VST3')
-        if not initial.is_dir():initial=Path.home()
-        folder=messagebox.askyesno('VST3','Är pluginen en mapp eller ett paket med namnet .vst3? Välj Ja för mapp, Nej för fil.',default='yes' if sys.platform=='darwin' else 'no')
-        if folder:
-            name=filedialog.askdirectory(title='Välj pluginens .vst3-mapp',initialdir=str(initial))
-        else:
-            name=filedialog.askopenfilename(title='Välj betrodd VST3',initialdir=str(initial),filetypes=[('VST3','*.vst3')])
-        if name and Path(name).suffix.lower()!='.vst3':raise ValueError('Select a .vst3 file or bundle.')
+        name=filedialog.askopenfilename(title='Välj betrodd VST3',initialdir=str(Path(os.environ.get('CommonProgramFiles',''))/'VST3'),filetypes=[('VST3','*.vst3')])
         if not name or Path(name).suffix.lower()!='.vst3':return None
         if not messagebox.askokcancel('Ladda VST3','Pluginen kör lokal kod. Ladda endast en betrodd installation.\n'+name+'\nVälj ljud i pluginen och stäng sedan dess fönster.'):return None
         try:from pedalboard import load_plugin
@@ -325,11 +328,7 @@ def pick_plugin():
         selected=Path(name)
         bundle=next((x for x in selected.parents if x.suffix.lower()=='.vst3'),selected)
         p=load_plugin(str(bundle))
-        if messagebox.askyesno('VST3','Öppna pluginens fönster? Stäng det efter ljudvalet. Välj Nej för att prova standardljudet.'):
-            try:p.show_editor()
-            except Exception as exc:
-                if not messagebox.askyesno('VST3','Kunde inte öppna redigeraren. '+str(exc)[:140]+' Fortsätta med standardljudet?'):raise
-        print('VST3 loaded:',bundle.name,flush=True)
+        p.show_editor()
         return p
     finally:root.destroy()
 
@@ -343,15 +342,12 @@ if __name__=='__main__':
         import sounddevice as sd
         with HTTPServer((HOST,PORT),Handler) as server:
             server.timeout=.5
-            problem=''
             try:plugin=pick_plugin()
             except Exception as exc:
                 print('VST3 kunde inte starta. Fortsätter med inbyggda ljud.',exc)
-                problem='Load failed: '+type(exc).__name__+'. See the JUMP-Engine terminal.'
                 plugin=None
             engine=Engine(plugin)
-            engine.plugin_error=problem
-            print('J.U.M.P Engine 5.1.4 | Anslutningskod:',CODE,'\nAvsluta med Ctrl+C.',flush=True)
+            print('J.U.M.P Engine 5.1.0 | Anslutningskod:',CODE,'\nAvsluta med Ctrl+C.',flush=True)
             try:
                 while True:
                     server.handle_request()

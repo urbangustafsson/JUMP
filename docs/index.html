@@ -207,7 +207,7 @@ body.perform{overflow:hidden}
 <button class=wakeBtn id=wakeNav aria-haspopup=dialog><span>Skärm · Auto</span></button><button id=toolBtn hidden>↓ Verktyg</button><button id=helpBtn>Hjälp</button><button id=account>Min profil</button><button id=songsBtn>Låtar</button><button id=bandBtn>Bandet</button><button id=chatBtn>Chatt <span id=chatBadge role=status hidden></span></button>
 <nav id=songbar></nav>
 <div id=menus hidden><button id=closePane>Stäng ×</button>
-<div id=toolPanel hidden><h2>Verktyg</h2><small>Välj ett verktyg och hämta filen. Starta den på din dator med Python 3.11 eller 3.12 (64 bitar) och Tkinter.</small><div id=localPython></div><nav><button id=pythonHelp>Så använder du skripten</button><a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Studio ↗</a></nav></div><div id=adminPanel hidden>
+<div id=toolPanel hidden><h2>Program och komponenter</h2><small>Välj ett verktyg och hämta filen. Starta den på din dator med Python 3.11 eller 3.12 (64 bitar) och Tkinter.</small><div id=localPython></div><nav><button id=pythonHelp>Så använder du skripten</button><a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Studio ↗</a></nav></div><div id=adminPanel hidden>
 <h2>Administration</h2>
 <p id=reviewHint role=status></p><p id=adminStats></p>
 <form id=inviteForm><input id=inviteEmail type=email required maxlength=254 placeholder="Medlemmens e-postadress" aria-label="Medlemmens e-postadress"><button id=inviteSend class=hot>Skicka inbjudan</button><button type=button id=adminRefresh>Uppdatera</button></form>
@@ -362,7 +362,40 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <p>Klicka i vågformen, välj spår och klipp vid markören. Kopiera, ta bort eller använd Placera vid för startpositionen. Från och Till väljer delen av originalfilen. Bekräfta med Flytta / trimma. Ångra backar ett steg och Original återställer klippet till utgångsläget.</p></details><details id="fx504"><summary>Effekter, panorering och WAV-export</summary>
 <p>Dra det runda Pan-vredet åt vänster eller höger. L och R visar sidan, C är mitten. Dubbeltryck för att centrera. Stoppa uppspelningen, välj + FX på spåret och slå på Effekter. En färgad FX-knapp visar att effekterna är aktiva. Klicka på BPM ovanför spåren för Click, Count-in och Loop. Välj förstärkare, justera tonkontroller, gate, kompression, distorsion, reverb och eko. En IR-fil i WAV-format kan ge en högtalarkaraktär. Pan placerar ljudet mellan vänster och höger.</p>
 <p>Kontrollera nivåmätare, solo och tystade spår. <b>Exportera WAV-mix</b> skapar en stereofil med mix och effekter. YouTube-ljud ingår inte.</p></details></details>
-<details class="category63"><summary>JUMP Engine</summary><details><summary>Status och jobbkö</summary><p>Tryck på motorindikatorn upptill för att se din kö. Grönt betyder online, blått bearbetning, gult väntande jobb och orange enbart MP3. Rött betyder att aktuell kontakt saknas. Ett frågetecken betyder att status inte gick att läsa.</p><p>Starta motorn på en dator med samma konto. Grundvalet är 128 kbit/s och sex stämmor. Admin kan ändra standarden. Utan rätt AI-modul väntar separering. Avbryt ett väntande jobb och välj Endast MP3 om du vill fortsätta utan stämmor. Köplats följer beställningstid. Motorn kan gå förbi jobb som kräver annan utrustning.</p><p>En grön siffra vid klockan öppnar avslutade eller misslyckade jobb. Öppna kön för att kvittera på enheten. Försök igen fyller i formuläret. Kontrollera källan och skicka på nytt. Rensa historik döljer avslutade jobb utan att ta bort ljud.</p></details><details><summary>MP3 och stämmor</summary><p>Välj Local Engine · ljudjobb i Låtbiblioteket. Sök på YouTube från bibliotekets separata sökruta eller dialogens söklänk, välj Dela → Kopiera länk för eget/tillåtet material. Du kan också välja en befintlig låt med egen sparad originalmix i appen. För en ny lokal fil, importera originalet i appen först. Välj Endast MP3 eller 2, 4 respektive 6 stämmor och 128, 192 eller 320 kbit/s. Två stämmor visas som Sång och Övrigt (instrumental) i mixern. Fyra stämmor omfattar sång, bas, trummor och övrigt. Sex innehåller även gitarr och piano.</p><p>Välj spara lokalt på motorns dator, spara i appen eller båda. Lokal lagring använder den målmapp som valts på motorns dator, inte telefonens lagring. En ny privat låt med originalmix och stämmor skapas vid lagring i appen. Befintliga låtar ändras inte. Läs in biblioteket igen när jobbet är klart. Ingen installation behövs på telefonen. Endast egna jobb. Jobb som kräver separering väntar tills en motor med kompatibel separat AI-modul ansluter. Autostart och ikon i meddelandefältet ingår ännu inte.</p><p>På Windows förbereds den portabla motorn en gång med PREPARE-PORTABLE.cmd och körs sedan med STARTA-MOTOR.cmd. Python behöver inte installeras. Se leveransens README för den separat granskade Demucs-modulen, modellfiler, lokal filsparning utan appen och macOS. Använd Local Engine 1.2 för jobb i appen.</p></details></details>
+<details class="category63"><summary>JUMP Engine</summary><details><summary>Status och jobbkö</summary><p>Tryck på motorindikatorn upptill för att se din kö. Grönt betyder online, blått bearbetning, gult väntande jobb och orange enbart MP3. Rött betyder att aktuell kontakt saknas. Ett frågetecken betyder att status inte gick att läsa.</p><p>Starta motorn på en dator med samma konto. Grundvalet är 128 kbit/s och sex stämmor. Admin kan ändra standarden. Utan rätt AI-modul väntar separering. Avbryt ett väntande jobb och välj Endast MP3 om du vill fortsätta utan stämmor. Köplats följer beställningstid. Motorn kan gå förbi jobb som kräver annan utrustning.</p><p>En grön siffra vid klockan öppnar avslutade eller misslyckade jobb. Öppna kön för att kvittera på enheten. Försök igen fyller i formuläret. Kontrollera källan och skicka på nytt. Rensa historik döljer avslutade jobb utan att ta bort ljud.</p></details><details><summary>MP3 och stämmor</summary><p>Välj Verktyg → Nytt ljudjobb. Sök på YouTube från bibliotekets separata sökruta eller dialogens söklänk, välj Dela → Kopiera länk för eget/tillåtet material. Du kan också välja en befintlig låt med egen sparad originalmix i appen. För en ny lokal fil, importera originalet i appen först. Välj Endast MP3 eller 2, 4 respektive 6 stämmor och 128, 192 eller 320 kbit/s. Två stämmor visas som Sång och Övrigt (instrumental) i mixern. Fyra stämmor omfattar sång, bas, trummor och övrigt. Sex innehåller även gitarr och piano.</p><p>Välj spara lokalt på motorns dator, spara i appen eller båda. Lokal lagring använder den målmapp som valts på motorns dator, inte telefonens lagring. En ny privat låt med originalmix och stämmor skapas vid lagring i appen. Befintliga låtar ändras inte. Läs in biblioteket igen när jobbet är klart. Ingen installation behövs på telefonen. Endast egna jobb. Jobb som kräver separering väntar tills en motor med kompatibel separat AI-modul ansluter.</p></details></details>
+<details class="category63"><summary>AI-motorn och stämseparering</summary>
+<details id="ai66"><summary>Vad är AI-motorn?</summary>
+<p>Local Engine använder en separat AI-modul för att dela upp en inspelning. Modulen bygger på den förtränade modellen Demucs. Bandstudio hanterar ljudjobb, användarkonton, kvalitet och lagring.</p>
+<p>FFmpeg kan byta ljudformat och kvalitet. För att skilja instrument åt uppskattar ett tränat nätverk vilka ljud som tillhör varje stämma. Instrument kan läcka mellan spåren, särskilt gitarr, piano och övrigt. Du får uppskattningar av stämmorna, inte studions originalkanaler.</p></details>
+<details><summary>Vilket läge ska jag välja?</summary>
+<p><b>Endast MP3</b> konverterar originalmixen utan AI. Välj 128 kbit/s för mindre filer eller högre kvalitet om utrymmet tillåter.</p>
+<p><b>2 stämmor</b> ger sång och komp för karaoke. Motorn använder fyrstäm­morsmodellen och slår ihop instrumenten. <b>4 stämmor</b> ger sång, bas, trummor och övrigt. <b>6 stämmor</b> ger även gitarr och piano. Sexstämmorsmodellen är experimentell. Fler stämmor garanterar inte bättre ljud.</p>
+<p>Välj Fler verktyg → Local Engine · ljudjobb i biblioteket. Välj eget eller tillåtet material, stämmor, MP3-kvalitet och mål. Skicka jobbet och följ kön. Ladda om biblioteket om den färdiga låten ännu inte syns. I Mixer tystar M en stämma och S väljer solo.</p></details>
+<details><summary>CPU, GPU och lokal bearbetning</summary>
+<p>En separat Python-miljö, PyTorch, TorchAudio, Demucs, modellfiler och AI Runner behövs för stämmor. Därför kan AI-paketet bli flera gigabyte. Konvertering till MP3 fungerar separat.</p>
+<p>Separationen görs på motorns dator. När modellerna är på plats kan den köras på lokal fil utan internet eller separat betaltjänst. Inloggning, kö och överföring till Supabase kräver nätverk. Lokalt betyder motorns dator, även om du skickade jobbet från telefonen.</p>
+<p>CPU-läget kräver ingen NVIDIA-GPU. Prova två CPU-trådar först på en äldre dator. GPU-läget kräver rätt hårdvara, drivrutin och separat testad CUDA-modul. Låtens längd, modell, processor, minne och trådantal påverkar tiden.</p></details></details>
+<details class="category63"><summary>Installation och uppdateringar</summary>
+<details id="install66"><summary>Local Engine 1.5 på Windows</summary>
+<p>Utgår från testutgåvan för Windows x64. Ingen lokal motor behövs för att spela befintliga låtar på telefonen. Uppgraderingspaketet för 1.5 bygger vidare på den förberedda 1.3-motorn. Följ paketets README för kontroll och bygge med BYGG-MOTOR-1.5.cmd. En färdig portabel basmotor har egen Python.</p>
+<p>Starta STARTA-MOTOR.vbs som vanlig användare eller STARTA-MOTOR.cmd för synlig felsökning. Logga in med samma konto som i Bandstudio. Välj målmapp och vid behov en godkänd AI-konfiguration. Starta motorn och kontrollera anslutningen. STARTA-LOKAL-FIL.cmd kör lokal fil utan molnkö. Autostart öppnar panelen utan automatisk inloggning. X döljer fönstret. Avsluta via meddelandefältet eller välj att stoppa efter aktuellt jobb.</p>
+<p>1.5-paketet anger högst 15 minuter och 50 MiB indata per jobb, MP3 högst 40 MiB och två timmars processgräns för AI. Andra versioner kan ha andra gränser. Kontrollera alltid motorns egen guide.</p></details>
+<details><summary>AI 1.5 och R2</summary><p>Förbered, testa offline och aktivera AI enligt motorpaketets instruktioner. Kontrollera att önskade stämmor rapporteras efter start. Ett test av två stämmor betyder inte att sex har godkänts. R2 är en riktad CPU-reparation för ett specifikt manifest. En låst fil (WinError 32) kräver att den process som använder filen har släppt den. Avsluta först pågående test på normalt sätt. Byt inte filer under bearbetning.</p></details>
+<details><summary>Kontrollera versioner</summary><p>Öppna Verktyg → Läs versionsuppgifter från datorn. Välj diagnostik.json under Dokument/JUMP-Diagnostics, en status.json eller AI-modulens module.json. Filen läses bara i webbläsaren. En rapport är en ögonblicksbild. AI-modulens paketrevision och Audio Engine-version visas bara om de kan styrkas separat. Webbappen och motorn uppdateras var för sig.</p></details></details>
+<details class="category63"><summary>Om programmet och externa komponenter</summary>
+<details id="components66"><summary>Komponenter, versioner och licenser</summary>
+<p>Referens för Windows-paketet Local Engine 1.5 och AI-bygget. Versionerna nedan avser byggunderlaget. Den installerade datorn kan skilja sig. Följ länkarna till projekt och licensvillkor. Kontrollera även licensfilerna för exakt distribution och modell innan vidare spridning.</p>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/license.html">Python Software Foundation · Python</a> – basmotor 3.15.3, separat AI-miljö 3.12. PSF-licens.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://ffmpeg.org/legal.html">FFmpeg-projektet</a> – lokal avkodning och konvertering. LGPL eller GPL beroende på bygge. Exakt version framgår inte av webbrapporten.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/yt-dlp/yt-dlp#license">yt-dlp</a> – 2026.12.12 i kravfilen. Hämtning från externa mediekällor kräver nätverk. Källkoden använder Unlicense, med separata villkor för ingående komponenter.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/facebookresearch/demucs">Meta Research · Demucs 4.0.1</a> – valfri lokal AI-separation med HTDemucs. MIT för projektkoden. Kontrollera modellvillkoren separat.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/pytorch/pytorch/blob/main/LICENSE">PyTorch</a> och <a target="_blank" rel="noopener noreferrer" href="https://github.com/pytorch/audio">TorchAudio</a> – 2.8.0 i AI-bygget, tensorer och ljud. BSD-licenser med komponentvisa villkor.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://numpy.org/doc/stable/license.html">NumPy</a> – numeriska beräkningar för AI och ljud, BSD. <a target="_blank" rel="noopener noreferrer" href="https://docs.nvidia.com/cuda/eula/">NVIDIA CUDA</a> – valfritt GPU-stöd, NVIDIA:s licensvillkor.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://python-sounddevice.readthedocs.io/">python-sounddevice</a> – ljudkort i den separata inspelningsmotorn, MIT. <a target="_blank" rel="noopener noreferrer" href="https://github.com/spotify/pedalboard">Spotify Pedalboard</a> – valfri lokal pluginhantering, GPLv3. VST3-plugin har egna villkor.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/bastibe/python-soundfile">SoundFile</a> – Python-bibliotek för ljudfiler. Direkt användning i 1.5 har inte verifierats. Kontrollera installerade beroenden.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/supabase/supabase-js">Supabase JS 2</a> – webbläsarklient för autentisering, lagring och databas. <a target="_blank" rel="noopener noreferrer" href="https://supabase.com/terms">Supabase</a> är en extern tjänst. <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/t/terms">YouTube</a> används för extern video. Båda kräver nätverk.</li></ul></details>
+<details><summary>Var finns ljudet?</summary><p>Local Engine och Audio Engine är olika program. Det första utför ljudjobb på motorns dator. Det andra kan hantera lokal inspelning och effekter på datorn vid ljudkortet. Välj lokalt mål för en lokal kopia. Vid lagring i biblioteket skickas valda filer till Supabase. Delning med bandet görs separat.</p></details></details>
 <details class="category63"><summary>Ljud och verktyg</summary><details><summary>Importera, separera och hämta ljud</summary>
 <p><b>Importera ljud eller video</b> för en vanlig mix. <b>Separera i webbläsaren</b> delar upp ljudet i sång, gitarr, bas, trummor, piano och övrigt. Första gången hämtas en modell på cirka 285 MB. Håll fliken öppen tills alla filer sparats.</p>
 <p><b>Extrahera enbart MP3</b> hämtar ljudet ur en lokal fil. Välj Spara ljud i biblioteket om resultatet är en förhandslyssning. Vid fel, hämta ZIP innan du stänger. Packa upp ZIP och markera mixen och spåren tillsammans i <b>Importera mix och spår</b>. ZIP innehåller originalspåren utan egna tagningar och effekter.</p></details><details><summary>Ljudfiler, lagring och flytt mellan låtar</summary>
@@ -381,21 +414,21 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <li>Starta JUMP-Engine.py igen och välj Ja. Välj Ja för en .vst3-mapp eller Nej för en enskild .vst3-fil. Ladda endast betrodda effekter. I Windows finns den ofta i <code>C:\Program Files\Common Files\VST3</code>. Om den visas som mapp, leta under Contents → x86_64-win. På Mac kan filväljaren ha svårt att öppna VST3-paket. Använd då ett kompatibelt musikprogram och WAV-import.</li>
 <li>Hjälparen installerar pedalboard vid första användningen. Öppna redigeraren, välj ljud och stäng fönstret. Om redigeraren inte fungerar kan du prova standardljudet utan redigerare. Låt terminalen vara öppen.</li>
 <li>Efter Scan Devices visas pluginens namn eller ett fel under förstärkaren. En laddad plugin väljs automatiskt. Om du växlat till en inbyggd modell kan du välja Use VST3. Lyssna via Wet Monitor och välj Wet eller Dry + Wet för inspelning med effekt. Välj VST3 under Amp Model och Dry + Wet. Anslut motorn, höj medhörningen försiktigt och spela in. Pluginen ersätter motorns inbyggda gitarrljud. Studions spåreffekter kan lägga ytterligare effekt på Wet.</li></ol>
-<p>Hjälparen laddar en plugin åt gången. Starta om den för att byta plugin eller förinställning. Välj en effekt som tar emot stereo. Mono- och stereoutgång stöds. Om pluginen inte öppnas eller ljudet hackar, starta om med Nej och använd de inbyggda ljuden. Ingen VST3 ingår i paketet.</p></details><details id=deskGuide><summary>Datorverktyg, Python, Split och MP3</summary>
-<p><b>Bakgrundskö på dator</b> · Avsluta tidigare hjälpare när deras jobb är klara. Starta JUMP-Parallel.py 5.5.0 och ange dess kod under Ljudkälla. Välj filer för nya låtar eller använd låtens sparade mix. Upp till 24 jobb kan vänta eller bearbetas. När Python har tagit emot filerna kan du byta vy och spela andra låtar. Öppna jobbknappen vid klockan för status och avbrott.</p><p>Om du stänger fliken fortsätter Python så länge datorn är vaken. Öppna appen igen med samma konto och anslut med samma kod för att spara resultatet i ditt privata bibliotek. Stäng Python först när allt är sparat. Lokala jobb försvinner när Python avslutas. Om mållåten spelas eller är öppen i Studio, stoppa och lämna Studio för att slutföra sparandet.</p><p><b>Utan Python</b> · Webbläsaren separerar en låt åt gången i den öppna vyn. Vanlig import och MP3-extraktion skapar inga stämmor.</p><p><b>Fristående verktyg</b></p><p>Under <b>Verktyg</b> hämtar du skripten en gång. Använd Python 3.11 eller 3.12 med Tkinter. Starta skriptet på datorn. Välj sedan din lokala video eller ljudfil i dialogrutan. Första starten kan kräva internet och flera GB ledigt för separation.</p>
+<p>Hjälparen laddar en plugin åt gången. Starta om den för att byta plugin eller förinställning. Välj en effekt som tar emot stereo. Mono- och stereoutgång stöds. Om pluginen inte öppnas eller ljudet hackar, starta om med Nej och använd de inbyggda ljuden. Ingen VST3 ingår i paketet.</p></details><details id=deskGuide><summary>Äldre verktyg · Python, Split och MP3</summary>
+<p><b>Bakgrundskö på dator</b> · Avsluta tidigare hjälpare när deras jobb är klara. Starta JUMP-Parallel.py 5.5.0 och ange dess kod under Ljudkälla. Välj filer för nya låtar eller använd låtens sparade mix. Upp till 24 jobb kan vänta eller bearbetas. När Python har tagit emot filerna kan du byta vy och spela andra låtar. Öppna jobbknappen vid klockan för status och avbrott.</p><p>Om du stänger fliken fortsätter Python så länge datorn är vaken. Öppna appen igen med samma konto och anslut med samma kod för att spara resultatet i ditt privata bibliotek. Stäng Python först när allt är sparat. Lokala jobb försvinner när Python avslutas. Om mållåten spelas eller är öppen i Studio, stoppa och lämna Studio för att slutföra sparandet.</p><p><b>Utan Python</b> · Webbläsaren separerar en låt åt gången i den öppna vyn. Vanlig import och MP3-extraktion skapar inga stämmor.</p><p><b>Fristående verktyg</b></p><p>Under <b>Verktyg → Äldre verktyg</b> hämtar du skripten en gång. Använd Python 3.11 eller 3.12 med Tkinter. Starta skriptet på datorn. Välj sedan din lokala video eller ljudfil i dialogrutan. Första starten kan kräva internet och flera GB ledigt för separation.</p>
 <p>Split ger originalmix och sex stämmor när du svarar Ja. Välj NVIDIA om du har ett kompatibelt kort eller använd CPU. Importera de sju MP3-filerna från den nya JUMP-mappen. MP3-konverteraren sparar en fil bredvid originalet. För egna videor kan du först hämta MP4 från YouTube Studio.</p>
 <p>Koppla befintlig fil i Edge eller Chrome om du vill att appen ska minnas filen. Kontrollera testar läsåtkomst. Glöm tar bort kopplingen. Starta alltid skriptet själv på datorn.</p></details></details>
 <details class="category63"><summary>Profil och inställningar</summary><details><summary>Google, Microsoft och kopplade konton</summary><p>Välj Google eller ett privat Microsoft-konto vid inloggningen. Använd samma e-postadress som på din befintliga profil. Ett helt nytt konto måste godkännas av en administratör innan du kan öppna bandet. Försök igen efter godkännandet.</p><p>För att lägga till en annan inloggning, logga först in på rätt profil och öppna Min profil → Kopplade konton. Välj Koppla och slutför i samma flik. Kontrollera att profilen och låtarna stämmer. En metod som hör till någon annans konto kan inte flyttas här.</p><p>Admin ser en röd siffra för nya profiler. Kontrollera att adressen tillhör en bandmedlem innan du godkänner. Godkända börjar som vanliga medlemmar.</p></details><details><summary>Inloggning, profil och lösenord</summary>
 <p>Öppna din inbjudan och ange ett eget lösenord. En administratör måste aktivera profilen. Du är kvar i sessionen efter F5. Med <b>Kom ihåg mig</b> kan du även återvända när du stängt webbläsaren. Avmarkera på delad dator och logga alltid ut där. Knappen Logga ut finns bredvid profilbilden högst upp i alla vyer.</p>
 <p>Klicka på ditt namn för att byta lösenord, välja profilbild eller ändra inställningar. Logga ut finns vid profilen. Bilden beskärs till en kvadrat och visas för bandet. Om sessionen löper ut kan du behöva logga in igen.</p></details><details><summary>Gemensamt sidhuvud och navigering</summary><p>Klicka på bandlogotypen för att gå till Låtbibliotek. Samma meny visas i Spelaren. Gå till din profil → Inställningar → Visa Studio för att välja Automatiskt, Visa alltid eller Dölj alltid. Hela spelkön ligger bredvid texten på större skärmar och kan fällas ihop på mobilen.</p></details></details>
 <details class="category63"><summary>Felsökning</summary><details id="youtubeHelp4410"><summary>YouTube – problem med uppspelning</summary><p>Tryck Spela i videon. Vid krav på inloggning, öppna YouTube i samma webbläsarprofil, logga in och ladda om videon i appen. Om inbäddning blockeras, öppna videon på YouTube eller välj en annan källa. Extern uppspelning följer inte appens tidsmarkeringar.</p></details></details>
-<details class="category63" data-admin><summary>Administration</summary><details data-admin><summary>Bandprofil och logotyp</summary><p>Aktivera adminläge i Inställningar. Öppna Administrera användare → Bandprofil. Skriv ett namn och välj PNG, JPEG eller WebP. Kontrollera förhandsvisningen och välj Spara bandprofil. Ta bort logotyp återställer standardsymbolen när du sparar. Kryssa bara för offentlig visning om besökare får se namn och bild före inloggning. Andra användare ser ändringen vid omladdning.</p></details><details data-admin><summary>Lagringshantering</summary><p>Öppna lagringsraden i biblioteket och aktivera adminläge. Justera bandets budget och varje medlems ljudgräns. Analysera lagring innan rensning. Delade filer räknas en gång. Papperskorgen kan fortfarande hålla kvar ljud.</p></details><details data-admin><summary>Medlemmar, rensning och motorval</summary><p>Aktivera adminläge i Inställningar och öppna Administrera användare. Standardinställningar för Engine gäller alla nya jobb. Välj Återställ förslag och spara för att återgå till 128 kbit/s, sex stämmor, automatiskt enhetsval och lagring i appen.</p><p>På medlemskortet kan du granska låtar, ljudfiler och papperskorg. Filtrera och sortera innan du markerar. Be medlemmen spara och stänga appen. Avsluta delningar först. Vid permanent radering väljer du separat om oanvänt ljud också ska tas bort. Se över säkerhetskopian först. Åtgärdsloggen visar de senaste 100 posterna. Reservation betyder att en fil spärrats för radering. Kontrollera med ny analys att den faktiskt försvann.</p></details><details data-admin><summary>Hela bandets lagring</summary><p>Aktivera adminläge i Inställningar. Hela bandet visar alla filer i projektets Storage, även papperskorgen. En tagning som också används som ljudfil räknas en gång under tagningar. Databas och trafik ingår inte. Mätaren är grön under 70 %, gul från 70 % och röd från 90 % av den egna totalgränsen.</p><p>Granska oanvända filer öppnar en ny kontroll av ljudfiler. Välj filer manuellt och bekräfta. Nya och osäkra filer skyddas. För chattbilagor, öppna Rensa kopior, papperskorg och chattbilagor. Uppdatera översikt efter ändringar. Kontrollera databas testar även reaktioner och i adminläge översikten.</p></details><details data-admin><summary>Lagringsrensning och identiska ljud</summary>
-<p>Aktivera adminläge i Inställningar och välj Lagringsrensning → Analysera lagring. Analysen räknar varje ljudfil en gång. Gränsen avser den inställda ljudbudgeten. Chatt och övrigt projektutrymme ingår inte. Nya och ändrade filer skyddas i minst 24 timmar.</p>
+<details class="category63" data-admin><summary>Administration</summary><details data-admin><summary>Hitta rätt i administrationen</summary><p>Välj Administration eller aktivera adminläge i Inställningar. Tiden visas upptill. Avsluta adminläge när du är klar. Översikt visar användning och varningar. Välj Bandprofil för namn och bild, Användare för konton och Låtar för bibliotek. Lagring styr gränser. Städning hanterar papperskorg och oanvända filer. Chatt visar bilagor.</p><p>Motorer visar senaste kontakt per konto och standardval. Jobbkö visar bandets jobb. System testar databasfunktioner och läser lokala rapporter. Händelselogg visar registrerade åtgärder.</p></details><details data-admin><summary>Bandprofil och logotyp</summary><p>Öppna Administration → Bandprofil. Skriv ett namn och välj PNG, JPEG eller WebP. Kontrollera förhandsvisningen och välj Spara bandprofil. Ta bort logotyp återställer standardsymbolen när du sparar. Kryssa bara för offentlig visning om besökare får se namn och bild före inloggning. Andra användare ser ändringen vid omladdning.</p></details><details data-admin><summary>Lagringshantering</summary><p>Öppna Administration → Lagring. Justera bandets budget och varje medlems ljudgräns. Analysera lagring innan rensning. Delade filer räknas en gång. Papperskorgen kan fortfarande hålla kvar ljud.</p></details><details data-admin><summary>Medlemmar, rensning och motorval</summary><p>Öppna Administration → Motorer. Standardinställningar för Engine gäller alla nya jobb. Välj Återställ förslag och spara för att återgå till 128 kbit/s, sex stämmor, automatiskt enhetsval och lagring i appen.</p><p>På medlemskortet kan du granska låtar, ljudfiler och papperskorg. Filtrera och sortera innan du markerar. Be medlemmen spara och stänga appen. Avsluta delningar först. Vid permanent radering väljer du separat om oanvänt ljud också ska tas bort. Se över säkerhetskopian först. Åtgärdsloggen visar de senaste 100 posterna. Reservation betyder att en fil spärrats för radering. Kontrollera med ny analys att den faktiskt försvann.</p></details><details data-admin><summary>Hela bandets lagring</summary><p>Öppna Administration → Lagring. Hela bandet visar alla filer i projektets Storage, även papperskorgen. En tagning som också används som ljudfil räknas en gång under tagningar. Databas och trafik ingår inte. Mätaren är grön under 70 %, gul från 70 % och röd från 90 % av den egna totalgränsen.</p><p>Granska oanvända filer öppnar en ny kontroll av ljudfiler. Välj filer manuellt och bekräfta. Nya och osäkra filer skyddas. För chattbilagor, öppna Rensa kopior, papperskorg och chattbilagor. Uppdatera översikt efter ändringar. Kontrollera databas testar även reaktioner och i adminläge översikten.</p></details><details data-admin><summary>Lagringsrensning och identiska ljud</summary>
+<p>Öppna Administration → Städning → Lagringsrensning → Analysera lagring. Analysen räknar varje ljudfil en gång. Gränsen avser den inställda ljudbudgeten. Chatt och övrigt projektutrymme ingår inte. Nya och ändrade filer skyddas i minst 24 timmar.</p>
 <p>Be alla spara, avsluta filjobb och stänga appen före rensning. Säkerhetskopiera ljudet separat. Under Visa oanvända filer väljer du filer och bekräftar raderingen. I papperskorgen ser du antal skyddade filer och möjlig besparing. Ljud raderas bara om du aktivt väljer det. Misslyckade raderingar kontrolleras med ny analys. En reserverad fil får bara raderas, aldrig återanvändas.</p>
 <p>Hitta dubbletter jämför innehållet i äldre filer med samma storlek på servern. Det kan ta tid och använda trafik. Välj vilken fil som ska behållas. När två filer slås samman behåller berörda användare läsrätt. Endast den kvarvarande filens ägare får dela ljudet vidare. En aktiv delning får inte flyttas till en annan ägare. Avsluta delningen först eller byt plats på filerna. Krockar avbryter åtgärden. Ladda om berörda enheter efter sammanslagning.</p></details><details data-admin><summary>Medlemmar och behörigheter</summary>
 <p>Öppna profilmenyn och välj <b>Administration</b> (endast administratörer). Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
 <p>Om andra bibliotek använder kontots ljud spärras kontoborttagning. Inaktivera i stället medlemmen. Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess data i appen. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details></details>
-<details class="category63" id="history62"><summary>Versionshistorik</summary><details><summary>Version 6.x</summary><p><b>6.5.0</b> · Gemensam bandprofil, sidofält, förenklat bibliotek, tangentbord och separata spelarvyer på dator.</p><p><b>6.4.0</b> · Mobilspelare med radfokus, visningslägen, snabbmixer, laddningsstatus, flikar och lagringsmätare.</p><p><b>6.3.0</b> · Artist först, artistsortering och hjälp med utfällbara huvudkategorier. Endast webbappen ändras.</p><p><b>6.2.0</b> · Motorstatus, jobbnotiser, gemensamma standardval, flermarkering, ny hjälp och välkomstvy. Kräver databas 6.2.0.</p><p><b>6.1.0</b> · Local Engine 1.2 med val av stämmor, kvalitet, beräkningsenhet och lagringsplats.</p><p><b>6.0.0</b> · Personlig jobbkö för Local Engine i Supabase.</p></details><details><summary>Version 5.x</summary><p><b>5.10.0</b> · Chattreaktioner, total lagring och installationsskript.</p><p><b>5.9.0</b> · Introduktion, hämtning från Bandet, granskning av oanvända filer och identiska ljud.</p><p><b>5.8.1</b> · Databaskontroll, tydligare chattfel och förenklade tidsmarkeringar.</p><p><b>5.8.0</b> · Omnämnanden, uppdaterade delningar, totalgräns och rensning.</p><p><b>5.7.0</b> · Återanvändning av delat ljud, YouTube-tider för ljudfiler och lagring per låt.</p><p><b>5.6.0</b> · Personliga färger, låtinformation, lagringsgränser och tillfälligt adminläge.</p><p><b>5.5.6</b> · Laddningsindikator och växling av effekter under uppspelning.</p><p><b>5.5.5</b> · Redigering av tidsmarkeringar.</p><p><b>5.5.4</b> · Reglage för uppspelning och Output.</p><p><b>5.5.3</b> · Studioinställningar och källmarkeringar.</p><p><b>5.5.2</b> · Tryck i helskärm för uppspelning.</p><p><b>5.5.1</b> · Källor och tidsstatus i låtbiblioteket.</p><p><b>5.5.0</b> · Parallella ljudjobb med lokal hjälpare.</p><p><b>5.4.4</b> · Förlopp vid ljudseparering.</p><p><b>5.4.3</b> · Bakgrundsljud på mobilen.</p><p><b>5.4.2</b> · Textföljning och omsynkronisering.</p><p><b>5.4.1</b> · Låtväljare och namnbyte i Spelaren.</p><p><b>5.4.0</b> · Chattklocka, förhandsvisning av bilder och spårreglage.</p><p><b>5.3.2</b> · Mobil mixer och lyssningsläge.</p><p><b>5.3.1</b> · Mobilmeny och utloggning.</p><p><b>5.3.0</b> · Menypanel och låttitel på telefon.</p><p><b>5.2.0</b> · Ljudinställningar och arbete med tagningar.</p><p><b>5.1.4</b> · Pluginval och inställningsdialog.</p><p><b>5.1.3</b> · Sparade ljudingångar i webbläsaren.</p><p><b>5.1.2</b> · Återkalla sparade motorinställningar.</p><p><b>5.1.1</b> · Uppdaterad kontrollpanel för ljudmotorn.</p><p><b>5.1.0</b> · Ton, modulation och rumseffekter.</p><p><b>5.0.4</b> · Hjälplänkar vid respektive funktion.</p><p><b>5.0.3</b> · Visning av Studio och spårordning.</p><p><b>5.0.2</b> · Underhåll av Studio och ljudpanelen.</p><p><b>5.0.1</b> · Kontrollpanel för den lokala ljudmotorn.</p><p><b>5.0.1 beta</b> · Reglage för förstärkning, distorsion och eko.</p><p><b>5.0.0 beta</b> · Lokal ljudmotor med enhetsval och nivåmätare.</p></details><details><summary>Version 4.x</summary><p><b>4.4.13</b> · Lokal bearbetning med val av trådar.</p><p><b>4.4.12</b> · Spelkö, vyer och spårval.</p><p><b>4.4.11</b> · Äldre underlag för webbspelaren.</p></details><details><summary>Version 3.x</summary><p><b>3.7</b> · Val av GPU vid separation.</p><p><b>3.6.1</b> · Kontokoppling och inloggning.</p><p><b>3.6 beta</b> · Externa inloggningsalternativ.</p><p><b>3.5</b> · Håll skärmen vaken.</p><p><b>3.4 beta</b> · Medlemsadministration och aviseringar.</p><p><b>3.3</b> · Sökbar hjälp och sparad inloggning.</p><p><b>3.2.6</b> · Chattbilagor och olästa meddelanden.</p><p><b>3.2.5</b> · Kontroll av avslutade delningar.</p><p><b>3.2.4</b> · Utgångsvolym och senast vald låt.</p><p><b>3.2.3</b> · Lokala Python-verktyg.</p><p><b>3.2.2</b> · YouTube-sökning.</p><p><b>3.2.1</b> · Tidsmarkeringar per källa.</p><p><b>3.2 beta</b> · Bandet, profiler och chatt.</p><p><b>3.1 beta</b> · Tagningar och arbete med ljudspår.</p></details><details><summary>Version 2.x</summary><p><b>2.0</b> · Första dokumenterade testversionen av Studio.</p></details></details>
+<details class="category63" id="history62"><summary>Versionshistorik</summary><details><summary>Version 6.x</summary><p><b>6.6.0</b> · Samlad administration, motorkontakter, lokal versionskontroll, ny verktygssida och hjälp om AI och externa komponenter.</p><p><b>6.5.0</b> · Gemensam bandprofil, sidofält, förenklat bibliotek, tangentbord och separata spelarvyer på dator.</p><p><b>6.4.0</b> · Mobilspelare med radfokus, visningslägen, snabbmixer, laddningsstatus, flikar och lagringsmätare.</p><p><b>6.3.0</b> · Artist först, artistsortering och hjälp med utfällbara huvudkategorier. Endast webbappen ändras.</p><p><b>6.2.0</b> · Motorstatus, jobbnotiser, gemensamma standardval, flermarkering, ny hjälp och välkomstvy. Kräver databas 6.2.0.</p><p><b>6.1.0</b> · Local Engine 1.2 med val av stämmor, kvalitet, beräkningsenhet och lagringsplats.</p><p><b>6.0.0</b> · Personlig jobbkö för Local Engine i Supabase.</p></details><details><summary>Version 5.x</summary><p><b>5.10.0</b> · Chattreaktioner, total lagring och installationsskript.</p><p><b>5.9.0</b> · Introduktion, hämtning från Bandet, granskning av oanvända filer och identiska ljud.</p><p><b>5.8.1</b> · Databaskontroll, tydligare chattfel och förenklade tidsmarkeringar.</p><p><b>5.8.0</b> · Omnämnanden, uppdaterade delningar, totalgräns och rensning.</p><p><b>5.7.0</b> · Återanvändning av delat ljud, YouTube-tider för ljudfiler och lagring per låt.</p><p><b>5.6.0</b> · Personliga färger, låtinformation, lagringsgränser och tillfälligt adminläge.</p><p><b>5.5.6</b> · Laddningsindikator och växling av effekter under uppspelning.</p><p><b>5.5.5</b> · Redigering av tidsmarkeringar.</p><p><b>5.5.4</b> · Reglage för uppspelning och Output.</p><p><b>5.5.3</b> · Studioinställningar och källmarkeringar.</p><p><b>5.5.2</b> · Tryck i helskärm för uppspelning.</p><p><b>5.5.1</b> · Källor och tidsstatus i låtbiblioteket.</p><p><b>5.5.0</b> · Parallella ljudjobb med lokal hjälpare.</p><p><b>5.4.4</b> · Förlopp vid ljudseparering.</p><p><b>5.4.3</b> · Bakgrundsljud på mobilen.</p><p><b>5.4.2</b> · Textföljning och omsynkronisering.</p><p><b>5.4.1</b> · Låtväljare och namnbyte i Spelaren.</p><p><b>5.4.0</b> · Chattklocka, förhandsvisning av bilder och spårreglage.</p><p><b>5.3.2</b> · Mobil mixer och lyssningsläge.</p><p><b>5.3.1</b> · Mobilmeny och utloggning.</p><p><b>5.3.0</b> · Menypanel och låttitel på telefon.</p><p><b>5.2.0</b> · Ljudinställningar och arbete med tagningar.</p><p><b>5.1.4</b> · Pluginval och inställningsdialog.</p><p><b>5.1.3</b> · Sparade ljudingångar i webbläsaren.</p><p><b>5.1.2</b> · Återkalla sparade motorinställningar.</p><p><b>5.1.1</b> · Uppdaterad kontrollpanel för ljudmotorn.</p><p><b>5.1.0</b> · Ton, modulation och rumseffekter.</p><p><b>5.0.4</b> · Hjälplänkar vid respektive funktion.</p><p><b>5.0.3</b> · Visning av Studio och spårordning.</p><p><b>5.0.2</b> · Underhåll av Studio och ljudpanelen.</p><p><b>5.0.1</b> · Kontrollpanel för den lokala ljudmotorn.</p><p><b>5.0.1 beta</b> · Reglage för förstärkning, distorsion och eko.</p><p><b>5.0.0 beta</b> · Lokal ljudmotor med enhetsval och nivåmätare.</p></details><details><summary>Version 4.x</summary><p><b>4.4.13</b> · Lokal bearbetning med val av trådar.</p><p><b>4.4.12</b> · Spelkö, vyer och spårval.</p><p><b>4.4.11</b> · Äldre underlag för webbspelaren.</p></details><details><summary>Version 3.x</summary><p><b>3.7</b> · Val av GPU vid separation.</p><p><b>3.6.1</b> · Kontokoppling och inloggning.</p><p><b>3.6 beta</b> · Externa inloggningsalternativ.</p><p><b>3.5</b> · Håll skärmen vaken.</p><p><b>3.4 beta</b> · Medlemsadministration och aviseringar.</p><p><b>3.3</b> · Sökbar hjälp och sparad inloggning.</p><p><b>3.2.6</b> · Chattbilagor och olästa meddelanden.</p><p><b>3.2.5</b> · Kontroll av avslutade delningar.</p><p><b>3.2.4</b> · Utgångsvolym och senast vald låt.</p><p><b>3.2.3</b> · Lokala Python-verktyg.</p><p><b>3.2.2</b> · YouTube-sökning.</p><p><b>3.2.1</b> · Tidsmarkeringar per källa.</p><p><b>3.2 beta</b> · Bandet, profiler och chatt.</p><p><b>3.1 beta</b> · Tagningar och arbete med ljudspår.</p></details><details><summary>Version 2.x</summary><p><b>2.0</b> · Första dokumenterade testversionen av Studio.</p></details></details>
 </div><p id=noHelp hidden>Inga träffar. Prova ett kortare sökord.</p></dialog>
 <style>#queue42{background:#20242a;border:1px solid #41464e;border-radius:8px;padding:10px;margin:10px 0}#queue42 summary{cursor:pointer;color:#b5ef65}#queue42 nav,#queue42 #queue42opts{display:flex;flex-wrap:wrap;gap:5px}#queue42 select{max-width:100%;margin:4px}#queue42 .row41{flex-wrap:wrap}#queue42 .row41 strong{flex:1;min-width:100px}.mixing #queue42,#queue42[hidden]{display:none!important}#queue42 .row41{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #383b42}#queue42 #queue42opts{align-items:center}#queue42 input[type=checkbox]{width:auto}#queue42 details{margin:4px 0}.perform #queue42{flex:none;max-height:34vh;overflow:auto;margin:0}.perform #queue42[open]{max-height:34vh}</style><style id="queue43style">#queue42 .song43{flex:1;text-align:left;font-size:14px;white-space:normal}#queue42 .active43{background:#35432b}#queue42 .active43 .song43{color:#b5ef65}</style><style id="fix411">#room > .monitorOut{margin:5px 0 8px;max-width:420px;padding:6px 10px}#studio4lyrics{position:relative;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-behavior:auto;overflow-anchor:none}#studio4lines::after{content:'';display:block;height:45vh;pointer-events:none}#reader{scroll-behavior:auto;overflow-anchor:none;min-height:0}@media(max-width:700px){#studio4lyrics{flex:none;height:55vh;height:55dvh;max-height:55vh;max-height:55dvh;min-width:0}#studio4lyrics.full4{height:65vh;height:65dvh;max-height:65vh;max-height:65dvh}.perform #reader{height:0;flex:1 1 0;overflow-y:auto}.perform #studio{height:100vh;height:100dvh;bottom:auto}}</style>
 <style>.ytLogin448{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center}.ytLogin448 a{display:inline-block;padding:8px 10px;border:1px solid #444753;border-radius:8px;color:#baf563;background:#252730;text-decoration:none;font-size:14px}.ytLogin448 button{font-size:13px}.perform aside section:has(#video) > #ytlink + small{display:none!important}@media(max-width:720px) and (orientation:portrait){.perform .movie main{grid-template-rows:minmax(245px,auto) minmax(0,1fr)}} </style><style>#spotify447{padding:12px;border:1px solid #444753;border-radius:12px;margin:8px 0;flex:none}#spotify447 iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}#spotify447 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#spotify447[hidden]{display:none!important}.spotify447 #layout431 main,.spotify447 #view44 button:not(:last-of-type),.spotify447 #follow,.spotify447 #record,.spotify447 #guide,.spotify447 #transport44,.spotify447 #less,.spotify447 #more{display:none!important}.spotify447 #layout431{display:block!important}.spotify447 #queue42{width:100%;max-height:40vh}.spotify447 #studio{overflow:auto}</style><style>#editBar449{display:none}.editing449 #editBar449{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.editing449 #transport44{display:none!important}.editing449 #layout431 main{display:grid}.editing449 #nav41 button[aria-current=page]{background:#baf563;color:#141619}@media(max-width:780px){.editing449 #layout431 main{grid-template-columns:minmax(0,1fr)}}</style><style id="layout431style">
@@ -461,7 +494,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='6.5.0';
+const APP_VERSION='6.6.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -1372,7 +1405,7 @@ $('demix').parentElement.hidden=portable||!window.WebAssembly||!WebAssembly.vali
 $('gpuChoice').hidden=splitStored449.hidden=$('demix').parentElement.hidden;
 $('browser55').hidden=$('demix').parentElement.hidden
 const canPython=!portable&&!navigator.userAgentData?.mobile&&!(navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches&&!/Windows NT/.test(ua))&&!/CrOS|Mobile|Tablet|Windows Phone|SmartTV|Tizen|Xbox|PlayStation|webOS/i.test(ua)&&/Windows NT|Macintosh|Linux (x86_64|aarch64)/i.test(ua)
-$('toolBtn').hidden=!canPython
+$('toolBtn').hidden=false
 if(!document.fullscreenEnabled){$('big').hidden=true;$('full').hidden=true}
 const canRecord=!!(isSecureContext&&navigator.mediaDevices?.getUserMedia&&ctx.audioWorklet&&window.AudioWorkletNode)
 $('inputbox').hidden=$('rec').hidden=!canRecord
@@ -2510,7 +2543,7 @@ function panel(key){
  if(key!=='songsBtn')$('vault').open=false
  if(key==='toolBtn')$('localPython').dispatchEvent(new Event('toggle'))
  showEmoji(false)
- if(key==='adminBtn'&&admin56()){adminNote('');loadMembers().catch(e=>adminNote(e.message))}
+ if(key==='adminBtn'&&admin56()){adminNote('');window.page66?.('home')}
  if(key==='chatBtn'){noteSetting();$('alertChat').hidden=true;chatLimit=100;readChat(true)}
  if(key==='bandBtn'){
   const pick=$('sharePick56')
@@ -3171,7 +3204,7 @@ async function loadMembers(){
  card.append(info,usage,form)
  return card
  })
- $('adminRows').replaceChildren(...rows);window.adminHome62()
+ if(admin56())$('adminRows').replaceChildren(...rows)
  $('adminStats').textContent=rows.length+' konton · '+fmtBytes(r.data.reduce((n,p)=>n+Number(p.audio_bytes)+Number(p.chat_bytes),0))+' i fillagring'
 }
 $('inviteForm').onsubmit=async e=>{
@@ -4155,13 +4188,13 @@ const toggle56=b4(elevation56,'Aktivera adminläge',async()=>{
   const result=await db.rpc('jump_elevate56',{turn_on:!admin56()})
   if(result.error)throw result.error
   elevated56=result.data?Date.now()+599000:0
-  access56();usage56()
+  access56();usage56();if(admin56()){if(settings514.open)settings514.close();panel('adminBtn')}
  }catch(e){alert('Kontrollera SQL 5.6.0 och din behörighet. '+e.message)}finally{toggle56.disabled=false}
 })
-const manage56=b4(elevation56,'Administrera användare',()=>{settings514.close();panel('adminBtn')})
+const manage56=b4(elevation56,'Öppna Administration',()=>{settings514.close();panel('adminBtn')})
 function access56(){
  const active=admin56()
- if(!active){$('home62')?.remove();$('adminRows').replaceChildren();if(!$('adminPanel').hidden)panel(null)}
+ if(!active){window.reset66?.();$('adminRows').replaceChildren();if(!$('adminPanel').hidden)panel(null)}
  elevation56.hidden=!me?.is_admin;if($('admin65'))$('admin65').hidden=!me?.is_admin;if(!active&&$('editor65'))$('editor65').open=false
  toggle56.textContent=active?'Avsluta adminläge':'Aktivera adminläge · 10 min'
  manage56.hidden=$('adminBtn').hidden=!active
@@ -4306,7 +4339,7 @@ function storageTools59(parent){
  async function updateOwn59(){
   const result=note.textContent
   await usage56()
-  if(admin56()){const status=mk4('p','',storage56);status.textContent=result;storage56.prepend(status);status.scrollIntoView({block:'nearest'})}
+  if(admin56()){const status=mk4('p','',cleaning66);status.textContent=result;cleaning66.prepend(status);status.scrollIntoView({block:'nearest'})}
  }
 }
 
@@ -4332,7 +4365,7 @@ async function adminTools58(parent,users,seq){
   field.value=result.data;parent.dataset.cap=result.data;show();if(limit56)updateCap64(seq);$('overview510')?.remove();overview510(seq);status.textContent='Totalgränsen har sparats.'
  })
  const status=mk4('small','',parent);status.textContent='Varningsnivå för summan av personliga gränser. Ändrar inte abonnemanget.'
- const tools=mk4('details','',parent);mk4('summary','',tools).textContent='Rensa kopior, papperskorg och chattbilagor'
+ const tools=mk4('details','',cleaning66);mk4('summary','',tools).textContent='Rensa kopior, papperskorg och chattbilagor'
  const note=mk4('p','',tools);note.setAttribute('role','status')
  const body=mk4('div','',tools)
  let working=false
@@ -4388,7 +4421,7 @@ async function adminTools58(parent,users,seq){
 }
 
 const check581=mk4('details','check581',settings514)
-mk4('summary','',check581).textContent='Kontrollera databas · 6.2.0'
+mk4('summary','',check581).textContent='Kontrollera databas · 6.6.0'
 const note581=mk4('p','',check581);note581.setAttribute('role','status')
 const run581=b4(check581,'Kontrollera igen',async()=>{
  run581.disabled=true;note581.textContent='Kontrollerar…'
@@ -4398,6 +4431,7 @@ const run581=b4(check581,'Kontrollera igen',async()=>{
   list.push(['Reaktioner',db.rpc('jump_feed510',{ids:[]})],['Reaktionsnotiser',db.rpc('jump_badge510',{read_id:null})])
   list.push(['Motorval',db.rpc('jump_defaults62')],['Jobbkö',db.rpc('jump_jobs62')]);list.push(['Local Engine',db.from('jump_engine_jobs60').select('id,stem_count').limit(0)])
   if(admin56())list.push(['Översikt',db.rpc('jump_space510')],['Lagringsanalys',db.rpc('jump_inventory59',{})],['Totalgräns',db.rpc('jump_budget58',{new_mb:null})])
+  list.push(['Lagringsmätare 6.4',db.rpc('jump_meter64')],['Bandprofil 6.5',db.rpc('jump_brand65')],['Motorkontakter 6.6',db.rpc('jump_motors66')])
   const results=await Promise.all(list.map(i=>i[1]))
   if(!results[1].error)legacyUntil581=0
   note581.textContent=list.map(([name],i)=>name+' · '+(results[i].error?(['Motorval','Jobbkö'].includes(name)?'Kontrollera JUMP-6.2.0.sql.':name==='Local Engine'?'Kontrollera JUMP-6.1.0.sql.':['Reaktioner','Reaktionsnotiser','Översikt'].includes(name)?'Kontrollera JUMP-5.10.0.sql.':['Introduktion','Lagringsanalys'].includes(name)?'Kontrollera JUMP-5.9.0.sql och behörighet.':explain581(results[i].error)):'OK')).join('\n')+(list.length===8?'\nAktivera adminläge för att testa totalgränsen.':'')
@@ -4406,7 +4440,7 @@ const run581=b4(check581,'Kontrollera igen',async()=>{
 check581.ontoggle=()=>{if(check581.open)run581.click()}
 let seq56=0
 async function overview510(seq){
- const box=mk4('section','overview510');storage56.prepend(box)
+ const box=mk4('section','overview510');space66.prepend(box)
  box.textContent='Beräknar bandets lagring…'
  const {data:x,error}=await db.rpc('jump_space510')
  if(!admin56()||seq!==seq56||!box.isConnected)return
@@ -4425,7 +4459,7 @@ async function overview510(seq){
  warn.textContent=x.free?'⚠ Oanvända ljudfiler · '+x.free+' st · '+space59(x.bytes)+' kan frigöras.':'Inga oanvända ljudfiler redo för rensning.'
  if(x.free){
   warn.className='warn510'
-  b4(box,'Granska oanvända filer',()=>{const d=$('storage59');d.open=true;d.review510();d.scrollIntoView({block:'start'})})
+  b4(box,'Granska oanvända filer',()=>window.manage62('free'))
  }
  b4(box,'Uppdatera översikt',()=>{box.remove();overview510(seq)})
 }
@@ -4433,12 +4467,13 @@ async function overview510(seq){
 
 async function usage56(){
  const seq=++seq56
+ if(admin56())space66.textContent=cleaning66.textContent='Läser lagring…'
  storage56.textContent='Läser lagring…'
  const [result,stats]=await Promise.all([db.rpc('jump_usage56'),db.rpc('jump_stats57')])
  if(seq!==seq56)return
- if(result.error){storage56.textContent='Lagring · '+(missing581(result.error)?'Kontrollera SQL 5.6.0.':explain581(result.error));return}
+ if(result.error){if(admin56())space66.textContent=cleaning66.textContent='Kunde inte läsa lagring. Försök igen.';storage56.textContent='Lagring · '+(missing581(result.error)?'Kontrollera SQL 5.6.0.':explain581(result.error));return}
  const users=result.data||[],mine=users.find(x=>x.member===uid)
- if(!mine){storage56.textContent='Kunde inte läsa lagring.';return}
+ if(!mine){if(admin56())space66.textContent=cleaning66.textContent='Kunde inte läsa lagring. Försök igen.';storage56.textContent='Kunde inte läsa lagring.';return}
  limit56=mine
  storage56.replaceChildren()
  if(stats.error)mk4('p','',storage56).textContent=missing581(stats.error)?'Kontrollera SQL 5.7.0 för låtantal och lånade filer.':explain581(stats.error)
@@ -4457,13 +4492,13 @@ async function usage56(){
  }
  mk4('small','',detail).textContent='Delade filer räknas en gång i totalen. Övriga filer · '+fmtBytes(Object.entries(mine.files).reduce((a,[k,n])=>a+(seen.has(k)?0:Number(n)),0))
  if(!admin56())return
- mk4('h2','',storage56).textContent='Administration · Lagringshantering'
+ space66.replaceChildren();cleaning66.replaceChildren()
  overview510(seq)
- defaults62(storage56);const tools58=mk4('div','admin58',storage56)
- adminTools58(tools58,users,seq);storageTools59(storage56)
- mk4('h3','',storage56).textContent='Lagringsgränser · ljud'
+ const tools58=mk4('div','admin58',space66)
+ adminTools58(tools58,users,seq);storageTools59(cleaning66)
+ mk4('h3','',space66).textContent='Lagringsgränser · ljud'
  for(const u of users){
-  const row=mk4('article','',storage56)
+  const row=mk4('article','',space66)
   mk4('strong','',row).textContent=u.person+' · '+(counts[u.member]??'–')+' skapade · '+fmtBytes(u.used)+' av '+u.mb+' MB · '+fmtBytes(Math.max(0,u.mb*1e6-u.used))+' kvar'
   const controls=mk4('nav','',row),amount=mk4('input','',controls)
   amount.inputMode='numeric';amount.type='number';amount.min=1;amount.max=100000;amount.required=true;amount.value=u.mb;amount.setAttribute('aria-label','Gräns i MB för '+u.person)
@@ -4475,7 +4510,7 @@ async function usage56(){
    const cap=Number(tools58.dataset.cap)
    if(!confirm((sum>cap?'⚠ Summan blir '+sum+' MB av '+cap+' MB. ':'')+'Spara '+amount.value+' MB för '+u.person+' och '+(lock.checked?'lås':'tillåt')+' nya låtar inom gränsen?'))return
    const res=await db.rpc('jump_limit56',{who:u.member,amount:+amount.value,locked:lock.checked})
-   if(res.error)alert(res.error.message);else {await usage56();mk4('p','',storage56).textContent='Sparat · '+u.person+' · '+amount.value+' MB'}
+   if(res.error)alert(res.error.message);else {await usage56();mk4('p','',space66).textContent='Sparat · '+u.person+' · '+amount.value+' MB'}
   })
  }
 }
@@ -4492,7 +4527,7 @@ const settingsButton514=b4(nav41,'Inställningar',showSettings514)
 settingsButton514.id='settingsBtn514'
 settingsButton514.setAttribute('aria-haspopup','dialog')
 b4(profileLinks4,'Inställningar',showSettings514)
-if(canPython){
+{
  const tools514=dialog514('toolsDialog514','Verktyg')
  const toolsButton=$('toolBtn')
  toolsButton.textContent='Verktyg'
@@ -4503,7 +4538,7 @@ if(canPython){
  delete panels.toolBtn
  const openTools514=()=>{
   $('toolPanel').hidden=false
-  tools514.showModal();tools514.scrollTop=0
+  refresh66();tools514.showModal();tools514.scrollTop=0
   toolsButton.setAttribute('aria-expanded','true')
   $('localPython').dispatchEvent(new Event('toggle'))
  }
@@ -5405,18 +5440,6 @@ window.manage62=async function(mode='active',owner=''){
  }
  await load()
 }
-window.adminHome62=async function(){if(!admin56())return;
- $('home62')?.remove()
- const box=mk4('section','home62');$('adminRows').before(box);box.className='box62'
- const line=mk4('p','',box)
- for(const [k,v] of [['active','Hantera låtar'],['trash','Papperskorg'],['free','Granska oanvända filer'],['chat','Chattbilagor'],['jobs','Motorjobb'],['log','Åtgärdslogg']])b4(box,v,()=>window.manage62(k))
- b4(box,'Lagringshantering',()=>{panel(null);showSettings514();storage56.scrollIntoView({block:'start'})})
- b4(box,'Analys och dubbletter',()=>{panel(null);showSettings514();const wait=setInterval(()=>{if(!settings514.open||!admin56()||$('storage59')){clearInterval(wait);if($('storage59')){$('storage59').open=true;$('storage59').querySelector('button').click();$('storage59').scrollIntoView()}}},200);setTimeout(()=>clearInterval(wait),8000)})
- defaults62(box)
- const r=await db.rpc('jump_space510')
- if(!admin56()){box.remove();return}
- if(!r.error){const x=r.data;line.textContent='Hela bandet · '+space59(x.used)+' av '+x.cap+' MB · kvar '+space59(Math.max(0,x.cap*1e6-x.used))+(x.free?' · ⚠ '+x.free+' möjliga ljudfiler att rensa · '+space59(x.bytes)+'. Jobb kontrolleras vid granskning.':' · Inga rensningsklara ljudfiler.')}
-}
 const motor62=mk4('button','motor62');motor62.type='button';motor62.textContent='● Motor';motor62.onclick=()=>engineDialog60(false,true)
 accountActions.prepend(motor62)
 const date62=t=>new Date(t).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'})
@@ -5435,7 +5458,7 @@ function status62(jobs,info){
  try{seen=JSON.parse(localStorage.getItem('jump.read62.'+uid)||'[]')}catch{}
  alerts62=latest62.filter(j=>!seen.includes(j.id))
  bell54.dataset.jobs=alerts62.length||'';bell54.classList.toggle('hasJobs62',!!alerts62.length)
- return {age,online,modes,devices,name,queue}
+ last66={age,online,modes,devices,name,queue,seen:info?.seen_at};if($('toolsDialog514')?.open)showState66();return last66
 }
 function ack62(){
  try{localStorage.setItem('jump.read62.'+uid,JSON.stringify(latest62.map(j=>j.id)))}catch{}
@@ -5449,7 +5472,7 @@ async function readMotor62(){
  if(uid!==who)return
  if(e.error)throw e.error
  status62(jobs,e.data)
- }catch{motor62.textContent='Motor ?';motor62.title='Status okänd';motor62.style.setProperty('--led','#999')}
+ }catch{last66=null;motor62.textContent='Motor ?';motor62.title='Status okänd';motor62.style.setProperty('--led','#999')}
 }
 setInterval(readMotor62,15000)
 document.addEventListener('visibilitychange',readMotor62)
@@ -5840,7 +5863,7 @@ const paths65={
  admin65:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5Z',toolBtn:'M2 8h20v12H2zM8 8V4h8v4M2 13h20M12 12v3',
  helpBtn:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1'
 }
-const admin65=b4(nav41,'Administration',()=>{if(admin56())$('adminBtn').click();else showSettings514()})
+const admin65=b4(nav41,'Administration',()=>{if(admin56())$('adminBtn').click();else toggle56.click()})
 admin65.id='admin65';admin65.hidden=!me?.is_admin
 const chat65=b4(nav41,'Chatt',()=>$('chatBtn').click());chat65.id='chat65'
 $('bandBtn').after(chat65)
@@ -5908,6 +5931,193 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('button,a,summary,[role=button]'))return
  if(onstage&&e.code==='Space'){e.preventDefault();if(!e.repeat)qplay42.click()}
 })
+const reports66=new Map()
+function renderReports66(){
+ for(const target of root53.querySelectorAll('.reports66')){
+  target.replaceChildren()
+  for(const [name,value] of reports66){
+   const line=mk4('p','',target)
+   mk4('strong','',line).textContent=name+' · '
+   line.append(value)
+  }
+  if(!reports66.size)target.textContent='Versioner för Local Engine, AI och Audio Engine rapporteras inte av servern.'
+ }
+}
+function import66(parent){
+ const wrap=mk4('details','',parent);wrap.className='block66'
+ mk4('summary','',wrap).textContent='Läs versionsuppgifter från datorn'
+ mk4('p','',wrap).textContent='Välj diagnostik.json från motorns Diagnostik, status.json från en körning eller module.json från AI-mappen. Uppgifterna gäller den valda filen. De visar inte vilken motor som körs nu. Filerna läses lokalt och skickas inte vidare.'
+ const input=mk4('input','',wrap);input.type='file';input.accept='.json';input.multiple=true;input.setAttribute('aria-label','Lokala versionsrapporter')
+ const out=mk4('p','',wrap);out.setAttribute('role','status')
+ input.onchange=async()=>{
+  const results=[]
+  for(const file of [...input.files].slice(0,5)){
+   try{
+    if(file.size>2e6)throw Error()
+    const o=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
+    const text=x=>String(x??'').slice(0,64)
+    const num=x=>typeof x==='string'&&/^\d+(?:\.\d+){1,3}(?:[+.-][a-zA-Z0-9.]+)?$/.test(x)
+    if(num(o.Version)&&typeof o.Python==='string'&&o.Time)reports66.set('Local Engine · diagnostik',o.Version+' · '+text(o.Python)+' · '+text(o.Time))
+    else if(num(o.version)&&Array.isArray(o.modes)&&typeof o.state==='string')reports66.set('Local Engine · statusfil',o.version+' · '+text(o.state)+' · '+text(o.last_contact||'utan kontakttid'))
+    else if(num(o.demucs)&&num(o.torch)&&o.schema===1&&o.runner==='ai_runner.py')reports66.set('AI-modul','Demucs '+o.demucs+' · Torch '+o.torch+' · '+text(o.flavour)+' · revision framgår inte')
+    else throw Error()
+    results.push(file.name+' läst')
+   }catch{results.push(file.name+' kunde inte läsas. Kontrollera filtyp och storlek (max 2 MB).')}
+  }
+  out.textContent=results.join(' · ');input.value='';renderReports66()
+ }
+ b4(wrap,'Rensa rapportuppgifter',()=>{reports66.clear();input.value='';out.textContent='';renderReports66()})
+ mk4('div','',wrap).className='reports66';renderReports66()
+}
+const tool66=$('toolPanel'),overview66=mk4('section','',tool66)
+overview66.className='block66'
+mk4('h3','',overview66).textContent='Bandstudio '+APP_VERSION
+mk4('p','',overview66).textContent='Local Engine bearbetar ljudjobb på motorns dator. Använd Audio Engine i Studio för inspelning och effekter.'
+const state66=mk4('div','',overview66);state66.setAttribute('role','status')
+function showState66(){
+ state66.replaceChildren()
+ const s=last66
+ if(!s){state66.textContent='Ingen status tillgänglig. Kontrollera anslutningen och försök igen.';return}
+ const {online,name,queue,modes,devices,seen}=s
+ mk4('strong','',state66).textContent='Local Engine · '+name+' · '+queue.length+' i kö'
+ mk4('p','',state66).textContent=(online?'Rapporterat stöd':'Senast rapporterat')+' · '+(modes.length?modes.join(' / ')+' stämmor':online?'Enbart MP3':'inga stämmor rapporterade')+' · '+(devices.join(', ')||'enhet okänd')+' · '+(seen?new Date(seen).toLocaleString('sv-SE'):'kontakttid saknas')
+}
+const launch66=(label,fn)=>b4(overview66,label,()=>{$('toolsDialog514').close();fn()})
+launch66('Nytt ljudjobb',()=>engineDialog60())
+launch66('Min jobbkö',()=>engineDialog60(false,true))
+b4(overview66,'Uppdatera status',refresh66)
+async function refresh66(){
+ state66.textContent='Läser motorstatus…'
+ await readMotor62();showState66()
+}
+let last66=null
+const ai66=mk4('section','',tool66);ai66.className='block66'
+mk4('h3','',ai66).textContent='AI och programkomponenter'
+mk4('p','',ai66).textContent='MP3 kräver ingen AI-modul. För stämmor behöver motorn rapportera stöd för valt antal spår. Läs installationshjälpen för den version du använder.'
+for(const [id,title] of [['ai66','AI och stämmor'],['install66','Installation'],['components66','Externa komponenter']])b4(ai66,title,()=>{$('toolsDialog514').close();window.jumpHelp(id)})
+import66(tool66)
+const audioCard66=$('localPython').querySelector('a[href*="JUMP-Engine.py"]')?.parentElement
+if(audioCard66){audioCard66.classList.add('block66');tool66.append(audioCard66)}
+const old66=mk4('details','',tool66);old66.className='block66'
+mk4('summary','',old66).textContent='Äldre verktyg · Python'
+old66.append(tool66.querySelector(':scope > small'),$('localPython'),tool66.querySelector(':scope > nav'))
+old66.hidden=!canPython
+
+const adminRoot66=$('adminPanel'),side66=mk4('nav','adminNav66'),content66=mk4('div','adminContent66')
+const panes66={},links66={}
+const header66=mk4('div','adminHeader66')
+adminRoot66.prepend(header66)
+header66.append(adminRoot66.querySelector('h2'))
+const timer66=mk4('small','',header66)
+b4(header66,'Avsluta adminläge',()=>{if(admin56())toggle56.click()})
+const area66=mk4('div','area66',adminRoot66)
+area66.append(side66,content66)
+side66.setAttribute('aria-label','Administrationsmeny')
+for(const [key,label] of Object.entries({home:'Översikt',brand:'Bandprofil',users:'Användare',songs:'Låtar',space:'Lagring',clean:'Städning',motor:'Motorer',jobs:'Jobbkö',chat:'Chatt',system:'System',log:'Händelselogg'})){
+ links66[key]=b4(side66,label,()=>page66(key))
+ const pane=panes66[key]=mk4('section','',content66)
+ pane.hidden=true
+ mk4('h3','',pane).textContent=label
+}
+const deck66=mk4('div','grid66',panes66.home)
+const warnings66=mk4('div','',panes66.home)
+b4(panes66.home,'Uppdatera översikt',summary66)
+panes66.brand.append(editor65)
+const info66=$('adminNote').nextElementSibling
+panes66.users.append($('reviewHint'),$('adminStats'),$('inviteForm'),$('adminNote'),info66,$('adminRows'))
+panes66.system.append(check581)
+mk4('p','',panes66.system).textContent='Bandstudio '+APP_VERSION+' · Databaskontrollen läser tillgängliga funktioner. Den verifierar inte hela installationen eller filer på datorn.'
+import66(panes66.system)
+const space66=mk4('div','space66',panes66.space)
+const cleaning66=mk4('div','cleaning66',panes66.clean)
+const fleet66=mk4('div','fleet66',panes66.motor)
+mk4('p','',panes66.motor).textContent='Senaste rapport per medlemskonto. Samma konto kan användas på flera datorer. Exakt version kräver en lokal rapport under System.'
+b4(panes66.motor,'Uppdatera motorer',fleetRefresh66)
+const motorDefaults66=mk4('div','',panes66.motor)
+for(const [k,desc,actions] of [
+ ['songs','Granska ägare och version innan du flyttar en låt till papperskorgen.',{active:'Aktiva låtar',copies:'Hämtade kopior',files:'Ljudfiler'}],
+ ['clean','Kontrollera delningar, jobb och säkerhetskopior innan du rensar.',{trash:'Papperskorg',free:'Oanvända filer',copies:'Hämtade kopior'}],
+ ['chat','Granska bilagor för hela bandet. Meddelanden hanteras i bandchatten.',{chat:'Hantera chattbilagor'}],
+ ['jobs','Visar upp till 100 synliga jobb för alla användare. Pågående och väntande jobb visas först. Egna jobb kan hanteras via motorindikatorn.',{jobs:'Alla motorjobb'}],
+ ['log','Visar de åtgärder som servern har loggat. Vanlig uppspelning och alla profiländringar loggas inte.',{log:'Öppna åtgärdslogg'}]]){
+ const pane=panes66[k]
+ mk4('p','',pane).textContent=desc
+ for(const [mode,label] of Object.entries(actions))b4(pane,label,()=>window.manage62(mode))
+}
+panes66.clean.append(cleaning66)
+const jobCounts66=mk4('p','',panes66.jobs)
+function clock66(){
+ const n=Math.max(0,Math.ceil((elevated56-Date.now())/1000))
+ timer66.textContent='Adminläge · '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+}
+setInterval(()=>{if(!adminRoot66.hidden&&admin56())clock66()},1000)
+let active66='home',seq66=0
+function page66(key){
+ if(!admin56())return
+ clock66();active66=key
+ for(const id in panes66){panes66[id].hidden=id!==key;links66[id].setAttribute('aria-current',key===id?'page':'false')}
+ $('menus').scrollTop=0;content66.scrollTop=0
+ if(key==='brand')editor65.open=true
+ if(key==='users')loadMembers().catch(e=>adminNote(e.message))
+ if(key==='home'||key==='jobs')summary66()
+ if(key==='motor'){
+  if(!motorDefaults66.childNodes.length){defaults62(motorDefaults66);motorDefaults66.firstChild.open=true}
+  fleetRefresh66()
+ }
+ if(key==='system'){if(check581.open)run581.click();else check581.open=true}
+ if(key==='space'||key==='clean')usage56()
+}
+window.page66=page66
+async function fleetRefresh66(){
+ if(!admin56())return
+ fleet66.textContent='Läser motorkontakter…'
+ try{
+  const {data,error}=await db.rpc('jump_motors66')
+  if(!admin56())return
+  if(error||!Array.isArray(data))throw Error()
+  fleet66.replaceChildren()
+  if(!data.length)fleet66.textContent='Inga motorkontakter registrerade.'
+  for(const m of data){
+   const row=mk4('div','',fleet66);row.className='block66'
+   mk4('strong','',row).textContent=m.person+' · '+(Date.now()-Date.parse(m.seen)<90000?'Nylig kontakt':'Äldre kontakt')
+   mk4('p','',row).textContent=new Date(m.seen).toLocaleString('sv-SE')+' · '+(m.modes?.length?m.modes.join(' / ')+' stämmor':'MP3')+' · '+(m.devices?.join(', ')||'enhet okänd')
+  }
+ }catch{fleet66.textContent='Kan inte läsa bandets motorer. Kontrollera anslutning, adminläge och SQL 6.6.0.'}
+}
+async function summary66(){
+ if(!admin56())return
+ const id=++seq66
+ deck66.textContent=jobCounts66.textContent='Läser…';warnings66.replaceChildren()
+ const [limits,space,jobs,motors]=await Promise.all(['jump_usage56','jump_space510','jump_jobs62','jump_motors66'].map(async name=>{
+  try{const r=await db.rpc(name,name==='jump_jobs62'?{all_users:true}:{});return r.error?null:r.data}catch{return null}
+ }))
+ if(id!==seq66||!admin56())return
+ deck66.replaceChildren()
+ function card(k,t,v){const b=b4(deck66,'',()=>page66(k));mk4('span','',b).textContent=t;mk4('strong','',b).textContent=v??'Okänt'}
+ const warn=t=>mk4('p','',warnings66).textContent=t
+ const cap=space?.cap,total=Array.isArray(limits)?limits.reduce((a,l)=>a+Number(l.mb),0):null
+ card('users','Användare',limits?.length)
+ card('space','Fillagring',cap?fmtBytes(space.used)+' / '+cap+' MB':null)
+ card('space','Tilldelat',total==null?null:total+' MB')
+ card('clean','Möjlig rensning',space?.bytes==null?null:fmtBytes(space.bytes))
+ card('motor','Nylig motorkontakt',Array.isArray(motors)?motors.filter(m=>Date.now()-Date.parse(m.seen)<90000).length+' av '+motors.length:null)
+ const count=k=>jobs.filter(j=>j.status===k).length
+ card('jobs','Väntande jobb',Array.isArray(jobs)?count('queued'):null)
+ jobCounts66.textContent=Array.isArray(jobs)?['queued','running','done','failed','cancelled'].map((k,i)=>['Kö','Pågår','Klara','Fel','Avbrutna'][i]+' '+count(k)).join(' · '):'Jobbstatus okänd'
+ card('system','Webbversion',APP_VERSION)
+ if(cap&&total>cap)warn('Tilldelade gränser överstiger bandets budget med '+(total-cap)+' MB.')
+ if(cap&&space.used>=cap*700000)warn('Lagring · '+(space.used/cap/10000).toFixed(1)+' % av budgeten används.')
+ if(space?.free)warn(space.free+' ljudfiler kan behöva granskas. Kontrollera reservationer under Städning.')
+ if(space?.unknown)warn('Storlek saknas för '+space.unknown+' filer.')
+ if(jobs?.length===100)warn('Jobbantalet gäller de 100 första synliga jobben.')
+ if(!motors)warn('Motoröversikten kräver SQL 6.6.0. Öppna System för kontroll.')
+ if(!limits||!space||!jobs)warn('Vissa värden saknas. Kontrollera anslutningen och adminläget.')
+}
+window.reset66=()=>{
+ ++seq66;adminRoot66.querySelectorAll('#grid66,#fleet66,#space66,#cleaning66').forEach(x=>x.replaceChildren())
+ motorDefaults66.replaceChildren();jobCounts66.textContent=warnings66.textContent=note581.textContent=''
+}
+
 paint65(null)
 if(!specialLink){
  if(!fromProvider)load65()
@@ -6791,4 +7001,51 @@ body:not(.editing449) #studio #editBar449{display:none!important}
 body.editing449 #studio #layout431 :is(aside section,main>section){padding:18px;border:1px solid var(--edge);border-radius:16px}
 body.editing449 #studio #lyrics{min-height:45vh;line-height:1.55}
 }
+#studio #toolsDialog514{width:min(94vw,800px);max-height:90dvh;overflow:auto}
+#studio #toolPanel h2{margin-top:6px}
+#studio #toolsDialog514 #toolPanel{display:block;max-height:none;overflow:visible}
+#studio #toolsDialog514 #toolPanel[hidden]{display:none}
+#studio #menus:has(#adminPanel:not([hidden])){width:min(1090px,calc(100vw - 48px));max-height:calc(100dvh - 94px);padding:14px;box-sizing:border-box}
+#studio #adminPanel:not([hidden]){display:block;overflow:visible;max-height:none;background:var(--paper);color:var(--face);border:0;padding:8px}
+#studio #adminPanel [hidden]{display:none!important}
+#studio #adminHeader66{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 66px 10px 0}
+#adminHeader66 h2{margin:0 auto 0 0;font:700 22px system-ui}
+#studio #area66{display:grid;grid-template-columns:176px minmax(0,1fr);align-items:start;gap:16px;clear:both}
+#studio #adminPanel #adminNav66{display:grid;gap:3px;grid-template-columns:1fr;margin:0;background:var(--pane);padding:6px;border-radius:14px}
+#studio #adminNav66 button{margin:0;text-align:left;font:550 14px system-ui;padding:9px 11px;background:transparent!important;color:var(--face)!important}
+body #studio#studio #adminNav66 button[aria-current=page]{box-shadow:inset 3px 0 var(--ac);background:color-mix(in srgb,var(--ac) 18%,transparent)!important;color:var(--face)!important}
+#studio #adminContent66{min-width:0;max-height:calc(100dvh - 205px);overflow:auto;overscroll-behavior:contain}
+#studio #adminContent66>section{padding:4px 8px 18px;border:0;background:transparent;min-width:0}
+#studio #adminContent66 h3{margin:0 0 12px;color:var(--face);font:650 20px system-ui;letter-spacing:normal;text-transform:none}
+#studio :is(#adminContent66,#toolPanel) button{margin:3px;min-height:36px}
+#studio #grid66{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr))}
+#studio #grid66 button{display:grid;gap:8px;text-align:left;padding:15px;margin:0;border:1px solid var(--edge);background:var(--pane);color:var(--face)}
+#grid66 strong{font:650 20px system-ui}
+#studio :is(.block66,#adminContent66 details,#space66 article,#overview510){border-radius:13px;border:1px solid var(--edge);padding:14px;background:var(--pane);color:var(--face);margin:10px 0;overflow-wrap:anywhere;box-sizing:border-box}
+#studio .block66 summary,#adminContent66 summary{cursor:pointer;font-weight:650}
+#studio :is(#adminContent66,#toolPanel) :is(input,select){max-width:100%;min-width:0;box-sizing:border-box}
+#studio #space66 nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#studio #space66 input[type=number]{width:106px}
+#studio #adminContent66 #adminRows{max-height:none;overflow:visible}
+#studio #adminContent66 #adminRows article{display:flex;flex-direction:column;align-items:stretch}
+#studio #adminContent66 #adminRows nav{display:flex;flex-wrap:wrap}
+#studio #adminContent66 #adminRows input:not([type=checkbox]){min-width:120px}
+#studio #adminContent66 #check581 p{white-space:pre-line}
+#studio #manual a{color:inherit;text-decoration:underline}
+#studio #manual li{margin:9px 0}
+@media(min-width:1000px){body #studio:not(.slim65) #menus:has(#adminPanel:not([hidden])){width:min(1100px,calc(100vw - 245px))}}
+@media(max-width:900px),(max-height:640px){
+#studio #area66{display:block}
+#studio #adminPanel #adminNav66{display:flex;flex-flow:row nowrap;overflow:auto;margin:0 0 10px}
+#studio #adminNav66 button{white-space:nowrap;flex:none;min-height:44px}
+#studio #adminContent66{max-height:none;overflow:visible}
+#studio #menus:has(#adminPanel:not([hidden])){inset:8px;width:auto;max-height:calc(100dvh - 16px);padding:8px}
+#studio #adminContent66 button{min-height:44px}
+#studio #adminHeader66{gap:4px}
+#studio #adminContent66>section{padding:3px}
+#studio #grid66{grid-template-columns:repeat(2,minmax(0,1fr))}
+#studio #grid66 button{padding:10px}
+#grid66 strong{font-size:16px}
+}
+#studio #nav41 #admin65:not([hidden]){display:flex!important;align-items:center}
 </style></html>

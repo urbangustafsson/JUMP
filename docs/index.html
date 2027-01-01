@@ -350,7 +350,183 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <details class="category63"><summary>Chatt</summary><details><summary>Reagera i bandchatten</summary><p>Tryck på 👍 för ett snabbt svar på ett eget eller någon annans inlägg. Välj ☺ + för fler symboler. Tryck igen för att ta bort din reaktion. Markerade symboler är dina. Visa vem listar namnen. Klockan räknar olästa meddelanden och andras reaktioner på dina inlägg. Öppna chatten och gå till slutet för att kvittera.</p></details><details><summary>Olästa meddelanden och bilagor</summary>
 <p>Välj 😀 för att infoga en emoji vid markören. Datoraviseringar kan aktiveras i chatten när webbläsaren stöder det. Håll appen öppen. Bakgrundsflikar kan uppdateras långsammare. Den röda siffran visar andras olästa meddelanden. Öppna Chatt och rulla längst ned för att markera som läst. Chatten kontrolleras ungefär var fjärde sekund när sidan är synlig. Visa äldre meddelanden hämtar mer historik.</p>
 <p>Skriv ett meddelande eller välj Bifoga fil. Över 5 MB får du bekräfta. Tryck Skicka. Klockan vid profilen visar antalet olästa meddelanden och öppnar chatten. JPG, PNG, GIF och WebP upp till 5 MB visas i chatten när du rullar fram till dem. Tryck på filnamnet för att hämta originalet. Alla i bandet kan läsa. Du kan ta bort egna inlägg och tillhörande bilagor. Redan nedladdade kopior finns kvar.</p></details></details>
-<details class="category63"><summary>Studio</summary><details id="studio504"><summary>Från första spåret till färdig mix</summary><p><b>Varje låt är en egen arbetsyta med ljudspår, tagningar, mix, text och ackord. Välj låt i rubriken. Låt → Spara låt och tagningar sparar även lokala inspelningar. Vid osparat arbete kan du spara eller avbryta låtbytet. Import lägger till ett spår vid markören. Export skapar en separat WAV-mix. I Delad vy eller Text + ackord följer Följ text radtiderna för ljudfilen eller en tidsatt LRC-fil. Ackorden följer respektive textrad. Tider från YouTube gäller inte automatiskt för ljudfilen. Studio är främst avsedd för PC och Mac.</b> Under Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.</p>
+<details class="category63"><summary>Studio</summary><details><summary>Spårhantering – färg, ikon och ordning</summary><p>Dra ⠿ till ett annat spår för att ändra ordningen. Piltangenter fungerar också. ◉ döljer spåret utan att tysta det. Öppna Spårhantering för att visa dolda spår. ⌃ minimerar och ⌄ expanderar. ⋯ öppnar färg och ikon. Separata stämmor får automatiska instrumentikoner. Välj färg och ikon under Nytt spår innan inspelning. Automatisk färg väljer en ledig färg när det går. Inställningar sparas med låten; ljudet ändras inte. På telefonen finns samma kontroller endast när Studio visas.</p></details><details><summary>Gitarr och USB-ljud – bildguide</summary><style>
+.guitar-help{font:400 16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:inherit;max-width:100%;overflow-wrap:break-word}
+.guitar-help *{box-sizing:border-box}
+.guitar-help h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.16;margin:0 0 .75rem;color:#baf563}
+.guitar-help h3{font-size:1.45rem;line-height:1.3;margin:2.5rem 0 .75rem;padding-top:1rem;border-top:1px solid #46515b}
+.guitar-help h4{font-size:1.12rem;line-height:1.35;margin:1.3rem 0 .6rem}
+.guitar-help p,.guitar-help ol,.guitar-help ul{margin:.65rem 0 1rem}
+.guitar-help ol,.guitar-help ul{padding-left:1.45rem}
+.guitar-help li+li{margin-top:.55rem}
+.guitar-help a{color:#8fddf0;text-underline-offset:2px}
+.guitar-help figure{margin:1rem 0 1.4rem}
+.guitar-help figure a{display:block}
+.guitar-help img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #43505d}
+.guitar-help figcaption,.guitar-help .gh-subtle{font-size:.87rem;color:#b6c0cd;margin-top:.3rem}
+.guitar-help .gh-lead{font-size:1.08rem;color:#dce1e8}
+.guitar-help .gh-note{display:block;background:#243326;border:1px solid #719a4f;border-radius:10px;padding:1rem;margin:1rem 0;color:#e5efdc}
+.guitar-help .gh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.guitar-help .gh-grid section{border:1px solid #46515b;border-radius:10px;padding:1rem;background:#1f242c}
+.guitar-help .gh-grid h4{margin-top:0;color:#baf563}
+.guitar-help .gh-table{overflow-x:auto;border:1px solid #46515b;border-radius:10px;margin:1rem 0}
+.guitar-help table{border-collapse:collapse;width:100%;font-size:.94rem}
+.guitar-help th,.guitar-help td{padding:.75rem;vertical-align:top;text-align:left;border-bottom:1px solid #3b4652;line-height:1.5}
+.guitar-help thead th{background:#252e38;color:#baf563}
+.guitar-help tbody th{font-weight:650;min-width:8rem;background:#20262e}
+.guitar-help tbody tr:last-child>*{border-bottom:0}
+.guitar-help code{background:#2c3540;border-radius:4px;padding:.1em .3em;color:#e5edfc}
+.guitar-help .gh-optional{border:1px solid #46515b;border-radius:10px;padding:.8rem 1rem;margin:.9rem 0}
+.guitar-help summary{cursor:pointer;font-weight:650;color:#baf563}
+@media(max-width:700px){.guitar-help .gh-grid{grid-template-columns:1fr}.guitar-help h3{font-size:1.25rem}.guitar-help table{min-width:480px}.guitar-help .gh-table{max-width:100%}.guitar-help img{border-radius:8px}.guitar-help .gh-optional{padding:.7rem}}
+
+</style>
+<details id="gitarr-anslutning-bandstudio"><summary>Anslut och spela in gitarr via USB eller ljudkort</summary>
+<article class="guitar-help" lang="sv">
+  <h2>Anslut och spela in gitarr</h2>
+  <p class="gh-lead">Anslut en elgitarr eller elbas till en USB-multieffekt eller ett externt ljudkort. Spela med en låt, hör ditt instrument i hörlurarna och spara en egen tagning i Studio. BOSS ME-80 används som exempel; samma princip gäller för andra enheter.</p>
+  <aside class="gh-note"><strong>Snabbaste sättet med ME-80:</strong> gitarr → ME-80 → USB → dator. Hörlurarna ansluts till ME-80. Den vanliga Studio-inspelningen behöver varken ASIO, Python, separat ljudkort eller Local Engine för MP3/stämmor.</aside>
+
+  <h3>1. Välj koppling</h3>
+  <h4>A. Multieffekt med USB-ljudkort – rekommenderas med ME-80</h4>
+  <p>Kontrollera att multieffekten faktiskt stöder USB-ljud. Vissa pedaler har USB enbart för redigering, MIDI eller uppdateringar; använd då alternativ B.</p>
+  <figure>
+    <a href="bilder/01-gitarr-me80-usb.png"><img src="bilder/01-gitarr-me80-usb.png" width="1800" height="1020" alt="Gitarrens utgång går via 6,35 mm TS till GUITAR INPUT på ME-80. USB COMPUTER ansluts med USB-B till USB-A eller USB-C på datorn. Hörlurar ansluts till REC OUT/PHONES med 3,5 mm stereo." loading="lazy"></a>
+    <figcaption>USB-kopplingen. Klicka på bilden för full storlek.</figcaption>
+  </figure>
+  <p><strong>Du behöver:</strong> gitarr, vanlig instrumentkabel (6,35 mm TS, mono), ME-80, USB-datakabel med USB-B på pedalsidan och USB-A eller USB-C på datorsidan, hörlurar (3,5 mm stereo eller lämplig adapter) och strömförsörjning till pedalen.</p>
+  <ol>
+    <li>Sänk volymen på all utrustning och stäng av enheterna inför inkoppling.</li>
+    <li>Anslut gitarrens utgång med instrumentkabel till <strong>GUITAR INPUT</strong> på ME-80.</li>
+    <li>Anslut USB-B-kontakten till <strong>USB COMPUTER</strong> på ME-80. Den andra änden går till datorns USB-A- eller USB-C-port (vid behov med en dataadapter). En enda USB-kabel överför ljud i båda riktningarna. Följ tillverkarens drivrutinsanvisning om när USB ska kopplas in.</li>
+    <li>Anslut hörlurar till <strong>REC OUT/PHONES</strong>. Det är ett 3,5 mm stereouttag, inte de större Gt. AMP OUTPUT-uttagen.</li>
+    <li>Strömsätt ME-80 med sex AA-batterier eller föreskriven BOSS PSA-nätadapter. USB driver inte pedalen. Starta den, välj ett gitarrljud och höj volymen försiktigt.</li>
+    <li>Välj ME-80 som ljudingång och ljudutgång i datorn och följ Studio-instruktionen nedan. När uppspelningen kommer tillbaka via USB kan du höra låten tillsammans med gitarren i pedalens hörlursuttag.</li>
+  </ol>
+  <h4>B. Multieffekt utan USB-ljud – eller separat ljudkort</h4>
+  <figure>
+    <a href="bilder/02-gitarr-via-ljudkort.png"><img src="bilder/02-gitarr-via-ljudkort.png" width="1800" height="1020" alt="Gitarr till ME-80 GUITAR INPUT. Gt. AMP OUTPUT L (MONO) till ljudkortets Input 1 i LINE-läge via 6,35 mm TS. Ljudkortet ansluts till datorn med USB och hörlurar ansluts till ljudkortets hörlursutgång." loading="lazy"></a>
+    <figcaption>Analog koppling. Scarlett 2i2 är ett exempel på ljudkort.</figcaption>
+  </figure>
+  <ol>
+    <li>Gitarrens utgång → <strong>GUITAR INPUT</strong> på ME-80 med 6,35 mm TS.</li>
+    <li>ME-80 <strong>Gt. AMP OUTPUT L (MONO)</strong> → ljudkortets <strong>Input 1</strong> med en andra 6,35 mm TS-kabel. Använd jackdelen på en kombinationsingång. Lämna R-utgången oanvänd i denna mono-koppling.</li>
+    <li>På Scarlett 2i2 eller annat ljudkort med instrument-/linjeval: börja i <strong>LINE</strong>, inte INST, med låg ingångsförstärkning. Låt 48 V (fantommatning) vara av om den inte behövs för en annan ansluten mikrofon. Höj pedalens nivå och ljudkortets gain stegvis så att signalen inte klipper. Om en annan effektpedal har en annan utgångsnivå, följ dess manual.</li>
+    <li>Anslut ljudkortet till datorn med dess USB-datakabel och anslut hörlurarna till ljudkortet. ME-80 behöver ingen USB-kabel till datorn i detta alternativ.</li>
+    <li>Välj ljudkortet (t.ex. Scarlett/Focusrite USB) som ingång i Studio och ljudutgång i operativsystemet. Aktivera ljudkortets Direct Monitor om du vill höra den redan effektbehandlade gitarren direkt. På Scarlett 2i2 gen 2 är direktmedhörningen mono.</li>
+  </ol>
+  <p><strong>Utan pedal:</strong> en gitarr kan kopplas direkt till ett ljudkorts ingång för instrument (INST eller Hi-Z). Då spelas en ren gitarrsignal in, om inte ett annat effektsteg används. För akustisk gitarr med aktiv preamp, keyboard eller andra ljudkällor väljer du ingångstyp efter respektive utrustnings specifikation. Koppla inte en förstärkares högtalarutgång till en vanlig ljudkortsingång.</p>
+  <p class="gh-subtle">Illustrationerna är kopplingsscheman. Portarnas placering på verklig utrustning kan skilja sig.</p>
+
+  <h3>2. Installera drivrutin och kontrollera datorns ljudväg</h3>
+  <div class="gh-grid">
+    <section>
+      <h4>Windows 10/11</h4>
+      <ol>
+        <li>Hämta rätt USB-ljuddrivrutin från tillverkaren för modell, Windows-version och processorarkitektur. För ME-80: <a href="https://www.boss.info/se/products/me-80/" target="_blank" rel="noopener">BOSS ME-80 → Nedladdningar</a>, aktuell ME-80-drivrutin för Windows 10/11 (ver. 1.0.1 på den kontrollerade supportsidan). Alternativt <a href="https://www.boss.info/global/support/by_product/me-80/updates_drivers/28ea72ea-904c-4a05-af93-b0055257b228/" target="_blank" rel="noopener">direkt till driversidan</a>. Tillverkaren anger att denna drivrutin inte stöder ARM eller virtuella Windows-miljöer.</li>
+        <li>Packa upp och följ README och installationsprogrammets ordning för när enheten ska anslutas. Starta om om installationsprogrammet ber om det. För en annan USB-enhet: använd dess egen drivrutin (t.ex. <a href="https://downloads.focusrite.com/focusrite/scarlett-2nd-gen/scarlett-2i2-2nd-gen" target="_blank" rel="noopener">Scarlett 2i2 gen 2</a>).</li>
+        <li>Öppna <strong>Inställningar → System → Ljud</strong> (Settings → System → Sound). Välj enheten under <strong>Inmatning</strong> (Input), t.ex. IN (ME-80), och spela gitarr för att se ingångsnivån. Välj också samma enhet under <strong>Utdata</strong> (Output), t.ex. OUT (ME-80), om hörlurarna sitter där. Enhetsnamnet kan variera.</li>
+        <li>Öppna <strong>Inställningar → Sekretess och säkerhet → Mikrofon</strong> (Privacy &amp; security → Microphone). Tillåt mikrofonåtkomst och att skrivbordsappar använder mikrofonen. Tillåt också åtkomst för Bandstudio i webbläsaren.</li>
+      </ol>
+    </section>
+    <section>
+      <h4>macOS</h4>
+      <ol>
+        <li>Kontrollera tillverkarens supportsida för din macOS-version. <a href="https://www.boss.info/se/products/me-80/" target="_blank" rel="noopener">BOSS ME-80</a> erbjuder modellspecifika Mac-drivrutiner. Välj rätt version, följ tillverkarens instruktioner. Många andra ljudkort är klasskompatibla; Scarlett 2i2 gen 2 kräver exempelvis ingen separat Mac-drivrutin.</li>
+        <li>Öppna <strong> → Systeminställningar → Ljud</strong>. Välj ME-80 (eller ditt ljudkort) under <strong>Inmatning</strong> och <strong>Ljudutmatning</strong> om ljudet ska gå tillbaka till enheten.</li>
+        <li>Öppna <strong>Systeminställningar → Integritet och säkerhet → Mikrofon</strong> och tillåt den webbläsare du använder. Godkänn även Bandstudios egen fråga om mikrofonåtkomst. Core Audio är Macs inbyggda ljudsystem; ASIO ska inte installeras på Mac.</li>
+      </ol>
+    </section>
+  </div>
+  <p><strong>BOSS Tone Studio</strong> är ett separat, valfritt program för redigering av ljud och patchar i ME-80. Det behövs inte för att Studio ska kunna spela in via USB.</p>
+
+  <h3>3. ASIO, drivrutin och ljudmotor – vad behövs egentligen?</h3>
+  <p>En USB-ljuddrivrutin gör gränssnittet tillgängligt för datorns ljudsystem. ASIO (Audio Stream Input/Output) är ett ljudgränssnitt för Windows-program som stöder det; det är särskilt användbart när du vill spela genom datorbaserade förstärkare eller effekter med så låg fördröjning som möjligt. För Mac är Core Audio motsvarande väg.</p>
+  <div class="gh-table"><table>
+    <thead><tr><th>Arbetssätt</th><th>Windows</th><th>Mac</th><th>Extra installation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Studio i webbläsaren</th><td>USB-drivrutin och Windows-ljud</td><td>Core Audio + ev. enhetsdrivrutin</td><td>Ingen separat ASIO, Python eller motor krävs.</td></tr>
+      <tr><th scope="row">Lokal Audio Engine (valfritt)</th><td>Enhetens egna ASIO-drivrutin om den stöds</td><td>Core Audio</td><td>Separat lokal Audio Engine för liveeffekter och inspelning. Se dess instruktioner.</td></tr>
+      <tr><th scope="row">Local Engine 1.5 / AI</th><td colspan="2">Bearbetar ljudfiler: MP3 och stämmor</td><td>Behövs inte för livegitarr eller vanlig webbinspelning.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Bandstudio 6.7.0:s vanliga inspelning använder webbläsarens enhetsval och mikrofonbehörighet. ASIO kan inte väljas som direkt ljudväg i den vanliga webbinspelningen. Installera därför inte ASIO4ALL rutinmässigt; använd i första hand hårdvarutillverkarens drivrutin.</p>
+  <details class="gh-optional"><summary>Fördjupning: lokal Audio Engine och inspelning med effekter</summary>
+    <p>Detta är en annan funktion än Local Engine för MP3 och stämseparering. I 6.7.0:s hjälp finns instruktioner för den separata datorappen JUMP-Engine.py. Den ingår inte i själva 6.7.0-uppdaterings-ZIP:en. Förutsätter att den finns installerad eller kan hämtas under Verktyg. Enligt nuvarande hjälp krävs Python 3.11 eller 3.12 (64 bitar) för denna separata app.</p>
+    <ol>
+      <li>Installera tillverkarens ASIO-drivrutin för Windows (om tillgänglig) eller använd Core Audio på Mac. Starta JUMP-Engine.py på samma dator som webbläsaren. Följ hjälptextens anslutningsprocedur.</li>
+      <li>Öppna Studio → Inspelning → Audio Engine (om tillgänglig). Välj Scan Devices, ange lokal anslutningskod, välj enheten och dess ingång. På ME-80 är 44 100 Hz ett naturligt startval enligt enhetens specifikation; välj den samplingsfrekvens drivrutinen faktiskt stöder. Börja med Buffer 128, eller 256 om det knastrar.</li>
+      <li>Om du spelar genom motorns effekter: stäng av direktmedhörning på hårdvaran samt webbläsarens medhörning, och höj motorns Wet Monitor från noll. Om ME-80 redan gör all effektbehandling är normal webbinspelning med direktmedhörning oftast enklare. Välj annars Line/Clean med övriga effekter av för att undvika dubbla effektkedjor.</li>
+      <li>Dry/Wet gäller den lokala motorns egen effektkedja. Om signalen redan är effektbehandlad i ME-80 är även motorns Dry-spår den effektbehandlade pedalsignalen. För en verkligt ren gitarr via ME-80:s USB används pedalens USB DRY REC (r1).</li>
+      <li>Om en drivrutin inte kan delas mellan webbläsaruppspelning och den lokala ASIO-motorn, stäng andra ljudprogram eller välj den enklare webbinspelningen med direktmedhörning. Alternativet behöver testas på den aktuella hårdvaran.</li>
+    </ol>
+  </details>
+
+  <h3>4. Rekommenderade USB-inställningar på ME-80</h3>
+  <p>ME-80 har egna systeminställningar för USB-ljudet. För att spela med Bandstudio och höra pedalens effekter i hörlurarna rekommenderas följande grundval:</p>
+  <div class="gh-table"><table>
+    <thead><tr><th>Inställning</th><th>Display</th><th>Funktion</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">USB DIRECT MONITOR</th><td><code>d1</code></td><td>Hör gitarren direkt från pedalen. Välj <code>d0</code> bara om du i stället ska lyssna på gitarren via datorns medhörning.</td></tr>
+      <tr><th scope="row">USB LOOPBACK</th><td><code>b0</code></td><td>Skickar inte datorns uppspelning tillbaka till inspelningsingången. Viktigt för ett separat gitarrspår.</td></tr>
+      <tr><th scope="row">USB DRY REC</th><td><code>r0</code></td><td>Spelar in gitarren med ME-80:s effekter. <code>r1</code> ger obehandlad gitarrsignal via USB.</td></tr>
+      <tr><th scope="row">USB LEVEL</th><td><code>L0–L9</code></td><td>Justera nivån på ljudet från datorn till pedalen. Börja försiktigt och höj till en lagom nivå, utan att låten överröstar gitarren.</td></tr>
+    </tbody>
+  </table></div>
+  <ol>
+    <li>Tryck <strong>MEMORY/MANUAL</strong> för att gå till Manual Mode.</li>
+    <li>Tryck <strong>EDIT</strong> upprepade gånger tills den önskade inställningen visas i displayen (t.ex. <code>d0</code> eller <code>d1</code>).</li>
+    <li>Ändra med pedalerna <strong>BANK ▼ / BANK ▲</strong>.</li>
+    <li>Tryck <strong>WRITE</strong> för att spara. Upprepa för övriga inställningar vid behov. Direct Monitor återgår enligt manualen till d1 vid start.</li>
+  </ol>
+  <p>Kontrollera dessa inställningar om låten spelas in tillsammans med gitarren (b0) eller om pedalens effekter saknas i inspelningen (r0). Lämna tuner-läget när du ska spela.</p>
+
+  <h3>5. Gör en inspelning i Studio</h3>
+  <figure>
+    <a href="bilder/03-bandstudio-inspelning.png"><img src="bilder/03-bandstudio-inspelning.png" width="1800" height="1020" alt="I Studio: anslut ljudingång, tillåt mikrofon, välj IN (ME-80) och Ingång 1. Kontrollera signalmätare och testa ljudutgång, namnge spåret, spela in, stoppa och spara tagningar i biblioteket. Välj antingen direktmedhörning i hårdvaran eller medhörning i Bandstudio." loading="lazy"></a>
+    <figcaption>Illustrationen visar reglagens namn i Bandstudio 6.7.0, men är inte en skärmbild.</figcaption>
+  </figure>
+  <ol>
+    <li>Öppna låten i Bandstudio (välj en egen ljudfil eller stämmor när du ska spela in; YouTube-ljud ingår inte i WAV-mixen). Muta befintlig gitarr med <strong>M</strong> om du vill ersätta den.</li>
+    <li>Gå till <strong>Studio → Inspelning → Ljudingång</strong> eller <strong>Spår → Spela in nytt spår</strong>. Öppna <strong>Anslut ljudingång</strong>. Godkänn mikrofonbehörigheten – även ett USB-ljudkort räknas som mikrofon-/ljudingång i webbläsaren.</li>
+    <li>Välj <strong>IN (ME-80)</strong> eller motsvarande namn på ljudkortet; välj <strong>Ingång 1</strong>. Spela några toner. Om nivåmätaren är stilla, prova Ingång 2 om alternativet visas. Studio spelar in en kanal åt gången i webbläget.</li>
+    <li>Tryck <strong>Testa ljudutgång</strong> för att höra testtonen. Om den inte hörs, kontrollera ljudutgången i Windows/macOS, hörlursvolymen och <strong>Master Out</strong>.</li>
+    <li>För minsta möjliga fördröjning med en effektpedal: använd hårdvarans direkta medhörning, och låt <strong>Medhörning av</strong> vara valt i Studio. Alternativt kan du stänga av direktmedhörningen och slå på medhörning i appen. Använd en metod i taget för att undvika eko/dubbelt ljud.</li>
+    <li>Sikta på en tydlig signal med toppar runt −12 till −6 dBFS som utgångspunkt, inte nära 0 dBFS. Sänk hårdvarans nivå om mätaren indikerar klippning. Namnge spåret, t.ex. Gitarr – komp, och placera spelmarkören där tagningen ska börja (0:00 för en hel låt).</li>
+    <li>Tryck <strong>● Spela in</strong>, spela 10 sekunder och tryck <strong>■ Stoppa</strong>. Det nya spåret skapas först vid stopp. Lyssna på tagningen och kontrollera placeringen.</li>
+    <li>Välj <strong>Spara tagningar i biblioteket</strong> och kontrollera att sparandet är klart innan du byter låt eller laddar om sidan.</li>
+  </ol>
+  <p class="gh-note"><strong>Signal ≠ medhörning.</strong> Mätaren visar vad Studio tar emot. Medhörning är bara vägen tillbaka till dina hörlurar. Det går att spela in med medhörning av. Kompensation flyttar en inspelad tagning tidigare i tidslinjen men minskar inte fördröjningen du hör när du spelar.</p>
+
+  <h3>6. Felsök steg för steg</h3>
+  <div class="gh-table"><table>
+    <thead><tr><th>Problem</th><th>Kontrollera / gör så här</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ME-80 visas inte</th><td>Kontrollera strömmen, USB-datakabeln, tillverkarens drivrutin och att enheten syns i operativsystemets ljudinställningar. Prova direkt i en annan USB-port. Starta om webbläsaren efter drivrutinsinstallationen. Testa på fysisk dator, inte i Sandbox.</td></tr>
+      <tr><th scope="row">Ingen signal i Studio</th><td>Spela med gitarrvolymen uppe, kontrollera att tunern inte tystar ljudet. Ge mikrofonbehörighet. Välj rätt ljudenhet (inte datorns interna mikrofon) och prova Ingång 2 om den finns. Testa först ingångsmätaren i Windows/macOS.</td></tr>
+      <tr><th scope="row">Mätaren rör sig men inget hörs</th><td>Tryck Testa ljudutgång. Välj korrekt utgång i OS (kontrollera även webbläsarens utgång i Windows volymmixer), höj hörlursvolym och Master Out försiktigt. Vid USB direkt till ME-80: kontrollera d1 och USB LEVEL. Välj rätt medhörningsmetod.</td></tr>
+      <tr><th scope="row">Dubbelt ljud eller delay</th><td>Stäng av appens medhörning om direktmedhörningen är på. Om du behöver lyssna på effekter genom datorn: stäng av hårdvarans direkta väg, använd lämplig låg-latensväg och justera buffert om sådan finns.</td></tr>
+      <tr><th scope="row">Låten hamnar i gitarrspåret</th><td>Sätt ME-80 USB LOOPBACK till b0. På andra ljudkort ska ett eventuellt loopback-input inte väljas för gitarrspåret.</td></tr>
+      <tr><th scope="row">För lågt eller för starkt ljud</th><td>Justera pedalens ljudnivå och/eller ljudkortets gain. Vid analog pedalanslutning: kontrollera LINE på ljudkortet. Vid gitarr direkt: kontrollera INST/Hi-Z. Undvik röd klippindikering.</td></tr>
+      <tr><th scope="row">Inget nytt spår</th><td>Öppna ljudingången; kontrollera signalen; ange namn och startposition; tryck Spela in och sedan Stoppa. En ljudingång skapar inte ensam ett ljudspår. Välj sedan Spara tagningar i biblioteket.</td></tr>
+      <tr><th scope="row">Ljudet är torrt</th><td>ME-80:s USB DRY REC ska stå i r0 om du vill få med pedalens effekter. Om du använder en separat motor, välj rätt inspelningsläge i dess egen effektkedja.</td></tr>
+    </tbody>
+  </table></div>
+  <details class="gh-optional"><summary>Källor och tillverkarnas instruktioner</summary>
+    <ul>
+      <li><a href="https://static.roland.com/assets/media/pdf/ME-80_OM.pdf" target="_blank" rel="noopener">BOSS ME-80 Owner's Manual</a> – anslutningspanel, USB-ljud och systeminställningar (USB LEVEL, DIRECT MONITOR, LOOPBACK, DRY REC).</li>
+      <li><a href="https://www.boss.info/global/products/me-80/specifications/" target="_blank" rel="noopener">ME-80 tekniska specifikationer</a> – portar, strömkälla och 44,1 kHz.</li>
+      <li><a href="https://www.boss.info/se/products/me-80/" target="_blank" rel="noopener">BOSS ME-80 nedladdningar och svensk snabbguide</a>.</li>
+      <li><a href="https://support.microsoft.com/en-us/windows/hardware/drivers/how-to-set-up-and-test-microphones-in-windows" target="_blank" rel="noopener">Microsoft: konfigurera och testa en ljudingång</a> och <a href="https://support.microsoft.com/en-us/windows/privacy/turn-on-app-permissions-for-your-microphone-in-windows" target="_blank" rel="noopener">mikrofonbehörigheter</a>.</li>
+      <li><a href="https://support.apple.com/sv-se/guide/mac-help/mchl9777ee30/mac" target="_blank" rel="noopener">Apple: ljudinställningar</a> och <a href="https://support.apple.com/sv-se/102071" target="_blank" rel="noopener">åtkomst till extern ljudingång</a>.</li>
+      <li><a href="https://support.focusrite.com/hc/en-gb/articles/360000706625-Scarlett-1st-2nd-and-3rd-Gen-Direct-Monitor" target="_blank" rel="noopener">Focusrite: Direct Monitor</a> och <a href="https://support.focusrite.com/hc/en-gb/articles/115004171025-What-are-the-differences-between-mic-line-and-instrument-level" target="_blank" rel="noopener">skillnaden mellan mic, line och instrument</a>.</li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia" target="_blank" rel="noopener">MDN: webbläsarens ljudingång och behörigheter</a>.</li>
+    </ul>
+    <p>Menynamnen är kontrollerade mot Bandstudio 6.7.0:s levererade index.html. Fysisk anslutning och drivrutinskompatibilitet måste fortfarande kontrolleras på den egna datorn.</p>
+  </details>
+</article>
+</details>
+</details><details id="studio504"><summary>Från första spåret till färdig mix</summary><p><b>Varje låt är en egen arbetsyta med ljudspår, tagningar, mix, text och ackord. Välj låt i rubriken. Låt → Spara låt och tagningar sparar även lokala inspelningar. Vid osparat arbete kan du spara eller avbryta låtbytet. Import lägger till ett spår vid markören. Export skapar en separat WAV-mix. I Delad vy eller Text + ackord följer Följ text radtiderna för ljudfilen eller en tidsatt LRC-fil. Ackorden följer respektive textrad. Tider från YouTube gäller inte automatiskt för ljudfilen. Studio är främst avsedd för PC och Mac.</b> Under Inställningar → Visa Studio visar Automatiskt fliken på dator och surfplatta och döljer den på telefon. Visa alltid och Dölj alltid gäller ditt konto på alla enheter. Ladda om andra öppna flikar efter ett byte. Telefonen får inte datorns lokala ljudmotor genom detta val.</p>
 <ol><li>Välj en låt med ljud i Låtbibliotek och öppna Studio. Saknas ljud kan du använda Låt → Importera ljud. En YouTube-länk ger inga redigerbara spår.</li>
 <li>Välj Ljudspår för att se vågformer eller Delad vy för att följa texten samtidigt. Klicka i vågformen där du vill börja. Prova att spela upp och tysta originalgitarren med M om du har separata stämmor.</li>
 <li>Öppna Inspelning → Ljudingång. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.</li>
@@ -428,7 +604,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <p>Hitta dubbletter jämför innehållet i äldre filer med samma storlek på servern. Det kan ta tid och använda trafik. Välj vilken fil som ska behållas. När två filer slås samman behåller berörda användare läsrätt. Endast den kvarvarande filens ägare får dela ljudet vidare. En aktiv delning får inte flyttas till en annan ägare. Avsluta delningen först eller byt plats på filerna. Krockar avbryter åtgärden. Ladda om berörda enheter efter sammanslagning.</p></details><details data-admin><summary>Medlemmar och behörigheter</summary>
 <p>Öppna profilmenyn och välj <b>Administration</b> (endast administratörer). Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
 <p>Om andra bibliotek använder kontots ljud spärras kontoborttagning. Inaktivera i stället medlemmen. Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess data i appen. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details></details>
-<details class="category63" id="history62"><summary>Versionshistorik</summary><details><summary>Version 6.x</summary><p><b>6.8.0</b> · Förbered ett nytt spår och kontrollera signalen före inspelning. Separata nivåmätare och toppvarningar för ljudspåren.</p><p><b>6.7.0</b> · Tempo och loop vid uppspelningen, ny väg till inspelning, signalstatus och testton i Studio.</p><p><b>6.6.1</b> · Borttagna låtar rensas automatiskt ur ägarens setlistor, även när en administratör tar bort dem.</p><p><b>6.6.0</b> · Samlad administration, motorkontakter, lokal versionskontroll, ny verktygssida och hjälp om AI och externa komponenter.</p><p><b>6.5.0</b> · Gemensam bandprofil, sidofält, förenklat bibliotek, tangentbord och separata spelarvyer på dator.</p><p><b>6.4.0</b> · Mobilspelare med radfokus, visningslägen, snabbmixer, laddningsstatus, flikar och lagringsmätare.</p><p><b>6.3.0</b> · Artist först, artistsortering och hjälp med utfällbara huvudkategorier. Endast webbappen ändras.</p><p><b>6.2.0</b> · Motorstatus, jobbnotiser, gemensamma standardval, flermarkering, ny hjälp och välkomstvy. Kräver databas 6.2.0.</p><p><b>6.1.0</b> · Local Engine 1.2 med val av stämmor, kvalitet, beräkningsenhet och lagringsplats.</p><p><b>6.0.0</b> · Personlig jobbkö för Local Engine i Supabase.</p></details><details><summary>Version 5.x</summary><p><b>5.10.0</b> · Chattreaktioner, total lagring och installationsskript.</p><p><b>5.9.0</b> · Introduktion, hämtning från Bandet, granskning av oanvända filer och identiska ljud.</p><p><b>5.8.1</b> · Databaskontroll, tydligare chattfel och förenklade tidsmarkeringar.</p><p><b>5.8.0</b> · Omnämnanden, uppdaterade delningar, totalgräns och rensning.</p><p><b>5.7.0</b> · Återanvändning av delat ljud, YouTube-tider för ljudfiler och lagring per låt.</p><p><b>5.6.0</b> · Personliga färger, låtinformation, lagringsgränser och tillfälligt adminläge.</p><p><b>5.5.6</b> · Laddningsindikator och växling av effekter under uppspelning.</p><p><b>5.5.5</b> · Redigering av tidsmarkeringar.</p><p><b>5.5.4</b> · Reglage för uppspelning och Output.</p><p><b>5.5.3</b> · Studioinställningar och källmarkeringar.</p><p><b>5.5.2</b> · Tryck i helskärm för uppspelning.</p><p><b>5.5.1</b> · Källor och tidsstatus i låtbiblioteket.</p><p><b>5.5.0</b> · Parallella ljudjobb med lokal hjälpare.</p><p><b>5.4.4</b> · Förlopp vid ljudseparering.</p><p><b>5.4.3</b> · Bakgrundsljud på mobilen.</p><p><b>5.4.2</b> · Textföljning och omsynkronisering.</p><p><b>5.4.1</b> · Låtväljare och namnbyte i Spelaren.</p><p><b>5.4.0</b> · Chattklocka, förhandsvisning av bilder och spårreglage.</p><p><b>5.3.2</b> · Mobil mixer och lyssningsläge.</p><p><b>5.3.1</b> · Mobilmeny och utloggning.</p><p><b>5.3.0</b> · Menypanel och låttitel på telefon.</p><p><b>5.2.0</b> · Ljudinställningar och arbete med tagningar.</p><p><b>5.1.4</b> · Pluginval och inställningsdialog.</p><p><b>5.1.3</b> · Sparade ljudingångar i webbläsaren.</p><p><b>5.1.2</b> · Återkalla sparade motorinställningar.</p><p><b>5.1.1</b> · Uppdaterad kontrollpanel för ljudmotorn.</p><p><b>5.1.0</b> · Ton, modulation och rumseffekter.</p><p><b>5.0.4</b> · Hjälplänkar vid respektive funktion.</p><p><b>5.0.3</b> · Visning av Studio och spårordning.</p><p><b>5.0.2</b> · Underhåll av Studio och ljudpanelen.</p><p><b>5.0.1</b> · Kontrollpanel för den lokala ljudmotorn.</p><p><b>5.0.1 beta</b> · Reglage för förstärkning, distorsion och eko.</p><p><b>5.0.0 beta</b> · Lokal ljudmotor med enhetsval och nivåmätare.</p></details><details><summary>Version 4.x</summary><p><b>4.4.13</b> · Lokal bearbetning med val av trådar.</p><p><b>4.4.12</b> · Spelkö, vyer och spårval.</p><p><b>4.4.11</b> · Äldre underlag för webbspelaren.</p></details><details><summary>Version 3.x</summary><p><b>3.7</b> · Val av GPU vid separation.</p><p><b>3.6.1</b> · Kontokoppling och inloggning.</p><p><b>3.6 beta</b> · Externa inloggningsalternativ.</p><p><b>3.5</b> · Håll skärmen vaken.</p><p><b>3.4 beta</b> · Medlemsadministration och aviseringar.</p><p><b>3.3</b> · Sökbar hjälp och sparad inloggning.</p><p><b>3.2.6</b> · Chattbilagor och olästa meddelanden.</p><p><b>3.2.5</b> · Kontroll av avslutade delningar.</p><p><b>3.2.4</b> · Utgångsvolym och senast vald låt.</p><p><b>3.2.3</b> · Lokala Python-verktyg.</p><p><b>3.2.2</b> · YouTube-sökning.</p><p><b>3.2.1</b> · Tidsmarkeringar per källa.</p><p><b>3.2 beta</b> · Bandet, profiler och chatt.</p><p><b>3.1 beta</b> · Tagningar och arbete med ljudspår.</p></details><details><summary>Version 2.x</summary><p><b>2.0</b> · Första dokumenterade testversionen av Studio.</p></details></details>
+<details class="category63" id="history62"><summary>Versionshistorik</summary><details><summary>Version 6.x</summary><p><b>6.9.0</b> · Spårfärger, instrumentikoner, dragning, minimering och gitarrguide.<br><b>6.8.0</b> · Förbered ett nytt spår och kontrollera signalen före inspelning. Separata nivåmätare och toppvarningar för ljudspåren.</p><p><b>6.7.0</b> · Tempo och loop vid uppspelningen, ny väg till inspelning, signalstatus och testton i Studio.</p><p><b>6.6.1</b> · Borttagna låtar rensas automatiskt ur ägarens setlistor, även när en administratör tar bort dem.</p><p><b>6.6.0</b> · Samlad administration, motorkontakter, lokal versionskontroll, ny verktygssida och hjälp om AI och externa komponenter.</p><p><b>6.5.0</b> · Gemensam bandprofil, sidofält, förenklat bibliotek, tangentbord och separata spelarvyer på dator.</p><p><b>6.4.0</b> · Mobilspelare med radfokus, visningslägen, snabbmixer, laddningsstatus, flikar och lagringsmätare.</p><p><b>6.3.0</b> · Artist först, artistsortering och hjälp med utfällbara huvudkategorier. Endast webbappen ändras.</p><p><b>6.2.0</b> · Motorstatus, jobbnotiser, gemensamma standardval, flermarkering, ny hjälp och välkomstvy. Kräver databas 6.2.0.</p><p><b>6.1.0</b> · Local Engine 1.2 med val av stämmor, kvalitet, beräkningsenhet och lagringsplats.</p><p><b>6.0.0</b> · Personlig jobbkö för Local Engine i Supabase.</p></details><details><summary>Version 5.x</summary><p><b>5.10.0</b> · Chattreaktioner, total lagring och installationsskript.</p><p><b>5.9.0</b> · Introduktion, hämtning från Bandet, granskning av oanvända filer och identiska ljud.</p><p><b>5.8.1</b> · Databaskontroll, tydligare chattfel och förenklade tidsmarkeringar.</p><p><b>5.8.0</b> · Omnämnanden, uppdaterade delningar, totalgräns och rensning.</p><p><b>5.7.0</b> · Återanvändning av delat ljud, YouTube-tider för ljudfiler och lagring per låt.</p><p><b>5.6.0</b> · Personliga färger, låtinformation, lagringsgränser och tillfälligt adminläge.</p><p><b>5.5.6</b> · Laddningsindikator och växling av effekter under uppspelning.</p><p><b>5.5.5</b> · Redigering av tidsmarkeringar.</p><p><b>5.5.4</b> · Reglage för uppspelning och Output.</p><p><b>5.5.3</b> · Studioinställningar och källmarkeringar.</p><p><b>5.5.2</b> · Tryck i helskärm för uppspelning.</p><p><b>5.5.1</b> · Källor och tidsstatus i låtbiblioteket.</p><p><b>5.5.0</b> · Parallella ljudjobb med lokal hjälpare.</p><p><b>5.4.4</b> · Förlopp vid ljudseparering.</p><p><b>5.4.3</b> · Bakgrundsljud på mobilen.</p><p><b>5.4.2</b> · Textföljning och omsynkronisering.</p><p><b>5.4.1</b> · Låtväljare och namnbyte i Spelaren.</p><p><b>5.4.0</b> · Chattklocka, förhandsvisning av bilder och spårreglage.</p><p><b>5.3.2</b> · Mobil mixer och lyssningsläge.</p><p><b>5.3.1</b> · Mobilmeny och utloggning.</p><p><b>5.3.0</b> · Menypanel och låttitel på telefon.</p><p><b>5.2.0</b> · Ljudinställningar och arbete med tagningar.</p><p><b>5.1.4</b> · Pluginval och inställningsdialog.</p><p><b>5.1.3</b> · Sparade ljudingångar i webbläsaren.</p><p><b>5.1.2</b> · Återkalla sparade motorinställningar.</p><p><b>5.1.1</b> · Uppdaterad kontrollpanel för ljudmotorn.</p><p><b>5.1.0</b> · Ton, modulation och rumseffekter.</p><p><b>5.0.4</b> · Hjälplänkar vid respektive funktion.</p><p><b>5.0.3</b> · Visning av Studio och spårordning.</p><p><b>5.0.2</b> · Underhåll av Studio och ljudpanelen.</p><p><b>5.0.1</b> · Kontrollpanel för den lokala ljudmotorn.</p><p><b>5.0.1 beta</b> · Reglage för förstärkning, distorsion och eko.</p><p><b>5.0.0 beta</b> · Lokal ljudmotor med enhetsval och nivåmätare.</p></details><details><summary>Version 4.x</summary><p><b>4.4.13</b> · Lokal bearbetning med val av trådar.</p><p><b>4.4.12</b> · Spelkö, vyer och spårval.</p><p><b>4.4.11</b> · Äldre underlag för webbspelaren.</p></details><details><summary>Version 3.x</summary><p><b>3.7</b> · Val av GPU vid separation.</p><p><b>3.6.1</b> · Kontokoppling och inloggning.</p><p><b>3.6 beta</b> · Externa inloggningsalternativ.</p><p><b>3.5</b> · Håll skärmen vaken.</p><p><b>3.4 beta</b> · Medlemsadministration och aviseringar.</p><p><b>3.3</b> · Sökbar hjälp och sparad inloggning.</p><p><b>3.2.6</b> · Chattbilagor och olästa meddelanden.</p><p><b>3.2.5</b> · Kontroll av avslutade delningar.</p><p><b>3.2.4</b> · Utgångsvolym och senast vald låt.</p><p><b>3.2.3</b> · Lokala Python-verktyg.</p><p><b>3.2.2</b> · YouTube-sökning.</p><p><b>3.2.1</b> · Tidsmarkeringar per källa.</p><p><b>3.2 beta</b> · Bandet, profiler och chatt.</p><p><b>3.1 beta</b> · Tagningar och arbete med ljudspår.</p></details><details><summary>Version 2.x</summary><p><b>2.0</b> · Första dokumenterade testversionen av Studio.</p></details></details>
 </div><p id=noHelp hidden>Inga träffar. Prova ett kortare sökord.</p></dialog>
 <style>#queue42{background:#20242a;border:1px solid #41464e;border-radius:8px;padding:10px;margin:10px 0}#queue42 summary{cursor:pointer;color:#b5ef65}#queue42 nav,#queue42 #queue42opts{display:flex;flex-wrap:wrap;gap:5px}#queue42 select{max-width:100%;margin:4px}#queue42 .row41{flex-wrap:wrap}#queue42 .row41 strong{flex:1;min-width:100px}.mixing #queue42,#queue42[hidden]{display:none!important}#queue42 .row41{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #383b42}#queue42 #queue42opts{align-items:center}#queue42 input[type=checkbox]{width:auto}#queue42 details{margin:4px 0}.perform #queue42{flex:none;max-height:34vh;overflow:auto;margin:0}.perform #queue42[open]{max-height:34vh}</style><style id="queue43style">#queue42 .song43{flex:1;text-align:left;font-size:14px;white-space:normal}#queue42 .active43{background:#35432b}#queue42 .active43 .song43{color:#b5ef65}</style><style id="fix411">#room > .monitorOut{margin:5px 0 8px;max-width:420px;padding:6px 10px}#studio4lyrics{position:relative;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-behavior:auto;overflow-anchor:none}#studio4lines::after{content:'';display:block;height:45vh;pointer-events:none}#reader{scroll-behavior:auto;overflow-anchor:none;min-height:0}@media(max-width:700px){#studio4lyrics{flex:none;height:55vh;height:55dvh;max-height:55vh;max-height:55dvh;min-width:0}#studio4lyrics.full4{height:65vh;height:65dvh;max-height:65vh;max-height:65dvh}.perform #reader{height:0;flex:1 1 0;overflow-y:auto}.perform #studio{height:100vh;height:100dvh;bottom:auto}}</style>
 <style>.ytLogin448{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center}.ytLogin448 a{display:inline-block;padding:8px 10px;border:1px solid #444753;border-radius:8px;color:#baf563;background:#252730;text-decoration:none;font-size:14px}.ytLogin448 button{font-size:13px}.perform aside section:has(#video) > #ytlink + small{display:none!important}@media(max-width:720px) and (orientation:portrait){.perform .movie main{grid-template-rows:minmax(245px,auto) minmax(0,1fr)}} </style><style>#spotify447{padding:12px;border:1px solid #444753;border-radius:12px;margin:8px 0;flex:none}#spotify447 iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}#spotify447 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#spotify447[hidden]{display:none!important}.spotify447 #layout431 main,.spotify447 #view44 button:not(:last-of-type),.spotify447 #follow,.spotify447 #record,.spotify447 #guide,.spotify447 #transport44,.spotify447 #less,.spotify447 #more{display:none!important}.spotify447 #layout431{display:block!important}.spotify447 #queue42{width:100%;max-height:40vh}.spotify447 #studio{overflow:auto}</style><style>#editBar449{display:none}.editing449 #editBar449{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.editing449 #transport44{display:none!important}.editing449 #layout431 main{display:grid}.editing449 #nav41 button[aria-current=page]{background:#baf563;color:#141619}@media(max-width:780px){.editing449 #layout431 main{grid-template-columns:minmax(0,1fr)}}</style><style id="layout431style">
@@ -494,7 +670,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='6.8.0';
+const APP_VERSION='6.9.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -1556,7 +1732,7 @@ function openFx54(t){
  fx.open=true;tracks.forEach(fxMark54)
  fx.scrollIntoView({block:'nearest'})
 }
-function studio4Color(t,i){let n=String(t.label||'').toLowerCase();return /vocal|sång|voice/.test(n)?'#e85c57':/drum|trumm/.test(n)?'#36c995':/bass|bas/.test(n)?'#bd69ec':/guitar|gitarr/.test(n)?'#569ce8':/key|piano/.test(n)?'#e5b34e':['#9299a6','#74d5ed','#ffbf85','#c5a5ff'][i%4]}
+function studio4Color(t,i){const custom=s?.studioAppearance69?.[t.id]?.color;if(/^#[0-9a-f]{6}$/i.test(custom||''))return custom;let n=String(t.label||'').toLowerCase();return /vocal|sång|voice/.test(n)?'#e85c57':/drum|trumm/.test(n)?'#36c995':/bass|bas/.test(n)?'#bd69ec':/guitar|gitarr/.test(n)?'#569ce8':/key|piano/.test(n)?'#e5b34e':['#9299a6','#74d5ed','#ffbf85','#c5a5ff'][i%4]}
 function redraw(){
  fill520()
  const dur=lengthSec()
@@ -1743,7 +1919,7 @@ function finishRecord(){
  let a=buf.getChannelData(0),j=-shift
  for(let part of r.chunks){if(j+part.length>0)a.set(part.subarray(Math.max(0,-j)),Math.max(0,j));j+=part.length}
  const take={id:crypto.randomUUID(),label:r.name,offset:r.offset,blob:wave(buf)}
- pending.set(s,[...pendingFor(),take]);addTake(take,buf,take.blob);window.dropDraft68?.()
+ assignDraft69(take);pending.set(s,[...pendingFor(),take]);addTake(take,buf,take.blob);window.dropDraft68?.()
  updateMixer(false);redraw();$('deck').hidden=false
  logRoom('Lokal tagning. Lyssna, hämta WAV eller välj Spara tagningar i biblioteket.')
  }else{logRoom('Inspelningen blev för kort.');redraw()}
@@ -3920,7 +4096,7 @@ function initNative(){
    }
    if(s!==r.song||uid!==r.who)throw Error('Song or user changed.')
    for(const {take,buf,quiet} of takes){
-    pending.set(s,[...pendingFor(),take]);addTake(take,buf,take.blob)
+    assignDraft69(take);pending.set(s,[...pendingFor(),take]);addTake(take,buf,take.blob)
     if(quiet)tracks.at(-1).mute=true
    }
    $('deck').hidden=false
@@ -4055,7 +4231,7 @@ function ordered503(){
  return [...tracks].sort((a,b)=>order.indexOf(trackKey41(a))-order.indexOf(trackKey41(b)))
 }
 function render503(){
- for(const t of ordered503())if(t.strip)$('lanes').append(t.strip)
+ for(const [i,t] of ordered503().entries())if(t.strip){$('lanes').append(t.strip);t.strip.querySelector('a').dataset.index=String(i+1).padStart(2,'0')}
  drawEditor()
  persist();drawTrack41()
 }
@@ -4063,15 +4239,15 @@ function move503(from,to){
  if(!s||loading||from===to)return
  const order=order503(s,tracks),a=order.indexOf(from),b=order.indexOf(to)
  if(a<0||b<0)return
- ;[order[a],order[b]]=[order[b],order[a]]
+ ;order.splice(a,1);order.splice(b,0,from)
  s.studioTrackOrder=order
  render503()
 }
-function applyTrack41(t){if(!t.strip)return;t.strip.hidden=hidden41().includes(trackKey41(t));t.strip.oncontextmenu=e=>{e.preventDefault();if(confirm('Dölj '+t.label+' i Studio?'))changeHidden41([...hidden41(),trackKey41(t)])}}
+function applyTrack41(t){if(!t.strip)return;t.strip.hidden=hidden41().includes(trackKey41(t));decorate69(t);t.strip.oncontextmenu=e=>{e.preventDefault();if(confirm('Dölj '+t.label+' i Studio?'))changeHidden41([...hidden41(),trackKey41(t)])}}
 function changeHidden41(keys){if(!s)return;s.hiddenStudioTracks=[...new Set(keys)];tracks.forEach(applyTrack41);persist();drawTrack41()}
 const td41=mk4('dialog','track41',document.body);mk4('h3','',td41).textContent='Ordning och synlighet';const tr41=mk4('div','',td41);const tn41=mk4('nav','',td41);b4(tn41,'Visa alla',()=>changeHidden41([]));b4(tn41,'Dölj alla',()=>changeHidden41([...hidden41(),...tracks.map(trackKey41)]));b4(tn41,'Dölj mutade',()=>changeHidden41([...hidden41(),...tracks.filter(t=>t.mute).map(trackKey41)]));
 b4(tn41,'Standardordning',()=>{if(s&&!loading){delete s.studioTrackOrder;render503()}})
-b4(tn41,'Stäng',()=>td41.close())
+b4(tn41,'Minimera alla',()=>collapseAll69(true));b4(tn41,'Expandera alla',()=>collapseAll69(false));b4(tn41,'Stäng',()=>td41.close())
 const hint503=mk4('p','',td41)
 hint503.textContent='Pilarna flyttar spår. Avmarkera för att dölja utan att tysta. Sparas automatiskt för den här låten.'
 td41.insertBefore(hint503,tr41)
@@ -4106,7 +4282,7 @@ function drawTrack41(){
  })
 }
 function trackDialog41(){if(loading)return logRoom('Vänta tills ljudet laddats.');drawTrack41();if(!td41.open)td41.showModal()}
-b4(views4,'Ordna och dölj spår',trackDialog41);
+b4(views4,'Spårhantering',trackDialog41);
 // Private setlists use stable song IDs, not audio copies or array positions.
 let sourceFilter65='all';let sets41=[],setsReady41=false,setsOwner41=null,setsBusy41=false,selectedSet41=null,pageMode41='song';
 window.pruneSaved661=library=>{if(setsReady41&&setsOwner41===uid)sets41=prune661(sets41,library)}
@@ -6194,7 +6370,7 @@ function new68(){
  if(!s||armed||writing)return
  setView4('tracks')
  if(owner68!==s){
-  owner68=s;draft68.hidden=false
+  owner68=s;draft68.hidden=false;draftColor69.value="auto";draftIcon69.value="auto"
   let i=1
   while(tracks.some(t=>t.label==='Gitarr '+i))i++
   name68.value=$('takeName').value='Gitarr '+i
@@ -6224,6 +6400,21 @@ function render68(){
  }else if(mic&&scope)v=peak68([scope])
  show68(inputLevel68,v,connected?'':'Ej ansluten')
 }
+
+const palette69=['#e85c57','#569ce8','#bd69ec','#36c995','#e5b34e','#9299a6','#74d5ed','#ffbf85','#c5a5ff','#e778ac','#a3c95b'];
+const icons69={vocals:['🎤','Sång'],guitar:['🎸','Gitarr'],bass:['𝄢','Bas'],drums:['🥁','Trummor'],piano:['🎹','Piano'],other:['♫','Övrigt'],synth:['🎛','Synth'],audio:['〰','Ljud'],Mix:['♫','Mix']};
+function iconKey69(t){if(Object.prototype.hasOwnProperty.call(icons69,t.id))return t.id;const n=t.label.toLowerCase();return /gitarr|guitar/.test(n)?'guitar':/bas|bass/.test(n)?'bass':/sång|vocal/.test(n)?'vocals':/trumm|drum/.test(n)?'drums':/piano|key/.test(n)?'piano':'audio'}
+function appearance69(t){return s?.studioAppearance69?.[t.id]||{}}
+function freeColor69(){const used=new Set(tracks.map(t=>t.color||studio4Color(t,0)));return palette69.find(c=>!used.has(c))||palette69[tracks.length%palette69.length]}
+function choice69(parent,label,options){const l=mk4('label','',parent);l.append(document.createTextNode(label+' '));const x=mk4('select','',l);for(const [v,n] of options)x.add(new Option(n,v));return x}
+const draftColor69=choice69(form68,'Färg',[['auto','Automatisk'],...palette69.map((c,i)=>[c,['Röd','Blå','Lila','Grön','Gul','Grå','Cyan','Orange','Lavendel','Rosa','Lime'][i]])]);
+const draftIcon69=choice69(form68,'Ikon',[['auto','Automatisk'],...Object.entries(icons69).map(([k,v])=>[k,v.join(' ')])]);
+function assignDraft69(take){if(owner68!==s)return;const color=draftColor69.value==='auto'?freeColor69():draftColor69.value;const icon=draftIcon69.value==='auto'?iconKey69(take):draftIcon69.value;(s.studioAppearance69??={})[take.id]={color,icon};}
+function collapse69(t,value){const a=(s.studioAppearance69??={})[t.id]??={};s.studioAppearance69[t.id]=a;a.collapsed=value;t.strip.classList.toggle('collapsed69',value);const b=t.strip.querySelector('.collapse69');if(b){b.textContent=value?'⌄':'⌃';b.setAttribute('aria-expanded',String(!value))}}
+function collapseAll69(value){if(!s)return;tracks.forEach(t=>{if(t.strip)collapse69(t,value)});persist()}
+function editAppearance69(t){const song=s,d=mk4('dialog','',document.body);d.className='appearance69';mk4('h3','',d).textContent=t.label;const a=appearance69(t);const c=choice69(d,'Färg',[['auto','Automatisk'],...palette69.map(x=>[x,x])]);c.value=a.color||'auto';const i=choice69(d,'Ikon',[['auto','Automatisk'],...Object.entries(icons69).map(([k,v])=>[k,v.join(' ')])]);i.value=a.icon||'auto';i.disabled=!t.take;b4(d,'Spara',()=>{if(s===song&&tracks.includes(t)){const next={...a,color:c.value==='auto'?(t.take?freeColor69():null):c.value,icon:i.value==='auto'?null:i.value};(s.studioAppearance69??={})[t.id]=next;t.color=studio4Color(t,tracks.indexOf(t));t.strip.style.setProperty('--hue',t.color);waveform(t,lengthSec());decorate69(t);persist()}d.close()});b4(d,'Avbryt',()=>d.close());d.addEventListener('close',()=>d.remove());d.showModal()}
+function decorate69(t){const el=t.strip,head=el.querySelector('.head54');if(!head)return;head.querySelector('.tools69')?.remove();const a=appearance69(t),bar=mk4('div','',head);bar.className='tools69';const icon=mk4('span','',bar);icon.textContent=(icons69[a.icon]||icons69[iconKey69(t)]||icons69.audio)[0];icon.title=(icons69[a.icon]||icons69[iconKey69(t)]||icons69.audio)[1];const grip=b4(bar,'⠿',()=>{});grip.title='Dra för att flytta; piltangenter flyttar också';grip.setAttribute('aria-label','Flytta '+t.label);grip.onkeydown=e=>{if(!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const rows=ordered503().filter(x=>!x.strip.hidden),j=rows.indexOf(t)+(e.key==='ArrowUp'?-1:1);if(rows[j])move503(t.id,rows[j].id)};grip.onpointerdown=e=>{if(e.button!==0||loading)return;e.preventDefault();grip.setPointerCapture(e.pointerId);let target=null;const move=v=>{const hit=document.elementFromPoint(v.clientX,v.clientY)?.closest('.strip');target=tracks.find(x=>x.strip===hit&&x!==t)||null;tracks.forEach(x=>x.strip?.classList.toggle('drop69',x===target));if(v.clientY<90)window.scrollBy(0,-18);if(v.clientY>innerHeight-90)window.scrollBy(0,18)};const end=v=>{grip.removeEventListener('pointermove',move);grip.removeEventListener('pointerup',end);grip.removeEventListener('pointercancel',end);tracks.forEach(x=>x.strip?.classList.remove('drop69'));if(v.type==='pointerup'&&target)move503(t.id,target.id)};grip.addEventListener('pointermove',move);grip.addEventListener('pointerup',end);grip.addEventListener('pointercancel',end)};const hide=b4(bar,'◉',()=>changeHidden41([...hidden41(),t.id]));hide.title='Dölj spår (ljudet fortsätter)';hide.setAttribute('aria-label','Dölj '+t.label);const fold=b4(bar,a.collapsed?'⌄':'⌃',()=>{collapse69(t,!el.classList.contains('collapsed69'));persist()});fold.className='collapse69';fold.title='Minimera eller expandera';fold.setAttribute('aria-expanded',String(!a.collapsed));const edit=b4(bar,'⋯',()=>editAppearance69(t));edit.title='Färg och ikon';el.classList.toggle('collapsed69',!!a.collapsed)}
+
 setInterval(()=>{if(!room4.hidden)render68()},75)
 
 add670.id='add670';add670.setAttribute('aria-controls','draft68')
@@ -7265,4 +7456,4 @@ body #studio#studio #adminNav66 button[aria-current=page]{box-shadow:inset 3px 0
 #studio #room .head54 small{grid-column:1/4}
 @media(max-width:1100px){#studio #room #draft68:not([hidden]){grid-template-columns:1fr;gap:6px}#studio #controls68 button{min-height:44px}}
 #studio #room .level68>span>b{background-color:var(--led)!important;display:block!important;width:100%;height:100%;position:static}
-</style></html>
+</style><style>#studio #room .tools69{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:4px;color:var(--hue)}#studio #room .head54{grid-template-areas:'tools tools tools tools' 'name name mute solo' 'fx volume volume pan' 'info meter meter pan'}#studio #room .tools69{grid-area:tools}#studio #room .tools69 button{min-width:28px;touch-action:manipulation}#studio #room .tools69 button:first-of-type{touch-action:none;cursor:grab}#studio #room .tools69 span{margin-right:auto}#studio #room .strip.drop69{outline:2px solid #baf563}#studio #room #lanes .strip.collapsed69 canvas,#studio #room .collapsed69 .fx54,#studio #room .collapsed69 .dial54,#studio #room .collapsed69 small{display:none!important}#studio #room #lanes .strip.collapsed69{grid-template-columns:1fr}#studio #room .collapsed69 .head54{grid-template-areas:'tools tools tools tools' 'name name mute solo' 'volume volume volume volume';grid-template-rows:auto auto auto auto}#studio #room .strip[hidden]{display:none!important}.appearance69 label,#name68~label{display:block;margin:6px 0}.appearance69 select{max-width:100%}@media(max-width:640px){#studio #room .tools69 button{min-height:36px}}</style></html>

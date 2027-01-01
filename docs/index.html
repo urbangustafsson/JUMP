@@ -225,9 +225,9 @@ body.perform{overflow:hidden}
 <div class=transport><button id=rewind title="Till början">↤</button><button class=hot id=go>▶ Spela</button><button id=rec disabled>● Spela in</button><output id=position>0:00</output><input type=range id=scrub min=0 max=1 step=.01 value=0 aria-label="Spelposition"></div>
 <div id=tempo class=rack>
 <label>BPM <input type=number min=30 max=300 value=120 id=bpm></label><label><input id=clicker type=checkbox>Click</label>
-<label>Time Signature <select id=meter520><option value="24" >2/4</option><option value="34" >3/4</option><option value="44" selected>4/4</option><option value="54" >5/4</option><option value="68" >6/8</option><option value="78" >7/8</option><option value="128" >12/8</option></select></label>
+<label>Taktart <select id=meter520><option value="24" >2/4</option><option value="34" >3/4</option><option value="44" selected>4/4</option><option value="54" >5/4</option><option value="68" >6/8</option><option value="78" >7/8</option><option value="128" >12/8</option></select></label>
 <label>Count-in<select id=countIn><option value=0>Off</option><option value=1>1 bar</option><option value=2>2 bars</option></select></label>
-<label><input id=repeat type=checkbox>Loop</label><button id=setA>Set A · Start (s)</button><input id=loopA aria-label="Loopstart i sekunder" type=number min=0 step=.01 value=0><button id=setB>Set B · End (s)</button><input id=loopB aria-label="Loopslut i sekunder" type=number min=0 step=.01 value=8>
+<label><input id=repeat type=checkbox>Loop</label><button id=setA>A · Start (s)</button><input id=loopA aria-label="Loopstart i sekunder" type=number min=0 step=.01 value=0><button id=setB>B · Slut (s)</button><input id=loopB aria-label="Loopslut i sekunder" type=number min=0 step=.01 value=8>
 <small>BPM = fjärdedelar/minut. Set A och Set B hämtar aktuell position i sekunder. Loop gäller uppspelning.</small></div>
 <details id=editor><summary>Klippredigering</summary>
 <div class=rack><select id=editTrack aria-label="Redigera spår"></select><select id=clip aria-label="Klipp"></select><button id=nameTrack>Spårnamn</button><button id=cut>Klipp vid markör</button><button id=cloneClip>Kopiera efter</button><button id=deleteClip>Ta bort klipp</button></div>
@@ -341,7 +341,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <p>Skriv exempelvis [Am]före ett ord. I ackordbladet klickar du på bokstaven för att lägga till eller ändra ackordet. Töm rutan för att ta bort det. <b>Redigera text</b> återgår till textfältet. Använd Skriv ut eller Hämta text med ackord för en egen kopia.</p></details><details><summary>Tidsätt och Följ text</summary><p>I Spelarens helskärmsläge kan du trycka på texten eller ackorden för att spela, pausa och fortsätta. Dra för att bläddra. Stopp går tillbaka till början. Lämna helskärm för att spola genom att trycka på en tidsatt rad. Vid tidsättning väljer ett tryck fortfarande rad.</p><p>Låtbiblioteket visar mix, stämmor och länkade källor. Varje källa visar hur många textrader som har tider. Automatisk följning räknas inte som tidsättning.</p><p>Välj Ljudfil eller YouTube i Spelaren och öppna Ändra tider. Skriv rätt tid eller töm ett fält. Rensa alla tar bort tiderna för vald källa först när du sparar och bekräftar. Återställ ångrar ändringar före sparandet. Mix och stämmor delar tidsättning.</p>
 <p>Välj rätt ljudkälla och vänta tills den laddats. Tryck <b>Tidsätt</b> för att starta. Tryck mellanslag eller Markera rad när den inramade raden börjar. Ångra tar tillbaka en markering. Klicka på en rad för att välja var du vill fortsätta. Avsluta med Klar.</p>
 <p><b>Följ text</b> använder sparade radtider i Spelaren och Helskärm. Auto rullar efter låtens längd när tider saknas. På + Auto uppskattar mellanrummen vid delvis tidsatt text. Uppskattningarna sparas inte. På mobilen finns reglaget under Aa · Visning. Rulla själv för att pausa följningen i drygt tre sekunder under uppspelning. Klicka på en tidsatt rad för att spola. Videon och ljudfilen har separata tider. Ändrat antal textrader kan nollställa tiderna. Äldre delningar kan behöva delas på nytt.</p></details><details><summary>iPhone och surfplatta – textföljning</summary><p>Öppna Spela med eller Studions textvy. Välj rätt ljudkälla och aktivera Följ text där kontrollen finns. Texten behöver vara tidsatt för just den källan. YouTube och ljudfil har separata tider. Om uppspelning blockeras efter låtbyte, tryck Spela. Vid problem med scrollning, kontrollera först att aktuell rad markeras och att rätt källa är vald.</p></details></details>
-<details class="category63"><summary>Setlistor</summary><details><summary>Skapa, ordna och välj ljudkälla</summary><ol><li>Öppna Setlistor och välj Ny setlista. Ange namn.</li><li>Välj en låt och tryck Lägg till. Ändra ordning med pilarna eller dra och släpp.</li><li>Välj Auto, Ljudfil eller YouTube för varje låt. Auto prioriterar importerade ljudspår och använder annars YouTube. Valet sparas i setlistan.</li><li>Välj Spela setlista eller Spela härifrån för att starta vid en viss låt.</li></ol><p>Setlistor sparas per konto i molnet. Att ta bort en låt ur listan raderar inte låten ur biblioteket.</p></details><details id="queue504"><summary>Starta en setlista i Spelaren</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details></details>
+<details class="category63"><summary>Setlistor</summary><details><summary>Vad händer när en låt tas bort?</summary><p>När en låt flyttas till papperskorgen försvinner alla förekomster ur dina setlistor. Det gäller även om en administratör tar bort den åt dig. Tomma setlistor behåller sina namn. Om du återställer låten kan du lägga till den igen. Ta ur listan påverkar bara den valda raden i setlistan.</p></details><details><summary>Skapa, ordna och välj ljudkälla</summary><ol><li>Öppna Setlistor och välj Ny setlista. Ange namn.</li><li>Välj en låt och tryck Lägg till. Ändra ordning med pilarna eller dra och släpp.</li><li>Välj Auto, Ljudfil eller YouTube för varje låt. Auto prioriterar importerade ljudspår och använder annars YouTube. Valet sparas i setlistan.</li><li>Välj Spela setlista eller Spela härifrån för att starta vid en viss låt.</li></ol><p>Setlistor sparas per konto i molnet. Att ta bort en låt ur listan raderar inte låten ur biblioteket.</p></details><details id="queue504"><summary>Starta en setlista i Spelaren</summary><p>Välj setlista i Spelaren eller tryck Spela setlista. Den gamla kön ersätts och uppspelningen börjar på första valda låten. Repeat återställs. Spela härifrån börjar på vald rad. Alla låtar ligger kvar. Klicka på en låt, flytta med pilar eller dra och släpp, välj källa eller repetera. Spara som setlista skapar en ny lista. Video, Delad vy, Text + ackord och Mixer använder samma uppspelning. A−/A+, Följ text och Tidsätt finns i verktygsfältet. Kö visar eller döljer listan.</p><p>Redigera befintlig låt: klicka Redigera direkt på låtens rad i låtbiblioteket eller Redigera låt i Spelarens övre verktygsfält. Ändra länkar, text och ljud på samma låt. Separera sparad mix hämtar din befintliga mix och använder samma separeringsmotor som lokal import. Bekräfta ersättning av ljudspår. Spara ändringar sparar länkarna och låtens metadata.</p></details></details>
 <details class="category63"><summary>Bandet</summary><details><summary>Dela låtar och hämta kopior</summary><p>Medlemmar ser sina egna bibliotek. Delningar visas under Bandet och hamnar i din lista först när du kopierar låten.</p>
 <p>Välj låt och öppna <b>Bandet</b>. Kryssa i mix och separata spår eller egna tagningar om de ska följa med. Kontrollera låtens namn på knappen Dela med Bandet och tryck på den. Ljudet delas i original, även bortklippta delar. Text, ackord, tempo, länk och tider för delade källor följer med.</p>
 <p>Visa text eller välj Kopiera till mitt bibliotek. Du redigerar din egen version. Ljudet ligger kvar hos filägaren. Använd Uppdatera delning för att ändra det som andra kan hämta. Befintliga kopior ändras inte. Sluta dela tar bort bandets post. När du raderar originallåten avslutas kopplade delningar. Äldre delningar kan behöva tas bort manuellt.</p></details><details><summary>Dela låtar och hantera Bandet</summary>
@@ -356,9 +356,9 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <li>Öppna Inspelning → Ljudingång. Vanlig inspelning och mixning fungerar utan Python. Välj ljudmotorn på datorn om du vill spela in gitarren med effekt. Använd hörlurar.</li>
 <li>Spela in en kort tagning, stoppa och lyssna. Välj <b>Spara tagningar i biblioteket</b> innan du byter låt eller laddar om. Kontrollera att sparandet är klart.</li>
 <li>Justera volym och panorering i Mixer. Välj Spår → Effekter för efterbearbetning. Växla Effekter på under uppspelning för att jämföra ljudet. Reglagen aktiverar effekterna när du släpper dem. VST3 i Audio Engine gäller ljudingången. Befintliga spår använder Studions inbyggda effekter. Exportera WAV-mix ger en färdig stereofil. Spara även tagningarna om du vill fortsätta redigera.</li></ol><p>Sök i hjälpen efter <b>medhörning</b>, <b>loop</b>, <b>VST3</b> eller <b>ordna</b> för mer information.</p></details><details id="mix504"><summary>Ordna och dölj spår</summary><p>Standardordningen är Sång, Gitarr, Bas, Trummor, Piano och Övrigt. Egna tagningar följer efter stämmorna. I Ordna och dölj spår sparas dina val per låt. Standardordning behåller dolda spår. Visa alla behåller ordningen.</p><p>Öppna Studio för aktuell låt. Välj Ljudspår, Delad vy eller Text + ackord. Mixer visar eller döljer mixkontrollerna. Zoom ändrar tidslinjen. Under Ordna och dölj spår väljer du vilka spår som syns. Du kan även dölja mutade spår och visa alla igen. Att dölja ett spår ändrar inte ljudet. använd M för att tysta eller S för solo. Spårval sparas i ditt låtbibliotek.</p><p>Master Out styr lyssningsvolymen och påverkar inte WAV-exporten. Studions Master styr mixnivån. Använd menyerna Låt, Redigera, Spår, Inspelning och Visa för ytterligare funktioner.</p></details><details id="record504"><summary>Inspelning och medhörning</summary>
-<p>Anslut ditt ljudkort och välj <b>Anslut ljudingång</b>. Tillåt mikrofonen och välj enhet samt ingångskanal. Använd hörlurar vid medhörning. Om du redan hör ljudet direkt genom ljudkortet kan du lämna appens medhörning avstängd.</p>
+<p>Välj + Spela in spår eller Spår → Spela in nytt spår. Om du redan är ansluten heter knappen Ljudingång. Tryck på Testa ljudutgång. Om tonen saknas, kontrollera ljudutgången i operativsystemet och Master Out. Testet gäller webbläsarens ljudväg.</p><p><b>BOSS ME-80 via USB</b> · Anslut gitarren till GUITAR INPUT. Välj IN (ME-80) och spela några toner. Prova Ingång 2 om mätaren är stilla. Signal och medhörning är separata. Du kan spela in även med medhörning av. Spåret skapas när du stoppar. Välj Spara tagningar i biblioteket.</p><p>Anslut ditt ljudkort och välj <b>Anslut ljudingång</b>. Tillåt mikrofonen och välj enhet samt ingångskanal. Använd hörlurar vid medhörning. Om du redan hör ljudet direkt genom ljudkortet kan du lämna appens medhörning avstängd.</p>
 <p>Namnge spåret, placera markören och välj Spela in. Kompensation flyttar en fördröjd inspelning tidigare med angivet antal millisekunder. Kompensation minskar inte fördröjningen i hörlurarna. Med Scarlett kan du slå på Direct Monitor och stänga av medhörning i appen för att höra den rena gitarren direkt. Webbinspelning ger ett monospår åt gången. <b>Spara tagningar i biblioteket</b> innan du lämnar sidan. Importerad WAV eller tagning placeras vid markören.</p></details><details id="tempo504"><summary>Tempo, loop och klippredigering</summary>
-<p>Under Inspelning → Click, Count-in och Loop väljer du Time Signature. Click markerar första slaget. Count-in ger en eller två hela takter före inspelningen. BPM räknas i fjärdedelar. I 6/8 hörs sex åttondelar per takt. A är starttid och B är sluttid i sekunder. A = 30 och B = 45 upprepar 15 sekunder. För att öva ett avsnitt anger du A och B i sekunder och aktiverar Loop vid uppspelning.</p>
+<p>Tryck på BPM vid uppspelningen för att visa eller dölja temporeglagen. På bred skärm visas de direkt. Välj Taktart. A och B hämtar spelmarkörens tid i sekunder. Click markerar första slaget. Count-in ger en eller två hela takter före inspelningen. BPM räknas i fjärdedelar. I 6/8 hörs sex åttondelar per takt. A är starttid och B är sluttid i sekunder. A = 30 och B = 45 upprepar 15 sekunder. För att öva ett avsnitt anger du A och B i sekunder och aktiverar Loop vid uppspelning.</p>
 <p>Klicka i vågformen, välj spår och klipp vid markören. Kopiera, ta bort eller använd Placera vid för startpositionen. Från och Till väljer delen av originalfilen. Bekräfta med Flytta / trimma. Ångra backar ett steg och Original återställer klippet till utgångsläget.</p></details><details id="fx504"><summary>Effekter, panorering och WAV-export</summary>
 <p>Dra det runda Pan-vredet åt vänster eller höger. L och R visar sidan, C är mitten. Dubbeltryck för att centrera. Stoppa uppspelningen, välj + FX på spåret och slå på Effekter. En färgad FX-knapp visar att effekterna är aktiva. Klicka på BPM ovanför spåren för Click, Count-in och Loop. Välj förstärkare, justera tonkontroller, gate, kompression, distorsion, reverb och eko. En IR-fil i WAV-format kan ge en högtalarkaraktär. Pan placerar ljudet mellan vänster och höger.</p>
 <p>Kontrollera nivåmätare, solo och tystade spår. <b>Exportera WAV-mix</b> skapar en stereofil med mix och effekter. YouTube-ljud ingår inte.</p></details></details>
@@ -428,7 +428,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 <p>Hitta dubbletter jämför innehållet i äldre filer med samma storlek på servern. Det kan ta tid och använda trafik. Välj vilken fil som ska behållas. När två filer slås samman behåller berörda användare läsrätt. Endast den kvarvarande filens ägare får dela ljudet vidare. En aktiv delning får inte flyttas till en annan ägare. Avsluta delningen först eller byt plats på filerna. Krockar avbryter åtgärden. Ladda om berörda enheter efter sammanslagning.</p></details><details data-admin><summary>Medlemmar och behörigheter</summary>
 <p>Öppna profilmenyn och välj <b>Administration</b> (endast administratörer). Ange e-postadressen och välj Skicka inbjudan. Kontrollera adressen i listan, ange visningsnamn och välj Godkänn. Neka lämnar profilen inaktiv. Äldre inaktiva profiler aktiveras med Aktiv och Spara profil. Medlemmen öppnar mejllänken och väljer ett lösenord på minst 9 tecken. Använd Skicka lösenordslänk för ett befintligt konto.</p>
 <p>Om andra bibliotek använder kontots ljud spärras kontoborttagning. Inaktivera i stället medlemmen. Välj Ta bort användare för att permanent radera ett annat medlemskonto och dess data i appen. Bekräfta med adressen och godkänn dialogrutan. Ta först bort eventuell adminroll och spara profilen. Ditt eget konto är skyddat. Andras kopior och själva Google- eller Microsoft-kontot finns kvar. Avmarkera Aktiv för att pausa åtkomst till appens data. Admin ger behörighet att hantera andra medlemmar, radera inlägg och avsluta delningar. Du kan inte ändra din egen roll. Ladda om sidan efter en rolländring. Senaste inloggning avser Supabase Auth. Lagringen summerar ljudfiler och chattbilagor, även okopplade filer. Profilbilder och databastext ingår inte.</p></details></details>
-<details class="category63" id="history62"><summary>Versionshistorik</summary><details><summary>Version 6.x</summary><p><b>6.6.0</b> · Samlad administration, motorkontakter, lokal versionskontroll, ny verktygssida och hjälp om AI och externa komponenter.</p><p><b>6.5.0</b> · Gemensam bandprofil, sidofält, förenklat bibliotek, tangentbord och separata spelarvyer på dator.</p><p><b>6.4.0</b> · Mobilspelare med radfokus, visningslägen, snabbmixer, laddningsstatus, flikar och lagringsmätare.</p><p><b>6.3.0</b> · Artist först, artistsortering och hjälp med utfällbara huvudkategorier. Endast webbappen ändras.</p><p><b>6.2.0</b> · Motorstatus, jobbnotiser, gemensamma standardval, flermarkering, ny hjälp och välkomstvy. Kräver databas 6.2.0.</p><p><b>6.1.0</b> · Local Engine 1.2 med val av stämmor, kvalitet, beräkningsenhet och lagringsplats.</p><p><b>6.0.0</b> · Personlig jobbkö för Local Engine i Supabase.</p></details><details><summary>Version 5.x</summary><p><b>5.10.0</b> · Chattreaktioner, total lagring och installationsskript.</p><p><b>5.9.0</b> · Introduktion, hämtning från Bandet, granskning av oanvända filer och identiska ljud.</p><p><b>5.8.1</b> · Databaskontroll, tydligare chattfel och förenklade tidsmarkeringar.</p><p><b>5.8.0</b> · Omnämnanden, uppdaterade delningar, totalgräns och rensning.</p><p><b>5.7.0</b> · Återanvändning av delat ljud, YouTube-tider för ljudfiler och lagring per låt.</p><p><b>5.6.0</b> · Personliga färger, låtinformation, lagringsgränser och tillfälligt adminläge.</p><p><b>5.5.6</b> · Laddningsindikator och växling av effekter under uppspelning.</p><p><b>5.5.5</b> · Redigering av tidsmarkeringar.</p><p><b>5.5.4</b> · Reglage för uppspelning och Output.</p><p><b>5.5.3</b> · Studioinställningar och källmarkeringar.</p><p><b>5.5.2</b> · Tryck i helskärm för uppspelning.</p><p><b>5.5.1</b> · Källor och tidsstatus i låtbiblioteket.</p><p><b>5.5.0</b> · Parallella ljudjobb med lokal hjälpare.</p><p><b>5.4.4</b> · Förlopp vid ljudseparering.</p><p><b>5.4.3</b> · Bakgrundsljud på mobilen.</p><p><b>5.4.2</b> · Textföljning och omsynkronisering.</p><p><b>5.4.1</b> · Låtväljare och namnbyte i Spelaren.</p><p><b>5.4.0</b> · Chattklocka, förhandsvisning av bilder och spårreglage.</p><p><b>5.3.2</b> · Mobil mixer och lyssningsläge.</p><p><b>5.3.1</b> · Mobilmeny och utloggning.</p><p><b>5.3.0</b> · Menypanel och låttitel på telefon.</p><p><b>5.2.0</b> · Ljudinställningar och arbete med tagningar.</p><p><b>5.1.4</b> · Pluginval och inställningsdialog.</p><p><b>5.1.3</b> · Sparade ljudingångar i webbläsaren.</p><p><b>5.1.2</b> · Återkalla sparade motorinställningar.</p><p><b>5.1.1</b> · Uppdaterad kontrollpanel för ljudmotorn.</p><p><b>5.1.0</b> · Ton, modulation och rumseffekter.</p><p><b>5.0.4</b> · Hjälplänkar vid respektive funktion.</p><p><b>5.0.3</b> · Visning av Studio och spårordning.</p><p><b>5.0.2</b> · Underhåll av Studio och ljudpanelen.</p><p><b>5.0.1</b> · Kontrollpanel för den lokala ljudmotorn.</p><p><b>5.0.1 beta</b> · Reglage för förstärkning, distorsion och eko.</p><p><b>5.0.0 beta</b> · Lokal ljudmotor med enhetsval och nivåmätare.</p></details><details><summary>Version 4.x</summary><p><b>4.4.13</b> · Lokal bearbetning med val av trådar.</p><p><b>4.4.12</b> · Spelkö, vyer och spårval.</p><p><b>4.4.11</b> · Äldre underlag för webbspelaren.</p></details><details><summary>Version 3.x</summary><p><b>3.7</b> · Val av GPU vid separation.</p><p><b>3.6.1</b> · Kontokoppling och inloggning.</p><p><b>3.6 beta</b> · Externa inloggningsalternativ.</p><p><b>3.5</b> · Håll skärmen vaken.</p><p><b>3.4 beta</b> · Medlemsadministration och aviseringar.</p><p><b>3.3</b> · Sökbar hjälp och sparad inloggning.</p><p><b>3.2.6</b> · Chattbilagor och olästa meddelanden.</p><p><b>3.2.5</b> · Kontroll av avslutade delningar.</p><p><b>3.2.4</b> · Utgångsvolym och senast vald låt.</p><p><b>3.2.3</b> · Lokala Python-verktyg.</p><p><b>3.2.2</b> · YouTube-sökning.</p><p><b>3.2.1</b> · Tidsmarkeringar per källa.</p><p><b>3.2 beta</b> · Bandet, profiler och chatt.</p><p><b>3.1 beta</b> · Tagningar och arbete med ljudspår.</p></details><details><summary>Version 2.x</summary><p><b>2.0</b> · Första dokumenterade testversionen av Studio.</p></details></details>
+<details class="category63" id="history62"><summary>Versionshistorik</summary><details><summary>Version 6.x</summary><p><b>6.7.0</b> · Tempo och loop vid uppspelningen, ny väg till inspelning, signalstatus och testton i Studio.</p><p><b>6.6.1</b> · Borttagna låtar rensas automatiskt ur ägarens setlistor, även när en administratör tar bort dem.</p><p><b>6.6.0</b> · Samlad administration, motorkontakter, lokal versionskontroll, ny verktygssida och hjälp om AI och externa komponenter.</p><p><b>6.5.0</b> · Gemensam bandprofil, sidofält, förenklat bibliotek, tangentbord och separata spelarvyer på dator.</p><p><b>6.4.0</b> · Mobilspelare med radfokus, visningslägen, snabbmixer, laddningsstatus, flikar och lagringsmätare.</p><p><b>6.3.0</b> · Artist först, artistsortering och hjälp med utfällbara huvudkategorier. Endast webbappen ändras.</p><p><b>6.2.0</b> · Motorstatus, jobbnotiser, gemensamma standardval, flermarkering, ny hjälp och välkomstvy. Kräver databas 6.2.0.</p><p><b>6.1.0</b> · Local Engine 1.2 med val av stämmor, kvalitet, beräkningsenhet och lagringsplats.</p><p><b>6.0.0</b> · Personlig jobbkö för Local Engine i Supabase.</p></details><details><summary>Version 5.x</summary><p><b>5.10.0</b> · Chattreaktioner, total lagring och installationsskript.</p><p><b>5.9.0</b> · Introduktion, hämtning från Bandet, granskning av oanvända filer och identiska ljud.</p><p><b>5.8.1</b> · Databaskontroll, tydligare chattfel och förenklade tidsmarkeringar.</p><p><b>5.8.0</b> · Omnämnanden, uppdaterade delningar, totalgräns och rensning.</p><p><b>5.7.0</b> · Återanvändning av delat ljud, YouTube-tider för ljudfiler och lagring per låt.</p><p><b>5.6.0</b> · Personliga färger, låtinformation, lagringsgränser och tillfälligt adminläge.</p><p><b>5.5.6</b> · Laddningsindikator och växling av effekter under uppspelning.</p><p><b>5.5.5</b> · Redigering av tidsmarkeringar.</p><p><b>5.5.4</b> · Reglage för uppspelning och Output.</p><p><b>5.5.3</b> · Studioinställningar och källmarkeringar.</p><p><b>5.5.2</b> · Tryck i helskärm för uppspelning.</p><p><b>5.5.1</b> · Källor och tidsstatus i låtbiblioteket.</p><p><b>5.5.0</b> · Parallella ljudjobb med lokal hjälpare.</p><p><b>5.4.4</b> · Förlopp vid ljudseparering.</p><p><b>5.4.3</b> · Bakgrundsljud på mobilen.</p><p><b>5.4.2</b> · Textföljning och omsynkronisering.</p><p><b>5.4.1</b> · Låtväljare och namnbyte i Spelaren.</p><p><b>5.4.0</b> · Chattklocka, förhandsvisning av bilder och spårreglage.</p><p><b>5.3.2</b> · Mobil mixer och lyssningsläge.</p><p><b>5.3.1</b> · Mobilmeny och utloggning.</p><p><b>5.3.0</b> · Menypanel och låttitel på telefon.</p><p><b>5.2.0</b> · Ljudinställningar och arbete med tagningar.</p><p><b>5.1.4</b> · Pluginval och inställningsdialog.</p><p><b>5.1.3</b> · Sparade ljudingångar i webbläsaren.</p><p><b>5.1.2</b> · Återkalla sparade motorinställningar.</p><p><b>5.1.1</b> · Uppdaterad kontrollpanel för ljudmotorn.</p><p><b>5.1.0</b> · Ton, modulation och rumseffekter.</p><p><b>5.0.4</b> · Hjälplänkar vid respektive funktion.</p><p><b>5.0.3</b> · Visning av Studio och spårordning.</p><p><b>5.0.2</b> · Underhåll av Studio och ljudpanelen.</p><p><b>5.0.1</b> · Kontrollpanel för den lokala ljudmotorn.</p><p><b>5.0.1 beta</b> · Reglage för förstärkning, distorsion och eko.</p><p><b>5.0.0 beta</b> · Lokal ljudmotor med enhetsval och nivåmätare.</p></details><details><summary>Version 4.x</summary><p><b>4.4.13</b> · Lokal bearbetning med val av trådar.</p><p><b>4.4.12</b> · Spelkö, vyer och spårval.</p><p><b>4.4.11</b> · Äldre underlag för webbspelaren.</p></details><details><summary>Version 3.x</summary><p><b>3.7</b> · Val av GPU vid separation.</p><p><b>3.6.1</b> · Kontokoppling och inloggning.</p><p><b>3.6 beta</b> · Externa inloggningsalternativ.</p><p><b>3.5</b> · Håll skärmen vaken.</p><p><b>3.4 beta</b> · Medlemsadministration och aviseringar.</p><p><b>3.3</b> · Sökbar hjälp och sparad inloggning.</p><p><b>3.2.6</b> · Chattbilagor och olästa meddelanden.</p><p><b>3.2.5</b> · Kontroll av avslutade delningar.</p><p><b>3.2.4</b> · Utgångsvolym och senast vald låt.</p><p><b>3.2.3</b> · Lokala Python-verktyg.</p><p><b>3.2.2</b> · YouTube-sökning.</p><p><b>3.2.1</b> · Tidsmarkeringar per källa.</p><p><b>3.2 beta</b> · Bandet, profiler och chatt.</p><p><b>3.1 beta</b> · Tagningar och arbete med ljudspår.</p></details><details><summary>Version 2.x</summary><p><b>2.0</b> · Första dokumenterade testversionen av Studio.</p></details></details>
 </div><p id=noHelp hidden>Inga träffar. Prova ett kortare sökord.</p></dialog>
 <style>#queue42{background:#20242a;border:1px solid #41464e;border-radius:8px;padding:10px;margin:10px 0}#queue42 summary{cursor:pointer;color:#b5ef65}#queue42 nav,#queue42 #queue42opts{display:flex;flex-wrap:wrap;gap:5px}#queue42 select{max-width:100%;margin:4px}#queue42 .row41{flex-wrap:wrap}#queue42 .row41 strong{flex:1;min-width:100px}.mixing #queue42,#queue42[hidden]{display:none!important}#queue42 .row41{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #383b42}#queue42 #queue42opts{align-items:center}#queue42 input[type=checkbox]{width:auto}#queue42 details{margin:4px 0}.perform #queue42{flex:none;max-height:34vh;overflow:auto;margin:0}.perform #queue42[open]{max-height:34vh}</style><style id="queue43style">#queue42 .song43{flex:1;text-align:left;font-size:14px;white-space:normal}#queue42 .active43{background:#35432b}#queue42 .active43 .song43{color:#b5ef65}</style><style id="fix411">#room > .monitorOut{margin:5px 0 8px;max-width:420px;padding:6px 10px}#studio4lyrics{position:relative;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-behavior:auto;overflow-anchor:none}#studio4lines::after{content:'';display:block;height:45vh;pointer-events:none}#reader{scroll-behavior:auto;overflow-anchor:none;min-height:0}@media(max-width:700px){#studio4lyrics{flex:none;height:55vh;height:55dvh;max-height:55vh;max-height:55dvh;min-width:0}#studio4lyrics.full4{height:65vh;height:65dvh;max-height:65vh;max-height:65dvh}.perform #reader{height:0;flex:1 1 0;overflow-y:auto}.perform #studio{height:100vh;height:100dvh;bottom:auto}}</style>
 <style>.ytLogin448{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center}.ytLogin448 a{display:inline-block;padding:8px 10px;border:1px solid #444753;border-radius:8px;color:#baf563;background:#252730;text-decoration:none;font-size:14px}.ytLogin448 button{font-size:13px}.perform aside section:has(#video) > #ytlink + small{display:none!important}@media(max-width:720px) and (orientation:portrait){.perform .movie main{grid-template-rows:minmax(245px,auto) minmax(0,1fr)}} </style><style>#spotify447{padding:12px;border:1px solid #444753;border-radius:12px;margin:8px 0;flex:none}#spotify447 iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}#spotify447 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#spotify447[hidden]{display:none!important}.spotify447 #layout431 main,.spotify447 #view44 button:not(:last-of-type),.spotify447 #follow,.spotify447 #record,.spotify447 #guide,.spotify447 #transport44,.spotify447 #less,.spotify447 #more{display:none!important}.spotify447 #layout431{display:block!important}.spotify447 #queue42{width:100%;max-height:40vh}.spotify447 #studio{overflow:auto}</style><style>#editBar449{display:none}.editing449 #editBar449{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.editing449 #transport44{display:none!important}.editing449 #layout431 main{display:grid}.editing449 #nav41 button[aria-current=page]{background:#baf563;color:#141619}@media(max-width:780px){.editing449 #layout431 main{grid-template-columns:minmax(0,1fr)}}</style><style id="layout431style">
@@ -494,7 +494,7 @@ button.context504{color:#bcf868;background:transparent;text-decoration:underline
 #track41>nav button:last-child{margin-left:auto;background:#bbf468;color:#141619}
 #tempo{gap:9px}#tempo small{flex-basis:100%}
 </style><script>
-const APP_VERSION='6.6.0';
+const APP_VERSION='6.7.0';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{const url=new URL(location.href);if(url.searchParams.get('studio')==='2.0'){url.searchParams.delete('studio');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}})();
 document.getElementById('loginVersion').textContent='Version '+APP_VERSION;
@@ -1163,6 +1163,7 @@ async function sync(){
  if(r.error&&r.error.code!=='23505')throw r.error
  if(!r.data?.length){dirty=conflict=true;notice('Ändrat på annan enhet. Hämta din text och ladda om.');return}
  rev++
+ window.pruneSaved661?.(row.songs)
  if($('members').open)checkWithdrawals()
  for(const [i,v] of songs.entries()){
  const result=pendingAudio.get(v)
@@ -1605,7 +1606,7 @@ function disconnectMic(){
  for(let node of [source,splitter,monitor,scope,tape,silent])node?.disconnect()
  scope=null;$('rec').disabled=true;$('connect').textContent='Anslut ljudingång'
  for(let k of ['devices','channel','listen'])$(k).hidden=true
- $('listen').textContent='Medhörning av';$('listen').setAttribute('aria-pressed',false)
+ $('listen').textContent='Slå på medhörning';$('listen').setAttribute('aria-pressed',false)
  $('deviceInfo').textContent='Ljudingång avstängd.';$('inlevel').style.transform='scaleX(0)'
 }
 function choose(){
@@ -1667,9 +1668,9 @@ async function enableMic(id){
 $('connect').onclick=()=>mic?disconnectMic():enableMic()
 $('devices').onchange=e=>enableMic(e.target.value)
 $('listen').onclick=()=>{
- if(!monitor.gain.value&&!confirm('Använd hörlurar och stäng av Direct Monitor på ljudkortet för att undvika dubbelt ljud. Slå på medhörning?'))return
+ if(ctx.state==='suspended')ctx.resume().catch(()=>logRoom('Kunde inte starta ljudet.'));if(!monitor.gain.value&&!confirm('Använd hörlurar och stäng av Direct Monitor på ljudkortet för att undvika dubbelt ljud. Slå på medhörning?'))return
  let active=!monitor.gain.value;monitor.gain.value=active ? .6 : 0
- $('listen').textContent='Medhörning '+(active?'på':'av');$('listen').setAttribute('aria-pressed',active)
+ $('listen').textContent=active?'Stäng av medhörning':'Slå på medhörning';$('listen').setAttribute('aria-pressed',active)
 }
 function lockRoom(lock){
  controls(lock)
@@ -1751,7 +1752,7 @@ setInterval(()=>{
  if($('room').hidden)return
  let sec=Math.max(0,now());$('position').textContent=clock(sec);$('scrub').value=sec
  const tb=$('tempo54')
- if(tb){const text=$('bpm').value+' BPM · '+$('meter520').selectedOptions[0].textContent+($('clicker').checked?' · Click':'');if(tb.textContent!==text)tb.textContent=text}
+ if(tb){const text=$('bpm').value+' BPM · '+$('meter520').selectedOptions[0].textContent+($('clicker').checked?' · Click':'')+(+$('countIn').value?' · In '+$('countIn').value:'')+($('repeat').checked?' · Loop':'');if(tb.textContent!==text)tb.textContent=text}
  $('go').textContent=start===null?'▶ Spela':'Ⅱ Pausa'
  if(scope)level(scope,$('inlevel'))
  let peak=level(outMeter,$('outlevel'));$('peak').textContent=peak>0?'Klipper!':peak<-54?'−∞ dB':peak.toFixed(1)+' dB'
@@ -3942,7 +3943,7 @@ $('project').onchange=async e=>{
 }
 menuGroup4('Låt',[['Visa alla låtar',()=>{filterSet56=null;setName42='';setPick44.value='';fill520()}],['Låtinformation',()=>editMeta56(s)],['Dela med Bandet',()=>share56(s)],['Byt låt…',()=>{const p=$('project');p.focus();try{p.showPicker?.()}catch{}}],['Spara låt och tagningar',()=>window.allow520(true)],['Importera ljud',()=>$('addAudio').click()],['Exportera WAV-mix',()=>$('bounce').click()]])
 menuGroup4('Redigera',[['Klippredigering',()=>reveal4($('editor'))],['Ångra klipp',()=>$('undoEdit').click()],['Redigera text',()=>{setView4('split');if(text4.hidden)edit4.click();text4.focus()}],['Tidsätt i Spelaren',()=>navigate41('song')]])
-menuGroup4('Spår',[['Ordning och synlighet',trackDialog41],['Spårnamn',()=>$('nameTrack').click()],['Effekter',()=>reveal4($('fx'))]])
+menuGroup4('Spår',[['Spela in nytt spår',()=>{setView4('tracks');reveal4(input4)}],['Ordning och synlighet',trackDialog41],['Spårnamn',()=>$('nameTrack').click()],['Effekter',()=>reveal4($('fx'))]])
 menuGroup4('Inspelning',[['Click, Count-in och Loop',()=>reveal4(tempo4)],['Ljudingång',()=>reveal4(input4)],...(nativeAudio?[['Audio Engine',()=>{input4.open=true;reveal4($('nativePanel'))}]]:[])])
 menuGroup4('Visa',[['Ljudspår',()=>setView4('tracks')],['Delad vy',()=>setView4('split')],['Text + ackord',()=>setView4('lyrics')],['Mixer',()=>toggleMix4()],['Helskärm',()=>{if(document.fullscreenElement)document.exitFullscreen();else room4.requestFullscreen?.().catch(()=>{})}]])
 let checking520=false
@@ -4073,8 +4074,13 @@ function trackDialog41(){if(loading)return logRoom('Vänta tills ljudet laddats.
 b4(views4,'Ordna och dölj spår',trackDialog41);
 // Private setlists use stable song IDs, not audio copies or array positions.
 let sourceFilter65='all';let sets41=[],setsReady41=false,setsOwner41=null,setsBusy41=false,selectedSet41=null,pageMode41='song';
-async function loadSets41(){sets41=[];setsReady41=false;selectedSet41=null;setsOwner41=uid;try{const r=await db.from('jump_setlists').select('lists').eq('owner',uid).maybeSingle();if(r.error)throw r.error;sets41=Array.isArray(r.data?.lists)?r.data.lists:[];setsReady41=true}catch{}}
-async function saveSets41(next){if(!setsReady41||setsBusy41||setsOwner41!==uid)return;setsBusy41=true;try{const r=await db.from('jump_setlists').upsert({owner:uid,lists:next});if(r.error)throw r.error;sets41=next}catch{alert('Setlistan kunde inte sparas. Kontrollera SQL-installationen och nätverket.')}finally{setsBusy41=false;drawPage41()}}
+window.pruneSaved661=library=>{if(setsReady41&&setsOwner41===uid)sets41=prune661(sets41,library)}
+function prune661(lists,library){
+ const ids=new Set(library.filter(v=>v.uid41&&!v.removed).map(v=>v.uid41))
+ return lists.map(set=>({...set,songs:set.songs.filter(entry=>ids.has(id42(entry)))}))
+}
+async function loadSets41(){sets41=[];setsReady41=false;selectedSet41=null;setsOwner41=uid;try{const r=await db.from('jump_setlists').select('lists').eq('owner',uid).maybeSingle();if(r.error)throw r.error;sets41=Array.isArray(r.data?.lists)?prune661(r.data.lists,songs):[];setsReady41=true}catch{}}
+async function saveSets41(next){if(!setsReady41||setsBusy41||setsOwner41!==uid)return;setsBusy41=true;try{const r=await db.from('jump_setlists').upsert({owner:uid,lists:next}).select("lists").single();if(r.error)throw r.error;sets41=prune661(r.data.lists,songs)}catch{alert('Setlistan kunde inte sparas. Kontrollera SQL-installationen och nätverket.')}finally{setsBusy41=false;drawPage41()}}
 function songId41(v){if(!v.uid41){v.uid41=crypto.randomUUID();persist()}return v.uid41}
 const nav41=mk4('nav','nav41');head.after(nav41);const page41=mk4('section','page41');nav41.after(page41);page41.hidden=true;
 const prefBox503=mk4('details','settings503')
@@ -4611,10 +4617,11 @@ function drawPage41(){page41.classList.toggle("library64",pageMode41==="library"
  const remove=b4(bar,'Flytta till papperskorgen',async()=>{
   if(pending59()||$('publish').disabled)return alert('Spara ditt arbete först.')
   const items=[...selected]
-  if(!items.length||!confirm('Flytta '+items.length+' låtar till papperskorgen? Ljudet behålls. Delningar kan försvinna.'))return
+  if(!items.length||!confirm('Flytta '+items.length+' låtar till papperskorgen? De tas också bort ur alla dina setlistor. Ljudet behålls. Delningar kan försvinna.'))return
   if(items.includes(s)&&!await window.allow520())return
   const active=items.includes(s)
   for(const v of items)v.removed=Date.now()
+  sets41=prune661(sets41,songs)
   if(active){cancel42();if(ready)player.pauseVideo();stop();let next=songs.find(x=>!x.removed);if(!next){blank59=next={title:'Ny låt',text:''};songs.push(next)}internal42=true;try{openSong(next)}finally{internal42=false}}
   q42=q42.filter(find42);past42=past42.filter(find42);if(!find42(current42))current42=null;original43=null
   persist();saveQueue42();drawQueue42();await sync();if(dirty||conflict)alert('Ändringen är ännu inte sparad i molnet.');window.refresh41()
@@ -4635,8 +4642,9 @@ function drawPage41(){page41.classList.toggle("library64",pageMode41==="library"
  input.oninput=e=>{if(input.value.includes('@')&&input.value.toLowerCase()===accountUser?.email?.toLowerCase()&&e.inputType!=='insertText')input.value='';filter41=input.value;rows()};rows()
 }
 function drawSets41(){if(!setsReady41){mk4('p','',page41).textContent='Setlistor är inte tillgängliga. Installera SQL för 4.1 och logga in igen.';return}b4(page41,'+ Ny setlista',()=>{const name=prompt('Namn på setlista');if(name?.trim()){const id=crypto.randomUUID();selectedSet41=id;saveSets41([...sets41,{id,name:name.trim(),songs:[]}])}});if(!sets41.length)mk4('p','',page41).textContent='Skapa en setlista för att samla låtar i spelordning.'
+ sets41=prune661(sets41,songs)
  if(!sets41.some(x=>x.id===selectedSet41))selectedSet41=sets41[0]?.id
- for(const set of sets41)b4(page41,set.name+' ('+set.songs.length+')',()=>{selectedSet41=set.id;drawPage41()}).setAttribute('aria-pressed',String(set.id===selectedSet41));const set=sets41.find(x=>x.id===selectedSet41);if(!set)return;mk4('h3','',page41).textContent=set.name;const playSet65=b4(page41,'▶ Spela setlista',()=>startSet42(set,0));playSet65.className='start53';playSet65.disabled=!set.songs.some(find42);const change=patch=>saveSets41(sets41.map(x=>x.id===set.id?{...x,...patch}:x));b4(page41,'Byt namn',()=>{const name=prompt('Namn',set.name);if(name?.trim())change({name:name.trim()})});b4(page41,'Ta bort setlista',()=>{if(confirm('Ta bort setlistan? Låtarna behålls.'))saveSets41(sets41.filter(x=>x.id!==set.id))});const pick=mk4('select','',page41);pick.setAttribute('aria-label','Välj låt att lägga till');pick.append(new Option('Välj låt',''));songs.forEach((v,i)=>{if(!v.removed)pick.append(new Option(display63(v),i))});b4(page41,'Lägg till',async()=>{if(pick.value==='')return;const id=songId41(songs[+pick.value]);await sync();if(dirty||conflict||saving){alert('Vänta tills låtbiblioteket sparats och försök igen.');return}change({songs:[...set.songs,id]})});function move(i,j){if(j<0||j>=set.songs.length||i===j)return;const a=[...set.songs];a.splice(j,0,a.splice(i,1)[0]);change({songs:a})}set.songs.forEach((id,i)=>{const v=songs.find(v=>v.uid41===id42(id)&&!v.removed),r=mk4('div','',page41);r.className='row41';r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('application/x-studio-set-row',String(i));r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();const value=e.dataTransfer.getData('application/x-studio-set-row');const n=Number(value);if(value!==''&&Number.isInteger(n)&&n>=0&&n<set.songs.length)move(n,i)};mk4('strong','',r).textContent=(i+1)+'. '+(display63(v)||'Låt saknas');if(v){sourcePicker42(r,id,entry=>change({songs:set.songs.map((x,j)=>j===i?entry:x)}));b4(r,'Öppna',()=>open41(v));if(isStudio503())b4(r,'Studio',()=>open41(v,true));b4(r,'Spela härifrån',()=>startSet42(set,i));b4(r,'Lägg i kön',()=>enqueue42(v,false,source42(id)))}const up=b4(r,'↑',()=>move(i,i-1)),down=b4(r,'↓',()=>move(i,i+1));up.disabled=i===0;down.disabled=i===set.songs.length-1
+ for(const set of sets41)b4(page41,set.name+' ('+set.songs.length+')',()=>{selectedSet41=set.id;drawPage41()}).setAttribute('aria-pressed',String(set.id===selectedSet41));const set=sets41.find(x=>x.id===selectedSet41);if(!set)return;mk4('h3','',page41).textContent=set.name;const playSet65=b4(page41,'▶ Spela setlista',()=>startSet42(set,0));playSet65.className='start53';playSet65.disabled=!set.songs.some(find42);const change=patch=>saveSets41(sets41.map(x=>x.id===set.id?{...x,...patch}:x));b4(page41,'Byt namn',()=>{const name=prompt('Namn',set.name);if(name?.trim())change({name:name.trim()})});b4(page41,'Ta bort setlista',()=>{if(confirm('Ta bort setlistan? Låtarna behålls.'))saveSets41(sets41.filter(x=>x.id!==set.id))});const pick=mk4('select','',page41);pick.setAttribute('aria-label','Välj låt att lägga till');pick.append(new Option('Välj låt',''));songs.forEach((v,i)=>{if(!v.removed)pick.append(new Option(display63(v),i))});b4(page41,'Lägg till',async()=>{if(pick.value==='')return;const id=songId41(songs[+pick.value]);await sync();if(dirty||conflict||saving){alert('Vänta tills låtbiblioteket sparats och försök igen.');return}change({songs:[...set.songs,id]})});function move(i,j){if(j<0||j>=set.songs.length||i===j)return;const a=[...set.songs];a.splice(j,0,a.splice(i,1)[0]);change({songs:a})}if(!set.songs.length)mk4('p','',page41).textContent='Setlistan är tom.';set.songs.forEach((id,i)=>{const v=songs.find(v=>v.uid41===id42(id)&&!v.removed),r=mk4('div','',page41);r.className='row41';r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('application/x-studio-set-row',String(i));r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();const value=e.dataTransfer.getData('application/x-studio-set-row');const n=Number(value);if(value!==''&&Number.isInteger(n)&&n>=0&&n<set.songs.length)move(n,i)};mk4('strong','',r).textContent=(i+1)+'. '+(display63(v)||'Låt saknas');if(v){sourcePicker42(r,id,entry=>change({songs:set.songs.map((x,j)=>j===i?entry:x)}));b4(r,'Öppna',()=>open41(v));if(isStudio503())b4(r,'Studio',()=>open41(v,true));b4(r,'Spela härifrån',()=>startSet42(set,i));b4(r,'Lägg i kön',()=>enqueue42(v,false,source42(id)))}const up=b4(r,'↑',()=>move(i,i-1)),down=b4(r,'↓',()=>move(i,i+1));up.disabled=i===0;down.disabled=i===set.songs.length-1
  up.setAttribute('aria-label','Flytta upp rad '+(i+1));down.setAttribute('aria-label','Flytta ned rad '+(i+1))
  b4(r,'Ta ur listan',()=>change({songs:set.songs.filter((_,j)=>j!==i)}))})}
 
@@ -4698,8 +4706,8 @@ apply44();
 window.removeSong554=async function(v){
  if(!v||v.removed)return;
  if(armed||writing||busy||saving||conflict||$('publish').disabled||pending.get(v)?.length){alert('Vänta på sparandet eller avsluta inspelning, delning och lokala tagningar först.');return}
- if(!confirm('Flytta ”'+display63(v)+'” till papperskorgen? Ljudfilerna ligger kvar. Kopplade delningar kan försvinna.'))return;
- if(v===s&&!await window.allow520())return;const wasCurrent=v===s;v.removed=Date.now();
+ if(!confirm('Flytta ”'+display63(v)+'” till papperskorgen? Låten tas också bort ur alla dina setlistor. Ljudfilerna ligger kvar. Kopplade delningar kan försvinna.'))return;
+ if(v===s&&!await window.allow520())return;const wasCurrent=v===s;v.removed=Date.now();sets41=prune661(sets41,songs);
  if(wasCurrent){cancel42();if(ready)player.pauseVideo();stop();let next=songs.find(x=>!x.removed);if(!next){next={title:'Ny låt',text:''};songs.push(next)}internal42=true;try{openSong(next)}finally{internal42=false}}
  q42=q42.filter(find42);past42=past42.filter(find42);if(!find42(current42))current42=null;original43=null;persist();saveQueue42();drawQueue42();await sync();if(dirty||conflict)alert('Ändringen är ännu inte sparad i molnet. Kontrollera anslutningen.');
 }
@@ -6118,6 +6126,73 @@ window.reset66=()=>{
  motorDefaults66.replaceChildren();jobCounts66.textContent=warnings66.textContent=note581.textContent=''
 }
 
+const bar670=room4.querySelector('.transport')
+tempo4.id='rhythm670';input4.id='capture670'
+bar670.after(tempo4,input4)
+tempo4.querySelector('summary').textContent='Tempo · Click · Count-in · Loop'
+input4.querySelector('summary').textContent='Spela in spår · Ljudingång'
+const wide670=matchMedia('(min-width: 1000px)')
+tempo4.open=wide670.matches
+wide670.onchange=()=>{tempo4.open=wide670.matches}
+tempo54.setAttribute('aria-controls',tempo4.id)
+tempo54.onclick=()=>{tempo4.open=!tempo4.open}
+const add670=b4(bar670,'+ Spela in spår',()=>{input4.open=!input4.open;if(input4.open){setView4('tracks');input4.scrollIntoView({block:'nearest'})}})
+add670.id='add670';add670.setAttribute('aria-controls',input4.id)
+$('rec').before(add670)
+function reflect670(){
+ for(const [b,d] of [[tempo54,tempo4],[add670,input4]])b.setAttribute('aria-expanded',String(d.open))
+}
+tempo4.ontoggle=input4.ontoggle=reflect670;reflect670()
+const flow670=mk4('div','flow670')
+$('inputbox').querySelector('h3').after(flow670)
+const steps670=mk4('p','',flow670)
+steps670.textContent=canRecord?'1. Anslut ingången och spela några toner.  2. Välj kanal och ange spårnamn.  3. Välj Spela in och sedan Stoppa. Då skapas spåret.':'Den här webbläsaren saknar stöd för inspelning. Prova en aktuell webbläsare med mikrofonåtkomst via HTTPS.'
+const check670=b4(flow670,'Testa ljudutgång',async()=>{
+ if(armed)return
+ try{
+ await ctx.resume()
+ const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime
+ osc.frequency.value=440;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.035,t+.04);gain.gain.linearRampToValueAtTime(0,t+.65)
+ osc.connect(gain).connect(bus);osc.start();osc.stop(t+.7);osc.onended=()=>{osc.disconnect();gain.disconnect()}
+ advice670.textContent='En kort ton spelas via Studio. Om du inte hör den, kontrollera Master Out, flikens ljud och datorns valda ljudutgång.'
+ }catch{advice670.textContent='Kunde inte starta ljudet. Kontrollera webbläsarens ljudbehörighet.'}
+})
+const advice670=mk4('small','',flow670)
+advice670.textContent='Använd hörlurar. Välj Slå på medhörning om du inte redan hör gitarren direkt.'
+const read670=mk4('div','read670')
+$('deviceInfo').after(read670)
+const signal670=mk4('strong','',read670),hint670=mk4('span','',read670)
+const save670=mk4('div','save670')
+input4.after(save670)
+save670.append($('saveTakes'),$('info'))
+let seen670=0,peak670=-120,last670=null,channel670=''
+setInterval(()=>{
+ if(room4.hidden)return
+ check670.disabled=!!armed
+ const active=!!(mic||nativeAudio?.live)
+ $('rec').hidden=!canRecord||!active
+ add670.hidden=!!armed
+ const title=active?'Ljudingång':'+ Spela in spår'
+ if(add670.textContent!==title)add670.textContent=title
+ read670.hidden=!mic||!scope
+ if(read670.hidden)return
+ if(last670!==scope||channel670!==$('channel').value){last670=scope;channel670=$('channel').value;seen670=0;peak670=-120}
+ const db=level(scope,$('inlevel'))
+ if(db>-60){seen670=Date.now();peak670=Math.max(db,peak670-3)}
+ const ok=Date.now()-seen670<1500
+ if(!ok)peak670=-120
+ signal670.textContent=ctx.state!=='running'?'Ljud pausat':!ok?'Ingen tydlig signal':peak670>=-1?'Risk för klippning':'Signal · '+Math.round(peak670)+' dBFS'
+ signal670.dataset.state=ok&&peak670< -1?'ok':'check'
+ const tip=ctx.state!=='running'?'Tryck Testa ljudutgång för att starta ljudet.':!ok?'Spela några toner. Kontrollera gitarrvolym och vald ingång.'+($('channel').options.length>1?' Prova den andra kanalen.':''):peak670>=-1?'Sänk ingångsnivån.':monitor.gain.value?'Medhörning på.':'Medhörning av. Du kan spela in ändå.'
+ if(hint670.textContent!==tip)hint670.textContent=tip
+},180)
+const tempoHelp670=$('tempo').querySelector('.context504')
+tempoHelp670.setAttribute('aria-label','Hjälp om tempo och loop')
+tempoHelp670.title='Hjälp om tempo och loop'
+if(wide670.matches)tempoHelp670.textContent='?'
+wide670.addEventListener('change',()=>{tempoHelp670.textContent=wide670.matches?'?':'? Tempo och loop'})
+for(const [d,other] of [[tempo4,input4],[input4,tempo4]])d.addEventListener('toggle',()=>{if(d.open&&!wide670.matches)other.open=false})
+
 paint65(null)
 if(!specialLink){
  if(!fromProvider)load65()
@@ -7048,4 +7123,39 @@ body #studio#studio #adminNav66 button[aria-current=page]{box-shadow:inset 3px 0
 #grid66 strong{font-size:16px}
 }
 #studio #nav41 #admin65:not([hidden]){display:flex!important;align-items:center}
+#studio #room :is(#rhythm670,#capture670){background:var(--pane,#20222b);margin:4px 0;padding:0 10px;border:1px solid #8884;border-radius:10px}
+#studio #room :is(#rhythm670,#capture670)>summary{display:none}
+#studio #room :is(#rhythm670,#capture670):not([open]){display:none}
+#studio #room #tempo{display:flex;flex-flow:row wrap;gap:8px;align-items:center;padding:7px 0;background:none;border:0;margin:0}
+#studio #tempo>small,#studio #inputbox>h3{display:none}
+#studio #room #tempo label{display:flex;gap:6px;align-items:center;margin:0;white-space:nowrap}
+#studio #room #tempo :is(button,input,select,label){min-height:34px;font-size:14px}
+#studio #room #tempo input[type=number]{width:75px}
+#studio #room #tempo input[type=checkbox]{width:18px;min-height:18px;height:18px}
+#studio #room #tempo label:has(input:checked),#studio #room #listen[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac,#baf563)}
+#studio #room #inputbox{margin:0;padding:8px 0;border:none}
+#studio #room #inputbox nav{flex-wrap:wrap}
+#studio #room #inputbox :is(select,input){max-width:100%;min-width:0}
+#studio #room :is(#flow670,#read670,#save670){display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:14px;overflow-wrap:anywhere}
+#studio #flow670 p{margin:4px 0}
+#studio #flow670 small{flex-basis:100%;margin-bottom:6px}
+#studio #read670{padding:8px 0}
+#studio #read670 strong[data-state=ok]{color:var(--ac,#baf563)}
+#studio #room #save670 #info{margin:4px 0;max-width:100%}
+#studio #room .transport #add670{border:1px solid #e58787}
+#studio #room :is(#add670,#rec,#read670,#saveTakes)[hidden]{display:none!important}
+@media(max-width:999px){
+#studio #room #tempo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#studio #room #tempo :is(label,button,select,input[type=number]),#studio #room .transport button,#studio #inputbox :is(button,select){min-height:44px;min-width:0;white-space:normal}
+#studio #room #tempo label{flex-wrap:wrap;justify-content:center}
+#studio #room #tempo :is(select,input[type=number]){width:100%;font-size:16px;box-sizing:border-box}
+#studio #room #tempo label:has(#meter520){grid-row:2;grid-column:1}
+#studio #room #tempo label:has(#countIn){grid-row:2;grid-column:2}
+#studio #room #tempo label:has(#repeat){grid-column:span 2}
+#studio #room #tempo input[type=checkbox]{width:23px;height:23px}
+#studio #room .transport #scrub{order:10;flex:1 0 100%;max-width:100%}
+#studio #room .transport #tempo54{max-width:100%;white-space:normal}
+#studio #room #devices{width:100%}
+}
+#studio #room #tempo .context504{flex:0 0 auto;margin:0;width:auto;min-width:36px;text-align:center;grid-column:span 2}
 </style></html>

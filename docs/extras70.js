@@ -11,10 +11,21 @@ function create(h){
  function markers(){const s=h.song();if(!s||h.locked())return;const d=dialog('Låtmarkörer');if(!d)return;E('p','Markera exempelvis intro, vers eller solo. Markörerna sparas med låten.',d);let field=E('input',null,d);field.placeholder='Namn på markör';field.maxLength=80;field.setAttribute('aria-label','Namn på markör');let row=E('div',null,d);row.className='bs70row';let status=E('p','',d),list=E('div',null,d);
  const draw=()=>{list.replaceChildren();let ms=Array.isArray(s.markers70)?s.markers70:[];for(const m of ms.filter(x=>x&&Number.isFinite(x.time)).sort((a,b)=>a.time-b.time)){const r=E('div',null,list);r.className='bs70row';B(r,Math.floor(m.time/60)+':'+String(Math.floor(m.time)%60).padStart(2,'0')+' · '+m.name,()=>{if(s===h.song()){h.seek(m.time);d.close()}});B(r,'Ta bort',()=>{if(s!==h.song()||h.locked())return;s.markers70=ms.filter(x=>x!==m);h.persist();draw()})}};
  B(row,'Markera aktuell position',()=>{if(s!==h.song()||h.locked())return;const t=Math.max(0,h.now());if(!Number.isFinite(t))return;let a=Array.isArray(s.markers70)?s.markers70:[];if(a.length>=100){status.textContent='Max 100 markörer per låt.';return}s.markers70=[...a,{name:field.value.trim()||'Markör '+(a.length+1),time:t}];h.persist();field.value='';draw()});draw()}
- function clear(){}
+ function clear(){h.prefetch?.()?.clear()}
  function cached(){return null}
- function preload(){const d=dialog('Förbuffring pausad');if(d)E('p','Ljudfiler hämtas direkt när du öppnar en låt. Automatisk och manuell förbuffring är pausad i 7.0.2 för att prioritera uppspelning.',d)}
- function playerTools(){const d=dialog('Låtverktyg');if(!d)return;const choose=fn=>{d.close();fn()};B(d,'Låtmarkörer',()=>choose(markers));B(d,'Transponera ackord',()=>choose(transpose));B(d,'Förbered spelkö (pausad)',()=>choose(preload));B(d,document.body.classList.contains('bs70stage')?'Avsluta fokuserat scenläge':'Fokuserat scenläge',()=>{document.body.classList.toggle('bs70stage');d.close()});}
+ function preload(){
+  const d=dialog('Förbered nästa låt');if(!d)return;
+  const engine=h.prefetch?.();
+  E('p','Valfri förbuffring av nästa ljudlåt i spelkön på datorn. Ljud hämtas annars direkt när låten öppnas. Endast aktuell session, inget sparas på disk.',d);
+  if(!engine||h.mobile?.()){E('p','Förbuffring är inte tillgänglig i denna vy. Ordinarie ljudladdning används.',d);return}
+  const label=E('label',null,d),toggle=E('input',null,label);toggle.type='checkbox';toggle.checked=engine.status().enabled;label.append(' Förbuffra nästa låt automatiskt');
+  const status=E('p',null,d);status.setAttribute('role','status');
+  const update=()=>{const a=engine.status();status.textContent=a.state+(a.label?' · '+a.label:'')+(a.bytes?' · '+(a.bytes/1048576).toFixed(1)+' MiB':'')};
+  toggle.onchange=()=>{engine.setEnabled(toggle.checked);update();engine.tick().catch(()=>{})};
+  B(d,'Rensa och stäng av',()=>{engine.clear();toggle.checked=false;update()});
+  const timer=setInterval(update,500);d.addEventListener('close',()=>clearInterval(timer),{once:true});update();
+ }
+ function playerTools(){const d=dialog('Låtverktyg');if(!d)return;const choose=fn=>{d.close();fn()};B(d,'Låtmarkörer',()=>choose(markers));B(d,'Transponera ackord',()=>choose(transpose));if(!h.mobile?.())B(d,'Förbered nästa låt',()=>choose(preload));B(d,document.body.classList.contains('bs70stage')?'Avsluta fokuserat scenläge':'Fokuserat scenläge',()=>{document.body.classList.toggle('bs70stage');d.close()});}
  return {shift,transposeChord,transpose,markers,preload,cached,clear,playerTools}
 }
 root.BandstudioExtras70={create}

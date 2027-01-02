@@ -118,7 +118,7 @@ function create(h){
   if(inport)inport.onmidimessage=handler;
   note('Välj MIDI-ingång/utgång. Behörighet beviljad.')
  }
- function closeClean(d){d.addEventListener('click',e=>{if(e.target!==d)return;let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});d.addEventListener('close',()=>d.remove(),{once:true})}
+ function closeClean(d){d.addEventListener('close',()=>d.remove(),{once:true})}
  function chooseNew(){
   if(!h.song()||h.locked())return;
   const d=E('dialog',null,document.body,'bs70dialog bs70chooser');d.setAttribute('aria-label','Nytt spår');
@@ -128,14 +128,14 @@ function create(h){
   }
   B(d,'Avbryt',()=>d.close());closeClean(d);d.showModal()
  }
- async function open(kind=null,trackId=null,initialFile=null){
+ async function open(kind=null,trackId=null,initialFile=null,action=null){
   if(openDialog?.open)return;
   if(h.locked()||!h.song())return;
   const song=h.song();h.ensureID(song);h.stop();
   let state=await get(song);if(!validState(state)||openDialog?.open)return;active=state;
   if(kind){if(state.project.tracks.length>=M.MAX_TRACKS)return h.notice('Max '+M.MAX_TRACKS+' MIDI-spår.');let tr=M.newTrack(kind,kind==='drums'?'Trummor '+(state.project.tracks.length+1):kind==='external'?'Extern MIDI '+(state.project.tracks.length+1):'MIDI '+(state.project.tracks.length+1));state.project.tracks.push(tr);trackId=tr.id;update(state)}
   const d=openDialog=E('dialog',null,document.body,'bs70dialog bs70editor');d.setAttribute('aria-labelledby','bs70Title');
-  const top=E('header',null,d,'bs70top');const heading=E('div',null,top);const title=E('h2','MIDI Studio',heading);title.id='bs70Title';const sub=E('small',h.title(),heading);const close=B(top,'Stäng',()=>finishClose());close.setAttribute('aria-label','Stäng MIDI Studio');
+  const top=E('header',null,d,'bs70top');const heading=E('div',null,top);const title=E('h2','MIDI Studio',heading);title.id='bs70Title';const sub=E('small',h.title(),heading);const close=B(top,'×',()=>finishClose());close.dataset.close703='true';close.classList.add('cornerExisting703');close.setAttribute('aria-label','Stäng MIDI Studio');
   const status=E('p','',d,'bs70status');status.setAttribute('role','status');
   const note=msg=>{status.textContent=msg};const baseStatus=()=>state.conflict?'Versionskonflikt – exportera utkastet eller läs molnversionen.':state.dirty?(state.localOk?'Utkast sparat på enheten. Spara till biblioteket.':'Utkast endast i minnet. Exportera eller spara innan du stänger.'):(state.cloud?'Sparat i gemensam databas':'MIDI-tabell ej tillgänglig. Du kan arbeta lokalt och exportera MIDI.');
   const nav=E('nav',null,d,'bs70tools');let pick=select(nav,'Spår',[],''),type=select(nav,'Lägg till',Object.entries(inames).map(([v,n])=>[v,n]),'piano');
@@ -188,6 +188,7 @@ function create(h){
   const clr=input(detail,'Spårfärg','color','#9474cc');clr.onchange=()=>mutate(()=>{track().color=clr.value});
   B(detail,'Automatisk färg',()=>mutate(()=>{track().color='auto'}));
   const trackLength=input(detail,'Längd i fyrslagstakter','number',1,1,400,1);trackLength.onchange=()=>mutate(()=>{track().length=Math.round((+trackLength.value||1)*M.PPQ*4)});
+  const duplicateTrack=B(detail,'Duplicera spår',()=>{if(!track())return;mutate(()=>{if(state.project.tracks.length>=M.MAX_TRACKS)throw Error('För många MIDI-spår.');const t=copy(track());t.id=M.id();t.name=(t.name+' · kopia').slice(0,100);for(const n of t.notes)n.id=M.id();state.project.tracks.push(t);chosen=t.id;setMarked([]);movePageTo(0)})});
   const erase=B(detail,'Ta bort spår',()=>{if(!track()||!confirm('Ta bort MIDI-spåret '+track().name+'? Ångra finns.'))return;mutate(()=>{state.project.tracks=state.project.tracks.filter(t=>t.id!==chosen);chosen=state.project.tracks[0]?.id||null;setMarked([]);movePageTo(0)})},'bs70danger');
   const settings=E('nav',null,editor,'bs70tools');
   const prev=B(settings,'‹',()=>{bar=Math.max(0,bar-1);pageChanged()});const position=E('strong','',settings);const next=B(settings,'›',()=>{bar=Math.min(399,bar+1);pageChanged()});
@@ -280,6 +281,9 @@ function create(h){
   B(plugrow,'Rendera MIDI med plugin',async()=>{if(busy||recording||!track())return;busy=true;setControlDisabled(true);try{if(!connectionCode)await connectPlugin();let t=track(),events=M.channelEvents(t).map(e=>[e.data,M.secondsAt(state.project,e.tick)]),duration=M.secondsAt(state.project,M.trackEnd(t))+.5;if(duration>300)throw Error('Pluginvärden renderar högst 5 minuter åt gången.');pStatus.textContent='Renderar i den lokala pluginvärden…';let r=await pluginFetch('/render',{events,duration},connectionCode,150000),blob=await r.blob();if(!validState(state))throw Error('Låten ändrades under renderingen.');await h.importWav(blob,t.name+' · '+(hostStatus?.instrument||'Plugin'),true);pStatus.textContent='Renderad lokal tagning. Spara tagningar i Studio. Original-MIDI behålls.';t.plugin=hostStatus?.instrument||'Plugin';update(state);dirtyApply=true}catch(e){pStatus.textContent=e.message}finally{busy=false;setControlDisabled(false)}});
   B(plugrow,'Rendera FX på valt ljudspår',async()=>{if(busy||recording)return;busy=true;setControlDisabled(true);try{if(!connectionCode)await connectPlugin();let source=h.audioForFx();if(!source)throw Error('Välj ett ljudspår i Studio först.');pStatus.textContent='Renderar FX…';let r=await pluginFetch('/fx',source.blob,connectionCode,150000),blob=await r.blob();if(!validState(state))throw Error('Låten ändrades.');await h.importWav(blob,source.label+' · Plugin FX',true);pStatus.textContent='FX-rendering klar som lokal tagning.'}catch(e){pStatus.textContent=e.message}finally{busy=false;setControlDisabled(false)}});
   const footer=E('footer',null,d,'bs70foot');
+  const opBox=E('div',null,footer,'midiProgress703'),opStatus=E('span','Redo',opBox);opStatus.setAttribute('role','status');opStatus.setAttribute('aria-live','polite');const op=E('progress',null,opBox);op.hidden=true;op.setAttribute('aria-label','MIDI-arbete pågår');
+  const opPhase=(text,running)=>{opStatus.textContent=text;op.hidden=!running;if(running)op.removeAttribute?.('value')};
+
   const audition=B(footer,'▶ Provlyssna',async()=>{if(preview){stopEditorPreview();return}if(busy||recording||!track())return;let token=++previewEpoch;
    try{const ac=h.ctx;await ac.resume();if(token!==previewEpoch||!d.open||busy||recording)return;const r=loop?range():{start:startTick(),end:endTick()};let part=Q.slice(state.project,track(),r.start,r.end);
     if(M.secondsAt(part,r.end-r.start)>M.MAX_SECONDS)throw Error('Loop får vara högst 10 minuter.');
@@ -292,8 +296,8 @@ function create(h){
   const freeze=B(footer,'Frys valt spår till WAV',async()=>{if(busy||recording||!track())return;busy=true;setControlDisabled(true);try{let t=track(),rs=await render({...state.project,tracks:[t]}),x=rs[0];await h.freeze(t,x.data,x.sr);note('Fryst lokal WAV-tagning. Spara tagningen i Studio eller dela den senare.')}catch(e){note(e.message)}finally{busy=false;setControlDisabled(false)}});
   B(footer,'Läs molnversion',async()=>{if(busy||recording||!confirm('Läs om molnversionen? Exportera först om du vill behålla det lokala utkastet.'))return;try{const r=await h.db().from('jump_midi70').select('revision,project').eq('owner',state.owner).eq('song_id',state.songId).maybeSingle();if(r.error)throw Error(r.error.message);state.project=r.data?M.normalize(r.data.project):M.blank(...h.tempo());state.rev=Number(r.data?.revision||0);state.dirty=false;state.cloud=true;state.conflict=false;localPut(state);chosen=state.project.tracks[0]?.id;setMarked([]);movePageTo(0);dirtyApply=true;draw();note(baseStatus())}catch(e){note(e.message)}});
   function setControlDisabled(v){for(const x of d.querySelectorAll('button,input,select'))if(x!==rec&&x!==close&&x!==audition)x.disabled=v;rec.disabled=busy;close.disabled=busy||recording}
-  async function perform(cloud){if(busy||recording)return;stopEditorPreview();busy=true;setControlDisabled(true);let msg='';try{await apply(state);dirtyApply=false;msg='Tillämpat i Studio.';if(cloud){try{msg=await save(state)}catch(e){msg='Tillämpat. '+(state.localOk?'Utkast sparat lokalt. ':'Utkast endast i minnet. ')+e.message}}note(msg)}catch(e){note(e.message)}finally{busy=false;setControlDisabled(false);draw(false)}}
-  async function finishClose(){if(busy||recording)return;stopEditorPreview();if(state.dirty&&!state.localOk&&!confirm('Utkastet är endast i minnet. Öppna export/sparning först om du vill behålla det. Stäng ändå?'))return;if(dirtyApply){busy=true;setControlDisabled(true);try{await apply(state)}catch(e){note(e.message);busy=false;setControlDisabled(false);return}busy=false}d.close()}
+  async function perform(cloud){if(busy||recording)return;stopEditorPreview();busy=true;setControlDisabled(true);let msg='';opPhase('Renderar och uppdaterar Studio…',true);note('Renderar och uppdaterar Studio…');try{await apply(state);dirtyApply=false;msg='Tillämpat i Studio.';if(cloud){opPhase('Sparar MIDI-projekt i biblioteket…',true);note('Sparar MIDI-projekt i biblioteket…');try{msg=await save(state)}catch(e){msg='Tillämpat. '+(state.localOk?'Utkast sparat lokalt. ':'Utkast endast i minnet. ')+e.message}}note(msg)}catch(e){msg='Kunde inte slutföra: '+e.message;note(msg)}finally{busy=false;setControlDisabled(false);draw(false);opPhase(msg||'Klart',false)}}
+  async function finishClose(){if(busy||recording)return;stopEditorPreview();if(state.dirty&&!state.localOk&&!confirm('Utkastet är endast i minnet. Öppna export/sparning först om du vill behålla det. Stäng ändå?'))return;if(dirtyApply){busy=true;setControlDisabled(true);opPhase('Renderar och uppdaterar Studio…',true);try{await apply(state)}catch(e){note(e.message);opPhase('Kunde inte stänga: '+e.message,false);busy=false;setControlDisabled(false);return}busy=false}d.close()}
   function drawGrid(){
    const t=track(),focused=grid.contains(document.activeElement),scrollX=grid.scrollLeft,scrollY=grid.scrollTop;grid.replaceChildren();if(!t){E('p','Lägg till ett MIDI-spår eller importera en fil.',grid);return}
    const start=startTick(),finish=endTick(),dr=t.kind==='drums',r=range();const existingIds=new Set(t.notes.map(n=>n.id));marked=new Set([...marked].filter(id=>existingIds.has(id)));selectedNote=marked.values().next().value||null;
@@ -353,13 +357,27 @@ function create(h){
    pick.onchange=()=>{stopEditorPreview();chosen=pick.value;setMarked([]);movePageTo(0);const n=track()?.notes[0];if(n&&track().kind!=='drums')pitchHi=Math.max(23,Math.min(127,n.pitch+8));draw()};body.hidden=!t;if(t){name.value=t.name;inst.value=t.kind;chan.value=t.channel+1;clr.value=t.color==='auto'?'#9474cc':t.color;trackLength.value=Math.max(1,Math.ceil(t.length/(M.PPQ*4)));octaveDown.hidden=octaveUp.hidden=t.kind==='drums';drawGrid()}else grid.replaceChildren();
    tempoInfo.textContent=state.project.tempo.length+' tempopunkt(er) · '+state.project.meter.length+' taktartspunkt(er)';un.disabled=!undo.length;re.disabled=!redo.length;freeze.disabled=!t||t.kind==='external';saveBtn.disabled=false;if(statusUpdate)note(baseStatus())
   }
-  let outsideDown=false;const outside=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};d.addEventListener('pointerdown',e=>{outsideDown=outside(e)});d.addEventListener('pointercancel',()=>{outsideDown=false});d.addEventListener('click',e=>{const close=outsideDown&&outside(e);outsideDown=false;if(close)finishClose()});
-  d.addEventListener('cancel',e=>{e.preventDefault();if(marked.size){setMarked([]);drawGrid()}else finishClose()});
+  d.addEventListener('cancel',e=>{e.preventDefault();finishClose()});
   d.addEventListener('close',()=>{if(recording)finishRec();stopEditorPreview();keyState.clear();if(inport)inport.onmidimessage=null;if(access)access.onstatechange=null;openDialog=null;d.remove()},{once:true});
-  draw();d.showModal();if(initialFile)importFile(initialFile);
+  draw();d.showModal();if(initialFile)importFile(initialFile);if(action==='remove'&&track()?.id===trackId)erase.click();else if(action==='rename'&&track()?.id===trackId)name.focus();else if(action==='duplicate'&&track()?.id===trackId)duplicateTrack.click();
+ }
+ let sequenceBusy703=false;
+ async function changeSequence703(id,action,value){
+  if(sequenceBusy703||openDialog?.open||h.locked()||!h.song())return;
+  sequenceBusy703=true;const song=h.song();
+  try{
+   const state=await get(song);if(!validState(state)||h.song()!==song||h.locked())return;
+   if(state.conflict)throw Error('Lös MIDI-projektets versionskonflikt i MIDI Studio först.');
+   const before=state.project,dirtyBefore=state.dirty;
+   const next=Q.sequence(before,id,action,value);
+   state.project=next;state.dirty=true;
+   if(!localPut(state)){state.project=before;state.dirty=dirtyBefore;throw Error('Kunde inte spara lokalt. Ingen sekvensändring gjordes.')}
+   try{await apply(state)}catch(e){state.project=before;state.dirty=dirtyBefore;localPut(state);throw e}
+   h.notice('MIDI-sekvens ändrad. Öppna MIDI Studio och välj Spara MIDI-projekt för molnsparning.');
+  }catch(e){h.notice(e.message)}finally{sequenceBusy703=false}
  }
  async function pluginFetch(path,body,code,timeout=10000){const blob=body instanceof Blob;let r=await fetch('http://127.0.0.1:47617'+path,{method:'POST',headers:{'Content-Type':blob?'audio/wav':'application/json','X-Bandstudio-Code':code},body:blob?body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(timeout)});if(!r.ok){let msg;try{msg=(await r.json()).error}catch{}throw Error(msg||'Pluginvärden svarade '+r.status)}return r}
- return {load,prepare:song=>accountSong(song)?get(song):Promise.resolve(null),open,chooseNew,schedule,stopAll,forget(){cancelRender();stopAll();stopPreview();caches.clear();active=null;connectionCode='';if(inport)inport.onmidimessage=null;inport=outport=access=null},editButton(t,head){if(!t.midi7)return;B(head,'MIDI',()=>open(null,t.midi7.id),'bs70trackedit')},hasLocal(song){return !!(song?.uid41&&localGet(song)?.pending)}}
+ return {changeSequence703,load,prepare:song=>accountSong(song)?get(song):Promise.resolve(null),open,chooseNew,schedule,stopAll,forget(){cancelRender();stopAll();stopPreview();caches.clear();active=null;connectionCode='';if(inport)inport.onmidimessage=null;inport=outport=access=null},editButton(t,head){if(!t.midi7)return;B(head,'MIDI',()=>open(null,t.midi7.id),'bs70trackedit')},hasLocal(song){return !!(song?.uid41&&localGet(song)?.pending)}}
 }
 root.BandstudioStudio70={create};
 })(globalThis);

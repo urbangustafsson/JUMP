@@ -1,6 +1,8 @@
-Bandstudio 7.0.4 – 2 januari 2027.
-Från 7.0.2/7.0.3: publicera index.html, prefetch704.js, extras70.js, dialog703.js, midi-edit70.js, studio70.js, bandstudio70.css, Bandstudio-Tone-Launcher-7.0.3.zip och Las-mig.txt i JUMP main/docs.
-Behåll config.js, beta, bilder och befintlig databas. Ingen ny SQL.
-Valbar förbuffring på datorn (av som standard); direkt ljudhämtning används som reserv. Motorjobben har tydligare återkoppling.
-Om BOSS-launchern inte redan uppdaterats installera 7.0.3 från tone-launcher.
-Se README-7.0.4.md för installation och teststatus.
+Bandstudio 7.0.5 – 2 januari 2027
+Gemensam stabil version. Ersätter båda tidigare 7.0.4-paketen.
+Vid uppgradering från 7.0.3 eller valfri 7.0.4: publicera index.html, extras70.js, prefetch704.js och Las-mig.txt i JUMP main/docs.
+Publicera även 03-bandstudio-inspelning.png i docs/bilder. Om övriga två gitarrbilder saknas, ladda även upp dem.
+Behåll config.js, beta och befintlig databas. Ingen ny SQL.
+Förbuffring av som standard. Ny köstatus och instrumenthjälp.
+BOSS Launcher 7.0.3, live Audio Engine och Local Engine 1.5 oförändrade.
+Se README-7.0.5.md för installation och teststatus.

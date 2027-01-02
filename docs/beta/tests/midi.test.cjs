@@ -1,0 +1,20 @@
+const M=require('../docs/beta/midi-core70.js'),A=require('node:assert/strict');
+let pass=0;function test(name,fn){fn();pass++;console.log('PASS',name)}
+const p=M.blank(120,4,4),t=M.newTrack('piano','Test one note'),d=M.newTrack('drums','Test one drum');
+t.notes.push({id:'note-1',pitch:60,tick:0,dur:480,vel:90,ch:0});t.events.push({tick:0,data:[176,7,90]});
+M.drumToggle(d,120,36);p.tracks.push(t,d);
+test('MIDI normalized channels',()=>A.equal(M.normalize(p).tracks[1].notes[0].ch,9));
+test('SMF type 1 note, CC and channel round trip',()=>{const q=M.parseSMF(M.encodeSMF(p));A.equal(q.tracks.length,2);A.equal(q.tracks[0].notes[0].pitch,60);A.equal(q.tracks[0].notes[0].dur,480);A.equal(q.tracks[0].events[0].data[1],7);A.equal(q.tracks[1].kind,'drums')});
+test('SMF type 0 contains both channels',()=>{const q=M.parseSMF(M.encodeSMF(p,null,0));A.equal(q.tracks[0].notes.length,2);A.equal(q.tracks[0].notes[1].ch,9)});
+test('variable tempo map round trip',()=>{let q=structuredClone(p);q.tempo.push({tick:480,bpm:90});let out=M.parseSMF(M.encodeSMF(q));A.ok(Math.abs(out.tempo[1].bpm-90)<.001);A.ok(Math.abs(M.secondsAt(out,960)-1.166667)<.001)});
+test('meter changes preserved',()=>{let q=structuredClone(p);q.meter.push({tick:1920,beats:6,den:8});A.equal(M.parseSMF(M.encodeSMF(q)).meter[1].den,8)});
+test('tempo inverse',()=>{let q=structuredClone(p);q.tempo.push({tick:1000,bpm:75});for(let k=0;k<2000;k+=13)A.equal(M.tickAt(q,M.secondsAt(q,k)),k)});
+test('drum toggle on/off and quantize',()=>{let k=M.newTrack('drums');M.drumToggle(k,0,38);A.equal(k.notes.length,1);M.drumToggle(k,0,38);A.equal(k.notes.length,0);M.drumToggle(k,125,38);M.quantize(k,120);A.equal(k.notes[0].tick,120)});
+test('piano and drum PCM finite, non-silent and bounded',()=>{let r=M.renderProject(p);A.equal(r.length,2);for(let t of r){A.ok(t.data.length>100);A.ok(t.data.some(v=>Math.abs(v)>.001));A.ok(t.data.every(v=>Number.isFinite(v)&&Math.abs(v)<=1))}});
+test('external MIDI remains silent as PCM',()=>{let q=M.blank();q.tracks=[{...t,kind:'external'}];A.ok(M.renderProject(q)[0].data.every(v=>v===0))});
+test('invalid file rejected',()=>{A.throws(()=>M.parseSMF(new Uint8Array([0,2,7])));A.throws(()=>M.parseSMF(M.encodeSMF(p).slice(0,-2)))});
+test('limits reject too long',()=>{let q=structuredClone(p);q.tracks[0].length=480*3000;A.throws(()=>M.normalize(q))});
+test('duplicate notes get unique IDs',()=>{let q=structuredClone(p);q.tracks[0].notes.push({...q.tracks[0].notes[0]});const a=M.normalize(q).tracks[0].notes;A.notEqual(a[0].id,a[1].id)});
+test('channel messages preserve note off ordering',()=>{let q=structuredClone(t);q.notes.push({...q.notes[0],id:'n2',tick:480});const events=M.channelEvents(q).filter(e=>e.tick===480);A.equal(events[0].data[0]&240,128);A.equal(events[1].data[0]&240,144)});
+test('CC volume zero yields silence for internal instrument',()=>{let q=structuredClone(p);q.tracks[0].events=[{tick:0,data:[176,7,0]}];A.ok(M.renderProject(q)[0].data.every(x=>x===0))});
+console.log(pass+' MIDI tests passed');

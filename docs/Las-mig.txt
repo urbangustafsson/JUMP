@@ -1,13 +1,5 @@
-Bandstudio 6.9.7 – releasekandidat
-Bygger på 6.9.5. Ersätt docs/index.html och docs/Las-mig.txt. Ingen SQL- eller motorändring.
-Gemensam version i sidhuvudet; kort version på mobil.
-Nästa låts sparade stämmor och tagningar förladdas på dator under uppspelning. Minnescache upp till 96 MiB lagrat material; tillfällig avkodning kan kräva mer. Ingen YouTube- eller mobilförladdning. Vid miss används ordinarie laddning.
-JavaScript syntaxkontroll genomförd. Praktiskt test med Supabase, ljud och mobil återstår. Inställningar för antal låtar och mobilförladdning återstår.
-
-Tidigare instruktioner:
-Bandstudio 6.9.4
-Ersätt docs/index.html och docs/Las-mig.txt. Om du uppgraderar från före 6.9.3 och vill använda Tone Studio-integrationen, uppdatera även docs/JUMP-Engine.py och den lokala motorn (säkerhetskopiera först). Ingen SQL-ändring. Behåll config.js och övriga filer.
-6.9.4: Avgränsade ljudnivåindikatorer, tydliga draghandtag i setlistor och spelkö, uppdaterad hjälp och versionshistorik. Mobil: använd pilarna. Ctrl+F5 efter publicering.
-Testat: JavaScript-syntax, isolerade komponenttester i Chromium med appens CSS vid 1440x900 och 390x844, indikatorernas storlek och synlighet samt musdragning. Fullständig inloggning, Supabase, ljuduppspelning och fysisk utrustning ej testade.
-
-6.9.5: JUMP Launcher utan Python för BOSS TONE STUDIO. Publicera index.html, Las-mig.txt och båda JUMP-Launcher-filerna i docs. Installera rätt launcher via Verktyg. Ingen SQL-ändring. Avinstallation Windows: ta bort HKCU\Software\Classes\jump-tone och %LOCALAPPDATA%\JUMP-Launcher. Mac: ta bort ~/Applications/JUMP Launcher.app. OS-installation och fysisk ME-80 ej testade.
+Bandstudio 7.0.1 – ordinarie uppgraderingspaket, 2 januari 2027
+Publicera innehållet i docs/ i repository JUMP, main/docs.
+Behåll befintlig docs/config.js och docs/beta/.
+Kör supabase/migrations/7.0.1.sql före publicering efter backup.
+Se README-7.0.1.md i paketets rot för installation, återgång och teststatus.

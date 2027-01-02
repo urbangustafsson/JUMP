@@ -6,7 +6,7 @@ function create(h){
  E('p','Stable och Beta publiceras separat. Ladda upp ett granskat versionspaket och välj därefter Publicera. Åtgärderna kräver serverbehörighet.');
  const info=E('p','');info.setAttribute('role','status');const area=E('div','');area.className='bs70panel';const row=E('div',null,area);row.className='bs70row';
  const channel=E('select',null,row);channel.setAttribute('aria-label','Kanal');channel.append(new Option('Beta','beta'),new Option('Stabil','stable'));
- const version=E('input',null,row);version.type='text';version.autocomplete='off';version.spellcheck=false;version.value=h.version;version.placeholder='7.0.0-beta.1';version.setAttribute('aria-label','Version');
+ const version=E('input',null,row);version.type='text';version.autocomplete='off';version.spellcheck=false;version.value=h.version;version.placeholder='7.0.0-beta.2';version.setAttribute('aria-label','Version');
  const file=E('input',null,area);file.type='file';file.accept='.zip,application/zip';file.setAttribute('aria-label','Versionspaket ZIP');
  const controls=E('div',null,area);controls.className='bs70row';
  let pending=false,unlocked=false;

@@ -1,0 +1,13 @@
+Bandstudio 7.0.0-beta.1 (2 januari 2027)
+Detta är en parallell testversion till 6.9.6. Behåll docs/index.html och
+docs/config.js. Publicera hela docs/beta-mappen och tillåt beta-adressen
+i Supabase Auth Redirect URLs. Kör medföljande additiv SQL i samma databas.
+Se README-7.0.0-beta.1.md i releasepaketet för exakt installationsgång,
+versionshantering i Admin, teststatus och begränsningar.
+Nyheter: MIDI / Piano Roll, intern synt, trummaskin, valfri Web MIDI,
+offline-rendering med VST3/AU via valfri lokal pluginvärd, markörer,
+ackordtransponering, köförberedelse, BOSS dockning, enhetligare spårhuvud,
+förbättrad hjälp och versionshistorik. Full native live-pluginhosting
+och permanent offline-PWA är inte färdiga.
+Spara eller exportera lokala projekt innan du stänger eller byter version.
+Beta delar bibliotek och konto med stabil version, MIDI lagras separat.

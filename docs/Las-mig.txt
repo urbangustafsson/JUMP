@@ -1,5 +1,6 @@
-Bandstudio 7.0.1 – ordinarie uppgraderingspaket, 2 januari 2027
-Publicera innehållet i docs/ i repository JUMP, main/docs.
-Behåll befintlig docs/config.js och docs/beta/.
-Kör supabase/migrations/7.0.1.sql före publicering efter backup.
-Se README-7.0.1.md i paketets rot för installation, återgång och teststatus.
+Bandstudio 7.0.2 – akut ljudrättning, 2 januari 2027
+Vid uppgradering från 7.0.1: publicera index.html, extras70.js och Las-mig.txt i repository JUMP, main/docs.
+Behåll config.js, beta, bilder och befintlig databas.
+Ingen ny SQL om 7.0.1 redan är installerad.
+Automatisk och manuell förbuffring pausad; direkt ljudladdning återställd till 7.0.0.
+Se README-7.0.2.md för installation och teststatus.

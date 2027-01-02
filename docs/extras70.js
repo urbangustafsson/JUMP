@@ -11,16 +11,10 @@ function create(h){
  function markers(){const s=h.song();if(!s||h.locked())return;const d=dialog('Låtmarkörer');if(!d)return;E('p','Markera exempelvis intro, vers eller solo. Markörerna sparas med låten.',d);let field=E('input',null,d);field.placeholder='Namn på markör';field.maxLength=80;field.setAttribute('aria-label','Namn på markör');let row=E('div',null,d);row.className='bs70row';let status=E('p','',d),list=E('div',null,d);
  const draw=()=>{list.replaceChildren();let ms=Array.isArray(s.markers70)?s.markers70:[];for(const m of ms.filter(x=>x&&Number.isFinite(x.time)).sort((a,b)=>a.time-b.time)){const r=E('div',null,list);r.className='bs70row';B(r,Math.floor(m.time/60)+':'+String(Math.floor(m.time)%60).padStart(2,'0')+' · '+m.name,()=>{if(s===h.song()){h.seek(m.time);d.close()}});B(r,'Ta bort',()=>{if(s!==h.song()||h.locked())return;s.markers70=ms.filter(x=>x!==m);h.persist();draw()})}};
  B(row,'Markera aktuell position',()=>{if(s!==h.song()||h.locked())return;const t=Math.max(0,h.now());if(!Number.isFinite(t))return;let a=Array.isArray(s.markers70)?s.markers70:[];if(a.length>=100){status.textContent='Max 100 markörer per låt.';return}s.markers70=[...a,{name:field.value.trim()||'Markör '+(a.length+1),time:t}];h.persist();field.value='';draw()});draw()}
- function clear(){h.clearCache()}
+ function clear(){}
  function cached(){return null}
- async function preload(){
-  let d=dialog('Förbered spelkö');if(!d)return;
-  E('p','Samma tillfälliga ljudcache används automatiskt och manuellt. Dator: 96 MiB; mobil: 24 MiB. Förberedelsen kan bli delvis klar. Internet behövs fortfarande.',d);
-  let status=E('p','',d);status.setAttribute('role','status');
-  const show=()=>{const x=h.cacheStats();status.textContent=x.files+' filer · '+(x.bytes/1048576).toFixed(1)+' MiB i minnet'};
-  let token=0;B(d,'Rensa förladdning',()=>{token++;clear();show()});let start=B(d,'Förbered kön',async()=>{if(start.disabled)return;let account=h.uid(),t=++token;start.disabled=true;try{for(const v of h.queue()){if(token!==t||account!==h.uid()||!d.open)break;const state=await h.prepare(v,()=>token===t&&account===h.uid()&&d.open);status.textContent=(v.title||'Låt')+' · '+state;if(state==='Väntar')break}if(token===t)show()}finally{start.disabled=false}});show();
- }
- function playerTools(){const d=dialog('Låtverktyg');if(!d)return;const choose=fn=>{d.close();fn()};B(d,'Låtmarkörer',()=>choose(markers));B(d,'Transponera ackord',()=>choose(transpose));B(d,'Förbered spelkö',()=>choose(preload));B(d,document.body.classList.contains('bs70stage')?'Avsluta fokuserat scenläge':'Fokuserat scenläge',()=>{document.body.classList.toggle('bs70stage');d.close()});}
+ function preload(){const d=dialog('Förbuffring pausad');if(d)E('p','Ljudfiler hämtas direkt när du öppnar en låt. Automatisk och manuell förbuffring är pausad i 7.0.2 för att prioritera uppspelning.',d)}
+ function playerTools(){const d=dialog('Låtverktyg');if(!d)return;const choose=fn=>{d.close();fn()};B(d,'Låtmarkörer',()=>choose(markers));B(d,'Transponera ackord',()=>choose(transpose));B(d,'Förbered spelkö (pausad)',()=>choose(preload));B(d,document.body.classList.contains('bs70stage')?'Avsluta fokuserat scenläge':'Fokuserat scenläge',()=>{document.body.classList.toggle('bs70stage');d.close()});}
  return {shift,transposeChord,transpose,markers,preload,cached,clear,playerTools}
 }
 root.BandstudioExtras70={create}

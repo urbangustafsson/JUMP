@@ -153,3 +153,31 @@ body.perform.bs70stage #studio :is(#bell54,#chat65,#meter64){visibility:hidden!i
 .activityRow701{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0;border-bottom:1px solid #444753;overflow-wrap:anywhere}
 .activityRow701 strong{color:inherit}
 @media(min-width:850px){.activityRow701{grid-template-columns:145px minmax(0,1fr) minmax(0,1fr)}}
+/* 7.0.3 unified dialog surface and Studio sequence interactions */
+dialog:not([class]),dialog.bs70dialog,dialog.tone695dialog{color:var(--fg56,var(--face,#f3f5f8));background:var(--panel56,var(--pane,#20232b));border:1px solid var(--edge,#454b56);border-radius:14px;box-sizing:border-box;max-width:calc(100vw - 24px)}
+dialog.tone695dialog{width:min(540px,calc(100vw - 24px))!important;padding:20px!important;color:var(--fg56,#f3f5f8)!important;background:var(--panel56,#20232b)!important;border:1px solid #525866!important}
+dialog.tone695dialog p{color:inherit!important;line-height:1.55}
+dialog.tone695dialog h3{color:inherit!important}
+dialog.tone695dialog .tone695row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+dialog.tone695dialog::backdrop{background:#0009}
+dialog .corner703,dialog .cornerExisting703,#studio #menus #closePane{box-sizing:border-box;min-width:36px;min-height:36px;padding:4px 10px;color:inherit;background:transparent;border:1px solid #7776;border-radius:8px;font-size:20px;line-height:1}
+dialog .corner703{position:sticky;top:0;float:right;z-index:20;margin:0 0 6px 6px}
+dialog .cornerExisting703{font-size:0!important}
+dialog .cornerExisting703::after{content:'×';font-size:20px;line-height:1}
+dialog .corner703:hover,dialog .cornerExisting703:hover,#studio #menus #closePane:hover{background:#8882}
+dialog.trackMenu703{width:min(360px,calc(100vw - 24px));padding:16px;box-sizing:border-box}
+dialog.trackMenu703>button:not(.corner703){display:block;width:100%;margin:5px 0;text-align:left;min-height:40px}
+dialog.trackMenu703 h3{padding-right:30px}
+#studio #room .sequence703{grid-column:2;grid-row:1;align-self:start;position:relative;height:32px;margin-top:3px;pointer-events:none;z-index:2;min-width:0;}
+#studio #room .sequenceBlock703{position:absolute;height:30px;display:flex;min-width:22px;border:1px solid var(--hue,#b7ef72);border-radius:5px;background:#1f242dde;pointer-events:auto;transform-origin:left center}
+#studio #room .sequenceBlock703 button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;border-radius:3px;background:transparent;touch-action:none;line-height:1.1;padding:3px}
+#studio #room .sequenceMove703{flex:1;cursor:grab;text-align:left}
+#studio #room .sequenceEnd703{flex:0 0 20px;cursor:ew-resize;border-left:1px solid var(--hue,#b7ef72)!important}
+#studio #room .collapsed69 .sequence703{display:none}
+.midiProgress703{display:flex;flex-direction:column;gap:3px;flex:1 0 100%;min-width:0;font-size:13px;text-align:left}
+.midiProgress703 progress{width:100%;height:8px;accent-color:#baf563}
+.midiProgress703 progress[hidden]{display:none}
+@media(max-width:640px){#studio #room .sequence703{grid-column:1;grid-row:2}.sequenceBlock703 button{min-height:30px}dialog .corner703,dialog .cornerExisting703,#studio #menus #closePane{min-width:44px;min-height:44px}}
+dialog button.redundantClose703{display:none!important}
+dialog.bs70editor .bs70top .cornerExisting703{margin-left:auto}
+dialog.bs70editor{max-height:88dvh}

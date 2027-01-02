@@ -6,3 +6,5 @@ Behåll config.js, beta och befintlig databas. Ingen ny SQL.
 Förbuffring av som standard. Ny köstatus och instrumenthjälp.
 BOSS Launcher 7.0.3, live Audio Engine och Local Engine 1.5 oförändrade.
 Se README-7.0.5.md för installation och teststatus.
+
+Bandstudio 7.0.6 testkandidat: se README-7.0.6.md. Separata markörer och sparad YouTube-volym.

@@ -8,9 +8,22 @@ function create(h){
  function transposeChord(c,s){const off=shift(s);if(!off)return c;return c.replace(/(^|\/)([A-GH])([#♯b♭]?)/g,(_,p,n,a)=>{let i={C:0,D:2,E:4,F:5,G:7,A:9,B:11,H:11}[n]+(a==='#'||a==='♯'?1:a==='b'||a==='♭'?-1:0);return p+((a==='b'||a==='♭')?flat:pitch)[(i+off+24)%12]})}
  function dialog(title){const existing=document.querySelector('dialog.bs70extra[open]');if(existing)return null;const d=E('dialog',null,document.body);d.className='bs70dialog bs70extra';const top=E('header',null,d);E('h2',title,top);B(top,'Stäng',()=>d.close());d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();return d}
  function transpose(){const s=h.song();if(!s)return;const d=dialog('Transponera ackordvisning');if(!d)return;E('p','Ändrar endast ackordtexten. Ljudet behåller sin tonart.',d);const out=E('output','',d);const change=n=>{shifts.set(s,Math.max(-12,Math.min(12,n)));out.textContent=(shift(s)>0?'+':'')+shift(s)+' halvtoner';h.refresh()};const row=E('div',null,d);row.className='bs70row';B(row,'−',()=>change(shift(s)-1));row.append(out);B(row,'+',()=>change(shift(s)+1));B(row,'Original',()=>change(0));change(shift(s))}
- function markers(){const s=h.song();if(!s||h.locked())return;const d=dialog('Låtmarkörer');if(!d)return;E('p','Markera exempelvis intro, vers eller solo. Markörerna sparas med låten.',d);let field=E('input',null,d);field.placeholder='Namn på markör';field.maxLength=80;field.setAttribute('aria-label','Namn på markör');let row=E('div',null,d);row.className='bs70row';let status=E('p','',d),list=E('div',null,d);
- const draw=()=>{list.replaceChildren();let ms=Array.isArray(s.markers70)?s.markers70:[];for(const m of ms.filter(x=>x&&Number.isFinite(x.time)).sort((a,b)=>a.time-b.time)){const r=E('div',null,list);r.className='bs70row';B(r,Math.floor(m.time/60)+':'+String(Math.floor(m.time)%60).padStart(2,'0')+' · '+m.name,()=>{if(s===h.song()){h.seek(m.time);d.close()}});B(r,'Ta bort',()=>{if(s!==h.song()||h.locked())return;s.markers70=ms.filter(x=>x!==m);h.persist();draw()})}};
- B(row,'Markera aktuell position',()=>{if(s!==h.song()||h.locked())return;const t=Math.max(0,h.now());if(!Number.isFinite(t))return;let a=Array.isArray(s.markers70)?s.markers70:[];if(a.length>=100){status.textContent='Max 100 markörer per låt.';return}s.markers70=[...a,{name:field.value.trim()||'Markör '+(a.length+1),time:t}];h.persist();field.value='';draw()});draw()}
+ function markers(){
+ const s=h.song();if(!s||h.locked())return;const key=h.markerSource();if(!key){h.notice('Välj YouTube eller ljudfiler först.');return}
+ const other=h.otherMarkerSource(key), d=dialog('Låtmarkörer · '+(key.startsWith('audio-')?'Ljudfiler':'YouTube'));if(!d)return;
+ const clone=a=>JSON.parse(JSON.stringify(a||[]));const valid=()=>s===h.song()&&!h.locked()&&key===h.markerSource();
+ const get=k=>Array.isArray(s.markers706?.[k])?s.markers706[k]:[];
+ let undo=null;const field=E('input',null,d);field.placeholder='Namn på markör';field.maxLength=80;
+ const row=E('div',null,d);row.className='bs70row';const status=E('p','',d),list=E('div',null,d);
+ function commit(a){if(!valid())return;undo=clone(s.markers706||{});s.markers706??={};s.markers706[key]=clone(a);h.persist();draw()}
+ function draw(){list.replaceChildren();for(const m of get(key).slice().sort((a,b)=>a.time-b.time)){const r=E('div',null,list);r.className='bs70row';B(r,Math.floor(m.time/60)+':'+String(Math.floor(m.time)%60).padStart(2,'0')+' · '+m.name,()=>{if(valid()){h.seek(m.time);d.close()}});B(r,'Ta bort',()=>commit(get(key).filter(x=>x!==m)))}}
+ B(row,'Markera aktuell position',()=>{const time=h.now();if(valid()&&Number.isFinite(time)&&time>=0&&get(key).length<100){commit([...get(key),{name:field.value.trim()||'Markör '+(get(key).length+1),time}]);field.value=''}});
+ const offer=(label,items)=>{if(!items.length)return;B(d,label+' ('+items.length+')',()=>{if(!valid())return;if(get(key).length&&!confirm('Ersätta aktuella markörer?'))return;commit(items)})};
+ offer('Använd förslag från annan källa',get(other));offer('Importera äldre gemensamma markörer',Array.isArray(s.markers70)?s.markers70:[]);
+ B(d,'Rensa aktuell källa',()=>{if(valid()&&confirm('Rensa markörer för aktuell källa?'))commit([])});
+ B(d,'Förskjut markörer',()=>{if(!valid())return;const raw=prompt('Förskjutning i sekunder (negativ eller positiv)','0');if(raw===null||!raw.trim())return;const n=Number(raw.replace(',','.'));if(Number.isFinite(n))commit(get(key).map(m=>({...m,time:Math.max(0,m.time+n)})))});
+ B(d,'Ångra senaste ändring',()=>{if(valid()&&undo){s.markers706=undo;undo=null;h.persist();draw()}});draw();
+ }
  function clear(){h.prefetch?.()?.clear()}
  function cached(){return null}
  function preload(){
